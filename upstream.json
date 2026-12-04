@@ -1,0 +1,610 @@
+{
+  "url": "https://github.com/anthropics/formal-math",
+  "commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+  "modules": {
+    "ClauseBound.Alg.Data": {
+      "git_path": "eth/proof/rates/ClauseBound/Alg/Data.lean",
+      "source_sha256": "2289f61529b49c3f78594ea94bb91fa156f569ef4323158e85629195947e7292"
+    },
+    "ClauseBound.Alg.Interfaces": {
+      "git_path": "eth/proof/rates/ClauseBound/Alg/Interfaces.lean",
+      "source_sha256": "e508ae8f484b36e39a8ab3d34ed9238798eb0ad22a72bab8ff3d3b30cf2a9b47"
+    },
+    "ClauseBound.Alg.Prog": {
+      "git_path": "eth/proof/rates/ClauseBound/Alg/Prog.lean",
+      "source_sha256": "f5e0587310a94f68c9a9b4a6472cc63a881ee49177213b417123b4c4340d0501"
+    },
+    "ClauseBound.Alg.Top": {
+      "git_path": "eth/proof/rates/ClauseBound/Alg/Top.lean",
+      "source_sha256": "0e3d668f3e5e014468a25135fed7ecfe9e2612639489c2d5ef8bcf4cac7a8dfa"
+    },
+    "ClauseBound.Alg.TopNet": {
+      "git_path": "eth/proof/rates/ClauseBound/Alg/TopNet.lean",
+      "source_sha256": "59f0a7a3c590a2ba58dfef7b7f4834c14a51595a4463636c2baa90eadd0e6b84"
+    },
+    "ClauseBound.TopN.Defs": {
+      "git_path": "eth/proof/rates/ClauseBound/TopN/Defs.lean",
+      "source_sha256": "2197182f6ee440c5dd50ebe1e31eeecd0958971368c1ccfed9c2a7f0acbcb816"
+    },
+    "ClauseBoundStatement": {
+      "git_path": "eth/proof/statements/ClauseBoundStatement.lean",
+      "source_sha256": "9847bac6d8cc56941236e5092a93a090eff48de79811b112debcd34d9b59c9a3"
+    },
+    "CountKSat.Defs": {
+      "git_path": "eth/proof/consequences/CountKSat/Defs.lean",
+      "source_sha256": "e788859358f828eecc95c4e2eeda528e39d34d4bb80ecca39dd0bed708acd5a9"
+    },
+    "CountKSat.Interfaces": {
+      "git_path": "eth/proof/consequences/CountKSat/Interfaces.lean",
+      "source_sha256": "88ec50870d1d5827ac6f34d3e9e893bd5c5b472387794d527755f22022f30b40"
+    },
+    "CountKSat.ProgC": {
+      "git_path": "eth/proof/consequences/CountKSat/ProgC.lean",
+      "source_sha256": "4937f689e16f014cd2a96692dc145f6128d987cde2ec5e9a7fd1cc3e7c626ba0"
+    },
+    "CountKSat.StepCount": {
+      "git_path": "eth/proof/consequences/CountKSat/StepCount.lean",
+      "source_sha256": "dfdf831445244f40e199184708514160b75bfcbd909f393112c540fa2c82db95"
+    },
+    "CountKSat.Walk": {
+      "git_path": "eth/proof/consequences/CountKSat/Walk.lean",
+      "source_sha256": "4a4f367d72351c7439a80800c625d1425dd3d25ad6772dc57fa95150aebebbec"
+    },
+    "CountKSatRate.Defs": {
+      "git_path": "eth/proof/consequences/CountKSatRate/Defs.lean",
+      "source_sha256": "9bd8b3c09f93394dd7b42e0dd50d8dd701c841664f8560b95803fff868229c38"
+    },
+    "CountKSatRate.Interfaces": {
+      "git_path": "eth/proof/consequences/CountKSatRate/Interfaces.lean",
+      "source_sha256": "245db957ed966c3fd79bb5f2ccba7618b54198d68588125960ceced4e60dd62d"
+    },
+    "CountKSatRate.Leaf": {
+      "git_path": "eth/proof/consequences/CountKSatRate/Leaf.lean",
+      "source_sha256": "c3b8c760a717a3c0c57f095b6014b7143435b43d5efef657a516ece4dc23ebb4"
+    },
+    "CountKSatRate.Tree": {
+      "git_path": "eth/proof/consequences/CountKSatRate/Tree.lean",
+      "source_sha256": "a0680c105d088955fc9aaa173eedab6f7672004563d05e9b0feb44777fb20a9d"
+    },
+    "CountKSatStatement": {
+      "git_path": "eth/proof/statements/CountKSatStatement.lean",
+      "source_sha256": "283564a175cdc12113012d634c709f9d1e523c7a08b343cb55f11156b3a5f9f9"
+    },
+    "FixedWidthVariableBoundStatement": {
+      "git_path": "eth/proof/statements/FixedWidthVariableBoundStatement.lean",
+      "source_sha256": "005e2786b8443b3a4a7beba9ad6471db8c9c71da3d20221a8ec852f928a6fe1c"
+    },
+    "Groundwork.Cross.Bit": {
+      "git_path": "eth/proof/networks/Groundwork/Cross/Bit.lean",
+      "source_sha256": "eaf29a3403e18fddd13878760bde32462c1a9559597ebf9c34fe58d1b2799853"
+    },
+    "Groundwork.Cross.Cuts": {
+      "git_path": "eth/proof/networks/Groundwork/Cross/Cuts.lean",
+      "source_sha256": "36901a65854445d06b0eb897c61f78a23bddd11393dd6fff6b3424279e5ece04"
+    },
+    "Groundwork.Grid.Defs": {
+      "git_path": "eth/proof/networks/Groundwork/Grid/Defs.lean",
+      "source_sha256": "cc2676eb94e051677c2d40f1c024ebc710c19b819d3406513940d625977e1400"
+    },
+    "Groundwork.Grid.Expand": {
+      "git_path": "eth/proof/networks/Groundwork/Grid/Expand.lean",
+      "source_sha256": "aa55eb25e03abd5a74b30b2c9b2c0536bd42e870948937b367c5a1effe96d7a2"
+    },
+    "Groundwork.Grid.Grid": {
+      "git_path": "eth/proof/networks/Groundwork/Grid/Grid.lean",
+      "source_sha256": "7fe302d010b1a5f8bc690cbfe7f4f3875f4a001e6195d8dade997d39daf559ef"
+    },
+    "Groundwork.Grid.RowNet": {
+      "git_path": "eth/proof/networks/Groundwork/Grid/RowNet.lean",
+      "source_sha256": "c4babe00e092828f0342721bf87049c7fbb670a27b1a8579258ba06aa4e7d91e"
+    },
+    "Groundwork.Grid.Size": {
+      "git_path": "eth/proof/networks/Groundwork/Grid/Size.lean",
+      "source_sha256": "5fdc8ac5f57b65e3ea8bb74807bf048b56a7ea2c0135f56c578bc4c130705fa1"
+    },
+    "Groundwork.Net.Calculus": {
+      "git_path": "eth/proof/networks/Groundwork/Net/Calculus.lean",
+      "source_sha256": "d333afe94fe3c75c75226446d09b905eba594471625a0478d8732097800b4d1b"
+    },
+    "Groundwork.Net.Colouring": {
+      "git_path": "eth/proof/networks/Groundwork/Net/Colouring.lean",
+      "source_sha256": "f0a26110cea6a5fd17da5520a97c87dd2dad67673c460969ab33153e3717179d"
+    },
+    "Groundwork.Net.ColouringNet": {
+      "git_path": "eth/proof/networks/Groundwork/Net/ColouringNet.lean",
+      "source_sha256": "0472739f539f7fff22a86300883738a0bd21776c79ca52b46a3e0342b866798e"
+    },
+    "Groundwork.Net.Defs": {
+      "git_path": "eth/proof/networks/Groundwork/Net/Defs.lean",
+      "source_sha256": "3474b27628ff41972ca8c0bd61475b8dca2e98d771d3d222d9794e1836cd4fee"
+    },
+    "Groundwork.Net.Net": {
+      "git_path": "eth/proof/networks/Groundwork/Net/Net.lean",
+      "source_sha256": "1aaff4074bf95853c7fe1d11a444579347b721a7388cc1090066d56187c45781"
+    },
+    "KSatStatement": {
+      "git_path": "eth/proof/statements/KSatStatement.lean",
+      "source_sha256": "2a12b890a596385893fd42203f47c1a27948eac6de6b68057d4487dcc1436bca"
+    },
+    "NetworkStatements": {
+      "git_path": "eth/proof/statements/NetworkStatements.lean",
+      "source_sha256": "867ac73fe6d88115d5790e6f8082dfb855d05bb67c46c414a1fef6800260ccf0"
+    },
+    "PaddedDescent.BrutePad": {
+      "git_path": "eth/proof/rates/PaddedDescent/BrutePad.lean",
+      "source_sha256": "471275e40fea74f184c948eb6b3b1700f17f5a90c13c35756297f688cdb1e67f"
+    },
+    "PaddedDescent.F.Data": {
+      "git_path": "eth/proof/rates/PaddedDescent/F/Data.lean",
+      "source_sha256": "08f9ef710e1229529285c9df75e5189efe935555b4f6c12ac1b1cea2497a9f9d"
+    },
+    "PaddedDescent.F.Fuel": {
+      "git_path": "eth/proof/rates/PaddedDescent/F/Fuel.lean",
+      "source_sha256": "2b3de345d580c7b781fad67871661f16624567fd1c9c94841e31312a2e505f2f"
+    },
+    "PaddedDescent.F.Interfaces": {
+      "git_path": "eth/proof/rates/PaddedDescent/F/Interfaces.lean",
+      "source_sha256": "4979227af52be22c427be5b42ed9b90c26f68ac0bf69b20b2e801bb9b570e225"
+    },
+    "PaddedDescent.F.MarkDeg": {
+      "git_path": "eth/proof/rates/PaddedDescent/F/MarkDeg.lean",
+      "source_sha256": "ed09ee5cdc8c709b581e403d523942bfeecfbafd2f9c3264507b56d6cd6e8d11"
+    },
+    "PaddedDescent.F.MarkMath": {
+      "git_path": "eth/proof/rates/PaddedDescent/F/MarkMath.lean",
+      "source_sha256": "9151174a2de06e7399c80a5f6a4e6a8654ff9db9d4985bcbd48427d2da8ee249"
+    },
+    "PaddedDescent.F.MarkNet": {
+      "git_path": "eth/proof/rates/PaddedDescent/F/MarkNet.lean",
+      "source_sha256": "b73377870244700857f670a56215a7741d4e3c6152fe8262bb683fa2e3d25a5b"
+    },
+    "PaddedDescent.F.Prog": {
+      "git_path": "eth/proof/rates/PaddedDescent/F/Prog.lean",
+      "source_sha256": "1fa1146ebb7092da214610dfc2b890bcd3aef615f155f4a04301110f0c8dd909"
+    },
+    "PaddedDescent.Host": {
+      "git_path": "eth/proof/rates/PaddedDescent/Host.lean",
+      "source_sha256": "3750d765c43282b2d8a02effac8e0e5c33768a4484b8c67ddadbd376d59d450e"
+    },
+    "PaddedDescent.Pad": {
+      "git_path": "eth/proof/rates/PaddedDescent/Pad.lean",
+      "source_sha256": "0ef37dc61394856343d2c9ca00b331ac07e4556fd4323d7489524dbb3e7eb483"
+    },
+    "PaddedDescent.PadRate": {
+      "git_path": "eth/proof/rates/PaddedDescent/PadRate.lean",
+      "source_sha256": "a31eb50bd556262818b62e274c767e15bf7fc0b8386b23955a70d45fc3acc3b6"
+    },
+    "PaddedDescent.Params": {
+      "git_path": "eth/proof/rates/PaddedDescent/Params.lean",
+      "source_sha256": "8ec7871ec32815164787fe26386a08547bb33278cecbc2ea834b4f4b79c25834"
+    },
+    "PaddedDescent.RateLemmas": {
+      "git_path": "eth/proof/rates/PaddedDescent/RateLemmas.lean",
+      "source_sha256": "64412a5166a2580f5984cec349148e570f7ca6cb08a74c6b5c0a1e1ebf5cc08e"
+    },
+    "PaddedDescent.Reduce": {
+      "git_path": "eth/proof/rates/PaddedDescent/Reduce.lean",
+      "source_sha256": "0bb2dd15853935ee658060abce19f95bde9f83f98b9d831db5485fa52cba457a"
+    },
+    "PiecesStatement": {
+      "git_path": "eth/proof/statements/PiecesStatement.lean",
+      "source_sha256": "d9b90873087939af24b09bd0cd2f52f3fdaf036ee92ed1d67bf94fa779603f78"
+    },
+    "SparsificationLemma.Bound": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Bound.lean",
+      "source_sha256": "0c40bbee5f8b7609c0fc2b1e6d095fbe2aff2f1637feb69dec58e399706cbed7"
+    },
+    "SparsificationLemma.Cal.Alpha": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Cal/Alpha.lean",
+      "source_sha256": "bbd39e9b8a3e836b6aa4ff4f82f5a1a64e3c6367d36e740bda1d0b82f6366f7b"
+    },
+    "SparsificationLemma.Cal.Beta": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Cal/Beta.lean",
+      "source_sha256": "fe006f4af90fa9583a894c11bca56797b3557f19e6898a3234eb4776c101923e"
+    },
+    "SparsificationLemma.Cal.Defs": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Cal/Defs.lean",
+      "source_sha256": "797d544f54f46168f578afeaa919daf45607cda37165b6e5809a9c2b4bbc7545"
+    },
+    "SparsificationLemma.Cal.Facts": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Cal/Facts.lean",
+      "source_sha256": "05a8c9d242a83009938b61f03b73aa78883265d64b07daf025cfcd5df5dcfd2f"
+    },
+    "SparsificationLemma.Cal.Real": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Cal/Real.lean",
+      "source_sha256": "67eb7f3f306836ff79c3562e4afc7417934745ceb7e281806770e99a8731c006"
+    },
+    "SparsificationLemma.Cal.Thr": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Cal/Thr.lean",
+      "source_sha256": "c447e308b1d7e48c4e946d2cdbfc8782a6bd34f923766d85c8684e14db324e35"
+    },
+    "SparsificationLemma.Defs": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Defs.lean",
+      "source_sha256": "68458788343d07ba59e2264bd17068662ec846cf0fc22eac83a9882105996c5d"
+    },
+    "SparsificationLemma.Gen": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Gen.lean",
+      "source_sha256": "e354e988e9faf39cad25d5c170931aff4e2c16c009a2a5fc0f070a08c8c010ae"
+    },
+    "SparsificationLemma.Iface": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Iface.lean",
+      "source_sha256": "bff6d71a263e9a5bac86de8110427aa3753a55e7e431728b7352b19375a319ef"
+    },
+    "SparsificationLemma.One": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/One.lean",
+      "source_sha256": "9dc4999899c6d36ffbd3797e8bf39c1493bc7f63db9b1bc1b67e5439f6477029"
+    },
+    "SparsificationLemma.Shrink": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Shrink.lean",
+      "source_sha256": "73b582a54cddbc8473867bd64d4e8eb83c21aed766995f53b12d4b4cdc13cd15"
+    },
+    "SparsificationLemma.Side": {
+      "git_path": "eth/proof/sparsification/SparsificationLemma/Side.lean",
+      "source_sha256": "8927251ad8b58f5f39fb656c8c21888a5bacbdc4bfd3b5b601a8bcb0bc0220bd"
+    },
+    "SparsifyWidthK.Defs": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/Defs.lean",
+      "source_sha256": "48cb470ecf258e55d2c5cfbccdf3b046be1709c9205d06f90257367f7dc81483"
+    },
+    "SparsifyWidthK.DefsProg": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/DefsProg.lean",
+      "source_sha256": "7ffd6b2bc3163e4d9741d7818a322e31dde59e3dccf445d3bc8fcf1d33940c3c"
+    },
+    "SparsifyWidthK.Interfaces": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/Interfaces.lean",
+      "source_sha256": "f7c444dd72ea68eb7f94e151a00aa29709c0e129ecfecdb907c889466f72d55b"
+    },
+    "SparsifyWidthK.ProgMain": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/ProgMain.lean",
+      "source_sha256": "f6ed098e7ce207179986bb3d301508ddca61959893caeab5a366ba6d541d0529"
+    },
+    "SparsifyWidthK.Refine": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/Refine.lean",
+      "source_sha256": "307f3368d064a38a1ceb1fef33184446930204becfa7dd5e14acc3393da30ef8"
+    },
+    "SparsifyWidthK.SetAlg": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/SetAlg.lean",
+      "source_sha256": "c75c44e79cf43ae5a1f12e7d5277ddd75c93d4e6d907ad433b82ee93249c9a4d"
+    },
+    "SparsifyWidthK.Step": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/Step.lean",
+      "source_sha256": "158f40868a9a1eed4028284d83197e873601029b9ec96aced6b91fbe7434b9ed"
+    },
+    "SparsifyWidthK.Thresholds": {
+      "git_path": "eth/proof/sparsification/SparsifyWidthK/Thresholds.lean",
+      "source_sha256": "cd53b5b47c3c11aab059342df0a6846cd30f1d352e6cebbab6c6306c0b8ce40a"
+    },
+    "StepMachineStatements": {
+      "git_path": "eth/proof/statements/StepMachineStatements.lean",
+      "source_sha256": "a9b986c982698b61b8da7538146c5c2cf8ce9e7e7ae8f7271020c9b05702fd7d"
+    },
+    "StepMachines.Math.Code": {
+      "git_path": "eth/proof/machines/StepMachines/Math/Code.lean",
+      "source_sha256": "874312385207957b9874e8bea01f3c0379d99b94913b4d108c20ca7de027fff9"
+    },
+    "StepMachines.Math.CodeMore": {
+      "git_path": "eth/proof/machines/StepMachines/Math/CodeMore.lean",
+      "source_sha256": "76334080671eaec6c0b513e82b3190520efc36c552b4980436fdfd01c169b2ea"
+    },
+    "StepMachines.Math.CodeSeq": {
+      "git_path": "eth/proof/machines/StepMachines/Math/CodeSeq.lean",
+      "source_sha256": "311756f8f8b0e8e46a9633859042a6417a48ea823a112025f74cac6e9dc18b8a"
+    },
+    "StepMachines.Math.CutWord": {
+      "git_path": "eth/proof/machines/StepMachines/Math/CutWord.lean",
+      "source_sha256": "0c8fd21812683b3654c8001ea531e88b1aa6e7f7f5b0cb860aefc5b09d6be960"
+    },
+    "StepMachines.Math.Digits": {
+      "git_path": "eth/proof/machines/StepMachines/Math/Digits.lean",
+      "source_sha256": "1d5c87923ae0b9f94bea6d34dcb2d892c1b029921c5d0ebf2a362571efea8b6a"
+    },
+    "StepMachines.Math.Formula": {
+      "git_path": "eth/proof/machines/StepMachines/Math/Formula.lean",
+      "source_sha256": "8a7532f9cd36a49a220fca1b0d0011127bc273353c36058722c3298649c9934d"
+    },
+    "StepMachines.Math.GridArith": {
+      "git_path": "eth/proof/machines/StepMachines/Math/GridArith.lean",
+      "source_sha256": "1027f25e00ee9ee9024ff102d6f26a4a1cec704bef4d0d05375cb243ad4d7b62"
+    },
+    "StepMachines.Math.Pull": {
+      "git_path": "eth/proof/machines/StepMachines/Math/Pull.lean",
+      "source_sha256": "4c04e8868cebd2733fcd6c0ecb1cc610eb1489924a558d8762173ac6b0015731"
+    },
+    "StepMachines.Math.RebalanceArith": {
+      "git_path": "eth/proof/machines/StepMachines/Math/RebalanceArith.lean",
+      "source_sha256": "1f4c21b3019d76d1cd76b05f03b841d877bb9191909a114d6a5be9b4b49ec488"
+    },
+    "StepMachines.Math.SatArith": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SatArith.lean",
+      "source_sha256": "6160e4ee84fe9ff28f3a20b57870c856265569f6ee2fc41ea72df0b939ccd5ce"
+    },
+    "StepMachines.Math.SatNet": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SatNet.lean",
+      "source_sha256": "53edaf032a2f45ce93acb9ff6256c8013e88a79b8c2ffc1be49a1179bd3d59ad"
+    },
+    "StepMachines.Math.SideCodes": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SideCodes.lean",
+      "source_sha256": "047979d5ce9daf70d4e97b425d22ffaeaa3b7d735a428b46e096bc90d5f81e88"
+    },
+    "StepMachines.Math.SideNet": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SideNet.lean",
+      "source_sha256": "2f191ad827149efce3a7fa12a8d882640a82afd01bc458c87fbdb45030fdae76"
+    },
+    "StepMachines.Math.SideX": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SideX.lean",
+      "source_sha256": "1cca39855477a1759ebe7a335ab1c4cb3fbf511c6b10043143c1bb97d4ca5275"
+    },
+    "StepMachines.Math.Sparse": {
+      "git_path": "eth/proof/machines/StepMachines/Math/Sparse.lean",
+      "source_sha256": "529f49684c48436b9e3dca531e39fc8671693e18dbef7bd7c1bfdadf88390d1c"
+    },
+    "StepMachines.Math.Sparsify": {
+      "git_path": "eth/proof/machines/StepMachines/Math/Sparsify.lean",
+      "source_sha256": "f7b44c7afe10183dea15d806a8d8f1ba8f18143c0cba617eb4d7f7034838892f"
+    },
+    "StepMachines.Math.SparsifyCount": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SparsifyCount.lean",
+      "source_sha256": "bf61ab8241ecd83cdaee5d343797e606e09e5253c8e91e84b6506663521b2556"
+    },
+    "StepMachines.Math.SparsifyList": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SparsifyList.lean",
+      "source_sha256": "cb45e1e676e19b698e0c8a619a7f27e25e12cbf7219e7de78119f7ac2aa1f283"
+    },
+    "StepMachines.Math.SparsifyProg": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SparsifyProg.lean",
+      "source_sha256": "92df8646fcb19a5f95c1c2fc3e6e0427f56a86c2ab4c59fb8d6ff6347ee08294"
+    },
+    "StepMachines.Math.SparsifyStep": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SparsifyStep.lean",
+      "source_sha256": "551adde502639c4d81e29a0b463db0dd8f95728c166f66386bc836940484deea"
+    },
+    "StepMachines.Math.SparsifyTree": {
+      "git_path": "eth/proof/machines/StepMachines/Math/SparsifyTree.lean",
+      "source_sha256": "8a82def7eaa6de61563cffc6cc1aa121a632300b3d1f78c39374332510a16f49"
+    },
+    "StepMachines.Prog.Brute": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Brute.lean",
+      "source_sha256": "47e5349a26eda13a94554c32b52dfa6ebf789c535c80bb50c5d5bd9cb53d0625"
+    },
+    "StepMachines.Prog.BruteE": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/BruteE.lean",
+      "source_sha256": "8710d159ad990d0bc143ed5517e5be6ed3529108bd895301522cb8d0ae902394"
+    },
+    "StepMachines.Prog.Chunks": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Chunks.lean",
+      "source_sha256": "46efc9425ad15f7043a54780a41c1ee57e283455cbeffa79c1d5b430a3a15863"
+    },
+    "StepMachines.Prog.Comb": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Comb.lean",
+      "source_sha256": "0a1821decf1e37edf4dbc7a9b378fceb41eea1bb92add5f34622438bbd62a2fc"
+    },
+    "StepMachines.Prog.Count": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Count.lean",
+      "source_sha256": "000200daa6858463a0485bb4160314ce37302da8fe48b35df8a90ed143ff28c7"
+    },
+    "StepMachines.Prog.CountNet": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/CountNet.lean",
+      "source_sha256": "303ce9d15e5bace000a394ceb54215432680904dd5f8d5a1d570d3afd2f5966a"
+    },
+    "StepMachines.Prog.CutProg": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/CutProg.lean",
+      "source_sha256": "fa8299d8dce2204e4287d8dd72f46b3a0227eacbce4f6b86a1c4a2d0afbe8b7a"
+    },
+    "StepMachines.Prog.Decode": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Decode.lean",
+      "source_sha256": "6eec301b541259313d90a339a5adf567738058ebb252f96cacefdd023fe83514"
+    },
+    "StepMachines.Prog.GridCount": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/GridCount.lean",
+      "source_sha256": "27cd092f632f9613b4533223760d1bbeaea5ac180dd9e9b65de055b707dd4192"
+    },
+    "StepMachines.Prog.GridDefs": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/GridDefs.lean",
+      "source_sha256": "958f12e51d6a666951094d1c95456a759858cab92e7223bd93fd61d1f6539398"
+    },
+    "StepMachines.Prog.GridLoop": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/GridLoop.lean",
+      "source_sha256": "583d25f4b191778710955969a37998f8555ad0691e8216f04e2cfdea67eb1d61"
+    },
+    "StepMachines.Prog.NetProg": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/NetProg.lean",
+      "source_sha256": "7b2bc4c801a6a39bd6760c699a3d3d173c362eba15be7823703fffb6c9154754"
+    },
+    "StepMachines.Prog.NetRun": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/NetRun.lean",
+      "source_sha256": "6cb8685fb479e569a056c48db9681efd64d8dca12fd7c010139cfb235950bbd6"
+    },
+    "StepMachines.Prog.NetVal": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/NetVal.lean",
+      "source_sha256": "33ab4c11cd19a87c992ea033cb08716faa8f18e2b6e04059849ec2d0bdfb347d"
+    },
+    "StepMachines.Prog.Range": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Range.lean",
+      "source_sha256": "a1d8ccc0d81a648a5a6342d5af66af3fafd9b428bd7d1230ce96f2ed90f9db6a"
+    },
+    "StepMachines.Prog.Sat": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Sat.lean",
+      "source_sha256": "1913b11a73b1bfc64209133bfff3b49ccfe783444d62a18d7665fd01c8a558d1"
+    },
+    "StepMachines.Prog.Side": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Side.lean",
+      "source_sha256": "02880432dfa996615393e88d4921cb667f4cadc065238d9ed3912f3040572e52"
+    },
+    "StepMachines.Prog.SideBasics": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/SideBasics.lean",
+      "source_sha256": "ccbb640410969656cc8e8ba858f394df05e771ffe5cc039edeb69c002fc23289"
+    },
+    "StepMachines.Prog.SidePresents": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/SidePresents.lean",
+      "source_sha256": "e4115f3b956cbd29ffcad588773068f42ba5a584ab266159c30069efa9134303"
+    },
+    "StepMachines.Prog.Spec": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Spec.lean",
+      "source_sha256": "fdf1bb069df5faabd537f844fb29373979e97152aebdfb90a5bd7afc9c24a8b5"
+    },
+    "StepMachines.Prog.Stepped": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Stepped.lean",
+      "source_sha256": "d624430e1ca859bf7a53f6e3ed0baf7a41fd91bf24d2cc6bdcbb1419977d9ead"
+    },
+    "StepMachines.Prog.Walk": {
+      "git_path": "eth/proof/machines/StepMachines/Prog/Walk.lean",
+      "source_sha256": "a060e842155cbf6ee5c1ef9a252bc4a7946e61d50f9f3638dcc208805fc931ef"
+    },
+    "ThreeSatRateStatement": {
+      "git_path": "eth/proof/statements/ThreeSatRateStatement.lean",
+      "source_sha256": "0a85ff90302092de88687efbe79332a6083dcfee64b7729d7e3ddfda9337aec4"
+    },
+    "ThreeSatStatement": {
+      "git_path": "eth/proof/statements/ThreeSatStatement.lean",
+      "source_sha256": "8d7508de3939b8b5c7dec6c37baf9300b55899903826998b5c0db6361f948ac7"
+    },
+    "ToTuring.Bound": {
+      "git_path": "eth/proof/machines/ToTuring/Bound.lean",
+      "source_sha256": "776e9559ec7186a2c3c9c650c3a4d98cdae11c1553f24336ab498e37dcdffb57"
+    },
+    "ToTuring.Closure.Basic": {
+      "git_path": "eth/proof/machines/ToTuring/Closure/Basic.lean",
+      "source_sha256": "e132167c8f131619e491f918e12182df5d268ce53c2dbe649dc8297928e7ad0a"
+    },
+    "ToTuring.Closure.Cases": {
+      "git_path": "eth/proof/machines/ToTuring/Closure/Cases.lean",
+      "source_sha256": "ab50ad6a5c0f27ae7b505f62bbfad7b264983d8d6f8b1188b057879a4e364e15"
+    },
+    "ToTuring.Closure.Fold": {
+      "git_path": "eth/proof/machines/ToTuring/Closure/Fold.lean",
+      "source_sha256": "bc6c8af01f8cc16dbf7c7c9274288b55e91f471cbfb7c67e21cafa898ec0580a"
+    },
+    "ToTuring.Enc": {
+      "git_path": "eth/proof/machines/ToTuring/Enc.lean",
+      "source_sha256": "66aa4b980b5c1d3191489a04f6fe5e2243c9a31e6c04c569e95b23ba2d45ba38"
+    },
+    "ToTuring.EncLemmas": {
+      "git_path": "eth/proof/machines/ToTuring/EncLemmas.lean",
+      "source_sha256": "ebc54ebbb6cd7625b7a6be3a032692fb8f1b9a9dc21e0e9bc4f6a31cd0257247"
+    },
+    "ToTuring.EndLemmas": {
+      "git_path": "eth/proof/machines/ToTuring/EndLemmas.lean",
+      "source_sha256": "93a8b07e996d8bd59b6588a9193dcbfef9531986e8343ea7e08e4c0f7ae08c33"
+    },
+    "ToTuring.Lib.Bool": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/Bool.lean",
+      "source_sha256": "618f16a6ad8269d9c5b8f70041b8c2b9e3d5fa9fe3318b904d45ae49f78eb377"
+    },
+    "ToTuring.Lib.Int": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/Int.lean",
+      "source_sha256": "8b01a60c1fb793f78c4e75c40519257f1b936bfb71a32462755a5a162a82daf3"
+    },
+    "ToTuring.Lib.List1": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/List1.lean",
+      "source_sha256": "b1a2ba4a7b2015bae71790d7c727420079a680a74e51ef90cb6ae486e18641dd"
+    },
+    "ToTuring.Lib.List1b": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/List1b.lean",
+      "source_sha256": "c69d3eeb9bbcb2977db78e05f1a4277d6752d4efd41c395b39a8222950b09991"
+    },
+    "ToTuring.Lib.List2": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/List2.lean",
+      "source_sha256": "93487f0a753d6c13c80fc7f5cfc17afc10468efe0335e8f078088df6a6513174"
+    },
+    "ToTuring.Lib.List3": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/List3.lean",
+      "source_sha256": "2c383dd74dedd0b49809226eae32ff7a18cf9d3adada97f471f974c2f22d87aa"
+    },
+    "ToTuring.Lib.Nat1": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/Nat1.lean",
+      "source_sha256": "9eb8a0ecdd9377150aba7dc7d97d2968c2b9a3e53f0d5536a3f6fb2e191acd7b"
+    },
+    "ToTuring.Lib.Nat1b": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/Nat1b.lean",
+      "source_sha256": "4b879890829f3bf4f98a33fcb38e9fe41f5ab3f3040d5ad83c54f6a4d7d28dd8"
+    },
+    "ToTuring.Lib.Nat2": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/Nat2.lean",
+      "source_sha256": "891b2eda0011b61e90313b39928fe017ce27a91cdccf79d692b5d5daa4ec0262"
+    },
+    "ToTuring.Lib.Unary": {
+      "git_path": "eth/proof/machines/ToTuring/Lib/Unary.lean",
+      "source_sha256": "91411a446cf9e80ee76547fcd847f42c23076c11a2de949f91e21476b6050485"
+    },
+    "ToTuring.Machine.Host": {
+      "git_path": "eth/proof/machines/ToTuring/Machine/Host.lean",
+      "source_sha256": "f02ace421ec16b8908b7814f4d7210be787e0c672166525faf3f39aa9b8bf52d"
+    },
+    "ToTuring.Machine.Lift": {
+      "git_path": "eth/proof/machines/ToTuring/Machine/Lift.lean",
+      "source_sha256": "ae72ad088beae3e408609c5edae73fa649c9be7e98fbf5badd8c5bb5e7e53128"
+    },
+    "ToTuring.Poly.Decode": {
+      "git_path": "eth/proof/machines/ToTuring/Poly/Decode.lean",
+      "source_sha256": "0705e26315ae8d1b3505d2af22e04e9e0758bef6b303dda88b212b8f61a69606"
+    },
+    "ToTuring.Poly.IsPoly": {
+      "git_path": "eth/proof/machines/ToTuring/Poly/IsPoly.lean",
+      "source_sha256": "0f12d69111ab5a403a2294f9e5ea7b80e3ef3735083760de76107f9282d4467c"
+    },
+    "ToTuring.Poly.Sparsify": {
+      "git_path": "eth/proof/machines/ToTuring/Poly/Sparsify.lean",
+      "source_sha256": "2bacdb1809dddefbd07f86124c1122126e4af5723f1dae0c790bf8b8890956ae"
+    },
+    "ToTuring.Poly.Walk": {
+      "git_path": "eth/proof/machines/ToTuring/Poly/Walk.lean",
+      "source_sha256": "f5a79bf1e4d60689a842ac2d1620f3fa939d8c48aa86f1a91fac71b68fd390c8"
+    },
+    "ToTuring.Poly.Words": {
+      "git_path": "eth/proof/machines/ToTuring/Poly/Words.lean",
+      "source_sha256": "522e78fb58f62db207eee56d64c1f6c93c6b824dff28f6ad27b4008a5f638446"
+    },
+    "ToTuring.PolyT": {
+      "git_path": "eth/proof/machines/ToTuring/PolyT.lean",
+      "source_sha256": "28925257b2c11e91b40c499deea5630b6613b4d8466d3954a09be15923cc67a7"
+    },
+    "ToTuring.TM.Frag": {
+      "git_path": "eth/proof/machines/ToTuring/TM/Frag.lean",
+      "source_sha256": "96163c4937c82125c3e9767fc64bacc74b9853c5207038065dd3294fa6bad5a0"
+    },
+    "ToTuring.TM.Move": {
+      "git_path": "eth/proof/machines/ToTuring/TM/Move.lean",
+      "source_sha256": "d721b0c6db6f9114361c04273c0aab9c88a007456364e51cb650bc9d8cc3a014"
+    },
+    "ToTuring.TM.Ops": {
+      "git_path": "eth/proof/machines/ToTuring/TM/Ops.lean",
+      "source_sha256": "0d14fa5a24422b0db99bca543562c00e2c77783213d14a93f8344db1afd5fc52"
+    },
+    "ToTuring.TM.Rename": {
+      "git_path": "eth/proof/machines/ToTuring/TM/Rename.lean",
+      "source_sha256": "3d8b360035ff95a6f9cbe0e9804756f0c311f4a8bdc53b2ab8af722f10642db7"
+    },
+    "ToTuring.TM.Run": {
+      "git_path": "eth/proof/machines/ToTuring/TM/Run.lean",
+      "source_sha256": "43151190bbc9402376b345e43e6b264e60b0ba57200759345322568c427ab727"
+    },
+    "ToTuring.TM.Stacks": {
+      "git_path": "eth/proof/machines/ToTuring/TM/Stacks.lean",
+      "source_sha256": "3b629e3f249ae8ad80389d11cb2c8031c4971cac16ba48b75074b2a1bc983430"
+    },
+    "ToTuring.TM.Tree": {
+      "git_path": "eth/proof/machines/ToTuring/TM/Tree.lean",
+      "source_sha256": "8aa50f5ff3f0997dc95a30a4a9c0b5a60c020abad31a109d0531e848fdfc8cee"
+    },
+    "UniformInK.Spars.Bound": {
+      "git_path": "eth/proof/sparsification/UniformInK/Spars/Bound.lean",
+      "source_sha256": "6283fedf0646a7ab21df0b67c7075ab850e1693df660a48dc28c7a5b0b42e275"
+    },
+    "UniformInK.Spars.Defs": {
+      "git_path": "eth/proof/sparsification/UniformInK/Spars/Defs.lean",
+      "source_sha256": "6da489f7078b95d1b6c0c9434aefa44777e276751f5f15068d91cd6aa988c663"
+    },
+    "UniformInK.Spars.Step": {
+      "git_path": "eth/proof/sparsification/UniformInK/Spars/Step.lean",
+      "source_sha256": "e51f515b9fef8b472c944488a7df94f688af9311752822a25f4a772a2b6917af"
+    },
+    "UniformInK.Tree.Defs": {
+      "git_path": "eth/proof/sparsification/UniformInK/Tree/Defs.lean",
+      "source_sha256": "fd468fd5b2200b2c8699e194d60c4c40e9a34b701db98d7f393bd55ee8e1c654"
+    },
+    "WidthK.Decode": {
+      "git_path": "eth/proof/consequences/WidthK/Decode.lean",
+      "source_sha256": "fc72bc9033c6dac2d10d367fbf872a66bfa0f08cbe53a5e4bd1527cb6e4422dc"
+    }
+  }
+}

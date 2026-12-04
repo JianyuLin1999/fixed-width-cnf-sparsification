@@ -1,0 +1,1142 @@
+{
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependencies": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "endpoints": [
+    "ExactWidth.Upper.occurrence_upper",
+    "ExactWidth.Upper.eq54",
+    "ExactWidth.Upper.density_tight",
+    "ExactWidth.Upper.density_tight_log2",
+    "ExactWidth.Upper.canonical_parameter",
+    "ExactWidth.Upper.canonical_eq54",
+    "ExactWidth.Review.positive_density_lower_log2",
+    "ExactWidth.Review.manuscript_theorem_one",
+    "ExactWidth.GridReview.manuscript_theorem_two"
+  ],
+  "groups": {
+    "lower": {
+      "declarations": 809,
+      "modules": 57,
+      "theorems": 656
+    },
+    "upper": {
+      "declarations": 99,
+      "modules": 10,
+      "theorems": 84
+    },
+    "vendor": {
+      "declarations": 4585,
+      "modules": 151,
+      "theorems": 2855
+    }
+  },
+  "per_module": {
+    "Assembled": {
+      "declarations": 4,
+      "theorems": 2
+    },
+    "Attained": {
+      "declarations": 10,
+      "theorems": 7
+    },
+    "BandCount": {
+      "declarations": 19,
+      "theorems": 18
+    },
+    "BlockOptions": {
+      "declarations": 5,
+      "theorems": 0
+    },
+    "CapEntropy": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "Charging": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "ClauseBound.Alg.Data": {
+      "declarations": 74,
+      "theorems": 15
+    },
+    "ClauseBound.Alg.Interfaces": {
+      "declarations": 89,
+      "theorems": 22
+    },
+    "ClauseBound.Alg.Prog": {
+      "declarations": 34,
+      "theorems": 8
+    },
+    "ClauseBound.Alg.Top": {
+      "declarations": 19,
+      "theorems": 0
+    },
+    "ClauseBound.Alg.TopNet": {
+      "declarations": 6,
+      "theorems": 0
+    },
+    "ClauseBound.TopN.Defs": {
+      "declarations": 12,
+      "theorems": 0
+    },
+    "ClauseBoundStatement": {
+      "declarations": 8,
+      "theorems": 1
+    },
+    "Constants": {
+      "declarations": 22,
+      "theorems": 16
+    },
+    "CountKSat.Defs": {
+      "declarations": 11,
+      "theorems": 0
+    },
+    "CountKSat.Interfaces": {
+      "declarations": 15,
+      "theorems": 2
+    },
+    "CountKSat.ProgC": {
+      "declarations": 28,
+      "theorems": 24
+    },
+    "CountKSat.StepCount": {
+      "declarations": 29,
+      "theorems": 28
+    },
+    "CountKSat.Walk": {
+      "declarations": 17,
+      "theorems": 14
+    },
+    "CountKSatRate.Defs": {
+      "declarations": 10,
+      "theorems": 0
+    },
+    "CountKSatRate.Interfaces": {
+      "declarations": 8,
+      "theorems": 0
+    },
+    "CountKSatRate.Leaf": {
+      "declarations": 12,
+      "theorems": 12
+    },
+    "CountKSatRate.Tree": {
+      "declarations": 13,
+      "theorems": 11
+    },
+    "CountKSatStatement": {
+      "declarations": 6,
+      "theorems": 1
+    },
+    "CoverRate": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "DensityBudget": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "DensityCount": {
+      "declarations": 11,
+      "theorems": 10
+    },
+    "DensityExamples": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "DensityGrid": {
+      "declarations": 29,
+      "theorems": 21
+    },
+    "DensityGridUpper": {
+      "declarations": 27,
+      "theorems": 26
+    },
+    "DensityRate": {
+      "declarations": 16,
+      "theorems": 13
+    },
+    "DensityScale": {
+      "declarations": 13,
+      "theorems": 13
+    },
+    "DensitySparsification": {
+      "declarations": 27,
+      "theorems": 27
+    },
+    "DensityTransport": {
+      "declarations": 7,
+      "theorems": 5
+    },
+    "FixedWidthActivation": {
+      "declarations": 17,
+      "theorems": 14
+    },
+    "FixedWidthChecks": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "FixedWidthVariableBoundStatement": {
+      "declarations": 5,
+      "theorems": 2
+    },
+    "GridFamily": {
+      "declarations": 52,
+      "theorems": 32
+    },
+    "GridSparsification": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "Groundwork.Cross.Bit": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "Groundwork.Cross.Cuts": {
+      "declarations": 45,
+      "theorems": 20
+    },
+    "Groundwork.Grid.Defs": {
+      "declarations": 37,
+      "theorems": 3
+    },
+    "Groundwork.Grid.Expand": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "Groundwork.Grid.Grid": {
+      "declarations": 18,
+      "theorems": 18
+    },
+    "Groundwork.Grid.RowNet": {
+      "declarations": 13,
+      "theorems": 13
+    },
+    "Groundwork.Grid.Size": {
+      "declarations": 22,
+      "theorems": 22
+    },
+    "Groundwork.Net.Calculus": {
+      "declarations": 16,
+      "theorems": 15
+    },
+    "Groundwork.Net.Colouring": {
+      "declarations": 78,
+      "theorems": 65
+    },
+    "Groundwork.Net.ColouringNet": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "Groundwork.Net.Defs": {
+      "declarations": 54,
+      "theorems": 11
+    },
+    "Groundwork.Net.Net": {
+      "declarations": 52,
+      "theorems": 51
+    },
+    "KAttained": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "KConclusions": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "KMark": {
+      "declarations": 24,
+      "theorems": 21
+    },
+    "KPrefix": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "KPrefixEntropy": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "KPrefixFaithful": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "KPrefixPiece": {
+      "declarations": 13,
+      "theorems": 12
+    },
+    "KPrefixWitness": {
+      "declarations": 7,
+      "theorems": 5
+    },
+    "KReady": {
+      "declarations": 11,
+      "theorems": 6
+    },
+    "KSample": {
+      "declarations": 26,
+      "theorems": 25
+    },
+    "KSampleCover": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "KSampleGadget": {
+      "declarations": 9,
+      "theorems": 6
+    },
+    "KSampleOptimum": {
+      "declarations": 15,
+      "theorems": 12
+    },
+    "KSatStatement": {
+      "declarations": 6,
+      "theorems": 1
+    },
+    "KScale": {
+      "declarations": 18,
+      "theorems": 16
+    },
+    "KScaleFinal": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "KScalePiece": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "KScaleRate": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "KThin": {
+      "declarations": 19,
+      "theorems": 18
+    },
+    "KThinBand": {
+      "declarations": 19,
+      "theorems": 19
+    },
+    "KThinRisk": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "LocalBarrier": {
+      "declarations": 49,
+      "theorems": 33
+    },
+    "LocalUpper": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "MainBound": {
+      "declarations": 15,
+      "theorems": 11
+    },
+    "NetworkStatements": {
+      "declarations": 70,
+      "theorems": 16
+    },
+    "OrderCertificates": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "PaddedDescent.BrutePad": {
+      "declarations": 11,
+      "theorems": 8
+    },
+    "PaddedDescent.F.Data": {
+      "declarations": 40,
+      "theorems": 8
+    },
+    "PaddedDescent.F.Fuel": {
+      "declarations": 20,
+      "theorems": 9
+    },
+    "PaddedDescent.F.Interfaces": {
+      "declarations": 52,
+      "theorems": 4
+    },
+    "PaddedDescent.F.MarkDeg": {
+      "declarations": 25,
+      "theorems": 25
+    },
+    "PaddedDescent.F.MarkMath": {
+      "declarations": 19,
+      "theorems": 0
+    },
+    "PaddedDescent.F.MarkNet": {
+      "declarations": 27,
+      "theorems": 0
+    },
+    "PaddedDescent.F.Prog": {
+      "declarations": 94,
+      "theorems": 19
+    },
+    "PaddedDescent.Host": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "PaddedDescent.Pad": {
+      "declarations": 32,
+      "theorems": 27
+    },
+    "PaddedDescent.PadRate": {
+      "declarations": 19,
+      "theorems": 19
+    },
+    "PaddedDescent.Params": {
+      "declarations": 28,
+      "theorems": 7
+    },
+    "PaddedDescent.RateLemmas": {
+      "declarations": 30,
+      "theorems": 30
+    },
+    "PaddedDescent.Reduce": {
+      "declarations": 11,
+      "theorems": 8
+    },
+    "PiecesStatement": {
+      "declarations": 46,
+      "theorems": 12
+    },
+    "PrefixEntropy": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "PrefixWords": {
+      "declarations": 29,
+      "theorems": 27
+    },
+    "PureThin": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "Rates": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "RectangleBarrier": {
+      "declarations": 30,
+      "theorems": 14
+    },
+    "SampleBridge": {
+      "declarations": 12,
+      "theorems": 8
+    },
+    "SampleRoom": {
+      "declarations": 20,
+      "theorems": 20
+    },
+    "SampleTail": {
+      "declarations": 9,
+      "theorems": 6
+    },
+    "SparsificationLemma.Bound": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "SparsificationLemma.Cal.Alpha": {
+      "declarations": 26,
+      "theorems": 26
+    },
+    "SparsificationLemma.Cal.Beta": {
+      "declarations": 32,
+      "theorems": 31
+    },
+    "SparsificationLemma.Cal.Defs": {
+      "declarations": 40,
+      "theorems": 12
+    },
+    "SparsificationLemma.Cal.Facts": {
+      "declarations": 20,
+      "theorems": 20
+    },
+    "SparsificationLemma.Cal.Real": {
+      "declarations": 13,
+      "theorems": 13
+    },
+    "SparsificationLemma.Cal.Thr": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "SparsificationLemma.Defs": {
+      "declarations": 32,
+      "theorems": 4
+    },
+    "SparsificationLemma.Gen": {
+      "declarations": 18,
+      "theorems": 17
+    },
+    "SparsificationLemma.Iface": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "SparsificationLemma.One": {
+      "declarations": 38,
+      "theorems": 35
+    },
+    "SparsificationLemma.Shrink": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "SparsificationLemma.Side": {
+      "declarations": 13,
+      "theorems": 13
+    },
+    "SparsifyWidthK.Defs": {
+      "declarations": 58,
+      "theorems": 15
+    },
+    "SparsifyWidthK.DefsProg": {
+      "declarations": 13,
+      "theorems": 0
+    },
+    "SparsifyWidthK.Interfaces": {
+      "declarations": 39,
+      "theorems": 13
+    },
+    "SparsifyWidthK.ProgMain": {
+      "declarations": 37,
+      "theorems": 34
+    },
+    "SparsifyWidthK.Refine": {
+      "declarations": 76,
+      "theorems": 74
+    },
+    "SparsifyWidthK.SetAlg": {
+      "declarations": 19,
+      "theorems": 19
+    },
+    "SparsifyWidthK.Step": {
+      "declarations": 73,
+      "theorems": 72
+    },
+    "SparsifyWidthK.Thresholds": {
+      "declarations": 43,
+      "theorems": 43
+    },
+    "StandardModel": {
+      "declarations": 30,
+      "theorems": 19
+    },
+    "StepMachineStatements": {
+      "declarations": 56,
+      "theorems": 5
+    },
+    "StepMachines.Math.Code": {
+      "declarations": 41,
+      "theorems": 21
+    },
+    "StepMachines.Math.CodeMore": {
+      "declarations": 32,
+      "theorems": 29
+    },
+    "StepMachines.Math.CodeSeq": {
+      "declarations": 21,
+      "theorems": 19
+    },
+    "StepMachines.Math.CutWord": {
+      "declarations": 31,
+      "theorems": 20
+    },
+    "StepMachines.Math.Digits": {
+      "declarations": 27,
+      "theorems": 23
+    },
+    "StepMachines.Math.Formula": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "StepMachines.Math.GridArith": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "StepMachines.Math.Pull": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "StepMachines.Math.RebalanceArith": {
+      "declarations": 11,
+      "theorems": 11
+    },
+    "StepMachines.Math.SatArith": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "StepMachines.Math.SatNet": {
+      "declarations": 82,
+      "theorems": 64
+    },
+    "StepMachines.Math.SideCodes": {
+      "declarations": 26,
+      "theorems": 18
+    },
+    "StepMachines.Math.SideNet": {
+      "declarations": 35,
+      "theorems": 24
+    },
+    "StepMachines.Math.SideX": {
+      "declarations": 13,
+      "theorems": 11
+    },
+    "StepMachines.Math.Sparse": {
+      "declarations": 53,
+      "theorems": 42
+    },
+    "StepMachines.Math.Sparsify": {
+      "declarations": 25,
+      "theorems": 13
+    },
+    "StepMachines.Math.SparsifyCount": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "StepMachines.Math.SparsifyList": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "StepMachines.Math.SparsifyProg": {
+      "declarations": 44,
+      "theorems": 21
+    },
+    "StepMachines.Math.SparsifyStep": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "StepMachines.Math.SparsifyTree": {
+      "declarations": 65,
+      "theorems": 46
+    },
+    "StepMachines.Prog.Brute": {
+      "declarations": 14,
+      "theorems": 8
+    },
+    "StepMachines.Prog.BruteE": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "StepMachines.Prog.Chunks": {
+      "declarations": 113,
+      "theorems": 85
+    },
+    "StepMachines.Prog.Comb": {
+      "declarations": 31,
+      "theorems": 18
+    },
+    "StepMachines.Prog.Count": {
+      "declarations": 16,
+      "theorems": 13
+    },
+    "StepMachines.Prog.CountNet": {
+      "declarations": 97,
+      "theorems": 80
+    },
+    "StepMachines.Prog.CutProg": {
+      "declarations": 10,
+      "theorems": 0
+    },
+    "StepMachines.Prog.Decode": {
+      "declarations": 59,
+      "theorems": 46
+    },
+    "StepMachines.Prog.GridCount": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "StepMachines.Prog.GridDefs": {
+      "declarations": 17,
+      "theorems": 8
+    },
+    "StepMachines.Prog.GridLoop": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "StepMachines.Prog.NetProg": {
+      "declarations": 40,
+      "theorems": 2
+    },
+    "StepMachines.Prog.NetRun": {
+      "declarations": 52,
+      "theorems": 52
+    },
+    "StepMachines.Prog.NetVal": {
+      "declarations": 83,
+      "theorems": 78
+    },
+    "StepMachines.Prog.Range": {
+      "declarations": 42,
+      "theorems": 28
+    },
+    "StepMachines.Prog.Sat": {
+      "declarations": 9,
+      "theorems": 5
+    },
+    "StepMachines.Prog.Side": {
+      "declarations": 22,
+      "theorems": 9
+    },
+    "StepMachines.Prog.SideBasics": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "StepMachines.Prog.SidePresents": {
+      "declarations": 24,
+      "theorems": 23
+    },
+    "StepMachines.Prog.Spec": {
+      "declarations": 69,
+      "theorems": 15
+    },
+    "StepMachines.Prog.Stepped": {
+      "declarations": 67,
+      "theorems": 44
+    },
+    "StepMachines.Prog.Walk": {
+      "declarations": 51,
+      "theorems": 33
+    },
+    "TensorCover": {
+      "declarations": 51,
+      "theorems": 42
+    },
+    "ThreeSatRateStatement": {
+      "declarations": 4,
+      "theorems": 1
+    },
+    "ThreeSatStatement": {
+      "declarations": 12,
+      "theorems": 1
+    },
+    "ToTuring.Bound": {
+      "declarations": 10,
+      "theorems": 9
+    },
+    "ToTuring.Closure.Basic": {
+      "declarations": 24,
+      "theorems": 24
+    },
+    "ToTuring.Closure.Cases": {
+      "declarations": 34,
+      "theorems": 28
+    },
+    "ToTuring.Closure.Fold": {
+      "declarations": 26,
+      "theorems": 18
+    },
+    "ToTuring.Enc": {
+      "declarations": 28,
+      "theorems": 1
+    },
+    "ToTuring.EncLemmas": {
+      "declarations": 61,
+      "theorems": 60
+    },
+    "ToTuring.EndLemmas": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "ToTuring.Lib.Bool": {
+      "declarations": 26,
+      "theorems": 20
+    },
+    "ToTuring.Lib.Int": {
+      "declarations": 44,
+      "theorems": 42
+    },
+    "ToTuring.Lib.List1": {
+      "declarations": 23,
+      "theorems": 23
+    },
+    "ToTuring.Lib.List1b": {
+      "declarations": 24,
+      "theorems": 21
+    },
+    "ToTuring.Lib.List2": {
+      "declarations": 21,
+      "theorems": 21
+    },
+    "ToTuring.Lib.List3": {
+      "declarations": 11,
+      "theorems": 11
+    },
+    "ToTuring.Lib.Nat1": {
+      "declarations": 71,
+      "theorems": 59
+    },
+    "ToTuring.Lib.Nat1b": {
+      "declarations": 36,
+      "theorems": 36
+    },
+    "ToTuring.Lib.Nat2": {
+      "declarations": 46,
+      "theorems": 45
+    },
+    "ToTuring.Lib.Unary": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "ToTuring.Machine.Host": {
+      "declarations": 64,
+      "theorems": 40
+    },
+    "ToTuring.Machine.Lift": {
+      "declarations": 38,
+      "theorems": 24
+    },
+    "ToTuring.Poly.Decode": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "ToTuring.Poly.IsPoly": {
+      "declarations": 17,
+      "theorems": 11
+    },
+    "ToTuring.Poly.Sparsify": {
+      "declarations": 28,
+      "theorems": 24
+    },
+    "ToTuring.Poly.Walk": {
+      "declarations": 18,
+      "theorems": 13
+    },
+    "ToTuring.Poly.Words": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "ToTuring.PolyT": {
+      "declarations": 25,
+      "theorems": 11
+    },
+    "ToTuring.TM.Frag": {
+      "declarations": 38,
+      "theorems": 13
+    },
+    "ToTuring.TM.Move": {
+      "declarations": 120,
+      "theorems": 61
+    },
+    "ToTuring.TM.Ops": {
+      "declarations": 36,
+      "theorems": 23
+    },
+    "ToTuring.TM.Rename": {
+      "declarations": 28,
+      "theorems": 19
+    },
+    "ToTuring.TM.Run": {
+      "declarations": 47,
+      "theorems": 26
+    },
+    "ToTuring.TM.Stacks": {
+      "declarations": 50,
+      "theorems": 23
+    },
+    "ToTuring.TM.Tree": {
+      "declarations": 108,
+      "theorems": 48
+    },
+    "UniformInK.Spars.Bound": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "UniformInK.Spars.Defs": {
+      "declarations": 41,
+      "theorems": 11
+    },
+    "UniformInK.Spars.Step": {
+      "declarations": 35,
+      "theorems": 35
+    },
+    "UniformInK.Tree.Defs": {
+      "declarations": 3,
+      "theorems": 0
+    },
+    "UpperBridge": {
+      "declarations": 23,
+      "theorems": 15
+    },
+    "UpperCanonical": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "UpperCost": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "UpperFinal": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "UpperRate": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "UpperReviewGrid": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "UpperReviewMain": {
+      "declarations": 15,
+      "theorems": 13
+    },
+    "UpperSubclause": {
+      "declarations": 23,
+      "theorems": 21
+    },
+    "UpperSubclauseRate": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "UpperThreshold": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "Visibility": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "Visible": {
+      "declarations": 15,
+      "theorems": 13
+    },
+    "WidthK.Decode": {
+      "declarations": 26,
+      "theorems": 23
+    }
+  },
+  "replayed": [
+    "Assembled",
+    "Attained",
+    "BandCount",
+    "BlockOptions",
+    "CapEntropy",
+    "Charging",
+    "ClauseBound.Alg.Data",
+    "ClauseBound.Alg.Interfaces",
+    "ClauseBound.Alg.Prog",
+    "ClauseBound.Alg.Top",
+    "ClauseBound.Alg.TopNet",
+    "ClauseBound.TopN.Defs",
+    "ClauseBoundStatement",
+    "Constants",
+    "CountKSat.Defs",
+    "CountKSat.Interfaces",
+    "CountKSat.ProgC",
+    "CountKSat.StepCount",
+    "CountKSat.Walk",
+    "CountKSatRate.Defs",
+    "CountKSatRate.Interfaces",
+    "CountKSatRate.Leaf",
+    "CountKSatRate.Tree",
+    "CountKSatStatement",
+    "CoverRate",
+    "DensityBudget",
+    "DensityCount",
+    "DensityExamples",
+    "DensityGrid",
+    "DensityGridUpper",
+    "DensityRate",
+    "DensityScale",
+    "DensitySparsification",
+    "DensityTransport",
+    "FixedWidthActivation",
+    "FixedWidthChecks",
+    "FixedWidthVariableBoundStatement",
+    "GridFamily",
+    "GridSparsification",
+    "Groundwork.Cross.Bit",
+    "Groundwork.Cross.Cuts",
+    "Groundwork.Grid.Defs",
+    "Groundwork.Grid.Expand",
+    "Groundwork.Grid.Grid",
+    "Groundwork.Grid.RowNet",
+    "Groundwork.Grid.Size",
+    "Groundwork.Net.Calculus",
+    "Groundwork.Net.Colouring",
+    "Groundwork.Net.ColouringNet",
+    "Groundwork.Net.Defs",
+    "Groundwork.Net.Net",
+    "KAttained",
+    "KConclusions",
+    "KMark",
+    "KPrefix",
+    "KPrefixEntropy",
+    "KPrefixFaithful",
+    "KPrefixPiece",
+    "KPrefixWitness",
+    "KReady",
+    "KSample",
+    "KSampleCover",
+    "KSampleGadget",
+    "KSampleOptimum",
+    "KSatStatement",
+    "KScale",
+    "KScaleFinal",
+    "KScalePiece",
+    "KScaleRate",
+    "KThin",
+    "KThinBand",
+    "KThinRisk",
+    "LocalBarrier",
+    "LocalUpper",
+    "MainBound",
+    "NetworkStatements",
+    "OrderCertificates",
+    "PaddedDescent.BrutePad",
+    "PaddedDescent.F.Data",
+    "PaddedDescent.F.Fuel",
+    "PaddedDescent.F.Interfaces",
+    "PaddedDescent.F.MarkDeg",
+    "PaddedDescent.F.MarkMath",
+    "PaddedDescent.F.MarkNet",
+    "PaddedDescent.F.Prog",
+    "PaddedDescent.Host",
+    "PaddedDescent.Pad",
+    "PaddedDescent.PadRate",
+    "PaddedDescent.Params",
+    "PaddedDescent.RateLemmas",
+    "PaddedDescent.Reduce",
+    "PiecesStatement",
+    "PrefixEntropy",
+    "PrefixWords",
+    "PureThin",
+    "Rates",
+    "RectangleBarrier",
+    "SampleBridge",
+    "SampleRoom",
+    "SampleTail",
+    "SparsificationLemma.Bound",
+    "SparsificationLemma.Cal.Alpha",
+    "SparsificationLemma.Cal.Beta",
+    "SparsificationLemma.Cal.Defs",
+    "SparsificationLemma.Cal.Facts",
+    "SparsificationLemma.Cal.Real",
+    "SparsificationLemma.Cal.Thr",
+    "SparsificationLemma.Defs",
+    "SparsificationLemma.Gen",
+    "SparsificationLemma.Iface",
+    "SparsificationLemma.One",
+    "SparsificationLemma.Shrink",
+    "SparsificationLemma.Side",
+    "SparsifyWidthK.Defs",
+    "SparsifyWidthK.DefsProg",
+    "SparsifyWidthK.Interfaces",
+    "SparsifyWidthK.ProgMain",
+    "SparsifyWidthK.Refine",
+    "SparsifyWidthK.SetAlg",
+    "SparsifyWidthK.Step",
+    "SparsifyWidthK.Thresholds",
+    "StandardModel",
+    "StepMachineStatements",
+    "StepMachines.Math.Code",
+    "StepMachines.Math.CodeMore",
+    "StepMachines.Math.CodeSeq",
+    "StepMachines.Math.CutWord",
+    "StepMachines.Math.Digits",
+    "StepMachines.Math.Formula",
+    "StepMachines.Math.GridArith",
+    "StepMachines.Math.Pull",
+    "StepMachines.Math.RebalanceArith",
+    "StepMachines.Math.SatArith",
+    "StepMachines.Math.SatNet",
+    "StepMachines.Math.SideCodes",
+    "StepMachines.Math.SideNet",
+    "StepMachines.Math.SideX",
+    "StepMachines.Math.Sparse",
+    "StepMachines.Math.Sparsify",
+    "StepMachines.Math.SparsifyCount",
+    "StepMachines.Math.SparsifyList",
+    "StepMachines.Math.SparsifyProg",
+    "StepMachines.Math.SparsifyStep",
+    "StepMachines.Math.SparsifyTree",
+    "StepMachines.Prog.Brute",
+    "StepMachines.Prog.BruteE",
+    "StepMachines.Prog.Chunks",
+    "StepMachines.Prog.Comb",
+    "StepMachines.Prog.Count",
+    "StepMachines.Prog.CountNet",
+    "StepMachines.Prog.CutProg",
+    "StepMachines.Prog.Decode",
+    "StepMachines.Prog.GridCount",
+    "StepMachines.Prog.GridDefs",
+    "StepMachines.Prog.GridLoop",
+    "StepMachines.Prog.NetProg",
+    "StepMachines.Prog.NetRun",
+    "StepMachines.Prog.NetVal",
+    "StepMachines.Prog.Range",
+    "StepMachines.Prog.Sat",
+    "StepMachines.Prog.Side",
+    "StepMachines.Prog.SideBasics",
+    "StepMachines.Prog.SidePresents",
+    "StepMachines.Prog.Spec",
+    "StepMachines.Prog.Stepped",
+    "StepMachines.Prog.Walk",
+    "TensorCover",
+    "ThreeSatRateStatement",
+    "ThreeSatStatement",
+    "ToTuring.Bound",
+    "ToTuring.Closure.Basic",
+    "ToTuring.Closure.Cases",
+    "ToTuring.Closure.Fold",
+    "ToTuring.Enc",
+    "ToTuring.EncLemmas",
+    "ToTuring.EndLemmas",
+    "ToTuring.Lib.Bool",
+    "ToTuring.Lib.Int",
+    "ToTuring.Lib.List1",
+    "ToTuring.Lib.List1b",
+    "ToTuring.Lib.List2",
+    "ToTuring.Lib.List3",
+    "ToTuring.Lib.Nat1",
+    "ToTuring.Lib.Nat1b",
+    "ToTuring.Lib.Nat2",
+    "ToTuring.Lib.Unary",
+    "ToTuring.Machine.Host",
+    "ToTuring.Machine.Lift",
+    "ToTuring.Poly.Decode",
+    "ToTuring.Poly.IsPoly",
+    "ToTuring.Poly.Sparsify",
+    "ToTuring.Poly.Walk",
+    "ToTuring.Poly.Words",
+    "ToTuring.PolyT",
+    "ToTuring.TM.Frag",
+    "ToTuring.TM.Move",
+    "ToTuring.TM.Ops",
+    "ToTuring.TM.Rename",
+    "ToTuring.TM.Run",
+    "ToTuring.TM.Stacks",
+    "ToTuring.TM.Tree",
+    "UniformInK.Spars.Bound",
+    "UniformInK.Spars.Defs",
+    "UniformInK.Spars.Step",
+    "UniformInK.Tree.Defs",
+    "UpperBridge",
+    "UpperCanonical",
+    "UpperCost",
+    "UpperFinal",
+    "UpperRate",
+    "UpperReviewGrid",
+    "UpperReviewMain",
+    "UpperSubclause",
+    "UpperSubclauseRate",
+    "UpperThreshold",
+    "Visibility",
+    "Visible",
+    "WidthK.Decode"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "upstream_commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5"
+}

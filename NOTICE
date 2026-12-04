@@ -1,0 +1,12 @@
+Lean companion to Optimal Clause Density for Exact Sparsification of Fixed-Width CNFs
+Jianyu Lin (Isoplex Intelligence)
+
+The original Lean files in lower/ and at the repository root, and the
+reproduction script verify.py, are licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+The files in vendor/ include code from Anthropic's formal-math project
+(eth), revision 16a5ce41304fcdaea4e0be7c132e1c361dc26da5.
+Copyright 2026 Anthropic, PBC. The upstream license and complete notice
+are retained in vendor/LICENSE and vendor/NOTICE. Per-file paths and
+source checksums are recorded in upstream.json.
