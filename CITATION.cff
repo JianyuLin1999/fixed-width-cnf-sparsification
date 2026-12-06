@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "When citing this proof artifact, please include the Git commit used for verification."
-title: "Lean companion to Optimal Clause Density for Exact Sparsification of Fixed-Width CNFs"
+title: "Lean companion to Explicit Hard Instances for Exact Sparsification of Fixed-Width CNFs"
 type: software
 authors:
   - given-names: Jianyu
     family-names: Lin
     affiliation: Isoplex Intelligence
-version: "1.0.1"
+version: "1.1.0"
+date-released: 2026-12-06
 license: Apache-2.0
 repository-code: "https://github.com/JianyuLin1999/fixed-width-cnf-sparsification"

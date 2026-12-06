@@ -1,0 +1,35 @@
+[
+  {
+    "p": 11,
+    "s": 4,
+    "k": 2,
+    "polynomials": 121,
+    "edges": 616,
+    "candidate_edges": 946,
+    "all_membership_queries_agree": true,
+    "nonconstant_characters_checked": 120,
+    "max_nonconstant_eigenvalue": "1/4"
+  },
+  {
+    "p": 11,
+    "s": 5,
+    "k": 3,
+    "polynomials": 1331,
+    "edges": 20185,
+    "candidate_edges": 26235,
+    "all_membership_queries_agree": true,
+    "nonconstant_characters_checked": 1330,
+    "max_nonconstant_eigenvalue": "2/5"
+  },
+  {
+    "p": 7,
+    "s": 5,
+    "k": 4,
+    "polynomials": 2401,
+    "edges": 47215,
+    "candidate_edges": 52360,
+    "all_membership_queries_agree": true,
+    "nonconstant_characters_checked": 2400,
+    "max_nonconstant_eigenvalue": "3/5"
+  }
+]

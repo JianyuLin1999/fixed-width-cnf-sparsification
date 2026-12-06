@@ -24,13 +24,37 @@
     "ExactWidth.Upper.canonical_eq54",
     "ExactWidth.Review.positive_density_lower_log2",
     "ExactWidth.Review.manuscript_theorem_one",
-    "ExactWidth.GridReview.manuscript_theorem_two"
+    "ExactWidth.GridReview.manuscript_theorem_two",
+    "ExplicitCNF.Signed.field_signed_sample",
+    "ExplicitCNF.holes_iff_dimacs",
+    "ExplicitCNF.dimacsIndex_val",
+    "ExplicitCNF.dimacsClauseCount",
+    "ExplicitCNF.one_piece",
+    "ExplicitCNF.cover_bound",
+    "ExplicitCNF.Scale.explicit_all_real",
+    "ExplicitCNF.Scale.explicit_density_lower",
+    "ExplicitCNF.Release.family_density_lower",
+    "ExplicitCNF.Release.explicit_density_tight_log2"
+  ],
+  "generator_examples": [
+    "check-explicit.json",
+    "dimacs-check.json"
   ],
   "groups": {
+    "explicit": {
+      "declarations": 289,
+      "modules": 22,
+      "theorems": 251
+    },
     "lower": {
       "declarations": 809,
       "modules": 57,
       "theorems": 656
+    },
+    "release": {
+      "declarations": 15,
+      "modules": 1,
+      "theorems": 14
     },
     "upper": {
       "declarations": 99,
@@ -179,6 +203,42 @@
     "DensityTransport": {
       "declarations": 7,
       "theorems": 5
+    },
+    "ExplicitBlock": {
+      "declarations": 19,
+      "theorems": 15
+    },
+    "ExplicitClassifier": {
+      "declarations": 14,
+      "theorems": 12
+    },
+    "ExplicitEndpoint": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "ExplicitGeometry": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "ExplicitPrime": {
+      "declarations": 17,
+      "theorems": 14
+    },
+    "ExplicitRelease": {
+      "declarations": 15,
+      "theorems": 14
+    },
+    "ExplicitScale": {
+      "declarations": 24,
+      "theorems": 22
+    },
+    "ExplicitScaleFinal": {
+      "declarations": 19,
+      "theorems": 16
+    },
+    "ExplicitWindow": {
+      "declarations": 20,
+      "theorems": 16
     },
     "FixedWidthActivation": {
       "declarations": 17,
@@ -412,6 +472,14 @@
       "declarations": 46,
       "theorems": 12
     },
+    "PositiveLift": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "PositiveMass": {
+      "declarations": 6,
+      "theorems": 6
+    },
     "PrefixEntropy": {
       "declarations": 2,
       "theorems": 2
@@ -432,6 +500,10 @@
       "declarations": 30,
       "theorems": 14
     },
+    "RootProduct": {
+      "declarations": 38,
+      "theorems": 33
+    },
     "SampleBridge": {
       "declarations": 12,
       "theorems": 8
@@ -443,6 +515,34 @@
     "SampleTail": {
       "declarations": 9,
       "theorems": 6
+    },
+    "SignedCylinder": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "SignedFinal": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "SignedGeometry": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "SignedLift": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "SignedMissCore": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "SignedTests": {
+      "declarations": 12,
+      "theorems": 11
+    },
+    "SignedTransverse": {
+      "declarations": 13,
+      "theorems": 11
     },
     "SparsificationLemma.Bound": {
       "declarations": 8,
@@ -527,6 +627,22 @@
     "SparsifyWidthK.Thresholds": {
       "declarations": 43,
       "theorems": 43
+    },
+    "SpectralBridge": {
+      "declarations": 24,
+      "theorems": 23
+    },
+    "SpectralEvaluation": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "SpectralFiber": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "SpectralPolynomial": {
+      "declarations": 23,
+      "theorems": 18
     },
     "StandardModel": {
       "declarations": 30,
@@ -952,6 +1068,15 @@
     "DensityScale",
     "DensitySparsification",
     "DensityTransport",
+    "ExplicitBlock",
+    "ExplicitClassifier",
+    "ExplicitEndpoint",
+    "ExplicitGeometry",
+    "ExplicitPrime",
+    "ExplicitRelease",
+    "ExplicitScale",
+    "ExplicitScaleFinal",
+    "ExplicitWindow",
     "FixedWidthActivation",
     "FixedWidthChecks",
     "FixedWidthVariableBoundStatement",
@@ -1010,14 +1135,24 @@
     "PaddedDescent.RateLemmas",
     "PaddedDescent.Reduce",
     "PiecesStatement",
+    "PositiveLift",
+    "PositiveMass",
     "PrefixEntropy",
     "PrefixWords",
     "PureThin",
     "Rates",
     "RectangleBarrier",
+    "RootProduct",
     "SampleBridge",
     "SampleRoom",
     "SampleTail",
+    "SignedCylinder",
+    "SignedFinal",
+    "SignedGeometry",
+    "SignedLift",
+    "SignedMissCore",
+    "SignedTests",
+    "SignedTransverse",
     "SparsificationLemma.Bound",
     "SparsificationLemma.Cal.Alpha",
     "SparsificationLemma.Cal.Beta",
@@ -1039,6 +1174,10 @@
     "SparsifyWidthK.SetAlg",
     "SparsifyWidthK.Step",
     "SparsifyWidthK.Thresholds",
+    "SpectralBridge",
+    "SpectralEvaluation",
+    "SpectralFiber",
+    "SpectralPolynomial",
     "StandardModel",
     "StepMachineStatements",
     "StepMachines.Math.Code",

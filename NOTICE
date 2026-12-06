@@ -1,8 +1,8 @@
-Lean companion to Optimal Clause Density for Exact Sparsification of Fixed-Width CNFs
+Lean companion to Explicit Hard Instances for Exact Sparsification of Fixed-Width CNFs
 Jianyu Lin (Isoplex Intelligence)
 
-The original Lean files in lower/ and at the repository root, and the
-reproduction script verify.py, are licensed under the Apache License,
+The original Lean files in lower/, explicit/, and at the repository root,
+the generator, its tests, and the reproduction script verify.py are licensed under the Apache License,
 Version 2.0. See LICENSE.
 
 The files in vendor/ include code from Anthropic's formal-math project

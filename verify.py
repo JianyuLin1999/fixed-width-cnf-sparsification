@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compile every frozen Lean source in an empty project, audit declarations and kernel-replay modules."""
-import argparse, concurrent.futures, hashlib, json, os, re, shutil, subprocess, tempfile
+import argparse, concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -11,6 +11,24 @@ ENDS = ['ExactWidth.Upper.occurrence_upper','ExactWidth.Upper.eq54',
         'ExactWidth.Upper.canonical_parameter','ExactWidth.Upper.canonical_eq54',
         'ExactWidth.Review.positive_density_lower_log2','ExactWidth.Review.manuscript_theorem_one',
         'ExactWidth.GridReview.manuscript_theorem_two']
+ENDS += ['ExplicitCNF.Signed.field_signed_sample', 'ExplicitCNF.holes_iff_dimacs',
+         'ExplicitCNF.dimacsIndex_val', 'ExplicitCNF.dimacsClauseCount', 'ExplicitCNF.one_piece',
+         'ExplicitCNF.cover_bound', 'ExplicitCNF.Scale.explicit_all_real', 'ExplicitCNF.Scale.explicit_density_lower',
+         'ExplicitCNF.Release.family_density_lower', 'ExplicitCNF.Release.explicit_density_tight_log2']
+def check_sources(root):
+    rows = {}
+    for line in (root/'checks/source-sha256.txt').read_text().splitlines():
+        digest,name=line.split('  ',1)
+        path=Path(name)
+        need(not path.is_absolute() and '..' not in path.parts and name not in rows,
+             'Invalid source inventory entry '+name)
+        need(re.fullmatch('[0-9a-f]{64}',digest), 'Invalid SHA-256 in '+name)
+        rows[name]=digest
+        actual=root/path
+        need(actual.is_file() and not actual.is_symlink() and sha(actual)==digest,
+             'Missing or modified release source '+name)
+    return rows
+
 def need(check, msg):
     if not check: raise ValueError(msg)
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -19,6 +37,7 @@ def modpath(n):
     need(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*",n), 'Invalid module name '+n)
     return Path(*n.split('.')).with_suffix('.lean')
 def inventory(root):
+    rows=check_sources(root)
     v,l = load(root/'upstream.json')['modules'],load(root/'lower.json')
     u=sorted(p.stem for p in root.glob('Upper*.lean'))
     need(len(v)==151 and len(l)==57 and CORE==set(u),'Partial source collection')
@@ -27,15 +46,20 @@ def inventory(root):
         need(set(path.rglob('*.lean'))=={path/modpath(k) for k in info},'Unexpected source inventory '+group)
         for k,h in info.items():
             need(sha(path/modpath(k))==h,'Digest mismatch '+k)
-    groups={'vendor':sorted(v),'lower':sorted(l),'upper':u}
+    paths={root/f for f in rows if f.startswith('explicit/') and f.endswith('.lean')}
+    need(len(paths)==23 and paths==set((root/'explicit').rglob('*.lean')),
+         'Unexpected explicit source inventory')
+    names=sorted(p.stem for p in paths if p.stem!='ExplicitRelease')
+    need(len(names)==22 and (root/'explicit/ExplicitRelease.lean') in paths,'Missing explicit release theorem')
+    groups={'vendor':sorted(v),'lower':sorted(l),'upper':u,'explicit':names,'release':['ExplicitRelease']}
     names=sum(groups.values(),[])
     for m in names: modpath(m)
     need(len(names)==len(set(names)),'Overlapping module names')
     return groups
 def config(groups):
     f='''name = "sparsification"
-version = "3.0.0"
-defaultTargets = ["ImportedSparsification", "CheckedLower", "CheckedUpper"]
+version = "1.1.0"
+defaultTargets = ["ImportedSparsification", "CheckedLower", "CheckedUpper", "CheckedExplicit"]
 
 [[require]]
 name = "mathlib"
@@ -44,12 +68,14 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 '''
     for n,p,g,o in [('ImportedSparsification','vendor','vendor','moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-Dpp.unicode.fun=true", "-Dexponentiation.threshold=2048"]'),('CheckedLower','lower','lower','leanOptions = { warningAsError = true }'),('CheckedUpper','.','upper','leanOptions = { warningAsError = true }')]:
         f+='\n[[lean_lib]]\nname = '+json.dumps(n)+'\nsrcDir = '+json.dumps(p)+'\nroots = '+json.dumps(groups[g])+'\n'+o+'\n'
+    f+='\n[[lean_lib]]\nname = "CheckedExplicit"\nsrcDir = "explicit"\nroots = '+json.dumps(sorted(groups['explicit']+groups['release']))+'\nleanOptions = { warningAsError = true }\n'
     return f
 def cleanenv():
     env=os.environ.copy()
     for k in ('LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LAKE_PACKAGES_DIR','LAKE_BUILD_DIR','ELAN_TOOLCHAIN'):
         env.pop(k,None)
     env['TERM']='dumb'
+    env['PYTHONDONTWRITEBYTECODE']='1'
     return env
 def run(root,env,cmd):
     print('$ '+' '.join(map(str,cmd)),flush=True)
@@ -63,7 +89,7 @@ def prep(project,packages,env):
     need((ROOT/'lakefile.toml').read_text()==config(g),'Lake module inventory or build options changed')
     for n in ('lake-manifest.json','lean-toolchain','lakefile.toml'):
         shutil.copyfile(ROOT/n,project/n)
-    for key,folder in [('vendor','vendor'),('lower','lower'),('upper','')]:
+    for key,folder in [('vendor','vendor'),('lower','lower'),('upper',''),('explicit','explicit'),('release','explicit')]:
         for m in g[key]:
             p=Path(folder)/modpath(m)
             (project/p).parent.mkdir(parents=True,exist_ok=True)
@@ -156,8 +182,15 @@ def main():
     env=cleanenv()
     with tempfile.TemporaryDirectory(prefix='fixed-width-upper-clean-') as tmp:
         project=Path(tmp)
-        print('Starting in an empty project. The Lake build checks the upper, lower and imported mathematical sources.',flush=True)
+        print('Starting in an empty project. The Lake build includes the explicit construction, the signed upper bound and the imported sources.',flush=True)
         groups=prep(project,args.packages,env)
         result=verify(project,env,groups,args.jobs)
+        for options,name in [([], 'check-explicit.json'),(['--dimacs'],'dimacs-check.json')]:
+            out=subprocess.check_output([sys.executable,str(ROOT/'generator/check-explicit.py'),*options],cwd=project,env=env)
+            need(json.loads(out)==load(ROOT/'generator'/name),'Generator mismatch '+name)
+            print('MATCH',name,flush=True)
+        result['generator_examples']=['check-explicit.json','dimacs-check.json']
+        need(result==load(ROOT/'checks/lean-verification.json'), 'Results differ from recorded release audit')
+        print('PASS: all 241 modules recompiled, axiom-audited and replayed; both generator checks match.',flush=True)
         if args.summary_json: args.summary_json.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
 if __name__=='__main__': main()

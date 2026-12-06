@@ -1,6 +1,6 @@
 name = "sparsification"
-version = "3.0.0"
-defaultTargets = ["ImportedSparsification", "CheckedLower", "CheckedUpper"]
+version = "1.1.0"
+defaultTargets = ["ImportedSparsification", "CheckedLower", "CheckedUpper", "CheckedExplicit"]
 
 [[require]]
 name = "mathlib"
@@ -23,4 +23,10 @@ leanOptions = { warningAsError = true }
 name = "CheckedUpper"
 srcDir = "."
 roots = ["UpperBridge", "UpperCanonical", "UpperCost", "UpperFinal", "UpperRate", "UpperReviewGrid", "UpperReviewMain", "UpperSubclause", "UpperSubclauseRate", "UpperThreshold"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "CheckedExplicit"
+srcDir = "explicit"
+roots = ["ExplicitBlock", "ExplicitClassifier", "ExplicitEndpoint", "ExplicitGeometry", "ExplicitPrime", "ExplicitRelease", "ExplicitScale", "ExplicitScaleFinal", "ExplicitWindow", "PositiveLift", "PositiveMass", "RootProduct", "SignedCylinder", "SignedFinal", "SignedGeometry", "SignedLift", "SignedMissCore", "SignedTests", "SignedTransverse", "SpectralBridge", "SpectralEvaluation", "SpectralFiber", "SpectralPolynomial"]
 leanOptions = { warningAsError = true }

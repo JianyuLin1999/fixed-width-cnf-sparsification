@@ -1,38 +1,52 @@
-# Fixed-width CNF sparsification in Lean 4
+# Explicit hard instances for fixed-width CNF sparsification
 
-Lean companion to *Optimal Clause Density for Exact Sparsification of Fixed-Width CNFs*, by Jianyu Lin (Isoplex Intelligence).
+Lean 4 proof companion and deterministic clause generator for *Explicit Hard Instances for Exact Sparsification of Fixed-Width CNFs*, by Jianyu Lin (Isoplex Intelligence). This repository contains software and reproduction materials. Version [v1.0.1](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.0.1) preserves the earlier proof using a sampled hard block.
 
-For every fixed integer k ≥ 2 and sufficiently small positive ε, the optimal total clause density is within width-dependent constant factors of (log₂(1/ε)/ε)^(k−1). Density counts distinct clauses per original variable. The outputs may contain negative literals, overlap, and use any of the input coordinates. Together they must preserve every solution. The lower bound holds even for all-positive inputs of exact width k and allows a polynomial factor beyond 2^(εn) in the number of outputs.
+For every fixed integer k ≥ 2, explicit positive k-CNF blocks attain the optimal clause-density order (log₂(1/ε)/ε)^(k−1) as ε tends to zero. Each output uses the original variables and may contain either sign and clauses spanning blocks. The union of the outputs must preserve every satisfying assignment. The number of outputs may include a fixed polynomial factor beyond 2^(εn). The construction bounds the fraction of a specified set of solutions covered by one sound piece. All constants may depend on k.
 
-## Where to start
+## Checked statements
 
-| Paper statement | Checked Lean declaration | Scope |
-| --- | --- | --- |
-| Theorem 1 | [ExactWidth.Review.manuscript_theorem_one](UpperReviewMain.lean) | The positive-input lower bound, an attainable signed-input budget, and two inequalities for the infimum, all with the same constants. |
-| Theorem 2 | [ExactWidth.GridReview.manuscript_theorem_two](UpperReviewGrid.lean) | On the explicit grid family alone, the optimal density has order ε^(−(k−1)). |
-| Calabro’s upper estimate | [ExactWidth.Upper.canonical_eq54](UpperCanonical.lean) | The original rational-parameter implementation, with the logarithm retained and simultaneous occurrence bounds on nonempty subclauses. |
-| Hard inputs | [ExactWidth.Hard.eventually_hard](lower/KAttained.lean) | One block and one set of solutions work for all repetition counts and all sound outputs within the budget. |
+| Statement | Lean declaration |
+| --- | --- |
+| Single-output and exact-cover bounds for the explicit family for every sufficiently large real clause budget | [ExplicitCNF.Scale.explicit_all_real](explicit/ExplicitScaleFinal.lean) |
+| Lower density bound for the explicit block family and matching upper bound for general signed inputs, in base two | [ExplicitCNF.Release.explicit_density_tight_log2](explicit/ExplicitRelease.lean) |
+| Feasibility restricted to powers of the specified blocks, with a polynomial prefactor that may depend on the block | [ExplicitCNF.Release.family_density_lower](explicit/ExplicitRelease.lean) |
+| Bound on the fraction passing a local test with signed literals | [ExplicitCNF.Signed.field_signed_sample](explicit/SignedFinal.lean) |
+| Edge test, variable numbering, and number of clauses per block for the generator | [ExplicitCNF.holes_iff_dimacs, dimacsIndex_val and dimacsClauseCount](explicit/ExplicitClassifier.lean) |
+| Canonical implementation of Calabro's upper estimate | [ExactWidth.Upper.canonical_eq54](UpperCanonical.lean) |
+| Optimal density on the elementary grid family | [ExactWidth.GridReview.manuscript_theorem_two](UpperReviewGrid.lean) |
 
-## Reproduce the proofs
+## Reproduce from the source archive or a checkout
 
-Use Git, Python 3.9 or later, and Lean/Lake at the version in [lean-toolchain](lean-toolchain). Run from the repository root.
+Use Python 3.9 or later, Git, and Lean/Lake 4.33.1 as pinned in [lean-toolchain](lean-toolchain). Run this command from the project root in a checkout or an extracted release source ZIP. The source ZIP does not need its own Git metadata.
 
-```sh
-python3 verify.py --summary-json local-verification.json
-```
+~~~sh
+python3 verify.py --summary-json ../fixed-width-verification.json
+~~~
 
-The first run needs network access to fetch the locked third-party dependencies and cache. If built copies at those revisions are already available, use the offline command.
+The first run downloads the locked third-party dependencies and the mathlib cache. For an offline run with built dependency checkouts at those same revisions, use
 
-```sh
-python3 verify.py --packages /absolute/path/to/.lake/packages --summary-json local-verification.json
-```
+~~~sh
+python3 verify.py --packages /path/to/.lake/packages --summary-json ../fixed-width-verification.json
+~~~
 
-The script builds 218 project modules in an empty directory, audits the axioms of their declarations, and replays the modules with LeanChecker. It reports nine named endpoints. External dependencies may use their pinned build caches. Replay uses the Lean 4.33.1 kernel. The three permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. [The recorded verification](checks/lean-verification.json) lists the results per module. The source inventory in [checks/source-sha256.txt](checks/source-sha256.txt) identifies the exact proof and build inputs. This verification covers the stated mathematics. It does not measure a SAT solver or certify novelty.
+The verifier checks the [source digests](checks/source-sha256.txt), builds all 241 project modules in an empty temporary directory, and audits every declaration. Only prebuilt external dependencies at the pinned revisions may be reused. LeanChecker replays all 241 compiled modules using the Lean 4.33.1 kernel. This is a second pass within the same implementation. The only permitted axioms are propositional extensionality, classical choice and quotient soundness. The [recorded results](checks/lean-verification.json) contain the named endpoints and per-module counts.
 
-## Credits and reuse
+## Run the generator separately
 
-The matching upper bound is due to [Chris Calabro, thesis, Chapter 5, equation (5.4)](https://cseweb.ucsd.edu/~ccalabro/thesis.pdf#page=57). The branching tree and intermediate results use [Anthropic’s formal-math sources at the exact revision](https://github.com/anthropics/formal-math/commit/16a5ce41304fcdaea4e0be7c132e1c361dc26da5). The 151 modules under [vendor/](vendor/) retain their [Apache-2.0 license](vendor/LICENSE) and [NOTICE](vendor/NOTICE). [upstream.json](upstream.json) records original paths and digests. The 57 modules under [lower/](lower/) and the 10 root Lean modules are the local contribution.
+~~~sh
+python3 generator/explicit_dimacs.py --width 2 --columns 3 --prime 5 --blocks 2 > toy.cnf
+python3 generator/check-explicit.py --dimacs
+~~~
 
-Multiple AI tools assisted the author in exploring the arguments, checking counterexamples and prior work, writing the Lean 4 formalization and scripts, and drafting and editing the paper. The author directed the work and takes full responsibility for all mathematical claims, citations, and presentation.
+The verifier runs both versions of the [independent oracle](generator/check-explicit.py), with and without the DIMACS round trip, and checks both saved JSON files. At widths 2, 3 and 4 the tests visit all 79,541 candidate clauses in the three small blocks. These parameters do not satisfy the asymptotic size thresholds. Lean checks the mathematical clause predicate, variable numbering and clause count. The Python implementation and its execution time have no end-to-end Lean proof. See [the generator guide](generator/README.md) for the parameters and encoding.
 
-The project's original Lean code and reproduction scripts are licensed under the [Apache License, Version 2.0](LICENSE). The imported files retain their [upstream license](vendor/LICENSE), [notice](vendor/NOTICE) and individual attributions. See [NOTICE](NOTICE) for the source revision. This repository contains the code companion and omits the manuscript and private development logs. The code license does not grant rights in the separate manuscript.
+## Attribution and licenses
+
+The [sharp zero-count inequality of Datta and Johnsen, Theorem 2.1](https://arxiv.org/pdf/2201.01930#page=3) gives the root-polynomial bound used here. [RootProduct.lean](explicit/RootProduct.lean) proves the needed inequality on unordered subsets. Averaging characters over finite-field lines is classical. The contribution studied here is the restricted family of polynomial graphs, its estimates for signed tests and its application to the density lower bound. The matching upper estimate is due to [Calabro, Chapter 5, equation (5.4)](https://cseweb.ucsd.edu/~ccalabro/thesis.pdf#page=57).
+
+The branching tree and intermediate upper bounds use [Anthropic's formal-math sources](https://github.com/anthropics/formal-math/commit/16a5ce41304fcdaea4e0be7c132e1c361dc26da5). All 151 upstream modules retain their [license](vendor/LICENSE) and [notice](vendor/NOTICE). The [upstream inventory](upstream.json) records per-file paths and digests. The earlier 57 lower-bound and 10 upper-bound modules are retained alongside 22 explicit-construction modules and the release theorem module.
+
+AI tools assisted the author with mathematical development, checking counterexamples and prior work, developing the Lean proofs and scripts, and drafting and editing the paper. The author directed the work and takes responsibility for its mathematical claims, software descriptions and presentation.
+
+The original Lean sources, generator and reproduction scripts use [Apache-2.0](LICENSE). Third-party files retain their licenses and attribution. See [NOTICE](NOTICE). The software license does not grant rights in the separate manuscript.
