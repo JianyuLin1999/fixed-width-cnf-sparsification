@@ -13,8 +13,14 @@ ENDS = ['ExactWidth.Upper.occurrence_upper','ExactWidth.Upper.eq54',
         'ExactWidth.GridReview.manuscript_theorem_two']
 ENDS += ['ExplicitCNF.Signed.field_signed_sample', 'ExplicitCNF.holes_iff_dimacs',
          'ExplicitCNF.dimacsIndex_val', 'ExplicitCNF.dimacsClauseCount', 'ExplicitCNF.one_piece',
-         'ExplicitCNF.cover_bound', 'ExplicitCNF.Scale.explicit_all_real', 'ExplicitCNF.Scale.explicit_density_lower',
-         'ExplicitCNF.Release.family_density_lower', 'ExplicitCNF.Release.explicit_density_tight_log2']
+         'ExplicitCNF.cover_bound', 'ExplicitCNF.Scale.explicit_all_real_polyk',
+         'ExplicitCNF.Scale.explicit_all_real', 'ExplicitCNF.Scale.explicit_density_lower_polyk',
+         'ExplicitCNF.Scale.explicit_density_lower', 'ExplicitCNF.Aux.elim_aux_cover',
+         'ExplicitCNF.Aux.aux_to_same_var', 'ExplicitCNF.Release.family_density_lower_polyk',
+         'ExplicitCNF.Release.family_density_lower', 'ExplicitCNF.Release.aux_family_density_lower_log2',
+         'ExplicitCNF.Release.aux_eps_density_lower_log2',
+         'ExplicitCNF.Release.explicit_density_tight_polyk_log2',
+         'ExplicitCNF.Release.explicit_density_tight_log2']
 def check_sources(root):
     rows = {}
     for line in (root/'checks/source-sha256.txt').read_text().splitlines():
@@ -47,10 +53,10 @@ def inventory(root):
         for k,h in info.items():
             need(sha(path/modpath(k))==h,'Digest mismatch '+k)
     paths={root/f for f in rows if f.startswith('explicit/') and f.endswith('.lean')}
-    need(len(paths)==23 and paths==set((root/'explicit').rglob('*.lean')),
+    need(len(paths)==24 and paths==set((root/'explicit').rglob('*.lean')),
          'Unexpected explicit source inventory')
     names=sorted(p.stem for p in paths if p.stem!='ExplicitRelease')
-    need(len(names)==22 and (root/'explicit/ExplicitRelease.lean') in paths,'Missing explicit release theorem')
+    need(len(names)==23 and (root/'explicit/ExplicitRelease.lean') in paths,'Missing explicit release theorem')
     groups={'vendor':sorted(v),'lower':sorted(l),'upper':u,'explicit':names,'release':['ExplicitRelease']}
     names=sum(groups.values(),[])
     for m in names: modpath(m)
@@ -58,7 +64,7 @@ def inventory(root):
     return groups
 def config(groups):
     f='''name = "sparsification"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["ImportedSparsification", "CheckedLower", "CheckedUpper", "CheckedExplicit"]
 
 [[require]]
@@ -191,6 +197,6 @@ def main():
             print('MATCH',name,flush=True)
         result['generator_examples']=['check-explicit.json','dimacs-check.json']
         need(result==load(ROOT/'checks/lean-verification.json'), 'Results differ from recorded release audit')
-        print('PASS: all 241 modules recompiled, axiom-audited and replayed; both generator checks match.',flush=True)
+        print('PASS: all 242 modules recompiled, axiom-audited and replayed; both generator checks match.',flush=True)
         if args.summary_json: args.summary_json.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
 if __name__=='__main__': main()

@@ -6,7 +6,7 @@ authors:
   - given-names: Jianyu
     family-names: Lin
     affiliation: Isoplex Intelligence
-version: "1.1.0"
-date-released: 2026-12-06
+version: "1.2.0"
+date-released: 2026-12-09
 license: Apache-2.0
 repository-code: "https://github.com/JianyuLin1999/fixed-width-cnf-sparsification"

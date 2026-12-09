@@ -2,15 +2,17 @@
 
 Lean 4 proof companion and deterministic clause generator for *Explicit Hard Instances for Exact Sparsification of Fixed-Width CNFs*, by Jianyu Lin (Isoplex Intelligence). This repository contains software and reproduction materials. Version [v1.0.1](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.0.1) preserves the earlier proof using a sampled hard block.
 
-For every fixed integer k ≥ 2, explicit positive k-CNF blocks attain the optimal clause-density order (log₂(1/ε)/ε)^(k−1) as ε tends to zero. Each output uses the original variables and may contain either sign and clauses spanning blocks. The union of the outputs must preserve every satisfying assignment. The number of outputs may include a fixed polynomial factor beyond 2^(εn). The construction bounds the fraction of a specified set of solutions covered by one sound piece. All constants may depend on k.
+For every fixed integer k ≥ 2, explicit positive k-CNF blocks over prime fields p > s^k attain the optimal clause-density order (log₂(1/ε)/ε)^(k−1) as ε tends to zero, with explicit polynomial width constant C ≥ (log₂(1/ε) / (3072 k²(k+1) ε))^(k−1). Each output uses the original variables and may contain either sign and clauses spanning blocks; allowing up to ⌊γn⌋ existential auxiliary variables per output shifts ε to ε + γ (so ⌊εn⌋ auxiliary variables per output preserve the optimal order). The union of the outputs must preserve every satisfying assignment. The number of outputs may include a fixed polynomial factor beyond 2^(εn). The construction bounds the fraction of a specified set of solutions covered by one sound piece.
 
 ## Checked statements
 
 | Statement | Lean declaration |
 | --- | --- |
-| Single-output and exact-cover bounds for the explicit family for every sufficiently large real clause budget | [ExplicitCNF.Scale.explicit_all_real](explicit/ExplicitScaleFinal.lean) |
-| Lower density bound for the explicit block family and matching upper bound for general signed inputs, in base two | [ExplicitCNF.Release.explicit_density_tight_log2](explicit/ExplicitRelease.lean) |
-| Feasibility restricted to powers of the specified blocks, with a polynomial prefactor that may depend on the block | [ExplicitCNF.Release.family_density_lower](explicit/ExplicitRelease.lean) |
+| Explicit base-two single-output and exact-cover bounds with explicit c_k = 1 / (3072 k²(k+1)(k−1)) over p > s^k | [ExplicitCNF.Scale.explicit_all_real_polyk](explicit/ExplicitScaleFinal.lean) |
+| Backward-compatible existential single-output and exact-cover bounds for every sufficiently large real clause budget | [ExplicitCNF.Scale.explicit_all_real](explicit/ExplicitScaleFinal.lean) |
+| Quantitative density lower bound with explicit constant a_k = (3072 k²(k+1))^(−(k−1)) and matching Calabro upper bound | [ExplicitCNF.Release.explicit_density_tight_polyk_log2](explicit/ExplicitRelease.lean) |
+| Feasibility restricted to powers of the canonical p > s^k blocks, with block-dependent polynomial prefactors | [ExplicitCNF.Release.family_density_lower_polyk](explicit/ExplicitRelease.lean) |
+| Exact elimination of existential auxiliary variables and density lower bounds with up to γn or εn auxiliary variables per piece | [ExplicitCNF.Aux.elim_aux_cover, aux_to_same_var](explicit/ExplicitAux.lean) and [ExplicitCNF.Release.aux_family_density_lower_log2, aux_eps_density_lower_log2](explicit/ExplicitRelease.lean) |
 | Bound on the fraction passing a local test with signed literals | [ExplicitCNF.Signed.field_signed_sample](explicit/SignedFinal.lean) |
 | Edge test, variable numbering, and number of clauses per block for the generator | [ExplicitCNF.holes_iff_dimacs, dimacsIndex_val and dimacsClauseCount](explicit/ExplicitClassifier.lean) |
 | Canonical implementation of Calabro's upper estimate | [ExactWidth.Upper.canonical_eq54](UpperCanonical.lean) |
@@ -30,7 +32,7 @@ The first run downloads the locked third-party dependencies and the mathlib cach
 python3 verify.py --packages /path/to/.lake/packages --summary-json ../fixed-width-verification.json
 ~~~
 
-The verifier checks the [source digests](checks/source-sha256.txt), builds all 241 project modules in an empty temporary directory, and audits every declaration. Only prebuilt external dependencies at the pinned revisions may be reused. LeanChecker replays all 241 compiled modules using the Lean 4.33.1 kernel. This is a second pass within the same implementation. The only permitted axioms are propositional extensionality, classical choice and quotient soundness. The [recorded results](checks/lean-verification.json) contain the named endpoints and per-module counts.
+The verifier checks the [source digests](checks/source-sha256.txt), builds all 242 project modules in an empty temporary directory, and audits every declaration. Only prebuilt external dependencies at the pinned revisions may be reused. LeanChecker replays all 242 compiled modules using the Lean 4.33.1 kernel. This is a second pass within the same implementation. The only permitted axioms are propositional extensionality, classical choice and quotient soundness. The [recorded results](checks/lean-verification.json) contain the named endpoints and per-module counts.
 
 ## Run the generator separately
 
@@ -43,10 +45,10 @@ The verifier runs both versions of the [independent oracle](generator/check-expl
 
 ## Attribution and licenses
 
-The [sharp zero-count inequality of Datta and Johnsen, Theorem 2.1](https://arxiv.org/pdf/2201.01930#page=3) gives the root-polynomial bound used here. [RootProduct.lean](explicit/RootProduct.lean) proves the needed inequality on unordered subsets. Averaging characters over finite-field lines is classical. The contribution studied here is the restricted family of polynomial graphs, its estimates for signed tests and its application to the density lower bound. The matching upper estimate is due to [Calabro, Chapter 5, equation (5.4)](https://cseweb.ucsd.edu/~ccalabro/thesis.pdf#page=57).
+The [sharp zero-count inequality of Datta and Johnsen, Theorem 2.1](https://doi.org/10.1007/s10623-022-01123-2) (*Designs, Codes and Cryptography* 91(3), 747–761, 2023; [arXiv:2201.01930](https://arxiv.org/pdf/2201.01930#page=3)) gives the root-polynomial bound used here. [RootProduct.lean](explicit/RootProduct.lean) proves the needed inequality on unordered subsets. Averaging characters over finite-field lines is classical ([Sin, Sorci and Xiang, Lemma 2.1](https://doi.org/10.1016/j.jcta.2020.105238), *J. Combin. Theory Ser. A* 173, 105238, 2020). The contribution studied here is the restricted family of polynomial graphs, its estimates for signed tests and its application to the density lower bound. The matching upper estimate is due to [Calabro, Chapter 5, equation (5.4)](https://cseweb.ucsd.edu/~ccalabro/thesis.pdf#page=57).
 
-The branching tree and intermediate upper bounds use [Anthropic's formal-math sources](https://github.com/anthropics/formal-math/commit/16a5ce41304fcdaea4e0be7c132e1c361dc26da5). All 151 upstream modules retain their [license](vendor/LICENSE) and [notice](vendor/NOTICE). The [upstream inventory](upstream.json) records per-file paths and digests. The earlier 57 lower-bound and 10 upper-bound modules are retained alongside 22 explicit-construction modules and the release theorem module.
+The branching tree and intermediate upper bounds use [Anthropic's formal-math sources](https://github.com/anthropics/formal-math/commit/16a5ce41304fcdaea4e0be7c132e1c361dc26da5). All 151 upstream modules retain their [license](vendor/LICENSE) and [notice](vendor/NOTICE). The [upstream inventory](upstream.json) records per-file paths and digests. The earlier 57 lower-bound and 10 upper-bound modules are retained alongside 23 explicit-construction modules and the release theorem module.
 
-AI tools assisted the author with mathematical development, checking counterexamples and prior work, developing the Lean proofs and scripts, and drafting and editing the paper. The author directed the work and takes responsibility for its mathematical claims, software descriptions and presentation.
+Multiple AI tools assisted the author in exploring the arguments, checking counterexamples and prior work, writing the Lean 4 formalization and scripts, and drafting and editing the paper. The author directed the work and takes full responsibility for all mathematical claims, citations, and presentation.
 
 The original Lean sources, generator and reproduction scripts use [Apache-2.0](LICENSE). Third-party files retain their licenses and attribution. See [NOTICE](NOTICE). The software license does not grant rights in the separate manuscript.

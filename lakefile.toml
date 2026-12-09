@@ -1,5 +1,5 @@
 name = "sparsification"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["ImportedSparsification", "CheckedLower", "CheckedUpper", "CheckedExplicit"]
 
 [[require]]
@@ -28,5 +28,5 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "CheckedExplicit"
 srcDir = "explicit"
-roots = ["ExplicitBlock", "ExplicitClassifier", "ExplicitEndpoint", "ExplicitGeometry", "ExplicitPrime", "ExplicitRelease", "ExplicitScale", "ExplicitScaleFinal", "ExplicitWindow", "PositiveLift", "PositiveMass", "RootProduct", "SignedCylinder", "SignedFinal", "SignedGeometry", "SignedLift", "SignedMissCore", "SignedTests", "SignedTransverse", "SpectralBridge", "SpectralEvaluation", "SpectralFiber", "SpectralPolynomial"]
+roots = ["ExplicitAux", "ExplicitBlock", "ExplicitClassifier", "ExplicitEndpoint", "ExplicitGeometry", "ExplicitPrime", "ExplicitRelease", "ExplicitScale", "ExplicitScaleFinal", "ExplicitWindow", "PositiveLift", "PositiveMass", "RootProduct", "SignedCylinder", "SignedFinal", "SignedGeometry", "SignedLift", "SignedMissCore", "SignedTests", "SignedTransverse", "SpectralBridge", "SpectralEvaluation", "SpectralFiber", "SpectralPolynomial"]
 leanOptions = { warningAsError = true }

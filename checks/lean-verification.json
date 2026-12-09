@@ -31,9 +31,17 @@
     "ExplicitCNF.dimacsClauseCount",
     "ExplicitCNF.one_piece",
     "ExplicitCNF.cover_bound",
+    "ExplicitCNF.Scale.explicit_all_real_polyk",
     "ExplicitCNF.Scale.explicit_all_real",
+    "ExplicitCNF.Scale.explicit_density_lower_polyk",
     "ExplicitCNF.Scale.explicit_density_lower",
+    "ExplicitCNF.Aux.elim_aux_cover",
+    "ExplicitCNF.Aux.aux_to_same_var",
+    "ExplicitCNF.Release.family_density_lower_polyk",
     "ExplicitCNF.Release.family_density_lower",
+    "ExplicitCNF.Release.aux_family_density_lower_log2",
+    "ExplicitCNF.Release.aux_eps_density_lower_log2",
+    "ExplicitCNF.Release.explicit_density_tight_polyk_log2",
     "ExplicitCNF.Release.explicit_density_tight_log2"
   ],
   "generator_examples": [
@@ -42,9 +50,9 @@
   ],
   "groups": {
     "explicit": {
-      "declarations": 289,
-      "modules": 22,
-      "theorems": 251
+      "declarations": 373,
+      "modules": 23,
+      "theorems": 324
     },
     "lower": {
       "declarations": 809,
@@ -52,9 +60,9 @@
       "theorems": 656
     },
     "release": {
-      "declarations": 15,
+      "declarations": 25,
       "modules": 1,
-      "theorems": 14
+      "theorems": 23
     },
     "upper": {
       "declarations": 99,
@@ -204,6 +212,10 @@
       "declarations": 7,
       "theorems": 5
     },
+    "ExplicitAux": {
+      "declarations": 20,
+      "theorems": 12
+    },
     "ExplicitBlock": {
       "declarations": 19,
       "theorems": 15
@@ -225,16 +237,16 @@
       "theorems": 14
     },
     "ExplicitRelease": {
-      "declarations": 15,
-      "theorems": 14
+      "declarations": 25,
+      "theorems": 23
     },
     "ExplicitScale": {
-      "declarations": 24,
-      "theorems": 22
+      "declarations": 68,
+      "theorems": 63
     },
     "ExplicitScaleFinal": {
-      "declarations": 19,
-      "theorems": 16
+      "declarations": 39,
+      "theorems": 36
     },
     "ExplicitWindow": {
       "declarations": 20,
@@ -1068,6 +1080,7 @@
     "DensityScale",
     "DensitySparsification",
     "DensityTransport",
+    "ExplicitAux",
     "ExplicitBlock",
     "ExplicitClassifier",
     "ExplicitEndpoint",

@@ -14,8 +14,8 @@ def prime(n):
 
 
 def field_prime(k, s):
-    """Least prime strictly above s**(k+11), as in ExplicitCNF.Scale.fieldPrime."""
-    a = s ** (k + 11) + 1
+    """Least prime strictly above s**k, as in ExplicitCNF.Scale.fieldPrime."""
+    a = s ** k + 1
     if a <= 2:
         return 2
     a |= 1
@@ -79,7 +79,7 @@ def main():
     parser.add_argument('--width', required=True, type=int, metavar='K')
     parser.add_argument('--columns', required=True, type=int, metavar='S')
     parser.add_argument('--blocks', type=int, default=1, metavar='T')
-    parser.add_argument('--prime', type=int, metavar='P', help='explicit test prime; default: the least prime above S**(K+11)')
+    parser.add_argument('--prime', type=int, metavar='P', help='explicit test prime; default: the least prime above S**K')
     args = parser.parse_args()
     if not 2 <= args.width <= args.columns or args.blocks < 1:
         parser.error('require 2 <= width <= columns and blocks >= 1')
