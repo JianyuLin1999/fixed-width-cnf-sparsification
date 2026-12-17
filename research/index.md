@@ -1,8 +1,8 @@
 # Finding a formal statement
 
-[Research guide](README.md) · [Verification](verification.md) · [Selected names](endpoints.txt)
+[Research guide](README.md) · [Verification](verification.md) · [Selected names](endpoints.txt) · [Recorded results](checks/verification.json)
 
-Once the [combined check](verification.md) has completed with `--record`, use [`lookup.py`](lookup.py) to locate a statement by its Lean name. The module comes from the compiler's declaration inventory. A line number is suggested only when a unique matching declaration is visible. No Lean installation is required for lookup.
+Use [`lookup.py`](lookup.py) to locate a statement by its Lean name. The module comes from the compiler's declaration inventory. A line number is suggested only when a unique matching declaration is visible. No Lean installation is required for lookup.
 
 ~~~sh
 python3 research/lookup.py Paper.constants --imports

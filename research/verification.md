@@ -1,12 +1,22 @@
 # How to verify the extension
 
-[Research guide](README.md) · [Source map](index.md)
+[Research guide](README.md) · [Source map](index.md) · [Reference record](checks/verification.json)
 
 Run all commands at the **repository root**. The original release and the extension have separate entry points. Python 3.9 or later is sufficient for the Lean driver. Use Python 3.10 or later for all finite checks. Keep assertions enabled.
 
-## 1. Status of this source snapshot
+## Scope of this record
 
-The full combined rebuild and replay are in progress. Results from separate development checks do not certify this exact source snapshot. The thirteen [finite programs](finite/README.md) have passed. A combined reference file has not yet been published. For a first run, start with section 2 using `--record` and a clean checkout. Only after that run has succeeded are the following local integrity and lookup commands available.
+The [reference record](checks/verification.json) covers 1,942 modules in Lean 4.33.1. All were compiled from source and replayed. The declaration audit includes generated names. The last column counts specific formal statements listed for direct inspection.
+
+| Scope | Modules | Declarations | Theorems | Selected names |
+| --- | ---: | ---: | ---: | ---: |
+| Released library | 242 | 5,891 | 3,942 | 27 |
+| Follow-up sources | 1,700 | 16,782 | 13,244 | 3,117 |
+| Combined | 1,942 | 22,673 | 17,186 | 3,144 |
+
+The separate [finite suite](finite/README.md) matched the recorded output in all 13 checks. These counts document the scope of the tests. They give no measure of mathematical novelty.
+
+## 1. Inspect the snapshot without Lean
 
 ~~~sh
 python3 research/verify.py --check-files
@@ -22,10 +32,10 @@ Install the Lean and Lake version in [`lean-toolchain`](../lean-toolchain). The 
 
 ~~~sh
 lake exe cache get
-lake env python3 research/verify.py --record --jobs 3 --output ../research-check
+lake env python3 research/verify.py --jobs 3 --output ../research-check
 ~~~
 
-Once a record exists, a single topic can be rechecked with one of the following commands.
+For a smaller check, replace the second command with one of the following.
 
 ~~~sh
 lake env python3 research/verify.py --track binary --jobs 2
@@ -37,12 +47,12 @@ A subject includes its transitive project imports. The [directory names](index.m
 
 | Check | Evidence and limit |
 | --- | --- |
-| Source integrity | [Original hashes](../checks/source-sha256.txt). The root README digest follows the navigation update. The [v1.2.0 tag](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.2.0) preserves the release text. |
+| Source integrity | [Original hashes](../checks/source-sha256.txt) and [combined record](checks/verification.json). The root README digest follows the navigation update. The [v1.2.0 tag](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.2.0) preserves the release text. |
 | Clean compilation | A fresh directory, one source per module, local dependency order and warnings treated as errors for the extension. External Lean and mathlib installations are trusted. |
 | Declaration audit | Reject locally declared axioms. Check every local declaration transitively against `propext`, `Classical.choice` and `Quot.sound`. Check named entries separately with `#check` and `#print axioms`. |
 | Dependency audit | Traverse proof-term references for `one_density_universal`, `EdgeOrders.process` and `EdgeOrders.probability`. All three must reach `RatioBound.logarithms`. |
 | Replay | `LeanChecker.replayFromImports` replays each module with its imports in Lean 4.33.1. This is a second pass with the same kernel implementation. |
-| Comparison | On subsequent runs without `--record`, compare declaration counts, locations and axiom sets to the reference record. The optional output directory receives `verification.json` and `statements.txt`. |
+| Comparison | Compare declaration counts, locations and axiom sets to the reference record. The optional output directory receives `verification.json` and `statements.txt`. |
 
 An explicit hypothesis can occur even if no additional axioms occur. For example, [`FactorInput`](lean/universality/OrdersFactor.lean) remains in the type of [the process theorem](lean/universality/OrdersGraph.lean). Check the mathematical scope of every hypothesis, the cited sources and their correspondence to the Lean objects separately.
 

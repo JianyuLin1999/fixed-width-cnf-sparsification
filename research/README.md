@@ -2,8 +2,6 @@
 
 **17 December 2026** · [中文进展](STATUS.zh-CN.md) · [Proof index](index.md) · [Reproduce](verification.md) · [Released companion](../README.md)
 
-**Verification status.** This update shares the sources and the thirteen passing finite tests. The combined Lean rebuild and kernel replay are in progress. See [verification](verification.md) for a clean run and the scope of the checks.
-
 The first question is how expensive a short exact union of CNFs must be. The next questions change either the representation model or the objects being studied. The numbering in the table refers to working notes. Several numbers can describe stages of the same proof.
 
 | Reading order | Main result | Where to start in Lean | Working notes |

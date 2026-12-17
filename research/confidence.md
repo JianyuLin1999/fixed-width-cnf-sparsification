@@ -50,17 +50,17 @@ $$
 
 For fixed $r\ge1$ and $0<T\le1$, let $A_r(T,t)$ be the supremum of the Bernoulli avoidance probability over all finite instances with rank at most $r$, $\tau_q(H)\ge T$ and $p/q=t$. The ground set, edges, $q$ and $p$ may depend on $t$. Then
 
-$
+$$
 \lim_{t\to\infty}e^t\left(A_r(T,t)-e^{-tT}\right)=r-1 .
-$
+$$
 
 At $T=1$ the terms coincide and the leading coefficient is $r$. Below one, the same statement holds with strict cost $>T$. Read the [definition and two-sided estimate](lean/confidence/PeakSupremum.lean), the [limit](lean/confidence/PeakLimit.lean) and its [consequence for confidence levels](lean/confidence/PeakInversion.lean). A single fixed hypergraph need not realize the limit.
 
 **Finite version.** If $0<z\le1/64$, $rz\le1$, $tz^{20}\ge8192(r+1)$ and $T\in[z,1-2z^2]\cup\{1\}$, then
 
-$
+$$
 r-1-3z\le e^t\left(A_r(T,t)-e^{-tT}\right)\le r-1+10z .
-$
+$$
 
 The time requirement is large. The estimate leaves a gap for moving costs just below one. The upper bound also holds for the weighted avoidance probability with $\tau_w(H)\ge T$.
 
