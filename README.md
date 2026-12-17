@@ -4,7 +4,21 @@ Lean 4 proof companion and deterministic clause generator for *Explicit Hard Ins
 
 For every fixed integer k ≥ 2, explicit positive k-CNF blocks over prime fields p > s^k attain the optimal clause-density order (log₂(1/ε)/ε)^(k−1) as ε tends to zero, with explicit polynomial width constant C ≥ (log₂(1/ε) / (3072 k²(k+1) ε))^(k−1). Each output uses the original variables and may contain either sign and clauses spanning blocks; allowing up to ⌊γn⌋ existential auxiliary variables per output shifts ε to ε + γ (so ⌊εn⌋ auxiliary variables per output preserve the optimal order). The union of the outputs must preserve every satisfying assignment. The number of outputs may include a fixed polynomial factor beyond 2^(εn). The construction bounds the fraction of a specified set of solutions covered by one sound piece.
 
-## Checked statements
+## Research updates
+
+The [research guide](research/README.md) and [中文进展与问题清单](research/STATUS.zh-CN.md) track the work after [v1.2.0](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.2.0). The original release and its verification command remain available below.
+
+| Question | Result and scope |
+| --- | --- |
+| [How sparse can a 2-CNF piece be?](research/cnf.md) | Sharp leading coefficients $1/8$ for clauses per variable and $1$ for peak literal occurrence on the scale $\log_2(1/\varepsilon)/\varepsilon$. Also a separate obstruction at growing width. |
+| [When does a random graph contain every bounded-degree target?](research/universality.md) | A one-density theorem and a process criterion. The latter uses the published clique-factor hitting-time theorem as an explicit input. |
+| [What can one infer from integral cover cost?](research/avoidance.md) | Bounds on avoidance and container fingerprints, with a gap at unrestricted cost. |
+| [What is the price of high confidence?](research/confidence.md) | An optimal coefficient of $2$ on $\ln(1/\varepsilon)$ at cover cost at least $1/2$. The rank coefficient remains a separate question. |
+| [What changes with projection or random inputs?](research/representations.md) | Model-specific results for witnesses, symmetric error, dictionary size and adaptive deletions. |
+
+[Proof index](research/index.md) · [Reproduction instructions](research/verification.md) · [Finite checks](research/finite/README.md). These are working research results. The verification of a formal statement does not establish its originality or the equivalence of every informal formulation.
+
+## Checked statements in the release
 
 | Statement | Lean declaration |
 | --- | --- |

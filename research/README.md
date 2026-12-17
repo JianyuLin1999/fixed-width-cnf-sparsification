@@ -1,0 +1,28 @@
+# Research after v1.2.0
+
+**17 December 2026** · [中文进展](STATUS.zh-CN.md) · [Proof index](index.md) · [Reproduce](verification.md) · [Released companion](../README.md)
+
+**Verification status.** This update shares the sources and the thirteen passing finite tests. The combined Lean rebuild and kernel replay are in progress. See [verification](verification.md) for a clean run and the scope of the checks.
+
+The first question is how expensive a short exact union of CNFs must be. The next questions change either the representation model or the objects being studied. The numbering in the table refers to working notes. Several numbers can describe stages of the same proof.
+
+| Reading order | Main result | Where to start in Lean | Working notes |
+| --- | --- | --- | --- |
+| [Exact sparsification](cnf.md) | Two sharp leading constants at width two and a separate uniform obstruction at growing width | [`Paper.constants`](lean/binary/PrintedLimits.lean), [`Tuned.base_price`](lean/width/TunedBarrier.lean) | v1.2.0, 07, 40 |
+| [Universality in random graphs](universality.md) | A one-density bound and a hitting-time criterion, including bounded omissions | [`one_density_universal`](lean/universality/AnchorTheorem.lean), [`EdgeOrders.process` and `probability`](lean/universality/OrdersGraph.lean) | 58, 60, 67, 73, 76, 81b |
+| [Integral covers and containers](avoidance.md) | A general tradeoff, a limit of one proof method and structural cases | [`Barrier.clipped`](lean/methods/BarrierTail.lean), [`Barrier.route`](lean/methods/BarrierMaps.lean) | 08, 85 and supplements through 105 |
+| [High confidence](confidence.md) | Sharp confidence coefficient and two terms of the extremal failure probability | [`Precision.bernoulli`](lean/confidence/ConfidenceProduct.lean), [`Precision.coefficient`](lean/confidence/PeakLimit.lean) | 107, 108 |
+| [Representation models](representations.md) | Worst-case projection, typical inputs, auxiliary budgets and clique survival | [`Robust.all_scales`](lean/projection/LinkedSharp.lean), [`Typical.Profile`](lean/typical/ProfileLaw.lean) | 05, 27 and 04, 26, 29, 31 |
+
+## How the results fit together
+
+- At width two, one degree profile accounts for multiple resource measures. The changing-width argument concerns the range of admissible rates. Both belong to the original sparsification question.
+- The avoidance estimate in [`RatioBound.logarithms`](lean/avoidance/RatioScale.lean) feeds the universality theorems. The latter do not require the width-two construction. The one-density theorem is proved within the collection. The process theorem has one explicit [literature hypothesis](lean/universality/OrdersFactor.lean).
+- The sharp confidence bound treats a cost of one half. The two-term expansion is for fixed cost levels up to one. The full Campos–Cheng problem asks for an exponent proportional to a cost that can grow without bound. [The remaining gap](avoidance.md#open-range) matters even at fixed density.
+- Projected pieces with error and typical positive inputs have different quantifiers from the exact worst-case model. [The model comparison](representations.md) specifies what a dictionary or an auxiliary variable can buy.
+
+## Check before citing
+
+Read the definition linked from each result, including normalizations and hypotheses. [The Lean index](index.md) points to sources by subject. [The audit](verification.md) describes how to inspect the formal types and to recompile and replay the proofs. [The small examples](finite/README.md) test selected definitions independently of Lean.
+
+This snapshot records work in progress. There is no claim of independent peer review, external adoption, or priority. AI tools contributed to proof exploration, formalization, computation and drafting. Methodological precedents and specific external assumptions are identified on the individual pages. Earlier variants are retained where they help to check a dependence or a limitation. The original release has its own [citation file](../CITATION.cff) and [notices](../NOTICE). See [research attribution](NOTICE) for the extension.

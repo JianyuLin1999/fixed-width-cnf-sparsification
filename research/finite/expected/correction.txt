@@ -1,0 +1,4 @@
+individual test identities 80160
+discount 0 optima 14842 priced links 15036 ties 1054
+discount 1/3 optima 19960 priced links 24240 ties 3800
+discount 3/4 optima 18079 priced links 25424 ties 2941

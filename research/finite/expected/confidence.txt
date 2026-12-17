@@ -1,0 +1,1 @@
+families 167 profiles 81 optima 15111 nonunique 1317 priced links 16432 empty-edge links 6552

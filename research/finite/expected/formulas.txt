@@ -1,0 +1,12 @@
+occurrences 1 trees 1 partitions 1 admissible 1 excluded 0 projected covers 1
+occurrences 2 trees 2 partitions 2 admissible 3 excluded 1 projected covers 5
+occurrences 3 trees 8 partitions 5 admissible 24 excluded 16 projected covers 78
+occurrences 4 trees 52 partitions 15 admissible 395 excluded 385 projected covers 2837
+occurrences 5 trees 472 partitions 52 admissible 10658 excluded 13886 projected covers 195698
+totals 11081 14288 198619
+axes 2 vertices 18 edges 18 distinct neighbour pairs 18
+array configurations 262144 independent 5832 polynomial [1, 18, 135, 546, 1287, 1782, 1389, 558, 108, 8] rational comparisons 36
+axes 4 vertices 162 edges 324 distinct neighbour pairs 972
+axes 6 vertices 1458 edges 4374 distinct neighbour pairs 21870
+axes 8 vertices 13122 edges 52488 distinct neighbour pairs 367416
+PASS

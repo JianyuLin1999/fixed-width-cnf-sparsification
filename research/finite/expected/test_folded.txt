@@ -1,0 +1,5 @@
+two      h=27 messages=25 pairs=351 retained=324 output=972
+several  h=27 messages=49 pairs=351 retained=254 output=762
+three    h=16 messages=49 pairs=120 retained=115 output=345
+four     h=32 messages=14641 pairs=496 retained=478 output=1434
+PASS. Toy parameters only. All checks compare finite descriptions, not the asymptotic guarantee.

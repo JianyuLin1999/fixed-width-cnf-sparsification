@@ -1,0 +1,9 @@
+arrival 1 2 cutoff 1/ 8
+clutters 7580 legal pairs 121296 marked differences 316056
+records 844015 lengths [(1, 844015)]
+moved more than s 369200 legal but suppressed extensions 0 rejected size choices 20
+arrival 4095 4096 cutoff 1/ 8
+clutters 7580 legal pairs 121296 marked differences 316056
+records 610745 lengths [(1, 605715), (2, 5030)]
+moved more than s 268380 legal but suppressed extensions 10060 rejected size choices 68390
+PASS

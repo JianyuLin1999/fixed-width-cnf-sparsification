@@ -1,0 +1,5 @@
+five-point star 83/178 1/2
+envelope [('exposures', 7580), ('inherited', 606480), ('labels', 188145), ('local', 1218783), ('sections', 121296), ('strict optimizations', 1855)]
+score decoder [('early', 314255), ('records', 98410)]
+codes [('charges', 3933), ('codes', 8496), ('multiple_labels', 24)]
+queries [('families', 7580), ('longest', 10), ('repeated', 786067), ('traces', 970368)]

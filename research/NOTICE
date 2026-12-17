@@ -1,0 +1,20 @@
+Research companion to fixed-width CNF sparsification
+
+The Lean and Python extensions in research/ use the repository's
+Apache License, Version 2.0. See ../LICENSE and ../NOTICE. The release
+sources are reused in place. The upstream attribution, notices and
+licenses remain in ../vendor and ../upstream.json.
+
+research/lean/projection/IndexedTree.lean adapts finite conversions
+from ../UpperBridge.lean. The verification driver adapts the declaration
+audit and kernel replay in ../verify.py. In this joint tree the extension
+module EnergySelection has a distinct name from the release module
+../explicit/PositiveMass.lean. The single SpectralBridge dependency is
+shared.
+
+The documentation presents working results and identifies external
+mathematical inputs on the corresponding pages. AI tools contributed to
+exploration, proof development, verification code and writing. Claims of
+originality and the correspondence of formal definitions to the intended
+models require independent assessment. No rights in separate manuscripts
+are conferred by the software license.

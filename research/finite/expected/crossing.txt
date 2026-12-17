@@ -1,0 +1,8 @@
+Vertices 4 antichains only False
+Families 32768 legal pairs 123905 legal triples 856064 failed one-point tests 2265
+Marked bijections, number of individual records 28764
+Degeneracy distribution [(0, 3824), (1, 5808), (2, 14416), (3, 8720)]
+Vertices 5 antichains only True
+Families 7580 legal pairs 121296 legal triples 550436 failed one-point tests 3420
+Marked bijections, number of individual records 35930
+Degeneracy distribution [(0, 4596), (1, 1472), (2, 1481), (3, 31)]

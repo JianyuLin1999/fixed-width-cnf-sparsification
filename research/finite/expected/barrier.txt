@@ -1,0 +1,12 @@
+exact downset check: 4704778 downsets including empty
+unique nonempty maximizer with core polynomial ratio 113/11, full ratio 2825/44
+k=4 s=2 p=1/2 a=1/8 q=1/8192 t=3/8
+log10(n)   d   lower ratio (finite sum)    lower ratio (coarse)
+      12   137         1.759005E-10             3.569977E-23
+      24   247         1.878081E-04             3.569977E-17
+      48   468         1.889422E+08             3.569977E-05
+      64   616         1.745362E+16             3.569977E+03
+      96   911         1.687633E+32             3.569977E+19
+     128  1205         1.849060E+48             3.569977E+35
+     160  1500         1.787903E+64             3.569977E+51
+finite schedule check: 108455 transitions

@@ -1,0 +1,4 @@
+Core exchange: 32768 families, 295011 sample / minimal difference pairs.
+Joint misses: 50302 suffixes, 404 instances with cut above one.
+Five-vertex integer partitions: 7, antichains summed over partitions: 8804
+Antichain / cut pairs: 10674 sample checks: 341568 edge / test lifts: 2131

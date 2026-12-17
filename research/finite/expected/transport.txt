@@ -1,0 +1,5 @@
+Hypergraphs with no empty edge: 32768
+Independent sets with a marked minimal difference: 295011
+Non-independent sets with empty intersection: 173138
+Exact price comparisons on antichains: 4032
+PASS: polynomial coefficients of (2), direct correspondence and both inequalities in (3).

@@ -1,0 +1,38 @@
+# Independent finite checks
+
+[Proof index](../index.md) · [How to run Lean](../verification.md)
+
+From the repository root, use a standard Python 3.10+ installation with assertions enabled. All tests run locally. They do not read Lean output. For a quick check, run the four-point calculation first.
+
+~~~sh
+python3 research/finite/run.py --only confidence
+python3 research/finite/run.py
+~~~
+
+The driver reruns thirteen programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+
+| Program | What the calculation checks |
+| --- | --- |
+| [test_folded](test_folded.py) | Direct enumeration vs the [generator](folded.py), local equations and DIMACS formatting on four toy blocks |
+| [universality](universality.py) | Hosts on up to seven vertices, target types, exceptional vertices, and an exact recurrence over edge orders |
+| [confidence](confidence.py) | All 167 antichains without an empty edge on four points and 81 weight profiles, including every optimal cover at the rescaled weights |
+| [correction](correction.py) | Residual switching identities at unequal sampling probabilities and every discounted optimum for three singleton discounts |
+| [restriction](restriction.py) | Exact price identities for small cloned systems |
+| [transport](transport.py) | Minimal differences and their transport on four points |
+| [stretch](stretch.py) | Variable-length decoding on five points |
+| [crossing](crossing.py) | Legal tests and crossing witnesses on four and five points |
+| [formulas](formulas.py) | Projection of covers to repeated variables, followed by examples with structured neighbourhoods |
+| [twotime](twotime.py) | Two sampling intensities and the fingerprint decoder |
+| [optimal](optimal.py) | Maximization over downsets, local changes, inherited bounds and the score decoder |
+| [barrier](barrier.py) | An exact six-point downset calculation, numerical estimates at larger scales and 108,455 finite schedule transitions |
+| [quota](quota.py) | Critical differences, suffix bounds and lifting tests from classes to vertices |
+
+## How to read the examples
+
+At $n=5$, $\Delta=2$ with no omissions, the [transcript](expected/universality.txt) gives 206 universal hosts among 1,024 graphs. For the criterion of at most one vertex outside all triangles there are 200 false positives and 60 false negatives. The first times agree on exactly $1/28$ of edge orderings. The process theorem is asymptotic.
+
+The [weighted transcript](expected/confidence.txt) includes 15,111 optimal covers and 1,317 family/weight instances with ties. The calculation checks private links and residual costs under rescaling. It does not test all possible weight vectors or the high-confidence limit.
+
+The [discount transcript](expected/correction.txt) covers 80,160 identities indexed by a candidate test, an input family, a weight profile and a product law. The separate replacement checks include all ties at discounts $0$, $1/3$ and $3/4$.
+
+Most programs use integers or fractions. The large instances in [the method test](expected/barrier.txt) include decimal calculations. Finite enumeration and numerical estimates cannot prove the asymptotic statements. The Python programs themselves have no end-to-end Lean proof.
