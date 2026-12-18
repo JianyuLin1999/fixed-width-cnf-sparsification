@@ -222,7 +222,9 @@ def main():
             expected[f.relative_to(HERE).as_posix()] = hashlib.sha256(
                 f.read_bytes()
             ).hexdigest()
-        SUMS.write_text("".join(f"{v}  {k}\n" for k, v in sorted(expected.items())))
+        SUMS.write_text(
+            "".join(f"{expected[k]}  {k}\n" for k in sorted(expected, key=Path))
+        )
     count = local_links()
     if args.rebuild:
         for key in entries if paper == "all" else [paper]:
