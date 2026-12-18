@@ -30,11 +30,11 @@ $$
 
 Take $q=1/n$, $p=t/n$, $m$ disjoint copies of the complete bipartite graph with $n$ points on each side, and $\lfloor nx\rfloor+1$ singleton edges on new points. Their combined price is strictly above $T$. On a uniformly random edge of a bipartite component the probability of containing a given test is at most the price of the test. This gives the lower bound of one on its price, attained by a whole side. Letting $n$ grow gives the [lower construction](lean/ranktwo/DyadBoxes.lean) and [the two bounds](lean/ranktwo/DyadBracket.lean).
 
-| Scope as $t\to\infty$ | Result | Formal entry |
-| --- | --- | --- |
-| Fixed positive integer $m$ | $e^{tm}A_2(m,t)\to 2^m$ | [`fixed_integer`](lean/ranktwo/DyadLimits.lean) |
-| Arbitrary positive integers $m=m(t)$ | $t+\ln A_2(m,t)/m\to\ln 2$ | [`integer_law`](lean/ranktwo/DyadLimits.lean) |
-| Real $T=T(t)\to\infty$ | $t+\ln A_2(T,t)/T\to\ln 2$ | [`growing_law`](lean/ranktwo/DyadLimits.lean) |
+| Threshold as $t\to\infty$ | Limit and Lean statement |
+| --- | --- |
+| Fixed positive integer $m$ | $e^{tm}A_2(m,t)\to 2^m$ · [`fixed_integer`](lean/ranktwo/DyadLimits.lean) |
+| Positive integer $m=m(t)$ | $t+\ln A_2(m,t)/m\to\ln 2$ · [`integer_law`](lean/ranktwo/DyadLimits.lean) |
+| Real $T=T(t)\to\infty$ | $t+\ln A_2(T,t)/T\to\ln 2$ · [`growing_law`](lean/ranktwo/DyadLimits.lean) |
 
 The second row controls a logarithm. It does not give a uniform multiplicative error tending to one in the first row for unrestricted $m$. For fixed noninteger $T>1$ the gap between $2^{\lfloor T\rfloor}$ and $2^T$ remains.
 

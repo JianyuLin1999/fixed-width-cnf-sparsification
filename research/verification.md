@@ -37,11 +37,14 @@ The research driver maps topic directories to Lean import names. A plain `lake b
 
 ## What is checked
 
-| Scope | Modules | Declarations | Theorems | Selected names |
-| --- | ---: | ---: | ---: | ---: |
-| Fixed-width library | 242 | 5,891 | 3,942 | 27 |
-| Other topics | 1,812 | 17,976 | 14,072 | 3,386 |
-| Combined | 2,054 | 23,867 | 18,014 | 3,413 |
+The base consists of the fixed-width library. The topics column counts the additional modules under `research/`. The total covers both groups.
+
+| Measure | Base | Topics | Total |
+| --- | ---: | ---: | ---: |
+| Modules | 242 | 1,812 | 2,054 |
+| Declarations | 5,891 | 17,976 | 23,867 |
+| Theorems | 3,942 | 14,072 | 18,014 |
+| Selected names | 27 | 3,386 | 3,413 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 

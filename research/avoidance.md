@@ -64,11 +64,9 @@ One remaining expense comes from charging every large minimal residual separatel
 
 ## Structural cases
 
-| Hypothesis | Result to inspect | Scope |
-| --- | --- | --- |
-| Sparse crossings | [Probability and fingerprints](lean/structure/CrossMaps.lean) | Permits large total price under a condition on crossings. |
-| Repeated variables in a monotone formula | [Probability](lean/structure/ReuseTail.lean) and [maps](lean/structure/ReuseMaps.lean) | The proof controls multiplicities and requires simple witnesses. |
-| [Interchangeable vertices within classes](lean/weights/QuotaClasses.lean), each edge meeting at most $d$ classes | [Probability](lean/weights/QuotaTheorem.lean) and [maps](lean/weights/QuotaMaps.lean) | For $L\ge1$ and $p/q\ge1024dL^3$ the exponent is at least $(1-3/(4L))(p/q)\tau_q(H)$. Fingerprint multiplier $4096d$. Useful when $d$ is small. |
-| A half-restriction inequality (`Step`) | [Conditional transfer](lean/methods/HalfTransfer.lean) | Inspect all assumptions of each declaration. Proving an implication leaves its premise to be checked. |
+- **Sparse crossings.** The [probability and fingerprint bounds](lean/structure/CrossMaps.lean) allow large total cover cost under a condition on crossings.
+- **Repeated variables in a monotone formula.** The [probability bound](lean/structure/ReuseTail.lean) and [maps](lean/structure/ReuseMaps.lean) require simple witnesses and control the number of repetitions.
+- **Interchangeable vertices.** Suppose [vertices within each class are interchangeable](lean/weights/QuotaClasses.lean) and each edge meets at most $d$ classes. For $L\ge1$ and $p/q\ge1024dL^3$, the [avoidance exponent](lean/weights/QuotaTheorem.lean) is at least $(1-3/(4L))(p/q)\tau_q(H)$. The [fingerprint multiplier](lean/weights/QuotaMaps.lean) is $4096d$. This is useful when $d$ is small.
+- **Half-restriction inequality.** The [conditional transfer](lean/methods/HalfTransfer.lean) takes `Step` as a hypothesis. The conclusion requires this inequality in the range specified by the theorem.
 
 See the [formal index](index.md#directory-map) for rank reduction, local volume and the two-intensity estimates.

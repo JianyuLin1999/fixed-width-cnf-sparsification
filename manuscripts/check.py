@@ -44,24 +44,24 @@ def sources(folder):
 
 
 def summary(report):
-    """The three scope rows in the verification guide come from the same Lean run."""
-    follow_up = {Path(p).stem for p in report["sources"] if p.startswith("research/")}
+    """Compute the columns of the verification table from the Lean record."""
+    topics = {Path(p).stem for p in report["sources"] if p.startswith("research/")}
     all_modules = set(report["inventory"])
-    guide = (RESEARCH / "verification.md").read_text(encoding="utf-8")
-    scopes = {
-        "Fixed-width library": all_modules - follow_up,
-        "Other topics": follow_up,
-        "Combined": all_modules,
-    }
-    for label, group in scopes.items():
+
+    def counts(group):
         items = [report["inventory"][m] for m in group]
-        counts = [
+        return (
             len(items),
             sum(a["declarations"] for a in items),
             sum(a["theorems"] for a in items),
             sum(m in group for m in report["locations"].values()),
-        ]
-        row = " | ".join([label, *(f"{x:,}" for x in counts)])
+        )
+
+    guide = (RESEARCH / "verification.md").read_text(encoding="utf-8").splitlines()
+    columns = [counts(g) for g in (all_modules - topics, topics, all_modules)]
+    labels = ("Modules", "Declarations", "Theorems", "Selected names")
+    for label, values in zip(labels, zip(*columns), strict=True):
+        row = " | ".join([label, *(f"{x:,}" for x in values)])
         require(f"| {row} |" in guide, f"Update the verification guide row for {label}")
 
 
@@ -105,7 +105,12 @@ def catalogue():
 
 
 def local_links():
-    docs = [ROOT / "README.md", INDEX, *RESEARCH.rglob("*.md")]
+    docs = [
+        ROOT / "README.md",
+        ROOT / "generator/README.md",
+        INDEX,
+        *RESEARCH.rglob("*.md"),
+    ]
     count = 0
     for doc in docs:
         text = doc.read_text(encoding="utf-8")
@@ -114,6 +119,17 @@ def local_links():
             "$" not in lines and lines.count("$$") % 2 == 0,
             f"Check display math in {doc}",
         )
+        # In GFM, a detached row renders as literal prose.
+        for i, line in enumerate(lines):
+            if not (line.startswith("| ") and line.endswith(" |")):
+                continue
+            if i and lines[i - 1].startswith("| "):
+                continue
+            require(
+                i + 1 < len(lines)
+                and re.fullmatch(r"\|(?: *:?-+:? *\|)+", lines[i + 1]),
+                f"Missing table header or separator in {doc} at line {i + 1}",
+            )
         for link in re.findall(r"\]\(([^)]+)\)", text):
             url = urlsplit(link)
             if url.scheme in {"https", "http"}:

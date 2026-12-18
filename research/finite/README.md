@@ -5,8 +5,9 @@
 From the repository root, use a standard Python 3.10+ installation with assertions enabled. All tests run locally. They do not read Lean output. For a quick check, run the four-point calculation first.
 
 ~~~sh
-python3 research/finite/run.py --only confidence
-python3 research/finite/run.py
+cd research/finite
+python3 run.py --only confidence
+python3 run.py
 ~~~
 
 The driver reruns seventeen programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
@@ -14,9 +15,9 @@ The driver reruns seventeen programs and compares their output with the [referen
 | Program | What the calculation checks |
 | --- | --- |
 | [test_folded](test_folded.py) | Direct enumeration vs the [generator](folded.py), local equations and DIMACS formatting on four toy blocks |
-| [universality](universality.py) | Hosts on up to seven vertices, target types, exceptional vertices, and an exact recurrence over edge orders |
 | [confidence](confidence.py) | All 167 antichains without an empty edge on four points and 81 weight profiles, including every optimal cover at the rescaled weights |
 | [correction](correction.py) | Residual switching identities at unequal sampling probabilities and every discounted optimum for three singleton discounts |
+| [universality](universality.py) | Hosts on up to seven vertices, target types, exceptional vertices, and an exact recurrence over edge orders |
 | [restriction](restriction.py) | Exact price identities for small cloned systems |
 | [transport](transport.py) | Minimal differences and their transport on four points |
 | [stretch](stretch.py) | Variable-length decoding on five points |
@@ -28,6 +29,8 @@ The driver reruns seventeen programs and compares their output with the [referen
 | [quota](quota.py) | Critical differences, suffix bounds and lifting tests from classes to vertices |
 | [core_cases](core_cases.py) | All 7,580 nonempty downsets on five labelled vertices, two-intensity comparisons and link costs for four choices of time |
 | [multiplicity](multiplicity.py) | Every nonempty signed 2-CNF relation on four variables, exact covers and partitions for 41 positive inputs, and concrete product constructions on up to twelve variables |
+| [stars](stars.py) | All 65,536 subsets of the four-cube, star products at every positive saving, and the 382-piece partition on twenty variables |
+| [dyad](dyad.py) | Weighted simple graphs on four and five points, exact test prices, the derivative identity and a finite-intensity comparison |
 
 ## How to read the examples
 
@@ -36,8 +39,6 @@ At $n=5$, $\Delta=2$ with no omissions, the [transcript](expected/universality.t
 The [weighted transcript](expected/confidence.txt) includes 15,111 optimal covers and 1,317 family/weight instances with ties. The calculation checks private links and residual costs under rescaling. It does not test all possible weight vectors or the high-confidence limit.
 
 The [discount transcript](expected/correction.txt) covers 80,160 identities indexed by a candidate test, an input family, a weight profile and a product law. The separate replacement checks include all ties at discounts $0$, $1/3$ and $3/4$.
-| [stars](stars.py) | All 65,536 subsets of the four-cube, star products at every positive saving, and the 382-piece partition on twenty variables |
-| [dyad](dyad.py) | Weighted simple graphs on four and five points, exact test prices, the derivative identity and a finite-intensity comparison |
 
 The [multiplicity transcript](expected/multiplicity.txt) counts labelled graphs without isolated vertices. A strict reduction uses fewer clauses per piece than the input. Within each pair of numbers the first minimum allows overlap, and the second requires a partition. Zero denotes impossibility. The twelve-variable run only verifies the displayed constructions. It does not enumerate all signed formulas on twelve variables.
 

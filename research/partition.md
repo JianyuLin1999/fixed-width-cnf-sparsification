@@ -73,10 +73,10 @@ This limit concerns load one. The row construction in the [load bounds](multipli
 
 For $b=4$ we use two exact partitions. A SAT search helped find the second. The recursive [certificate theorem](lean/multiplicity/TilingCertificate.lean) verifies both partitions without trusting the solver.
 
-| Blocks | Clauses per piece | Pieces in witness | Lean certificate | Truth table checked separately |
-| --- | --- | --- | --- | --- |
-| 3 | 11 | 43 | [Gray cycle](lean/multiplicity/TilingGray.lean) | [4,096 assignments](finite/expected/multiplicity.txt) |
-| 5 | 18 | 382 | [Five blocks](lean/multiplicity/TilingFive.lean) | [1,048,576 assignments](finite/expected/stars.txt) |
+| Partition in Lean | Cost and independent truth table |
+| --- | --- |
+| [Three blocks](lean/multiplicity/TilingGray.lean) | 43 pieces, at most 11 clauses each. Checked on [4,096 assignments](finite/expected/multiplicity.txt). |
+| [Five blocks](lean/multiplicity/TilingFive.lean) | 382 pieces, at most 18 clauses each. Checked on [1,048,576 assignments](finite/expected/stars.txt). |
 
 In groups of five save two clauses. When three or four blocks remain, save one more. With $P_t=4t-s_*(t,4)$ the [result](lean/multiplicity/TilingJoin.lean) is
 
