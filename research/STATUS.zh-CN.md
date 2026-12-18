@@ -2,7 +2,7 @@
 
 2026 年 12 月 18 日 · [English](README.md) · [手稿、源码与旧稿对照](../manuscripts/README.md) · [证明索引](index.md) · [复核说明](verification.md) · [原版 v1.2.0](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.2.0)
 
-**目前有两项最适合优先复核。** 原论文的直接升级是宽度二的精确首项和增长宽度的统一下界。另一项是随机图普适性的全过程判据，来自超图覆盖研究。两者在数学上可以分别审阅。高置信度概率界有独立的尖锐结论。一般超图的两道对数尺度猜想依然开放。
+**目前有两项最适合优先复核。** 原论文的直接升级是宽度二的精确首项和增长宽度的统一下界。另一项是随机图普适性的全过程判据，来自超图覆盖研究。两者在数学上可以分别审阅。高置信度概率界有独立的尖锐结论。本仓库对一般超图的两道对数尺度问题只有部分结果。概率问题另有[外部证明预告](https://arxiv.org/pdf/2612.26620v1#page=33)。
 
 可直接阅读[40 号主稿](../manuscripts/cnf/sparsification.pdf)、[81b 号普适性](../manuscripts/probability/universality.pdf)与[101 号一般界](../manuscripts/containers/bounds.pdf)。编号沿用旧稿，多个编号可属于同一项成果。
 
@@ -12,10 +12,10 @@
 | --- | --- | --- | --- |
 | [40，原稿升级](../manuscripts/cnf/sparsification.pdf) | 宽度二子句密度与出现次数的匹配首项。增长宽度下排除一种统一预算 | 精确保留解集。一般宽度常数和缩小速率区间仍有缺口 | [模型](lean/binary/PrintedModel.lean) · [极限](lean/binary/PrintedLimits.lean) · [增长宽度](lean/width/TunedBarrier.lean) |
 | [111b，宽度二补充](../manuscripts/cnf/multiplicity.pdf) | 带符号公式的分割结构、少一条子句的充要条件、指定块族的指数和分割极限 | 总片数无限制。固定块大小下的分割预算仍有缺口 | [指数](multiplicity.md) · [结构与分割](partition.md) |
-| [81b，独立问题](../manuscripts/probability/universality.pdf) | 最大一密度普适性。允许有界漏点的随机加边过程和临界窗 | 过程与窗口使用一项已发表的团因子定理。最大一密度结论自含 | [预嵌入与一密度](lean/universality/AnchorTheorem.lean) · [外部前提](lean/universality/OrdersFactor.lean) · [过程](lean/universality/OrdersGraph.lean) |
+| [81b，独立问题](../manuscripts/probability/universality.pdf) | 允许有界漏点的随机加边过程和临界窗。最大一密度结论用作引理 | 过程与窗口使用一项已发表的团因子定理。最大一密度结论自含 | [预嵌入与一密度](lean/universality/AnchorTheorem.lean) · [外部前提](lean/universality/OrdersFactor.lean) · [过程](lean/universality/OrdersGraph.lean) |
 | [08，超图覆盖的结构报告 85](../manuscripts/containers/structure.pdf) | 一般参数下的概率和指纹界，部分区间达到目标阶。另有若干结构特例 | 高费用、缺乏对称性时仍有对数损失 | [概率](lean/methods/BarrierTail.lean) · [指纹](lean/methods/BarrierMaps.lean) · [方法限制](lean/methods/BarrierStatement.lean) |
 | [113，高置信度的秩二延伸](../manuscripts/probability/rank-two.pdf) | 任意大覆盖价下，每单位费用的对数修正为 $\ln 2+o(1)$。固定正整数费用给出精确系数 | 只对秩至多二成立，固定非整数费用大于一时尚有缺口 | [说明](rank-two.md) · [一般费用](lean/ranktwo/DyadSampling.lean) · [极限](lean/ranktwo/DyadLimits.lean) |
-| [107，高置信度](../manuscripts/probability/confidence.pdf) | 失败概率项的自然对数系数最优。固定秩、覆盖价门槛至多一时给出最坏避边概率的二项展开 | 未确定秩项的最优系数，一般秩和无界费用的目标指数仍开放 | [上界](lean/confidence/ConfidenceProduct.lean) · [下界](lean/confidence/ConfidenceSharp.lean) · [极限](lean/confidence/PeakLimit.lean) |
+| [107，高置信度](../manuscripts/probability/confidence.pdf) | 失败概率项的自然对数系数最优。固定秩、覆盖价门槛至多一时给出最坏避边概率的二项展开 | 未确定秩项的最优系数，本文没有给出一般秩、无界费用下的目标指数 | [上界](lean/confidence/ConfidenceProduct.lean) · [下界](lean/confidence/ConfidenceSharp.lean) · [极限](lean/confidence/PeakLimit.lean) |
 | [26、27、29、31，表示模型与输入分布](../manuscripts/README.md#projection-and-typical-inputs) | 投影最坏情形、典型输入的字典成本、辅助变量预算、观察随机图后的删边 | 误差、输出宽度、是否唯一扩展、随机输入等条件不能混用 | [模型对照](representations.md) · [投影](lean/projection/LinkedSharp.lean) · [典型输入](lean/typical/ProfileLaw.lean) |
 
 ## 1. 原论文到底增加了什么
@@ -81,15 +81,19 @@ $$
 
 目标图各自可以选不同嵌入，允许多余边。这个判据同时确定首次成立的时刻。[临界窗](universality.md)给出对所有抽样概率一致的绝对误差。五点、最大度二、不漏点时，两次命中时刻相同的概率仅为 $1/28$，可查[独立穷举](finite/expected/universality.txt)。
 
-证明沿用 [Campos 等人的预嵌入思想](https://arxiv.org/pdf/2612.11595v2#page=33)，并给出其猜想 5.1 要求的一密度结论。全过程结果另用 [Heckel 等人定理 1.7](https://pure.tue.nl/ws/portalfiles/portal/334987413/Random_Struct_Algorithms_-_2024_-_Heckel_-_The_hitting_time_of_clique_factors.pdf#page=5)。这项输入处理可整除点数的团因子。指定顶点嵌入、短余部、所有剩余类和所有过程前缀仍须另证。形式化声明明确列出外部输入。
+证明沿用 [Campos 等人的预嵌入思想](https://arxiv.org/pdf/2612.11595v2#page=33)，以其猜想 5.1 要求的一密度结论处理大余部。[Han 与 Zhan 的推论 6.2](https://arxiv.org/pdf/2612.26620v1#page=30) 已有更强结论。在 $p\ge C_{\Delta,A} n^{-1/\lambda}\log n$ 时，失败概率至多为 $n^{-A}$，其中 $A>0$ 固定。[推论 1.3](https://arxiv.org/pdf/2612.26620v1#page=3) 也给出一般有界度普适性的阈值阶。评估 81b 时，重点应放在同一过程中命中时刻的相等、漏点的整除修正和临界窗。
+
+全过程结果另用 [Heckel 等人定理 1.7](https://pure.tue.nl/ws/portalfiles/portal/334987413/Random_Struct_Algorithms_-_2024_-_Heckel_-_The_hitting_time_of_clique_factors.pdf#page=5)。这项输入处理可整除点数的团因子。指定顶点嵌入、短余部、所有剩余类和所有过程前缀仍须另证。形式化声明明确列出外部输入。
 
 ## 3. 08 的进展和界限
 
 用非空测试集覆盖每条超边，要求每条边至少包含一个测试集。每个测试集 $F$ 付 $q^{|F|}$，总价的最小值为 $\tau_q$。这是整数覆盖。设超图有 $N$ 个点、秩至多 $r$。若 $\tau_q\ge4\delta qN$，[Campos–Cheng 猜想 1.3](https://arxiv.org/pdf/2612.07914v1#page=3)要求在 $p/q$ 达到常数倍 $\log r$ 时，独立抽样避开所有边的概率至多为 $\exp(-\delta pN)$。[猜想 5.2](https://arxiv.org/pdf/2612.07914v1#page=18)另要求两张固定映射，同时处理所有独立集。
 
-[现有一般界](avoidance.md)在 $\ln(2+\delta qN)=O(\sqrt{\ln r})$ 时，两项都达到目标阶，允许 $\delta$ 趋零。取固定正密度、$\delta qN=r$，现有充分倍率仍为对数平方阶。103 号的反例针对逐条支付残余边费用的估计。反例本身满足很强的避边概率界，不能拿来否定原猜想。交叉稀疏、变量重复受控或点可分组交换时，有各自的额外结果。
+[Han 与 Zhan 第 6.6 节](https://arxiv.org/pdf/2612.26620v1#page=33) 宣布有猜想 1.3 的证明，并说明将另文给出。该节没有展开证明，也未声称解决指纹问题。两项完整结论都超出本仓库的证明范围。
 
-[109 号的归约](regular.md)在同一个较小的向下封闭族中，同时控制平均被阻塞点数和每个合法集合的插入概率。选择引理 [`selection`](lean/regular/CoreStatement.lean) 无条件成立。若某个点属于一条极小禁集，将该点从这条禁集删去，剩余部分称作该点的一个链接。还需要用该点被阻塞的概率控制其所有链接的整数覆盖价，精确条件见 [`LinkBound`](lean/regular/CoreStars.lean)。[两条推论](lean/regular/CoreTransfer.lean)都保留这个前提。秩二时只需买相邻单点，一般秩的验证仍然开放。[五点算例](finite/core_cases.py)只检验了四组固定参数。
+[本仓库的一般界](avoidance.md)在 $\ln(2+\delta qN)=O(\sqrt{\ln r})$ 时，两项都达到目标阶，允许 $\delta$ 趋零。取固定正密度、$\delta qN=r$，现有充分倍率仍为对数平方阶。103 号的反例针对逐条支付残余边费用的估计。反例本身满足很强的避边概率界，不能拿来否定原猜想。交叉稀疏、变量重复受控或点可分组交换时，有各自的额外结果。
+
+[109 号的归约](regular.md)在同一个较小的向下封闭族中，同时控制平均被阻塞点数和每个合法集合的插入概率。选择引理 [`selection`](lean/regular/CoreStatement.lean) 无条件成立。若某个点属于一条极小禁集，将该点从这条禁集删去，剩余部分称作该点的一个链接。还需要用该点被阻塞的概率控制其所有链接的整数覆盖价，精确条件见 [`LinkBound`](lean/regular/CoreStars.lean)。[两条推论](lean/regular/CoreTransfer.lean)都保留这个前提。秩二时只需买相邻单点，本仓库尚未证明一般秩下的这个条件。[五点算例](finite/core_cases.py)只检验了四组固定参数。
 
 ## 4. 高置信度与极值问题
 
@@ -109,7 +113,7 @@ $$
 A_r(T,t)=e^{-tT}+(r-1+o(1))e^{-t}.
 $$
 
-在 $T=1$ 处两项合并为 $(r+o(1))e^{-t}$。在 $T<1$ 处把费用要求改为严格大于 $T$，结论仍成立。不同的 $t$ 可以选不同的超图。一个完全多部超图族给出下界，困难在于控制任意重叠边族的第二项。证明给单点测试小额折扣，在降秩时保留原来的避边事件。可查[有限形式](lean/confidence/PeakSupremum.lean)、[完整极限](lean/confidence/PeakLimit.lean)及[独立算例](finite/correction.py)。一般秩下，任意大覆盖价的目标指数以及 08 的指纹问题仍然开放。
+在 $T=1$ 处两项合并为 $(r+o(1))e^{-t}$。在 $T<1$ 处把费用要求改为严格大于 $T$，结论仍成立。不同的 $t$ 可以选不同的超图。一个完全多部超图族给出下界，困难在于控制任意重叠边族的第二项。证明给单点测试小额折扣，在降秩时保留原来的避边事件。可查[有限形式](lean/confidence/PeakSupremum.lean)、[完整极限](lean/confidence/PeakLimit.lean)及[独立算例](finite/correction.py)。这一展开无法推出一般秩、任意大覆盖价的目标指数或 08 的指纹界。
 
 [113 号](rank-two.md)把秩二情形推广到任意费用。写 $T=m+x$，其中 $m$ 是非负整数，$0\le x<1$。对 $0<z\le1/16$ 和 $t\ge(10^4/z^2)^4$，
 
@@ -124,7 +128,7 @@ $$
 1. 逐项复核宽度二的输入、同一分割的四种成本、跨块带符号输出和量词顺序。将原稿、增长宽度与宽度二归为同一研究。
 2. 单独复核普适性的预嵌入、指定点和短余部。按文献定理的原始量词核查 `FactorInput`，分开审查一密度结论和有外部输入的过程结论。
 3. 区分秩二中固定整数费用的首项与费用增长时的对数极限。对照高置信度界中的自然对数与二进制对数。检查权重放大时单点测试和其余测试的费用差异，单独处理覆盖价靠近一的边界。
-4. 对 08 先攻固定密度且 $\delta qN=r^\alpha$ 的区间。逐项费用已知有障碍，优先尝试让多条残余边共用同一测试。若使用分数覆盖，须核算还原整数覆盖的损失。概率和指纹分别验收。
+4. 对 08 优先检查指纹映射和概率证明预告的适用范围。先攻固定密度且 $\delta qN=r^\alpha$ 的区间。逐项费用已知有障碍，优先尝试让多条残余边共用同一测试。若使用分数覆盖，须核算还原整数覆盖的损失。概率和指纹分别验收。
 5. 将投影作为独立模型复核，将典型输入和有限辅助预算放在一起比较。有限测试、Lean 声明数与中间版本数均不计作独立数学贡献。
 
 形式化检查可核实所写命题。文献优先权、模型与原问题是否完全等价、独立复现和后续影响仍须另行评估。

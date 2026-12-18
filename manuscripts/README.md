@@ -21,7 +21,7 @@ Start with **40** for the upgrade to the original sparsification paper, **81b** 
 
 ## Integral covers and containers
 
-Problem 08 asks for logarithmic multipliers in two general statements. Both remain open. The [current bounds and missing range](../research/avoidance.md#open-range) distinguish partial results from implications.
+Problem 08 asks for logarithmic multipliers in two general statements. The proofs here cover restricted ranges. [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a separate proof for avoidance. See the [scope of the two questions](../research/avoidance.md#open-range) for the distinction from fingerprints.
 
 | Note | PDF | Source | Scope | Lean example |
 | --- | --- | --- | --- | --- |

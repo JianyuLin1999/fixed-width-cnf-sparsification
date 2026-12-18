@@ -39,13 +39,14 @@
 \newcommand{\calC}{\mathcal C}
 \newcommand{\calF}{\mathcal F}
 \newcommand{\calG}{\mathcal G}
+\newcommand{\hzref}{\href{https://arxiv.org/pdf/2612.26620v1}{[HZ]}}
 \newcommand{\hk}{\href{https://doi.org/10.1002/rsa.21218}{[HKMP]}}
 \newcommand{\lsz}{\href{https://people.math.sc.edu/lu/papers/randinj.pdf}{[LS]}}
 \newcommand{\cdmm}{\href{https://arxiv.org/pdf/2612.15401}{[CDMM]}}
 \newcommand{\fkl}{\href{https://arxiv.org/abs/1612.06026}{[FKL]}}
 \newcommand{\KK}{K_d}
 \newcommand{\zm}{Z_{-}}
-{\small\color{accent}\textsf{\textbf{RANDOM GRAPHS}\quad/\quad 16 DECEMBER 2026\quad/\quad REVISION 2}}\par
+{\small\color{accent}\textsf{\textbf{RANDOM GRAPHS}\quad/\quad 18 DECEMBER 2026\quad/\quad REVISION 3}}\par
 {\LARGE\bfseries\color{ink}\raggedright The hitting time of\\bounded-degree universality\par}
 \vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
 \newcommand{\HH}{\mathsf H}
@@ -97,7 +98,7 @@ For example, if $\Delta=2$ and $a=0$, at $x=0$ the limiting probability is $1/e$
 \parhead{Consequences.}
 Set $p_*=P_n(0)$. For every fixed $0<\epsilon<1$ the probability of universality tends to zero at $(1-\epsilon)p_*$ and to one at $(1+\epsilon)p_*$, uniformly over the indicated omissions. Indeed the two values of $x_n$ tend to $-\infty$ and $+\infty$. Throughout, logarithms are natural unless a base is specified.
 
-For $\Delta=2$ the correct order of $p_*$ was established by \fkl. The general order question is discussed in \cm, Introduction. For $d\mid n$ and $a=0$, (H) says that as soon as every vertex is covered by a $K_d$, the graph is already universal. A $K_d$-factor at that instant is the subject of \hk, Theorem 1.7. We use this result on divisible orders. The other targets require a simultaneous embedding argument, since a high probability statement for any single prescribed target does not justify a union bound over the class.
+Ferber, Kronenberg and Luh \fkl\ obtained the threshold order for $\Delta=2$. Han and Zhan \hzref, Corollary~1.3, give the order for every fixed $\Delta$. Here (H) and (W) locate the first step and resolve the critical window, including the dependence on $n-a$ modulo $d$. For $d\mid n$ and $a=0$, (H) says that as soon as every vertex is covered by a $K_d$, the graph is already universal. A $K_d$-factor at that instant is the subject of \hk, Theorem 1.7. We use this result on divisible orders. The other targets require a simultaneous embedding argument, since a high probability statement for any single prescribed target does not justify a union bound over the class.
 
 A related result concerns arbitrary edge-colourings. For fixed $t\ge2$ and $\Delta\ge2$, Campos, Dahia, Marciano and Mota \cdmm, Theorem 1.2, find a single colour class universal for the targets in a host of order $N\ge Cn$ at $p\ge CN^{-2/(\Delta+2)}$. This allows linear slack in the host order. Here the slack is bounded and we study uncoloured graphs throughout.
 
@@ -140,7 +141,7 @@ Theorem 1 controls the cost of failure even when the least cover costs much more
 
 \newpage
 \section{2. Comparison and method}
-Theorem 2 gives \cm, Conjecture 5.1. Theorem 1.3 there gives a sufficient condition in terms of maximum two-density, leading to the exponent $-2/(\Delta+2)$ for the full degree class. We use the spanning case of \cm, Lemmas 2.9 and 2.10, and their reduction in Section 5.1. The new input to that reduction is (1). It applies directly to the integral cost left after the first random graph is sampled.
+Theorem 2 gives \cm, Conjecture 5.1. A stronger result appears in \hzref, Corollary~6.2. For fixed $A>0$ they obtain failure probability at most $n^{-A}$ at $p\ge C_{\Delta,A} n^{-1/\lambda}\log n$. Theorem 2 serves here as a lemma for large remainders. We apply (1) to the cost left after the first sample, using the spanning case of \cm, Lemmas 2.9 and 2.10, and the reduction in their Section 5.1.
 
 For $r,N\ge2$ and $0<q<\delta<1/2$, compare sufficient lower bounds on $p$ when the desired failure bound is $e^{-\delta pN}$ and every cover costs at least $4\delta qN$. Suppressing absolute multipliers, the three scales for $p/q$ are
 \[
@@ -152,7 +153,7 @@ For $r,N\ge2$ and $0<q<\delta<1/2$, compare sufficient lower bounds on $p$ when 
 \]
 For fixed $\delta$ the first two scales have the same order. The removal of the density dependence matters when $\delta$ is polynomially small. For example, the application in Section 6 requires an exponential bound at a price of order $n^{1-\alpha}$ on a ground set of size $\binom n2$, with $q$ of order $n^{-1/\lambda+2\alpha}$. The proof of Theorem 2 does not require $q<\delta$ or a conversion to a density parameter.
 
-The logarithmic rank question in \cc\ and the related question of \cs\ remain. In particular we do not obtain the general $O(qN\log r/\delta)$ fingerprint bound of \cc, Conjecture 5.2. The conjecture numbered 5.2 in \cm\ concerns avoidance, with a $\log N$ sampling factor. Equation (1) does not reach that scale either.
+Han and Zhan \hzref, Section~6.6, announce a proof of \cc, Conjecture 1.3, to appear separately. Theorem 2 uses (1). Our estimates fall short of the general fingerprint bound in \cc, Conjecture 5.2, and the $\log N$ avoidance multiplier in \cm, Conjecture 5.2.
 
 \subsection{Relative survival}
 We give the version that suffices for all three embedding arguments. The same proof with a cutoff on the integral price can sometimes reduce the number of rounds. For this application the elementary bound $\tau_q(H)\le qN$ suffices.
@@ -791,7 +792,7 @@ There are two separate uses of slack. The polynomial gap $1/\rho-2/d$ absorbs bo
 The proof uses a fixed degree bound in the size of the local configurations and in the density gap. The bound on the number of omissions enters differently. For instance, in (18) we sum a second moment estimate for a fixed number of deleted points. The resulting constants depend on that number. A bound on the rate of convergence for arbitrary orders would be required to use this estimate directly for growing numbers of omissions. Neither a uniform rate in those parameters nor relative error in the tails is claimed here.
 \newpage
 \section{26. Verification and dependencies}
-The Lean 4 proof of (H) and (W) takes one literature result as an explicit argument. On orders divisible by $d$, the first times of coverage and of a $K_d$-factor agree with high probability (\hk, Theorem 1.7). No rate is needed. Theorems 1 and 2 and the subcritical bound have no such input. The proof of Theorem 2 includes the spanning case of the preparation argument in \cm. The Appendix describes the exact estimates verified here.
+The Lean proofs of (H) and (W) assume \hk, Theorem~1.7. For $d\mid n$ the first times of coverage and of a $K_d$-factor coincide with high probability. No rate is needed. Theorems 1 and 2 and the subcritical bound are independent of this input. Appendix A gives the spanning preparation argument from \cm\ used in Theorem 2.
 
 \subsection{A guide to the statements}
 All names below have prefix \texttt{Flagship.Containers.Routing.} We abbreviate the namespaces \texttt{Sprinkle}, \texttt{Universality} and \texttt{Universality.Pivot} by S, U and P. Write R for \texttt{RatioBound}.
@@ -820,12 +821,13 @@ Multiplicative threshold & \texttt{P.Hit.Last.sampling\_threshold}
 \texttt{P.EdgeOrders.process} uses a uniform bijection and includes equality of first times. Use \texttt{P.EdgeOrders.probability} for (W) with the same input. The lower bound on the threshold is independent of that input (\texttt{P.Hit.Last.below\_all}).
 
 \subsection{References}
-{\small
+{\linespread{1.00}\small\setlength{\parskip}{.16em}
 \cc\ M.~Campos and X.~Cheng. \emph{Containers meets Park--Pham}. arXiv:2612.07914v1.\par
 \cdmm\ M.~Campos, G.~Dahia, J.~P.~Marciano and G.~O.~Mota. \emph{Size-Ramsey for bounded-degree graphs via containers}. arXiv:2612.15401.\par
 \cm\ M.~Campos, P.~Morris, R.~Morris and O.~Riordan. \emph{Universality in random graphs via containers}. arXiv:2612.11595v2.\par
 \cs\ M.~Campos and W.~Samotij. \emph{Towards an optimal hypergraph container lemma}. arXiv:2408.06617.\par
 \fkl\ A.~Ferber, G.~Kronenberg and K.~Luh. \emph{Optimal threshold for a random graph to be 2-universal}. arXiv:1612.06026.\par
+\hzref\ J.~Han and F.~Zhan. \emph{Universality thresholds in random graphs via polynomial transfer}.\newline arXiv:2612.26620v1, Corollaries~1.3 and 6.2, Section~6.6.\par
 \hk\ A.~Heckel, M.~Kaufmann, N.~M\"uller and M.~Pasch. \emph{The hitting time of clique factors}. Random Structures \& Algorithms (2024), \href{https://pure.tue.nl/ws/portalfiles/portal/334987413/Random_Struct_Algorithms_-_2024_-_Heckel_-_The_hitting_time_of_clique_factors.pdf\#page=5}{Theorem 1.7, p.~278}.\par
 \lsz\ L.~Lu and L.~A.~Sz\'ekely. \emph{Using Lov\'asz local lemma in the space of random injections}. Electron. J. Combin. 14 (2007), R63.\par
 \pp\ J.~Park and H.~T.~Pham. \emph{A proof of the Kahn--Kalai conjecture}. arXiv:2203.17207.\par}

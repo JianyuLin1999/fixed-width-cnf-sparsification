@@ -25,14 +25,14 @@
 \widowpenalty=4000
 \renewcommand{\labelitemi}{\(\bullet\)}
 \begin{document}
-{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad RESEARCH REPORT\quad/\quad 16 DECEMBER 2026}}\par
+{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad RESEARCH REPORT\quad/\quad 18 DECEMBER 2026}}\par
 {\LARGE\bfseries\color{ink}\raggedright Exact hypergraph containers, integral covers\\and the probability of independence\par}
 \vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
 \textbf{Abstract.}
 We partition the independent sets of a hypergraph into exact cells. A local overlap argument controls the degree of every link by the insertion deficit at its center. This gives the absolute parameter $19/4$ in a weighted codegree bound. We determine the exact threshold at which an exponential insertion test alone forces bounded link loads. We also compare the minimum cost of an integral cover with avoidance probabilities. A bound in terms of sampled neighborhood size applies without intersection assumptions. Several structured classes admit estimates independent of that size.
 
 \section{How to read this report}
-The questions of \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Conjecture 5.2} ask for a sampling multiplier and a fingerprint multiplier of order $\ln r$ for rank at most $r$. \textbf{Both general questions remain open here.} A cover in this report consists of actual sets. We separate upper bounds, conditional implications and obstructions to the proposed proofs.
+The questions of \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Conjecture 5.2} ask for a sampling multiplier and a fingerprint multiplier of order $\ln r$ for rank at most $r$. We give partial results for both. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a separate proof for avoidance. We use only integral covers and distinguish conditional implications from bounds.
 
 \begingroup
 \small
@@ -1180,7 +1180,7 @@ against \emph{every} advance assignment, including those that change
 the designated row from one transversal to the next. The same example
 does not give the same obstruction with fixed $d>1$. At intensity $da$
 an empty row has probability $r^{-d}$, so $D_H(da)\ge(d-1)\ln r$
-by a union bound. The original conjecture remains open.
+by a union bound. This example leaves the original conjecture undecided.
 \clearpage
 \section{13. Intersections of local matroid constraints}\label{sec:local}
 
@@ -2285,7 +2285,7 @@ For legal $X$ let $N(X)=\{v:X\cup\{v\}\notin\Ind(H)\}$. Suppose that
  \forall X\in\Ind(H),\ E\in H\quad\exists v\in E:
  \quad v\in N(X)\quad\text{or}\quad X\cup(E\setminus\{v\})\in\Ind(H). \tag{5}
 \]
-For rank at most $r\ge2$ this gives (2) when $98304 q\log r\le p\le1$ and (1) with $K=393216\log r$ for $0<\delta\le1$. The general conjectures remain open.
+For rank at most $r\ge2$ this gives (2) when $98304 q\log r\le p\le1$ and (1) with $K=393216\log r$ for $0<\delta\le1$. This argument requires (5).
 
 \newpage
 \subsection{C.3. A local test and a product-measure comparison}
@@ -2533,7 +2533,7 @@ The routing and the capped comparison are also used in our general work on integ
 {\LARGE\bfseries\color{ink}\raggedright Integral covers from pivotal deletions\\and a limit of one round of sampling\par}
 \vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
 \textbf{Abstract.}
-For a hypergraph of rank at most $r$ we give a comparison of the probability of independence with the minimum cost of an integral cover. In Question~7.1 of Campos and Samotij one may take $K=(1+o(1))r/\ln r$. The order of this upper estimate follows already by summing a switching inequality of Campos and Cheng. We give an exact identity and prove a matching lower bound for the particular method of using the mean cost of all minimal differences at a single intensity. For the stronger exponent in the avoidance conjecture, this method requires a multiplier of order $r$. The optimal comparison over all integral covers remains open.
+For a hypergraph of rank at most $r$ we give a comparison of the probability of independence with the minimum cost of an integral cover. In Question~7.1 of Campos and Samotij one may take $K=(1+o(1))r/\ln r$. The order of this upper estimate follows already by summing a switching inequality of Campos and Cheng. We give an exact identity and prove a matching lower bound for the particular method of using the mean cost of all minimal differences at a single intensity. For the stronger exponent in the avoidance conjecture, this method requires a multiplier of order $r$. We do not determine the optimal comparison over all integral covers.
 
 \subsection{D.1. The comparison for arbitrary hypergraphs}
 Let $H$ be a hypergraph of nonempty edges of size at most $r$ on a finite set $W$, where $r\ge1$. An integral cover $G$ consists of nonempty subsets of $W$ such that every edge of $H$ contains a member of $G$. We may discard unused sets. Write

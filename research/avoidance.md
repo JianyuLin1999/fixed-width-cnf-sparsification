@@ -46,6 +46,8 @@ For rank at most two there is also [an estimate with a sharp correction term at 
 
 [Campos and Cheng, Conjectures 1.3 and 5.2](https://arxiv.org/pdf/2612.07914v1#page=3) seek a multiplier of order $\log r$ for avoidance and [fingerprints](https://arxiv.org/pdf/2612.07914v1#page=18), with $0<q<\delta<1/2$. Their probability hypothesis is $\tau_q(H)\ge4\delta qN$.
 
+**Scope as of 18 December 2026.** [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a proof of Conjecture 1.3 and defer the argument to separate work. The announcement concerns the avoidance probability. Conjecture 5.2 asks for two maps that work for every independent set. Neither full statement is established by the proofs in this repository. The gap below refers to these proofs.
+
 - Choose the smallest valid $h,\ell$. Since $C_{\ell,h}\le h+\ell\min(\ell,h)$, both estimates have the requested order for $r\ge2$ if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, with a constant depending on fixed $A$. Density may tend to zero.
 - At $\delta qN=r$ with $r$ growing, this formula still costs order $(\ln r)^2$. This is a gap in the sufficient condition. It supplies no lower bound for the general conjectures.
 - The [other Conjecture 5.2](https://arxiv.org/pdf/2612.11595v2#page=33) is a separate avoidance question in the universality paper by Campos, P. Morris, R. Morris and Riordan.

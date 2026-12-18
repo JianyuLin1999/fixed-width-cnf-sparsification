@@ -34,10 +34,12 @@ The formal statements take [`EdgeOrders.FactorInput`](lean/universality/OrdersFa
 
 A factor alone says little about simultaneous embeddings of other targets. The proof must handle all congruence classes and very short remainders. It arranges an embedding through a prescribed vertex while leaving the complementary vertices available for clique tiling. Check [the prescribed-vertex construction](lean/universality/PinReady.lean), [its loss estimate](lean/universality/PinLoss.lean) and [the transition to the window](lean/universality/LastScale.lean). The quantifiers on the proposed cover and on the subsequent choice of a map matter.
 
-## An independent statement within the proof
+## The one-density lemma and related work
 
 For a finite graph $F$ write $m_1(F)=\max_{J\subseteq F, v(J)\ge2} e(J)/(v(J)-1)$, with the empty maximum set to zero. For fixed $\lambda\ge1$, $\Delta\ge2$, $\eta>0$ and $n^{-1/\lambda+\eta}\le p\le1$, with high probability $G(n,p)$ contains every spanning target with maximum degree at most $\Delta$ and $m_1\le\lambda$.
 
 This is the assertion of [Campos, P. Morris, R. Morris and Riordan, v2, Conjecture 5.1](https://arxiv.org/pdf/2612.11595v2#page=33). Their pre-embedding strategy and reduction are essential precedents. [`one_density_universal`](lean/universality/AnchorTheorem.lean) includes the spanning preparation step and uses no factor hypothesis. The proof uses the unrestricted-cost [two-logarithm estimate](lean/avoidance/RatioScale.lean), which provides enough room for the power slack $n^\eta$. This application therefore does not require the full logarithmic avoidance conjecture.
 
-For maximum degree two the threshold order was already known from [Ferber, Kronenberg and Luh](https://arxiv.org/abs/1612.06026). The new comparison concerns the whole process, the divisibility correction and the window. Fixed $h$ excludes a growing number of omissions.
+[Han and Zhan, Corollary 6.2](https://arxiv.org/pdf/2612.26620v1#page=30) give a stronger one-density bound. For each fixed $A>0$ they obtain failure probability at most $n^{-A}$ for $p\ge C_{\Delta,A} n^{-1/\lambda}\log n$, for targets with up to $n$ vertices. In 81b, the one-density result serves as a lemma for large remainders.
+
+For the full degree class, [Han and Zhan, Corollary 1.3](https://arxiv.org/pdf/2612.26620v1#page=3) determine the threshold order for every fixed degree bound. [Ferber, Kronenberg and Luh](https://arxiv.org/abs/1612.06026) treated degree two earlier. An order estimate allows unspecified constant factors. Theorem A in 81b concerns equality of hitting times in the same process, the divisibility correction for every bounded omission and the limiting probabilities inside the window. Fixed $h$ excludes a growing number of omissions. We make no priority claim.
