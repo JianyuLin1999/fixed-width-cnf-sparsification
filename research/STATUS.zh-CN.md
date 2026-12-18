@@ -17,7 +17,7 @@
 
 **同一套不相交分割同时达到四个上界。** 即使各片解集允许重叠，子句允许任意使用正负号和跨块变量，下界依然成立。不同成本可以有不同的最坏输入。见[形式化模型](lean/binary/PrintedModel.lean)、[四个极限](lean/binary/PrintedLimits.lean)和[证明概览](cnf.md)。
 
-为什么子句密度的系数是 $1/8$，峰值的系数却是 $1$？对任意固定的 $0<x<1$，可以构造输入，迫使某一片有约 $(1-x)n$ 个变量各自出现至少约 $xS$ 次。每条二元子句至多贡献两次出现。求和后得到 $x(1-x)/2$，在 $x=1/2$ 处最大。若只关心出现次数最多的变量，就让 $x$ 逼近一。证明的关键是[在任意合法改写下保住这个下界](lean/binary/EnvelopeLower.lean)，并[构造达到上界的分割](lean/binary/EnvelopeTree.lean)。
+为什么子句密度的系数是 $1/8$，峰值的系数却是 $1$？对任意固定的 $0\lt x\lt 1$，可以构造输入，迫使某一片有约 $(1-x)n$ 个变量各自出现至少约 $xS$ 次。每条二元子句至多贡献两次出现。求和后得到 $x(1-x)/2$，在 $x=1/2$ 处最大。若只关心出现次数最多的变量，就让 $x$ 逼近一。证明的关键是[在任意合法改写下保住这个下界](lean/binary/EnvelopeLower.lean)，并[构造达到上界的分割](lean/binary/EnvelopeTree.lean)。
 
 ## 固定宽度和增长宽度
 
@@ -27,12 +27,12 @@
 
 ## 一个解必须重复出现多少次
 
-[重复覆盖与分割](../manuscripts/cnf/multiplicity.pdf)允许任意多片，同时限制每个解至多被 $L$ 片接受。给定任意 $S_0\subseteq\{0,1\}^n$ 和正整数 $L$，能否每片只用 $n-1$ 个子句？
+[重复覆盖与分割](../manuscripts/cnf/multiplicity.pdf)允许任意多片，同时限制每个解至多被 $L$ 片接受。给定任意 $S_0\subseteq\lbrace 0,1\rbrace^n$ 和正整数 $L$，能否每片只用 $n-1$ 个子句？
 
 [充要条件](partition.md)是对每个 $T\subseteq S_0$ 都有
 
 $$
-|T|\le 2L\,|N_{S_0}(T)|.
+|T|\le 2L\cdot |N_{S_0}(T)|.
 $$
 
 这里 $N_{S_0}(T)$ 是 $S_0$ 中与 $T$ 内某点恰好相差一位的点集。证明先将任意有符号二元公式[细分成保持逐点重复次数的乘积](lean/multiplicity/BistarRefine.lean)，再把问题化为邻接条件。
@@ -55,7 +55,7 @@ $$
 Z\le a+\mathbf 1_{d\nmid(n-a)}.
 $$
 
-各目标可选不同的嵌入，允许多余边。以 $\Delta=2$、$a=0$ 为例，在[临界窗](universality.md)中心，沿 $3\mid n$ 的成功概率趋于 $1/e$，沿另两个剩余类则趋于 $2/e$。仅知道阈值阶无法区分这两个极限。
+各目标可选不同的嵌入，允许多余边。以 $\Delta=2$ 且 $a=0$ 为例，在[临界窗](universality.md)中心，沿 $3\mid n$ 的成功概率趋于 $1/e$，沿另两个剩余类则趋于 $2/e$。仅知道阈值阶无法区分这两个极限。
 
 [过程与临界窗的形式化定理](lean/universality/OrdersGraph.lean)显式假设了 [Heckel 等人定理 1.7](https://pure.tue.nl/ws/portalfiles/portal/334987413/Random_Struct_Algorithms_-_2024_-_Heckel_-_The_hitting_time_of_clique_factors.pdf#page=5) 对应的[团因子命题](lean/universality/OrdersFactor.lean)。[最大一密度引理](lean/universality/AnchorTheorem.lean)不依赖这一前提，证明采用 [Campos 等人的预嵌入方法](https://arxiv.org/pdf/2612.11595v2#page=33)。Han 与 Zhan 给出了[更强的一密度界](https://arxiv.org/pdf/2612.26620v1#page=30)和[一般有界度类的阈值阶](https://arxiv.org/pdf/2612.26620v1#page=3)。
 
@@ -63,7 +63,7 @@ $$
 
 对 $N$ 个点、秩至多 $r$ 的超图，选择若干非空测试集，要求每条边包含其中至少一个。测试集 $F$ 的费用为 $q^{|F|}$，最小总费用记为 $\tau_q$。各点以概率 $p$ 独立入样。
 
-[Campos 与 Cheng](https://arxiv.org/pdf/2612.07914v1#page=3) 的两个问题要求对 $0<q<\delta<1/2$ 分别控制以下对象。
+[Campos 与 Cheng](https://arxiv.org/pdf/2612.07914v1#page=3) 的两个问题要求对 $0\lt q\lt \delta\lt 1/2$ 分别控制以下对象。
 
 1. **概率。** 若 $\tau_q\ge4\delta qN$，希望 $p\ge Cq\log r$ 即可保证避开所有边的概率至多为 $e^{-\delta pN}$。
 2. **指纹。** 对每个独立集 $I$，用一对固定映射选出 $S\subseteq I$ 并仅由 $S$ 恢复容器 $A\supseteq I$。要求 $|S|\le C qN\log r/\delta$ 且 $\tau_q(H[A])\le\delta q|A|$。见[猜想 5.2](https://arxiv.org/pdf/2612.07914v1#page=18)。
@@ -74,7 +74,7 @@ $$
 
 ## 高置信度和秩二极值
 
-令 $t=p/q$，给定允许的失败概率 $0<\eta<1$。若 $\tau_q\ge1/2$，[高置信度上界](confidence.md)为
+令 $t=p/q$，给定允许的失败概率 $0\lt \eta\lt 1$。若 $\tau_q\ge1/2$，[高置信度上界](confidence.md)为
 
 $$
 t\ge 4\log_2 r+2\ln(1/\eta)+30
@@ -84,12 +84,12 @@ $$
 
 [Bell 定理 3](https://arxiv.org/pdf/2210.03691#page=2) 已确定最优量级。这里确定的是失败概率项的最优系数 $2$。秩项的最优系数仍未由此确定。
 
-记 $A_r(T,t)$ 为固定采样比 $t$、秩至多 $r$、费用至少 $T$ 时避边概率的上确界。固定 $r\ge1$ 和 $0<T\le1$，当 $t\to\infty$ 时，
+记 $A_r(T,t)$ 为固定采样比 $t$、秩至多 $r$、费用至少 $T$ 时避边概率的上确界。固定 $r\ge1$ 和 $0\lt T\le1$，当 $t\to\infty$ 时，
 
 $$
 A_r(T,t)=e^{-tT}+(r-1+o(1))e^{-t}.
 $$
 
-[秩二的任意费用界](rank-two.md)表明，固定正整数 $m$ 时，$A_2(m,t)=(2^m+o(1))e^{-tm}$。当 $T$ 和 $t$ 同时趋于无穷时，每单位费用的对数修正趋于 $\ln 2$。固定非整数 $T>1$ 的精确首项仍有缺口。
+[秩二的任意费用界](rank-two.md)表明，固定正整数 $m$ 时有 $A_2(m,t)=(2^m+o(1))e^{-tm}$。当 $T$ 和 $t$ 同时趋于无穷时，每单位费用的对数修正趋于 $\ln 2$。固定非整数 $T\gt 1$ 的精确首项仍有缺口。
 
 [查找对应声明](index.md) · [检验小规模实例](finite/README.md) · [复核 Lean 证明及外部前提](verification.md)

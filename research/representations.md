@@ -6,7 +6,7 @@ A projected piece accepts an assignment of the original variables if **some** wi
 
 ## Worst-case projection
 
-Fix $k\ge2$. A union of at most $\lfloor e^s\rfloor$ pieces represents the target solution set $S$ with symmetric difference at most $\delta_* |S|$, where $0\le\delta_*<1-1/n$. Witness multiplicities do not count. The cost of a union is its maximum piece cost. Put
+Fix $k\ge2$. A union of at most $\lfloor e^s\rfloor$ pieces represents the target solution set $S$ with symmetric difference at most $\delta_* |S|$, where $0\le\delta_*\lt 1-1/n$. Witness multiplicities do not count. The cost of a union is its maximum piece cost. Put
 
 $$
 z=\max(1,s),\quad x=\min(n,(n/z)\ln(en/z)),\quad P=nx^{k-1},
@@ -15,7 +15,7 @@ $$
 D=\ln(en/x),\qquad D_a=D+\ln(1+\min(a,n^k)/n).
 $$
 
-Uniformly for $0\le s\le c_kn$ with $c_k>0$ sufficiently small and for sufficiently large $n$, the optimal worst-case clause count per width-at-most-$k$ piece with at most $a$ existential variables is $\Theta_k(PD/D_a)$. The least log size of a universal dictionary is $\Theta_k(PD)$.
+Uniformly for $0\le s\le c_kn$ with $c_k\gt 0$ sufficiently small and for sufficiently large $n$, the optimal worst-case clause count per piece of width at most $k$ with at most $a$ existential variables is $\Theta_k(PD/D_a)$. The least log size of a universal dictionary is $\Theta_k(PD)$.
 
 Read [`Robust.all_scales`](lean/projection/LinkedSharp.lean) and expand [`Upper.Sharp` and `Bounds`](lean/projection/AllScales.lean) before specializing a budget. The [tree bridge](lean/projection/IndexedTree.lean) supplies the upper-bound hypothesis using the [fixed-width branching tree](../UpperCanonical.lean). A dictionary is fixed **before** seeing an input. Members used in the union may be selected afterwards. A hard input for one dictionary can differ from a hard input for another. The fixed-output-width formula does not settle simultaneous unrestricted witness and output-width budgets.
 
@@ -25,11 +25,11 @@ In the dictionary problem, include each possible positive clause of size $k$ ind
 
 - Read the [profile and error conditions](lean/typical/ProfileLaw.lean) and the [first graph window](lean/typical/WindowLaw.lean). Check the constraint on $\alpha$ before invoking a particular sharp-profile lemma at width two.
 - The dictionary is a family of possible sets. An efficient implementation or an extension to other distributions needs its own proof.
-- In the related [adaptive deletion problem](lean/typical/SharpDeletion.lean) the adversary sees $G(n,1/2)$ before choosing edges to remove. The uniform estimate concerns clique sizes between $\log_2 n$ and $\gamma\log_2 n$ for fixed $1<\gamma<2$, with a small deletion parameter. It does not give a full curve at every budget.
+- In the related [adaptive deletion problem](lean/typical/SharpDeletion.lean) the adversary sees $G(n,1/2)$ before choosing edges to remove. The uniform estimate concerns clique sizes between $\log_2 n$ and $\gamma\log_2 n$ for fixed $1\lt \gamma\lt 2$, with a small deletion parameter. It does not give a full curve at every budget.
 
 ## A single projected piece with an auxiliary budget
 
-Now include each positive $k$-clause independently with fixed probability $0<p<1$ and ask for **exact** projection by one CNF of width at most $k$. If $g=\min(a,n^k)/n\to\infty$, the optimal clause count with high probability is
+Now include each positive $k$-clause independently with fixed probability $0\lt p\lt 1$ and ask for **exact** projection by one CNF of width at most $k$. If $g=\min(a,n^k)/n\to\infty$, the optimal clause count with high probability is
 
 $$
 (H(p)+o(1))\frac{\binom nk}{k\ln g},

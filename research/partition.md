@@ -4,7 +4,7 @@
 
 Each piece is a signed CNF of width at most two on a fixed set of variables. The size of the indexed family is unrestricted. The **load at a point** is the number of indices accepting it, including any repetitions. There are two different inputs below.
 
-- Sections 1 and 2 apply to **any** target set $S\subseteq\{0,1\}^n$, even if $S$ has no single 2-CNF description.
+- Sections 1 and 2 apply to **any** target set $S\subseteq\lbrace 0,1\rbrace^n$, even if $S$ has no single 2-CNF description.
 - Sections 3 and 4 use only [products of positive cliques](multiplicity.md#problem). There the entire test for one saved clause has a closed expression.
 
 ## 1. A disjoint refinement
@@ -29,7 +29,7 @@ Choose a leaf bit $i$ with unique neighbour $j$. Fix the other bits of $X$. When
 Write $N_S(T)$ for points in $S$ adjacent in the cube to some member of $T$. It may intersect $T$. For an integer $L\ge0$, the [exact criterion](lean/multiplicity/BistarCriterion.lean) for a cover of load at most $L$ with at most $n-1$ clauses per piece is
 
 $$
-        |T|\le 2L\, |N_S(T)| \quad\text{for every } T\subseteq S.
+        |T|\le 2L\cdot |N_S(T)| \quad\text{for every } T\subseteq S.
 $$
 
 Necessity follows by [summing over the atoms](lean/multiplicity/BistarNeighbour.lean). In the opposite direction Hall gives an [injection](lean/multiplicity/BistarHall.lean) taking $x$ to a neighbour $f(x)$, a label among $L$ labels, and one bit.
@@ -65,7 +65,7 @@ $$
 Use the [parity inequality](lean/multiplicity/ParitySharp.lean) for the upper bound. Section 3 gives one saving per $m$ blocks. [Take products](lean/multiplicity/BistarRepeat.lean) and pin leftover bits. The [finite bounds](lean/multiplicity/BistarWindow.lean) give the [joint limit](lean/multiplicity/BistarLimit.lean)
 
 $$
-               \frac{b\,s_*(t,b)}{t}\longrightarrow\frac{2}{\ln3}
+               \frac{b\cdot s_*(t,b)}{t}\longrightarrow\frac{2}{\ln3}
         \qquad(b\to\infty,\ t/b\to\infty).
 $$
 

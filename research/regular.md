@@ -6,12 +6,12 @@ The **selection lemma** holds for every nonempty downset. The reduction uses an 
 
 ## One downset and one time
 
-For a nonempty downset $K$ on a finite ground set, let $Z_K(s)$ be the probability that a sample at retention probability $1-e^{-s}$ lies in $K$. Put $D_K(s)=-\ln Z_K(s)$. Let $\mu_s^K$ be the conditional law given membership in $K$. Write $\partial_K X=\{v:X\cup\{v\}\notin K\}$, $J_K=\partial_K\varnothing$ and $B_K(X)=\partial_K X\setminus J_K$.
+For a nonempty downset $K$ on a finite ground set, let $Z_K(s)$ be the probability that a sample at retention probability $1-e^{-s}$ lies in $K$. Put $D_K(s)=-\ln Z_K(s)$. Let $\mu_s^K$ be the conditional law given membership in $K$. Write $\partial_K X=\lbrace v:X\cup\lbrace v\rbrace\notin K\rbrace$, $J_K=\partial_K\varnothing$ and $B_K(X)=\partial_K X\setminus J_K$.
 
-Given a nonempty downset $H$ and $0<p\le1$, put $D=D_H(p)$ and $u=p/8$. There exist a nonempty downset $K\subseteq H$ and $p/2<t\le p$ such that, with $Y\sim\mu_t^K$,
+Given a nonempty downset $H$ and $0\lt p\le1$, put $D=D_H(p)$ and $u=p/8$. There exist a nonempty downset $K\subseteq H$ and $p/2\lt t\le p$ such that, with $Y\sim\mu_t^K$,
 
 $$
-D_K(t)\le4D,\qquad p\,\mathbb E|\partial_K Y|\le2D.
+D_K(t)\le4D,\qquad p\cdot \mathbb E|\partial_K Y|\le2D.
 $$
 
 For every $X\in K$ the same choice gives
@@ -31,7 +31,7 @@ The statement is [`selection`](lean/regular/CoreStatement.lean). The formalizati
 
 ## Proof outline
 
-Define $\Phi(K,s)=D_K(s)-2D_K(u)-u|J_K|$. Minimize $\Phi(K,s)-2Ds/p$ over nonempty downsets in $H$ and $p/2\le s\le p$. The union of four independent samples at $u$ has intensity $4u$. Also every member of $K$ misses $J_K$. These give $\Phi(K,s)\ge D_K(s)/4$. Comparing with $(H,p)$ gives the loss bound and permits a minimizer with $t>p/2$. The left derivative at the minimum and the identity $D'_K(t)=\mathbb E|\partial_K Y|$ give the mean bound. Comparison with $(A,t)$ gives the last display. See [choice of time](lean/regular/CoreMinimum.lean) and [the derivative](lean/regular/CoreBoundary.lean).
+Define $\Phi(K,s)=D_K(s)-2D_K(u)-u|J_K|$. Minimize $\Phi(K,s)-2Ds/p$ over nonempty downsets in $H$ and $p/2\le s\le p$. The union of four independent samples at $u$ has intensity $4u$. Also every member of $K$ misses $J_K$. These give $\Phi(K,s)\ge D_K(s)/4$. Comparing with $(H,p)$ gives the loss bound and permits a minimizer with $t\gt p/2$. The left derivative at the minimum and the identity $D'_K(t)=\mathbb E|\partial_K Y|$ give the mean bound. Comparison with $(A,t)$ gives the last display. See [choice of time](lean/regular/CoreMinimum.lean) and [the derivative](lean/regular/CoreBoundary.lean).
 
 For $X\in K$, put $a_s=\Pr_{Y\sim\mu_s^K}(Y\cup X\in K)$. By forcing the coordinates of $X$, its conditional inclusion probability is $(1-e^{-s})^{|X|}a_s$. Apply the last display first to the sets missing at least one element of $X$, then to the sets that remain in $K$ on adding $X$. The two bounds give
 
@@ -39,16 +39,16 @@ $$
 8^{-|X|}a_u\le a_t,\qquad a_t e^{u|B_K(X)|}\le a_u^2.
 $$
 
-Since $0<a_u\le1$, these yield both insertion estimates. See [the two comparisons](lean/regular/CoreTwoScales.lean). A [fixed-time variant](lean/regular/CoreRegularity.lean) gives stronger local constants without the derivative bound.
+Since $0\lt a_u\le1$, these yield both insertion estimates. See [the two comparisons](lean/regular/CoreTwoScales.lean). A [fixed-time variant](lean/regular/CoreRegularity.lean) gives stronger local constants without the derivative bound.
 
 ## The additional hypothesis
 
-Call $(K,t)$ admissible if $p/2<t\le p$ and $\Phi(K,t)\le\Phi(A,t)$ for every nonempty downset $A\subseteq K$. There is no rank restriction on a description of $K$.
+Call $(K,t)$ admissible if $p/2\lt t\le p$ and $\Phi(K,t)\le\Phi(A,t)$ for every nonempty downset $A\subseteq K$. There is no rank restriction on a description of $K$.
 
-For a vertex $v$, take any family of inclusion-minimal nonmembers of $K$ that contain $v$ and have size at most $r$. Delete $v$ from each to obtain $L_v$. Put $\pi_v=\Pr_{Y\sim\mu_t^K}(Y\cup\{v\}\notin K)$. With the [integral price](avoidance.md) and infinite price for a family containing the empty set, [`LinkBound`](lean/regular/CoreStars.lean) requires
+For a vertex $v$, take any family of inclusion-minimal nonmembers of $K$ that contain $v$ and have size at most $r$. Delete $v$ from each to obtain $L_v$. Put $\pi_v=\Pr_{Y\sim\mu_t^K}(Y\cup\lbrace v\rbrace\notin K)$. With the [integral price](avoidance.md) and infinite price for a family containing the empty set, [`LinkBound`](lean/regular/CoreStars.lean) requires
 
 $$
-\min\{1,\tau_q(L_v)\}\le2\pi_v
+\min\lbrace 1,\tau_q(L_v)\rbrace\le2\pi_v
 $$
 
 for every such choice. The members of $L_v$ are themselves legal in $K$. A lower bound on individual inclusion probabilities does not control the probability of their union. The sample is conditioned on $K$.
@@ -63,6 +63,6 @@ See [`integral`](lean/regular/CoreCover.lean). Monotonicity gives the desired pr
 
 ## A check at rank two
 
-When $\pi_v<1/2$, the singleton $\{v\}$ is allowed. Apply the second comparison to it to get $(1-\pi_v)\exp(u|B_K(\{v\})|)\le1$. Therefore $q|B_K(\{v\})|\le2\pi_v$ for $q\le u$. Every relevant pair has its other vertex in that set. Buying these points proves [`binary`](lean/regular/CoreBinary.lean). At higher rank a link may require several sites to occur together.
+When $\pi_v\lt 1/2$, the singleton $\lbrace v\rbrace$ is allowed. Apply the second comparison to it to get $(1-\pi_v)\exp(u|B_K(\lbrace v\rbrace)|)\le1$. Therefore $q|B_K(\lbrace v\rbrace)|\le2\pi_v$ for $q\le u$. Every relevant pair has its other vertex in that set. Buying these points proves [`binary`](lean/regular/CoreBinary.lean). At higher rank a link may require several sites to occur together.
 
 The [five-point calculation](finite/expected/core_cases.txt) checks admissibility, insertion estimates and the link prices for fixed intensities using rational arithmetic. This is a small-case test. A counterexample to the additional hypothesis at some parameters would leave the original conjectures undecided.

@@ -58,7 +58,7 @@ A simultaneous criterion at every step with bounded omissions. The process and c
 
 ### [Sharp High-Confidence Bounds for Hypergraph Containment](probability/confidence.pdf)
 
-An optimal coefficient for the failure probability and a two-term expansion at fixed rank and cost threshold $0<T\le1$.
+An optimal coefficient for the failure probability and a two-term expansion at fixed rank and cost threshold $0\lt T\le1$.
 
 [TeX](probability/confidence/main.tex) · [Details](../research/confidence.md) · Lean [`Precision.coefficient`](../research/lean/confidence/PeakLimit.lean)
 

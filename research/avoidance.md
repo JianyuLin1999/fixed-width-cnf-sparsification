@@ -2,7 +2,7 @@
 
 [Research guide](README.md) · [Application to universality](universality.md) · [Sharp confidence coefficient](confidence.md) · [Bounds](../manuscripts/containers/bounds.pdf) · [Supplements](../manuscripts/README.md#integral-covers-and-containers)
 
-Let $H$ be a hypergraph on $W$, with $N=|W|$, no empty edge, and edges of size at most $r$. A test is a nonempty set of vertices. A cover is a family of tests such that every edge contains at least one test. For $q>0$ let
+Let $H$ be a hypergraph on $W$, with $N=|W|$, no empty edge, and edges of size at most $r$. A test is a nonempty set of vertices. A cover is a family of tests such that every edge contains at least one test. For $q\gt 0$ let
 
 $$
 \tau_q(H)=\min_{G\text{ covers }H}\ \sum_{F\in G} q^{|F|}.
@@ -15,7 +15,7 @@ This is an integral cost, with no truncation at one. Tests contained in no edge 
 For integers $h\ge1$, $\ell\ge0$ with $r\le 2^h$, define
 
 $$
-C_{\ell,h}=\sum_{i=0}^{h-1}\min\{2^i,\max(1,\ell-i)\}.
+C_{\ell,h}=\sum_{i=0}^{h-1}\min\lbrace 2^i,\max(1,\ell-i)\rbrace.
 $$
 
 The summand and the sum are [`due`](lean/methods/BarrierBlockCost.lean) and [`stageCost`](lean/methods/BarrierPotential.lean).
@@ -23,12 +23,12 @@ The summand and the sum are [`due`](lean/methods/BarrierBlockCost.lean) and [`st
 **Avoidance.** If $4096 C_{\ell,h}q\le p\le1$, then
 
 $$
-Z_H(p)\le\exp\left(-\frac{p}{3q}\min\{\tau_q(H),2^\ell/3\}\right).
+Z_H(p)\le\exp\left(-\frac{p}{3q}\min\lbrace \tau_q(H),2^\ell/3\rbrace\right).
 $$
 
 See [`Barrier.clipped` and `density`](lean/methods/BarrierTail.lean). In particular $\tau_q(H)\ge3\delta qN$ and $9\delta qN\le 2^\ell$ give the desired exponent $\delta pN$. A threshold above one gives no allowed $p$.
 
-**Containers.** For $0<\delta\le1$ and $\delta qN\le2^\ell$ there are two maps $f,g$ working simultaneously for all independent sets $I$. For $S=f(I)$ and $A=g(S)$ they give
+**Containers.** For $0\lt \delta\le1$ and $\delta qN\le2^\ell$ there are two maps $f,g$ working simultaneously for all independent sets $I$. For $S=f(I)$ and $A=g(S)$ they give
 
 $$
 S\subseteq I\subseteq A,\qquad
@@ -44,7 +44,7 @@ For rank at most two there is also [an estimate with a sharp correction term at 
 
 ## Open range
 
-[Campos and Cheng, Conjectures 1.3 and 5.2](https://arxiv.org/pdf/2612.07914v1#page=3) seek a multiplier of order $\log r$ for avoidance and [fingerprints](https://arxiv.org/pdf/2612.07914v1#page=18), with $0<q<\delta<1/2$. Their probability hypothesis is $\tau_q(H)\ge4\delta qN$.
+[Campos and Cheng, Conjectures 1.3 and 5.2](https://arxiv.org/pdf/2612.07914v1#page=3) seek a multiplier of order $\log r$ for avoidance and [fingerprints](https://arxiv.org/pdf/2612.07914v1#page=18), with $0\lt q\lt \delta\lt 1/2$. Their probability hypothesis is $\tau_q(H)\ge4\delta qN$.
 
 **Scope of the avoidance claim.** [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a proof of Conjecture 1.3 and defer the argument to separate work. The announcement concerns the avoidance probability. Conjecture 5.2 asks for two maps that work for every independent set. Neither full statement is established by the proofs in this repository. The gap below refers to these proofs.
 

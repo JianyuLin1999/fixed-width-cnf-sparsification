@@ -4,7 +4,7 @@
 
 ## Uniform sampling
 
-Let $H$ have nonempty edges of size at most $r\ge1$. Let $\tau_q(H)$ be the minimum cost of [a family of nonempty tests](avoidance.md), paying $q^{|F|}$ for a test $F$. For $0<\varepsilon<1$ and $q>0$, if $\tau_q(H)\ge1/2$ then
+Let $H$ have nonempty edges of size at most $r\ge1$. Let $\tau_q(H)$ be the minimum cost of [a family of nonempty tests](avoidance.md), paying $q^{|F|}$ for a test $F$. For $0\lt \varepsilon\lt 1$ and $q\gt 0$, if $\tau_q(H)\ge1/2$ then
 
 $$
 q\left(4\log_2 r+2\ln(1/\varepsilon)+30\right)\le p\le1
@@ -14,13 +14,13 @@ $$
 
 The implication is [`Precision.bernoulli`](lean/confidence/ConfidenceProduct.lean). The threshold uses two different logarithm bases. The coefficient $2$ multiplies the **natural** logarithm. In base two it would be $2\ln 2$.
 
-**Which part is optimal?** Fix a rank bound $r\ge1$. No constant $0\le c<2$ and no fixed nonnegative additive term $a$, even one depending on $r$, suffice in $p=q(a+c\ln(1/\varepsilon))$. [`Precision.sharp`](lean/confidence/ConfidenceSharp.lean) allows arbitrarily small error and even enforces strict cost greater than one half. This example has rank one, which is permitted by the upper bound on rank. The result leaves the best rank coefficient and additive term open.
+**Which part is optimal?** Fix a rank bound $r\ge1$. No constant $0\le c\lt 2$ and no fixed nonnegative additive term $a$, even one depending on $r$, suffice in $p=q(a+c\ln(1/\varepsilon))$. [`Precision.sharp`](lean/confidence/ConfidenceSharp.lean) allows arbitrarily small error and even enforces strict cost greater than one half. This example has rank one, which is permitted by the upper bound on rank. The result leaves the best rank coefficient and additive term open.
 
-The lower example is elementary. Take $n$ singleton edges and $q=T/n$ with $T>1/2$ close enough to $1/2$ that $cT<1$. At $p=qt$ the avoidance probability is $(1-Tt/n)^n$, approaching $e^{-Tt}$ for fixed $t$. Choose the error first, then $n$ large. The work in the result is the upper estimate for arbitrary families.
+The lower example is elementary. Take $n$ singleton edges and $q=T/n$ with $T\gt 1/2$ close enough to $1/2$ that $cT\lt 1$. At $p=qt$ the avoidance probability is $(1-Tt/n)^n$, approaching $e^{-Tt}$ for fixed $t$. Choose the error first, then $n$ large. The work in the result is the upper estimate for arbitrary families.
 
 ## Weighted sampling and the proof
 
-Give each vertex weight $w_v>0$, pay $\prod_{v\in F}w_v$ per test, and denote the minimum by $\tau_w$. Include $v$ independently with probability $1-e^{-t w_v}$. Write $Z(t)$ for the probability of avoiding all edges. If $0\le T\le\min(1/2,\tau_w)$ and $r\le2^h$, then for $t\ge0$
+Give each vertex weight $w_v\gt 0$, pay $\prod_{v\in F}w_v$ per test, and denote the minimum by $\tau_w$. Include $v$ independently with probability $1-e^{-t w_v}$. Write $Z(t)$ for the probability of avoiding all edges. If $0\le T\le\min(1/2,\tau_w)$ and $r\le2^h$, then for $t\ge0$
 
 $$
 Z(t)\le\exp(2h+13-tT).
@@ -48,15 +48,15 @@ $$
 
 ## The first two terms of the worst probability
 
-For fixed $r\ge1$ and $0<T\le1$, let $A_r(T,t)$ be the supremum of the Bernoulli avoidance probability over all finite instances with rank at most $r$, $\tau_q(H)\ge T$ and $p/q=t$. The ground set, edges, $q$ and $p$ may depend on $t$. Then
+For fixed $r\ge1$ and $0\lt T\le1$, let $A_r(T,t)$ be the supremum of the Bernoulli avoidance probability over all finite instances with rank at most $r$, $\tau_q(H)\ge T$ and $p/q=t$. The ground set, edges, $q$ and $p$ may depend on $t$. Then
 
 $$
 \lim_{t\to\infty}e^t\left(A_r(T,t)-e^{-tT}\right)=r-1 .
 $$
 
-At $T=1$ the terms coincide and the leading coefficient is $r$. Below one, the same statement holds with strict cost $>T$. Read the [definition and two-sided estimate](lean/confidence/PeakSupremum.lean), the [limit](lean/confidence/PeakLimit.lean) and its [consequence for confidence levels](lean/confidence/PeakInversion.lean). A single fixed hypergraph need not realize the limit.
+At $T=1$ the terms coincide and the leading coefficient is $r$. Below one, the same statement holds with strict cost $\gt T$. Read the [definition and two-sided estimate](lean/confidence/PeakSupremum.lean), the [limit](lean/confidence/PeakLimit.lean) and its [consequence for confidence levels](lean/confidence/PeakInversion.lean). A single fixed hypergraph need not realize the limit.
 
-**Finite version.** If $0<z\le1/64$, $rz\le1$, $tz^{20}\ge8192(r+1)$ and $T\in[z,1-2z^2]\cup\{1\}$, then
+**Finite version.** If $0\lt z\le1/64$, $rz\le1$, $tz^{20}\ge8192(r+1)$ and $T\in[z,1-2z^2]\cup\lbrace 1\rbrace$, then
 
 $$
 r-1-3z\le e^t\left(A_r(T,t)-e^{-tT}\right)\le r-1+10z .

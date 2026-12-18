@@ -39,7 +39,7 @@ Consequently, along **every** feasible sequence $s_t/t\to\alpha$,
 
 $$
  \lim_{t\to\infty}\frac{\ln M_b(t,s_t)}{t}
- =D(\max\{p,\alpha\}\Vert p).
+ =D(\max\lbrace p,\alpha\rbrace\Vert p).
 $$
 
 The [error bound and limit](lean/multiplicity/OverlapLimit.lean) handle both endpoints and the transition at $p$. When $b=2d$ the [exact endpoint](lean/multiplicity/OverlapEndpoint.lean) is $M_{2d}(t,t)=d^t$.
@@ -76,7 +76,7 @@ $$
  (4-\ln(5/3)/\ln3)t\le P_t\le4t-\lfloor 2t/5\rfloor.
 $$
 
-The upper bound uses a [three-block partition](lean/multiplicity/TilingGray.lean) and a [five-block partition](lean/multiplicity/TilingFive.lean) in groups. Both certificates have Lean proofs and independent [truth-table checks](finite/README.md). See [Structure and partitions](partition.md) for a disjoint refinement theorem, the exact load when saving one clause, and the largest saving in the joint limit of growing blocks. The general fixed-$b$ partition threshold remains open.
+The upper bound uses a [three-block partition](lean/multiplicity/TilingGray.lean) and a [five-block partition](lean/multiplicity/TilingFive.lean) in groups. Both certificates have Lean proofs and independent [truth-table checks](finite/README.md). See [Structure and partitions](partition.md) for a disjoint refinement theorem, the exact load when saving one clause, and the largest saving in the joint limit of growing blocks. The partition threshold for general fixed block size $b$ remains open.
 
 ## Context
 

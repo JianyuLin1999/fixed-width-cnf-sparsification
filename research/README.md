@@ -36,7 +36,7 @@ A separate [adaptive deletion problem](representations.md#typical-inputs) estima
 A test is a nonempty set of vertices. A cover supplies a test inside every edge. Write $\tau_q$ for its least possible total cost when a test of size $j$ costs $q^j$. How does this cost control the probability that a sample contains no complete edge?
 
 - [General bounds](avoidance.md) give exponential avoidance probabilities and short encodings of independent sets. For rank at most $r$, both estimates achieve logarithmic order in $r$ when $\ln(2+\delta qN)=O(\sqrt{\ln r})$. See the [parameter range and literature](avoidance.md#open-range) and [conditional reduction](regular.md).
-- [High confidence](confidence.md) gives a sharp coefficient for the failure probability at cost at least $1/2$, and a two-term extremal estimate for fixed $r$ and cost threshold $0<T\le1$.
+- [High confidence](confidence.md) gives a sharp coefficient for the failure probability at cost at least $1/2$, and a two-term extremal estimate for fixed $r$ and cost threshold $0\lt T\le1$.
 - [Rank two](rank-two.md) allows unbounded cost. At fixed positive integer threshold $m$ the worst avoidance probability is $(2^m+o(1))e^{-tm}$ as $t=p/q$ tends to infinity.
 
 The [two-logarithm bound](lean/avoidance/RatioScale.lean) suffices for the universality proof. [Proof dependencies](verification.md) explain where it enters and how to check the formal hypotheses.
