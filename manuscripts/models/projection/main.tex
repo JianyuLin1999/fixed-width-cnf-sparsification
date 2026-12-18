@@ -11,7 +11,7 @@
 \providecommand{\pandocbounded}[1]{#1}
 \setcounter{secnumdepth}{-1}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Worst-case sparsification\hfil\textsf{RESEARCH DRAFT \ \ / \ \ 27}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Worst-case sparsification\hfil\textsf{CNF REPRESENTATIONS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
 \def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
@@ -25,7 +25,7 @@
 \widowpenalty=4000
 \renewcommand{\labelitemi}{\(\bullet\)}
 \begin{document}
-{\small\color{accent}\textsf{\textbf{BOOLEAN FUNCTIONS}\quad/\quad 14 DECEMBER 2026}}\par
+{\small\color{accent}\textsf{\textbf{BOOLEAN FUNCTIONS}\quad/\quad EXISTENTIAL PROJECTION}}\par
 {\LARGE\bfseries\color{ink}Robust Sparsification of Fixed-Width CNFs\par}
 \vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
 \textbf{Abstract.} Consider a union of at most $e^s$ projected pieces approximating a width-$k$ CNF. We determine the worst-case clause count at each auxiliary budget and the log size of a universal dictionary, uniformly from one piece to small exponential rates. The lower bounds use positive inputs and allow symmetric error relative to the solution count. A deterministic family forces a piece to retain almost every original clause at width $k$ under a bound on the total number of witness assignments. For the same input with $p$ clauses in $t$ disjoint blocks, increasing the width to $k+1$ permits a single exact piece on the original variables with no copied clauses and exactly $p+t$ clauses. This is optimal even at unrestricted width. A second family forces two simultaneous size inequalities when output widths and witness budgets can both vary from piece to piece.

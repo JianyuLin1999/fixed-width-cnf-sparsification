@@ -11,7 +11,7 @@
 \providecommand{\pandocbounded}[1]{#1}
 \setcounter{secnumdepth}{-1}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Sparse crossing traces\hfil\textsf{SUPPLEMENT TO APPENDIX C}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Sparse crossing traces\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
 \def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
@@ -277,7 +277,7 @@ On any three distinct edges in a row the two traces on the first edge are disjoi
 \parhead{Relation to earlier arguments.}
 For the minimum-difference method see J. Park and H. T. Pham, \href{https://arxiv.org/abs/2203.17207}{\emph{A proof of the Kahn--Kalai conjecture}}. For the common intersection of the edges in a sample and the questions treated here see M. Campos and X. Cheng, \href{https://arxiv.org/pdf/2612.07914v1}{\emph{Containers meets Park--Pham}}, Lemma 3.3 and Conjectures 1.3 and 5.2. We use the statement of the conjectures in version 1.
 
-Sections 4 and 5 reuse the coordinate comparison and star argument of Appendix C of our container report. The pivotal identity in Section 3 has an unmarked version in Appendix D. The added steps isolate the marked differences, bound their contribution using lists on a single edge and pass to links with a smaller bound on the size of the marks. Theorem 2 tests whether these steps can be avoided by selecting a subfamily of the previous kind. Both density constructions and the estimates in Sections 7--10 are included in the formal proof.
+Sections 4 and 5 reuse the coordinate comparison and star argument of Appendix~C of \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/structure.pdf}{\emph{Exact hypergraph containers}}. The pivotal identity in Section 3 has an unmarked version in Appendix D. The added steps isolate the marked differences, bound their contribution using lists on a single edge and pass to links with a smaller bound on the size of the marks. Theorem 2 tests whether these steps can be avoided by selecting a subfamily of the previous kind. Both density constructions and the estimates in Sections 7--10 are included in the formal proof.
 
 \parhead{Reading the Lean sources.}
 Use the common prefix \lean{Flagship.Containers.Routing.Cross}. The predicates \lean{Clash}, \lean{Degenerate}, \lean{Sparse} and \lean{Depth} mean marking, graph degeneracy, (5) and the bound $m+1$ on marked sizes. The code proves (1) with any certified lower bound on the price. The hypothesis \lean{Heavy} ranges over all integral covers, including the minimum. Unused tests can be discarded. The code for the unmarked base uses equivalent sufficient intervals.

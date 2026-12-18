@@ -1,77 +1,89 @@
-# How to verify the extension
+# Verifying the mathematical results
 
-[Research guide](README.md) · [Source map](index.md) · [Reference record](checks/verification.json)
+[Results](README.md) · [Lean index](index.md) · [Papers](../manuscripts/README.md) · [Reference data](checks/verification.json)
 
-Run all commands at the **repository root**. The original release and the extension have separate entry points. Python 3.9 or later is sufficient for the Lean driver. Use Python 3.10 or later for all finite checks. Keep assertions enabled.
+Run the commands at the repository root. Use Python 3.10 or later with assertions enabled. The file checks and finite examples need only Python. Recompilation uses Lean and Lake 4.33.1 with the dependencies in the [manifest](../lake-manifest.json). Rebuilding the papers uses Tectonic and Poppler.
 
-## Scope of this record
-
-The [reference record](checks/verification.json) covers 2,054 modules in Lean 4.33.1. All were compiled from source and replayed. The declaration audit includes generated names. The last column counts specific formal statements listed for direct inspection.
-
-| Scope | Modules | Declarations | Theorems | Selected names |
-| --- | ---: | ---: | ---: | ---: |
-| Released library | 242 | 5,891 | 3,942 | 27 |
-| Follow-up sources | 1,812 | 17,976 | 14,072 | 3,386 |
-| Combined | 2,054 | 23,867 | 18,014 | 3,413 |
-
-The separate [finite suite](finite/README.md) matched the recorded output in all 17 checks. These counts document the scope of the tests. They give no measure of mathematical novelty.
-
-## 1. Inspect the snapshot without Lean
-
-The [manuscript check](../manuscripts/README.md#check-a-manuscript) uses Python 3.10+. It separately checks the PDF and source inventory, links and example theorem locations.
+## Find a theorem and check the files
 
 ~~~sh
+python3 research/lookup.py Paper.constants --imports
+python3 research/lookup.py EdgeOrders.process --paths
+python3 research/lookup.py Precision.bernoulli
+python3 research/verify.py --check-files
 python3 manuscripts/check.py
 ~~~
 
-For the Lean source inventory and lookup, run the following commands.
+The lookup gives a source location for each selected Lean statement. The integrity checks compare file digests, configuration, module imports, recorded axiom lists, paper sources, PDFs and local links. They trust the stored records. To check the proofs themselves, run the replay below.
 
-~~~sh
-python3 research/verify.py --check-files
-python3 research/lookup.py EdgeOrders.process --paths
-python3 research/lookup.py Precision.bernoulli
-~~~
+## Compile and replay the proofs
 
-This compares the release inventory, tracked module hashes, verifier and configuration, selected names, declared project imports and recorded axiom lists. A match is an integrity check only. It trusts the reference file. Use a fixed Git commit to identify a snapshot.
-
-## 2. Rebuild and replay
-
-Install the Lean and Lake version in [`lean-toolchain`](../lean-toolchain). The repository [manifest](../lake-manifest.json) pins mathlib and the other dependencies. Use a clean checkout. The first command below obtains precompiled third-party dependencies. The driver uses a fresh temporary directory for local modules.
+Use a clean checkout. The first command obtains cached dependencies. The second builds the project modules from source in a temporary directory.
 
 ~~~sh
 lake exe cache get
 lake env python3 research/verify.py --jobs 3 --output ../research-check
 ~~~
 
-For a smaller check, replace the second command with one of the following.
+To check one topic, use its [directory name](index.md#directory-map) with `--track`. Each check includes transitive project imports.
 
 ~~~sh
 lake env python3 research/verify.py --track binary --jobs 2
 lake env python3 research/verify.py --track universality --jobs 2
-lake env python3 research/verify.py --track confidence --jobs 2
-lake env python3 research/verify.py --track regular --jobs 2
-lake env python3 research/verify.py --track multiplicity --jobs 2
 lake env python3 research/verify.py --track ranktwo --jobs 2
 ~~~
 
-A subject includes its transitive project imports. The [directory names](index.md) are the valid values of `--track`. Plain `lake build` at the root retains the original library targets. The research driver maps the topic directories back to Lean import names without installing new libraries or copying proof objects from this repository.
+The research driver maps topic directories to Lean import names. A plain `lake build` at the root builds the fixed-width library. Use the research driver to include the other topics.
 
-| Check | Evidence and limit |
-| --- | --- |
-| Source integrity | [Original hashes](../checks/source-sha256.txt) and [combined record](checks/verification.json). The root README digest follows the navigation update. The [v1.2.0 tag](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.2.0) preserves the release text. |
-| Clean compilation | A fresh directory, one source per module, local dependency order and warnings treated as errors for the extension. External Lean and mathlib installations are trusted. |
-| Declaration audit | Reject locally declared axioms. Check every local declaration transitively against `propext`, `Classical.choice` and `Quot.sound`. Check named entries separately with `#check` and `#print axioms`. |
-| Dependency audit | Traverse proof-term references for `one_density_universal`, `EdgeOrders.process` and `EdgeOrders.probability`. All three must reach `RatioBound.logarithms`. |
-| Replay | `LeanChecker.replayFromImports` replays each module with its imports in Lean 4.33.1. This is a second pass with the same kernel implementation. |
-| Comparison | Compare declaration counts, locations and axiom sets to the reference record. The optional output directory receives `verification.json` and `statements.txt`. |
+## What is checked
 
-An explicit hypothesis can occur even if no additional axioms occur. For example, [`FactorInput`](lean/universality/OrdersFactor.lean) remains in the type of [the process theorem](lean/universality/OrdersGraph.lean). Check the mathematical scope of every hypothesis, the cited sources and their correspondence to the Lean objects separately.
+| Scope | Modules | Declarations | Theorems | Selected names |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed-width library | 242 | 5,891 | 3,942 | 27 |
+| Other topics | 1,812 | 17,976 | 14,072 | 3,386 |
+| Combined | 2,054 | 23,867 | 18,014 | 3,413 |
 
-## 3. Independent examples and the original release
+The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
+
+- **Sources.** The driver checks the [fixed-width inventory](../checks/source-sha256.txt), module digests and configuration. Only external libraries may be prebuilt.
+- **Declarations.** The driver rejects locally declared axioms and checks the transitive dependencies of each declaration against `propext`, `Classical.choice` and `Quot.sound`. For each selected name it also runs `#check` and `#print axioms`.
+- **Dependencies.** The driver follows proof terms from `one_density_universal`, `EdgeOrders.process` and `EdgeOrders.probability` to `RatioBound.logarithms`. An import alone would only show that the statement was available.
+- **Replay.** `LeanChecker.replayFromImports` replays every project module with its imports through the same Lean kernel implementation. Counts, locations, dependencies and axiom sets are compared with the reference.
+
+An explicit hypothesis can remain in the type of a checked theorem. In particular, the [process theorem](lean/universality/OrdersGraph.lean) takes [FactorInput](lean/universality/OrdersFactor.lean) as an argument. See the [mathematical source of this input](universality.md#external-input-and-what-remains-to-prove). A reader must also check the correspondence between the mathematical definitions in a paper and their formal versions.
+
+## Independent finite checks
 
 ~~~sh
 python3 research/finite/run.py
+~~~
+
+The [finite suite](finite/README.md) recomputes 17 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+
+## Fixed-width library and DIMACS generator
+
+To check only the fixed-width library and generator, run the standalone driver with Python 3.9 or later, Git and the [pinned Lean toolchain](../lean-toolchain).
+
+~~~sh
 python3 verify.py --summary-json ../fixed-width-verification.json
 ~~~
 
-The [example suite](finite/README.md) exercises selected combinatorial definitions. The last command is the original 242-module verifier and generator check. It has no dependence on the new research tree.
+An offline run can use built dependency checkouts at the locked revisions by adding `--packages /path/to/.lake/packages`. The [standalone record](../checks/lean-verification.json) includes the named statements and module counts.
+
+~~~sh
+python3 generator/explicit_dimacs.py --width 2 --columns 3 --prime 5 --blocks 2 > toy.cnf
+python3 generator/check-explicit.py --dimacs
+~~~
+
+The [generator](../generator/README.md) prints the explicit positive clauses. The [oracle](../generator/check-explicit.py) enumerates 79,541 candidate clauses in three small blocks, with widths 2, 3 and 4. Lean verifies the [predicate, variable numbering and clause count](../explicit/ExplicitClassifier.lean). The Python implementation and its running time require separate checks.
+
+## Rebuild the papers
+
+The catalogue links each PDF to a directory containing `main.tex`. The PDF build uses Tectonic 0.17.0. The comparison uses `pdftotext -layout` from Poppler. The first run may download TeX resources. Add `--offline` when those resources are cached.
+
+~~~sh
+python3 manuscripts/check.py --rebuild cnf/sparsification
+python3 manuscripts/check.py --rebuild all
+~~~
+
+Each build takes place in a temporary directory. Matching extracted text does not guarantee identical typography or figure placement. The [SHA-256 manifest](../manuscripts/SHA256SUMS) identifies the exact sources and PDFs.

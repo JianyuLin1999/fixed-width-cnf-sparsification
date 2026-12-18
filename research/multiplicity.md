@@ -2,7 +2,7 @@
 
 [Exact sparsification](cnf.md) · [Proof index](index.md) · [Finite check](finite/multiplicity.py) · [Structure and partitions](partition.md) · [PDF](../manuscripts/cnf/multiplicity.pdf) · [TeX](../manuscripts/cnf/multiplicity/main.tex)
 
-**Scope.** Working note 111b studies one input family using the original [assignment and clause definitions](lean/width/Rate.lean). The number of pieces is unrestricted. This lets us ask how many pieces must accept the same solution. The [small-rate constants](cnf.md) concern worst-case inputs and a bound on the *total* number of pieces.
+How many pieces must accept the same solution? We study products of positive cliques with the [signed clause model](lean/width/Rate.lean) and no limit on the number of pieces. The [small-rate constants](cnf.md) concern worst-case inputs and a bound on the *total* number of pieces.
 
 ## Problem
 

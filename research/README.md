@@ -1,29 +1,42 @@
-# Research after v1.2.0
+# Theorems by topic
 
-**18 December 2026** · [中文进展](STATUS.zh-CN.md) · [Manuscripts and TeX](../manuscripts/README.md) · [Proof index](index.md) · [Reproduce](verification.md) · [Released companion](../README.md)
+[Overview](../README.md) · [中文](STATUS.zh-CN.md) · [Papers and TeX](../manuscripts/README.md) · [Lean index](index.md) · [Verification](verification.md)
 
-The first question is how expensive a short exact union of CNFs must be. The next questions change either the representation model or the objects being studied. See the [crosswalk for earlier numbers](../manuscripts/README.md#finding-an-earlier-result) for superseded drafts and independent proof packages.
+## CNF representations
 
-| Reading order | Main result | Where to start in Lean | Current text |
-| --- | --- | --- | --- |
-| [Exact sparsification](cnf.md) | Two sharp leading constants at width two and a separate uniform obstruction at growing width | [`Paper.constants`](lean/binary/PrintedLimits.lean), [`Tuned.base_price`](lean/width/TunedBarrier.lean) | [40](../manuscripts/cnf/sparsification.pdf) |
-| [Overlap](multiplicity.md) and [partitions](partition.md) | Rate of growth of the load, a structural theorem for all signed pieces, an exact test at one saving and a partition limit | [`Multiplicity.limit`](lean/multiplicity/OverlapLimit.lean), [`Stars.test_all`](lean/multiplicity/BistarCriterion.lean), [`Repetition.joint_limit`](lean/multiplicity/BistarLimit.lean) | [111b](../manuscripts/cnf/multiplicity.pdf) |
-| [Universality in random graphs](universality.md) | A hitting-time criterion and a critical window, including bounded omissions | [`one_density_universal`](lean/universality/AnchorTheorem.lean), [`EdgeOrders.process` and `probability`](lean/universality/OrdersGraph.lean) | [81b](../manuscripts/probability/universality.pdf) |
-| [Integral covers and containers](avoidance.md) | A general tradeoff, a limit of one proof method and structural cases | [`Barrier.clipped`](lean/methods/BarrierTail.lean), [`Barrier.route`](lean/methods/BarrierMaps.lean) | [101](../manuscripts/containers/bounds.pdf), [103](../manuscripts/containers/barrier.pdf), [109](regular.md) and [structural cases](../manuscripts/README.md#integral-covers-and-containers) |
-| [High confidence](confidence.md) | Sharp confidence coefficient and two terms of the extremal failure probability | [`Precision.bernoulli`](lean/confidence/ConfidenceProduct.lean), [`Precision.coefficient`](lean/confidence/PeakLimit.lean) | [107](../manuscripts/probability/confidence.pdf) |
-| [All costs in rank two](rank-two.md) | Sharp correction per unit of cost and the leading coefficient for each integer cost | [`Dyad.large_time`](lean/ranktwo/DyadSampling.lean), [`fixed_integer` and `growing_law`](lean/ranktwo/DyadLimits.lean) | [113](../manuscripts/probability/rank-two.pdf) |
-| [Representation models](representations.md) | Worst-case projection, typical inputs, auxiliary budgets and clique survival | [`Robust.all_scales`](lean/projection/LinkedSharp.lean), [`Typical.Profile`](lean/typical/ProfileLaw.lean) | [26, 27, 29, 31](../manuscripts/README.md#projection-and-typical-inputs) |
+Three choices determine the problem. Which assignments must be preserved? Can a piece use extra variables? Is the resource the total number of pieces or the number that can contain one solution?
 
-## How the results fit together
+| Model | Result and formal statements |
+| --- | --- |
+| [Exact union on the input variables](cnf.md) | The optimal worst-case clause density has order $\Theta_k((\log(1/\varepsilon)/\varepsilon)^{k-1})$ for each fixed width. At width two, the same partition attains the sharp density and occurrence bounds. [Fixed width](../explicit/ExplicitRelease.lean) · [Width two](lean/binary/PrintedLimits.lean) |
+| [Width-dependent rates](cnf.md#growing-width) | A budget $(C/\varepsilon)^k$ forces $C=\Omega(\ln k)$ at $\varepsilon=k^{-k}$. [Necessary rates](lean/width/TunedBarrier.lean) · [Sufficient rates](lean/width/TunedCutoffs.lean) |
+| [Multiplicity](multiplicity.md) | With no limit on the number of pieces, saving clauses can force exponentially many pieces to accept the same assignment. [Load exponent](lean/multiplicity/OverlapLimit.lean) |
+| [Partitions](partition.md) | A structural theorem for signed binary formulas yields a necessary and sufficient test for a one-clause saving at a given load. [Refinement](lean/multiplicity/BistarRefine.lean) · [Criterion](lean/multiplicity/BistarCriterion.lean) |
+| [Existential projection](representations.md#worst-case-projection) | Worst-case clause and dictionary bounds allow auxiliary variables and relative error in symmetric difference. [Uniform bounds](lean/projection/LinkedSharp.lean) |
+| [Typical positive inputs](representations.md#typical-inputs) | The optimal dictionary cost depends on whether error is permitted. For one exact projected piece, witness uniqueness matters at width two. [Dictionary profile](lean/typical/ProfileLaw.lean) · [Unique witnesses](lean/typical/ExactBinary.lean) |
 
-- At width two, one degree profile accounts for multiple resource measures. The changing-width argument concerns the range of admissible rates. Both belong to the original sparsification question. The multiplicity result keeps the model of the pieces, lets their total number grow without restriction and asks how frequently the same solution must occur.
-- The avoidance estimate in [`RatioBound.logarithms`](lean/avoidance/RatioScale.lean) feeds the universality theorems. The latter do not require the width-two construction. The one-density lemma is proved within the collection. [Han and Zhan, Corollary 6.2](https://arxiv.org/pdf/2612.26620v1#page=30) give a stronger bound. The process theorem has one explicit [literature hypothesis](lean/universality/OrdersFactor.lean).
-- The sharp confidence bound treats a cost of one half. The two-term expansion is for fixed cost levels up to one. The [extension to rank two](rank-two.md) controls unbounded cost at high sampling intensities. The full Campos–Cheng problem asks for an exponent proportional to a cost that can grow without bound. [The gap in our estimates](avoidance.md#open-range) matters even at fixed density.
-- [Selection of an inner downset](regular.md) gives local and average bounds at the same sample intensity. The reduction to a link estimate retains a hypothesis for rank above two.
-- Projected pieces with error and typical positive inputs have different quantifiers from the exact worst-case model. [The model comparison](representations.md) specifies what a dictionary or an auxiliary variable can buy.
+For the exact-union question, disjoint pieces give the upper bounds and arbitrary overlapping pieces are allowed in the lower bounds. The [multiplicity problem](multiplicity.md#problem) instead fixes a product of positive cliques and varies the clause budget.
 
-## Check before citing
+## Random graphs
 
-Read the definition linked from each result, including normalizations and hypotheses. [The Lean index](index.md) points to sources by subject. [The audit](verification.md) describes how to inspect the formal types and to recompile and replay the proofs. [The small examples](finite/README.md) test selected definitions independently of Lean.
+[Bounded-degree universality](universality.md) asks when one random graph contains every target of the specified order and degree bound. Fix $\Delta\ge2$ and $h\ge0$. Write $d=\Delta+1$ and let $Z_i$ count vertices outside all copies of $K_d$ after $i$ edges of a uniform random ordering. Let $U_a$ mean that the current graph contains every graph on $n-a$ vertices of maximum degree at most $\Delta$. With high probability the following equivalence holds at **every** step $i$ and for **every** $0\le a\le h$.
 
-This snapshot records work in progress. There is no claim of independent peer review, external adoption, or priority. AI tools contributed to proof exploration, formalization, computation and drafting. Methodological precedents and specific external assumptions are identified on the individual pages. Earlier variants are retained where they help to check a dependence or a limitation. The original release has its own [citation file](../CITATION.cff) and [notices](../NOTICE). See [research attribution](NOTICE) for the extension.
+$$
+U_a(G_i)
+\quad\Longleftrightarrow\quad
+Z_i\le a+\mathbf 1_{d\nmid(n-a)}.
+$$
+
+For example, at the centre of the critical window for $\Delta=2$ and $a=0$, the limiting probability is $1/e$ if $3\mid n$ and $2/e$ otherwise. The [process and window](lean/universality/OrdersGraph.lean) take the [clique-factor theorem](lean/universality/OrdersFactor.lean) as an explicit hypothesis. The [one-density lemma](lean/universality/AnchorTheorem.lean) is independent of that hypothesis. For the threshold order and a stronger one-density estimate, see [Han and Zhan, Corollaries 1.3 and 6.2](https://arxiv.org/pdf/2612.26620v1#page=30).
+
+A separate [adaptive deletion problem](representations.md#typical-inputs) estimates how many cliques survive when an adversary sees the random graph before choosing which edges to remove. It is used for typical CNFs.
+
+## Hypergraph containment
+
+A test is a nonempty set of vertices. A cover supplies a test inside every edge. Write $\tau_q$ for its least possible total cost when a test of size $j$ costs $q^j$. How does this cost control the probability that a sample contains no complete edge?
+
+- [General bounds](avoidance.md) give exponential avoidance probabilities and short encodings of independent sets. For rank at most $r$, both estimates achieve logarithmic order in $r$ when $\ln(2+\delta qN)=O(\sqrt{\ln r})$. See the [parameter range and literature](avoidance.md#open-range) and [conditional reduction](regular.md).
+- [High confidence](confidence.md) gives a sharp coefficient for the failure probability at cost at least $1/2$, and a two-term extremal estimate for fixed $r$ and cost threshold $0<T\le1$.
+- [Rank two](rank-two.md) allows unbounded cost. At fixed positive integer threshold $m$ the worst avoidance probability is $(2^m+o(1))e^{-tm}$ as $t=p/q$ tends to infinity.
+
+The [two-logarithm bound](lean/avoidance/RatioScale.lean) suffices for the universality proof. [Proof dependencies](verification.md) explain where it enters and how to check the formal hypotheses.

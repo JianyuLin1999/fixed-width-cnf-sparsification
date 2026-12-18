@@ -10,7 +10,7 @@ $$
 
 This is an integral cost, with no truncation at one. Tests contained in no edge can be discarded. [`Covers`](lean/containers/FragmentCover.lean) makes that convention explicit. Write $W_p$ for independent sampling at probability $p$, and $Z_H(p)$ for the probability that $W_p$ contains no edge.
 
-## Strongest general estimates in this snapshot
+## General estimates
 
 For integers $h\ge1$, $\ell\ge0$ with $r\le 2^h$, define
 
@@ -46,7 +46,7 @@ For rank at most two there is also [an estimate with a sharp correction term at 
 
 [Campos and Cheng, Conjectures 1.3 and 5.2](https://arxiv.org/pdf/2612.07914v1#page=3) seek a multiplier of order $\log r$ for avoidance and [fingerprints](https://arxiv.org/pdf/2612.07914v1#page=18), with $0<q<\delta<1/2$. Their probability hypothesis is $\tau_q(H)\ge4\delta qN$.
 
-**Scope as of 18 December 2026.** [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a proof of Conjecture 1.3 and defer the argument to separate work. The announcement concerns the avoidance probability. Conjecture 5.2 asks for two maps that work for every independent set. Neither full statement is established by the proofs in this repository. The gap below refers to these proofs.
+**Scope of the avoidance claim.** [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a proof of Conjecture 1.3 and defer the argument to separate work. The announcement concerns the avoidance probability. Conjecture 5.2 asks for two maps that work for every independent set. Neither full statement is established by the proofs in this repository. The gap below refers to these proofs.
 
 - Choose the smallest valid $h,\ell$. Since $C_{\ell,h}\le h+\ell\min(\ell,h)$, both estimates have the requested order for $r\ge2$ if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, with a constant depending on fixed $A$. Density may tend to zero.
 - At $\delta qN=r$ with $r$ growing, this formula still costs order $(\ln r)^2$. This is a gap in the sufficient condition. It supplies no lower bound for the general conjectures.
@@ -71,4 +71,4 @@ One remaining expense comes from charging every large minimal residual separatel
 | [Interchangeable vertices within classes](lean/weights/QuotaClasses.lean), each edge meeting at most $d$ classes | [Probability](lean/weights/QuotaTheorem.lean) and [maps](lean/weights/QuotaMaps.lean) | For $L\ge1$ and $p/q\ge1024dL^3$ the exponent is at least $(1-3/(4L))(p/q)\tau_q(H)$. Fingerprint multiplier $4096d$. Useful when $d$ is small. |
 | A half-restriction inequality (`Step`) | [Conditional transfer](lean/methods/HalfTransfer.lean) | Inspect all assumptions of each declaration. Proving an implication leaves its premise to be checked. |
 
-The earlier rank-reduction, local-volume, and two-intensity proofs remain in [the index](index.md). Their overlap with the stronger forms is intentional.
+See the [formal index](index.md#directory-map) for rank reduction, local volume and the two-intensity estimates.

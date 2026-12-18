@@ -2,7 +2,7 @@
 
 [Load of covers](multiplicity.md) · [Proof index](index.md) · [Independent test](finite/stars.py) · [PDF](../manuscripts/cnf/multiplicity.pdf) · [TeX](../manuscripts/cnf/multiplicity/main.tex)
 
-Working note 111b uses the original model of signed width-at-most-two formulas on a fixed set of variables. The size of the indexed family is unrestricted. The **load at a point** is the number of indices accepting it, including any repetitions. There are two different inputs below.
+Each piece is a signed CNF of width at most two on a fixed set of variables. The size of the indexed family is unrestricted. The **load at a point** is the number of indices accepting it, including any repetitions. There are two different inputs below.
 
 - Sections 1 and 2 apply to **any** target set $S\subseteq\{0,1\}^n$, even if $S$ has no single 2-CNF description.
 - Sections 3 and 4 use only [products of positive cliques](multiplicity.md#problem). There the entire test for one saved clause has a closed expression.

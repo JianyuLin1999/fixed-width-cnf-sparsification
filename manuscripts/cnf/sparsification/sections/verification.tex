@@ -40,7 +40,7 @@ cover the linear test and a count of pairs to mark. They do not
 verify the Python implementation or its running time.
 
 \paragraph{The uniform obstruction.}
-The new Lean project builds the single block, then fixes the law for
+The Lean proof constructs a single block, then fixes the law for
 each repetition count before quantifying over the output. Its file
 \texttt{Flagship.lean} exports the following declarations, all in the
 namespace \texttt{Flagship}.
@@ -81,7 +81,7 @@ $\eps=k^{-k}$. In \texttt{Window} each piece may choose either resource
 bound. The positive answer at very small rates uses
 \texttt{tiny} together with \texttt{Flagship.upper}.
 
-The combined verifier recompiles the release and extensions from source,
+The verifier recompiles the project modules from source,
 checks the axioms of every local declaration, and replays the modules
 with the Lean kernel. The index points to selected
 statements. Check their hypotheses in the source or the verifier output. The project does not certify the

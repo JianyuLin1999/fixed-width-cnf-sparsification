@@ -11,7 +11,7 @@
 \providecommand{\pandocbounded}[1]{#1}
 \setcounter{secnumdepth}{-1}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Exact hypergraph containers\hfil\textsf{RESEARCH DRAFT \ \ / \ \ 85}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Exact hypergraph containers\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
 \def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
@@ -25,7 +25,7 @@
 \widowpenalty=4000
 \renewcommand{\labelitemi}{\(\bullet\)}
 \begin{document}
-{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad RESEARCH REPORT\quad/\quad 18 DECEMBER 2026}}\par
+{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad HYPERGRAPH CONTAINERS}}\par
 {\LARGE\bfseries\color{ink}\raggedright Exact hypergraph containers, integral covers\\and the probability of independence\par}
 \vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
 \textbf{Abstract.}
@@ -1827,7 +1827,7 @@ In particular $\tauq(H)\ge4\delta qN$ implies the bound $\exp(-\delta pN)$ in (1
 The questions in \cc, Conjectures 1.3 and 5.2, ask for $O(\log r)$ in place of $K$ when $r\ge2$ bounds the rank. The relevant ranges there include $0<q<\delta<1/2$. The conclusion in (1) retains the factor $1/4$ for arbitrary cover costs. The argument applies to nonuniform families.
 
 \parhead{Comparison.}
-Our earlier global estimate for (1) takes $K=8192j^2\ell$ for $j\ge4$, $N\le2^j$ and $r<2^\ell$. Its two factors of $j$ arise in separate steps. We replace each use of a count of potential subsets on all $N$ points. We also pay for the largest edges directly. The formal parameter version below retains the improvement when $r$ is small.
+A global counting argument for (1) gives $K=8192j^2\ell$ for $j\ge4$, $N\le2^j$ and $r<2^\ell$. Its two factors of $j$ arise in separate steps. We replace each use of a count of potential subsets on all $N$ points. We also pay for the largest edges directly. The formal parameter version below retains the improvement when $r$ is small.
 \[
 \begin{gathered}
  j\ge10,\quad z=2^j,\quad r\ge1,\quad

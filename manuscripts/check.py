@@ -49,8 +49,8 @@ def summary(report):
     all_modules = set(report["inventory"])
     guide = (RESEARCH / "verification.md").read_text(encoding="utf-8")
     scopes = {
-        "Released library": all_modules - follow_up,
-        "Follow-up sources": follow_up,
+        "Fixed-width library": all_modules - follow_up,
+        "Other topics": follow_up,
         "Combined": all_modules,
     }
     for label, group in scopes.items():
@@ -71,35 +71,34 @@ def catalogue():
     require(report["status"] == "PASS", "The Lean record is incomplete")
     summary(report)
     editions = {}
-    numbers = set()
-    for line in INDEX.read_text(encoding="utf-8").splitlines():
-        if not re.match(r"^\| \d+[a-z]? \|", line):
-            continue
-        cells = [s.strip() for s in line.strip("|").split("|")]
-        require(len(cells) == 5, f"Malformed catalogue row {line}")
-        number, pdf, source, _, entry = cells
-        match = re.fullmatch(r"\[[^]]+\]\(([a-z0-9-]+/[a-z0-9-]+)\.pdf\)", pdf)
-        require(match, f"Missing PDF link in row {number}")
-        key = match[1]
+    titles = set()
+    text = INDEX.read_text(encoding="utf-8")
+    for section in re.split(r"^### ", text, flags=re.MULTILINE)[1:]:
+        heading, _, body = section.partition("\n")
+        body = re.split(r"^## ", body, maxsplit=1, flags=re.MULTILINE)[0]
+        match = re.fullmatch(r"\[([^]]+)\]\(([a-z0-9-]+/[a-z0-9-]+)\.pdf\)", heading)
+        require(match, f"Missing PDF link in {heading}")
+        title, key = match.groups()
+        require(title not in titles and key not in editions, f"Duplicate paper {title}")
         require(
-            number not in numbers and key not in editions, f"Duplicate row {number}"
+            re.findall(r"\[TeX\]\(([^)]+)\)", body) == [f"{key}/main.tex"],
+            f"Mismatched source for {title}",
         )
         require(
-            source == f"[TeX]({key}/main.tex)", f"Mismatched source in row {number}"
+            re.search(r"\[Details\]\(\.\./research/[^)]+\.md\)", body),
+            f"Missing topic link for {title}",
         )
-        formal = re.fullmatch(
-            r"\[`([^`]+)`\]\(\.\./(research/lean/[^)]+\.lean)\)", entry
-        )
-        require(formal, f"Missing Lean link in row {number}")
+        formal = re.search(r"\[`([^`]+)`\]\(\.\./(research/lean/[^)]+\.lean)\)", body)
+        require(formal, f"Missing Lean link for {title}")
         name, target = formal.groups()
         names = [s for s in modules if s == name or s.endswith("." + name)]
         require(
             len(names) == 1
             and modules[names[0]] == Path(target).stem
             and target in report["sources"],
-            f"Check Lean entry {entry} in row {number}",
+            f"Check Lean entry {name} for {title}",
         )
-        numbers.add(number)
+        titles.add(title)
         editions[key] = sources(HERE / key) | {HERE / (key + ".pdf")}
     require(editions, "No catalogue rows")
     return editions

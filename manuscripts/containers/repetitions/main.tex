@@ -11,7 +11,7 @@
 \providecommand{\pandocbounded}[1]{#1}
 \setcounter{secnumdepth}{-1}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Repeated variables and integral covers\hfil\textsf{SUPPLEMENT TO SECTION 15}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Repeated variables and integral covers\hfil\textsf{MONOTONE FORMULAS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
 \def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
@@ -111,7 +111,7 @@ First sample occurrences. Depending on this sample, list ways in which independe
 \newpage
 \section{2. A scalar estimate and its direct consequence}
 
-We recall the read-once argument of Section 15 of the container report. Give each node rank equal to the maximum size of one of its parses. At an OR the ranks combine by maximum and at an AND by addition. Choose a price $s>0$. Assign to each leaf the number $s$, to an OR the sum of its children's numbers, and to an AND the minimum of $x,y,xy$ for its children $x,y$.
+We use the read-once argument from \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/structure.pdf}{\emph{Exact hypergraph containers}, Section~15}. Give each node rank equal to the maximum size of one of its parses. At an OR the ranks combine by maximum and at an AND by addition. Choose a price $s>0$. Assign to each leaf the number $s$, to an OR the sum of its children's numbers, and to an AND the minimum of $x,y,xy$ for its children $x,y$.
 
 At a node of rank $i$ with number $x$, one can cover all its parses at cost at most $x$ at price $s$. At an OR take both covers. At an AND use either one, or take all pairwise unions, which cost at most the product since the leaf sets are disjoint. For an independent sample at intensity $st$ on the leaves, the probability of failure to fire is at most
 \[

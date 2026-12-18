@@ -17,7 +17,7 @@ $$
 
 Uniformly for $0\le s\le c_kn$ with $c_k>0$ sufficiently small and for sufficiently large $n$, the optimal worst-case clause count per width-at-most-$k$ piece with at most $a$ existential variables is $\Theta_k(PD/D_a)$. The least log size of a universal dictionary is $\Theta_k(PD)$.
 
-Read [`Robust.all_scales`](lean/projection/LinkedSharp.lean) and expand [`Upper.Sharp` and `Bounds`](lean/projection/AllScales.lean) before specializing a budget. The [tree bridge](lean/projection/IndexedTree.lean) supplies the upper-bound hypothesis from the original companion. A dictionary is fixed **before** seeing an input. Members used in the union may be selected afterwards. A hard input for one dictionary can differ from a hard input for another. The fixed-output-width formula does not settle simultaneous unrestricted witness and output-width budgets.
+Read [`Robust.all_scales`](lean/projection/LinkedSharp.lean) and expand [`Upper.Sharp` and `Bounds`](lean/projection/AllScales.lean) before specializing a budget. The [tree bridge](lean/projection/IndexedTree.lean) supplies the upper-bound hypothesis using the [fixed-width branching tree](../UpperCanonical.lean). A dictionary is fixed **before** seeing an input. Members used in the union may be selected afterwards. A hard input for one dictionary can differ from a hard input for another. The fixed-output-width formula does not settle simultaneous unrestricted witness and output-width budgets.
 
 ## Typical inputs
 
