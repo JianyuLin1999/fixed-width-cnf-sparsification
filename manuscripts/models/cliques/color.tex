@@ -1,0 +1,71 @@
+
+\section{5. An attack within an integer budget}
+
+Color the vertices independently and uniformly with $b$ colors,
+and let $D$ consist of the present monochromatic edges. Each
+$j$-clique survives with probability $P_j(1/b)$. The monochromatic
+indicators of distinct edges are pairwise independent, including
+when the edges meet. Consequently, writing $M=|\K_2|$,
+\[
+ \EE_{\rm col} z_j(D)=P_j(1/b),\qquad
+ \EE_{\rm col}|D|=M/b,\qquad
+ \operatorname{Var}_{\rm col}|D|\le M .
+\]
+Suppose $n^2/(4b)\le m+1$. Restore $\max(0,|D|-m)$ arbitrary
+edges. By \eqref{eq:pin} each restored edge can increase the
+surviving fraction by at most $4(j/n)^2$. The expected number of
+restorations is at most
+$\sqrt M+1+O(n^2e^{-c_0r})$ by Cauchy--Schwarz and
+\eqref{eq:pin} with $s=2$. Some coloring therefore gives
+\begin{equation}
+ Z_j(H,m)\le P_j(1/b)+e^{-c_2r}
+ \label{eq:upper}
+\end{equation}
+after reducing $c_2$ if necessary. This proof is deterministic in the
+host once the pin estimates hold, even though the coloring is random.
+
+\subsection{5.1. Logarithms and rounding}
+
+For $p=4m/n^2$ with $pj\le\delta\le1/4$, monotonicity of the
+product and \eqref{eq:moon} give the lower bound
+$P_j(p)-e^{-c_2r}$. For $m=\lfloor n^2/(4b)\rfloor$ and
+$j/b\le\delta$ the same lower estimate holds with $p$ replaced by
+$1/b$. For $p>0$ choose $b=\lceil1/p\rceil$. Then
+$0\le p-1/b\le p^2$ and
+\[
+ \frac{1-i/b}{1-ip}\le1+2jp^2\qquad (i<j).
+\]
+Thus the upper bound is at most
+$e^{2(pj)^2}P_j(p)+e^{-c_2r}$. At $p=0$ survival is identically
+one. Since $P_j(p)\ge e^{-2pj^2}$ and $j\le2r$, we may reduce
+$\delta$ so $16\delta\le c_2$. The additive error is then at most
+$e^{-c_2r/2}P_j(p)$. Taking logarithms gives \eqref{eq:recip},
+and gives \eqref{eq:main} with the second term on its right replaced
+by $2e^{-c_2r/2}$.
+
+For very small budgets we make this error proportional to the
+number of deletions. Write $\tau=e^{-cr}$ with $c>0$ so small that
+$4c\le c_2$ and $c\le c_0$. For $p j^2\ge\tau$ the preceding
+bound already suffices. For $p j^2\le\tau$ put
+$L=\binom j2p\le\tau$. A union bound using \eqref{eq:pin}
+gives $Z\ge1-(1+8\tau)L$. Conversely, repeatedly delete an edge
+contained in the most remaining cliques. The fraction hit at
+each step is at least $\binom j2/M$ by averaging, so
+$Z\le\exp(-(1-8\tau)L)$ by the bound on $M$. Both estimates are
+also valid for $P_j(p)$ by the elementary product bounds
+$1-L\le P_j(p)\le e^{-L}$. For $\tau\le1/32$ the two logarithms belong to
+$[-(1+16\tau)L,-(1-8\tau)L]$. This proves \eqref{eq:main}.
+
+\subsection{5.2. The continuous rate and its first correction}
+
+Let $G(x)=x+(1-x)\log(1-x)$. Since $G'(x)=-\log(1-x)$ is
+increasing, its upper and lower rectangular sums yield
+\[
+ 0\le j A(pj)+\log P_j(p)\le-\log(1-pj)\le2pj .
+\]
+This may also be proved by summing the tangent inequalities for
+$\log$ at consecutive grid points. Equation \eqref{eq:area}
+follows from \eqref{eq:main} for all sufficiently large $n$.
+Next, $|\log(1-x)+x+x^2/2|\le2x^3$ for $0\le x\le1/2$.
+Summing at $x=ip$ and using \eqref{eq:main} gives
+\eqref{eq:series}. This completes Theorem 1.

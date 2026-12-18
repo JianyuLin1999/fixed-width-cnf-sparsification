@@ -1,0 +1,493 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Limits of averaging in the rank reduction}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Limits of averaging in the rank reduction\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.19}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tauq}{\tau_q}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\C}{\mathcal C}
+
+\newcommand{\wt}{\mathsf{wt}}
+\newcommand{\proj}{\varphi}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\Leg}{\mathcal I}
+\newcommand{\steps}{L_{\ell,h}}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\bd}{\partial}
+\newcommand{\pay}{\operatorname{pay}}
+
+\newcommand{\score}{R}
+\newcommand{\debt}{d}
+\newcommand{\low}{\mathcal L}
+\newcommand{\labelset}{J}
+
+\newcommand{\Cc}{C_{\ell,h}}
+\newcommand{\ccost}{c_{M,s}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\oex}{\omega}
+\newcommand{\Cb}{\binom}
+\newcommand{\F}{\mathcal F}
+\newcommand{\wq}{w_q}
+\newcommand{\nuX}{\nu}
+\newcommand{\GC}{\mathcal I}
+\newcommand{\primecost}{g_s}
+\newcommand{\old}{\hyperlink{old}{[RS]}}
+
+{\small\color{accent}\textsf{\textbf{INTEGRAL COVERS}\quad/\quad SUPPLEMENT TO THE RANK REDUCTION}}\par
+{\LARGE\bfseries\color{ink}\raggedright The cost of averaging individual\\differences in a rank reduction\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+A family of nonempty edges of size at most $k$ can be replaced by a family of smaller edges and a collection of differences that we pay for. What does it cost to pay for these differences individually? We study the precise average used in \old, the accompanying note \emph{Integral covers, containers and exponential avoidance}.
+
+\parhead{Three results.}
+First, if the rank drops by at least two, the average can exceed the proposed bound by an arbitrarily large factor. All the examples have a high minimum cover price and satisfy the desired exponential avoidance bound directly.
+
+Second, the obstruction survives a cap at the price of a cheapest cover of the entire input. To see this, take disjoint copies. The optimized probability ratio factors exactly, even though the optimization allows arbitrary joint restrictions. With high probability under the resulting distribution, at least one component produces a bill as large as the singleton price of the entire union.
+
+Third, for the original average we determine, up to absolute factors, the total sampling intensity of a sequence of uniform estimates. This holds even with different intensities at each step. For rank $2^h$ and ground sets of sizes in $[n,2n]$ with $2^\ell\le qn\le 2^{\ell+1}$, the cost in units of $q$ is of order
+\[
+ \boxed{\quad \Cc=\sum_{i=0}^{h-1}\min\{2^i,\max(1,\ell-i)\}.\quad}
+\]
+Here the price cutoff is of order $qn$. Section 3 specifies the estimates and the feasibility condition. Section 11 gives the corresponding upper bounds for avoidance and containers.
+
+\parhead{Scope.}
+These results leave the general questions of Campos and Cheng \cc, Conjectures 1.3 and 5.2, open. In particular, covering the surviving differences jointly for each sample remains a different possibility.
+
+\newpage
+\section{1. Score and payment}
+
+Let $U$ have $N$ points. Let $H$ be a family of nonempty subsets of $U$, each of size at most $k$. A set is independent if it contains no edge. A cover is a family $G$ of nonempty tests such that every edge contains some test in $G$. Discard unused tests and write
+\[
+ \wq(G)=\sum_{S\in G} q^{|S|},\qquad \tau_q(H)=\min_{G\text{ covers }H}\wq(G).
+\]
+We distinguish the Bernoulli sample $U_p$, with inclusion probability $p$, from $Q_t=U_{1-\e^{-t}}$. Fix the following parameters throughout a step.
+\[
+ 0<p\le1,\quad u=p/4,\quad 3p/4\le t\le p,\quad
+ 0<q\le a\le p/4,\quad 0\le s<k .
+\]
+For any $X$ let $\mathcal D_X=\{Y:X\cup Y\in\Ind(H)\}$. Define
+\[
+ R(X)=\max_{\varnothing\ne K\subseteq\mathcal D_X}
+     \frac{\Prob(Q_t\in K)}{\Prob(Q_u\in K)},\qquad d(X)=-\ln R(X), \tag{1}
+\]
+where the maximum runs over downsets $K$. A dependent $X$ has score zero and zero weight. Use $d$ only where $R>0$. Write $\oex_v=\e^v-1$. Let $\nu$ give mass proportional to $\oex_a^{|X|}R(X)$ to independent $X$.
+
+Let $\low_X$ consist of the nonempty subsets $B$ of edges of $H$ with
+\[
+ |B|\le s,\qquad R(X\cup B)<4^{-|B|}R(X).
+\]
+For independent $X$, form the inclusion-minimal differences $E\setminus X$ with $E\in H$. Retain only those containing no member of $\low_X$ and call the result $\A_X$. In particular
+\[
+  \tau_q(H)\le \tau_q(\low_X)+\tau_q(\A_X)
+    \le \tau_q(\low_X)+\underbrace{\wq(\A_X)}_{\primecost(X)}. \tag{2}
+\]
+We examine the last price $\primecost(X)$. Given $M\ge0$, the payment $\ccost(X)$ equals $\primecost(X)$ when $d(X)\le Mp/(2q)$ and is zero otherwise.
+
+\newpage
+\section{2. Failure of the average}
+
+We study the inequality
+\[
+        \Exp_\nu \ccost(X)\le (q/p)\Exp_\nu d(X). \tag{3}
+\]
+The estimate in \old, equation (23), has an extra factor $2^{1-k}$ on the right and requires additional hypotheses. It uses $a=1024q$ and $t+a\le p$. Both restrictions can be imposed in the negative results below.
+
+\parhead{Theorem 1.}
+Fix the parameters of Section 1 with $s+2\le k$. Put $m=k-1-s$, $b=a/q$ and $z=\sqrt{an/k}$. Suppose $z\ge4$ and $qn\ge 2k$. There exists a family $H$ of rank at most $k$ on $N\in[n,2n]$ points satisfying
+\[
+ \tau_q(H)\ge qN/4,\qquad
+ \Prob(U_p\in\Ind(H))\le \e^{-pN/4}, \tag{4}
+\]
+such that for every $M\ge 2qn$
+\[
+ \Exp_\nu\ccost(X)\ \ge\ \frac{z^m}{(8192b)^k}\,qN. \tag{5}
+\]
+The right side of (3) is at most $3qN/4$. Indeed, the downset $\{\varnothing\}$ is admissible at every independent $X$ in (1), giving
+\[
+ R(X)\ge\e^{-(t-u)N},\qquad d(X)\le (3p/4)N. \tag{6}
+\]
+Thus no fixed factor in (3) works as $n$ grows.
+
+\parhead{Theorem 2.}
+Under the same fixed step parameters, for every $c\ge16$ there are arbitrarily large examples satisfying (4), with $\tau_q(H)\ge 7qN/8$ and
+\[
+ \nu\{X:\primecost(X)< qN\}\le\e^{-c}.
+\]
+Consequently for any $M\ge2qN$ and any cover $G$ of $H$,
+\[
+  \Exp_\nu\min\{\wq(G),\ccost(X)\}>(q/p)\Exp_\nu d(X). \tag{7}
+\]
+This includes a cheapest $G$. The price $\tau_q(\A_X)$ can be much smaller.
+
+\newpage
+\section{3. A uniform sequence of estimates}
+
+Fix $p,q,n,M$ with $0<q\le p/4$, $p\le1$ and $M\ge2qn$. A step $k\to s$ has $s<k\le 2s$ and chooses $a,t$ in the ranges of Section 1. It is \emph{admissible} if (3) holds on every ground set with $n\le N\le2n$ and every $H$ of rank at most $k$ satisfying (4). Requiring (4) in this test makes the criterion easier to meet. A sequence starts at any $k\ge 2^h$, ends at one, and has total cost $A=\sum a$. No compatibility between successive $t$'s is required.
+
+\parhead{Theorem 3.}
+Let $h\ge1$ and $\ell\ge0$ be integers.
+\begin{itemize}\tightlist
+\item If $2^\ell\le qn$, every admissible sequence satisfies
+\[
+        \Cc\le720\,A/q. \tag{8}
+\]
+In particular $A\le p/4$ requires $p/q\ge\Cc/180$.
+\item For $qn\le2^{\ell+1}$ and $M=4qn$, suppose
+\[
+        4096 q C_{\ell+5,h}\le p\le1 .
+\]
+There is an admissible sequence with $A=1024q C_{\ell+5,h}\le p/4$ and $A\le6144q\Cc$. It satisfies the stronger estimates in \old, even without (4).
+\end{itemize}
+
+In the regime $\ell=\Theta(h)$ the two sides give order $h^2$. In particular varying the individual sampling intensities within this framework cannot yield order $h$. The lower bound uses separate witnesses for separate steps. It does not produce a single hypergraph that forces every input-dependent choice of ranks to perform badly.
+
+The clipped assertion in Theorem 2 has no specified control of $N$ at this same scale. We use Theorem 1 in (8). Extending (8) to globally clipped payments would require a further argument.
+
+\newpage
+\section{4. The two blocks}
+
+Take disjoint $W,D$ with $|W|=n$, $|D|=d_0$. Set $U=W\cup D$. For Theorem 1 use
+\[
+ d_0=\left\lceil\frac{2}{p}\ln(12^kz^{2m})\right\rceil,\qquad
+ H=\Cb Wk\ \cup\
+ \left\{S\cup\{v\}:S\in\Cb W{s+1},\ v\in D\right\}. \tag{9}
+\]
+Here $\Cb Wi$ denotes the family of all $i$-subsets of $W$. An independent set uses fewer than $k$ points of $W$. As soon as it uses more than $s$ such points it must miss $D$ completely.
+
+Write $B(V)=\e^{-(t-u)|V|}$. Our choice has three properties
+\[
+ d_0\le n,\quad B(D)12^k\le z^{-2m},\quad
+ \e^{a d_0}\le 8^kz^m . \tag{10}
+\]
+Indeed $\ln(12^kz^{2m})\le k(11+2(z-1))\le2kz^2\le pn/2$, using $z\ge4$ and $4a\le p$. This proves the first inequality since $n$ is an integer. The second uses $t-u\ge p/2$. For the last use $\e^a\le\e^{1/4}$ for the rounding cost and $2a/p\le1/2$.
+
+\parhead{Counting in the core.}
+Put $P_j(x)=\sum_{i=0}^j\binom ni x^i$. We use the elementary bounds, for $x\ge0$, $y\ge1$,
+\[
+ P_j(x)\le y^j(1+x/y)^n\le y^j\e^{nx/y},
+ \qquad v\le\oex_v\le3v\quad(0\le v\le1). \tag{11}
+\]
+The latter follows by integration. Thus $1\le\oex_t/\oex_u\le12$.
+
+We next show that forbidding every $(s+1)$-subset of $W$, and imposing no other restrictions, maximizes the ratio at the empty prefix. This fact is needed for the lower bound on the bill.
+
+\newpage
+\section{5. Verifying the cost and the avoidance bound}
+
+Before analyzing the score, we check the two hypotheses in (4). Only the complete $k$-uniform part of the example is needed for these checks.
+
+\parhead{Price.}
+Let $G$ be any cover. Sample $U_q$ and remove one point of each member of $G$ that is present. This removes at most the number of present tests and leaves an independent set. In particular the number of points remaining in $W$ is less than $k$. Taking expectations gives
+\[
+ qn\le k+\sum_{S\in G}q^{|S|}.
+\]
+The singletons in $W$ cover all edges. Thus
+\[
+          qN/4\le qn-k\le\tau_q(H)\le qn, \tag{12}
+\]
+since $qn\ge2k$ and $N\le2n$. No independence among the events that tests are present is needed.
+
+\parhead{Avoidance.}
+The sample $U_p$ stochastically dominates $Q_p$ since $1-\e^{-p}\le p$. Avoidance is decreasing. Using only the restriction on $|W\cap Q_p|$, and allowing even the layer of size $k$ for an upper bound, gives
+\[
+ \begin{aligned}
+   \Prob(U_p\in\Ind(H)) &\le \e^{-pn} P_k(\oex_p)\\
+   &\le \exp(-pn+4k+3pn/\e^4)\\
+   &\le \e^{-pn/2}\le \e^{-pN/4}.
+ \end{aligned} \tag{13}
+\]
+We used (11) with $y=\e^4$ and $pn\ge4an=4kz^2\ge64k$. This argument also works if the rank bound in the problem is larger than $k$.
+
+\parhead{Why include these checks?}
+If the minimum price were tiny, a large bill could simply be irrelevant to any dense application. Here even the price of the cheapest cover is a fixed fraction of the price of all singleton tests. The avoidance bound demanded for such an example holds by a one-block estimate.
+
+\newpage
+\section{6. The exact optimizer at the empty prefix}
+
+Let $K$ be any admissible downset at $\varnothing$. For $S\subseteq W$ put
+\[
+ g_v(S)=\Prob(S\cup(Q_v\cap D)\in K).
+\]
+This is nonincreasing in $S$ and in $v$. Writing $Z_K(v)=\Prob(Q_v\in K)$ and first sampling the core gives
+\[
+         Z_K(v)=\e^{-vn}\sum_{S\subseteq W}\oex_v^{|S|}g_v(S). \tag{14}
+\]
+For $|S|\ge k$ both fibers vanish. For $s<|S|<k$, the fiber is empty or permits only the empty set on $D$. Thus $g_t(S)=B(D)g_u(S)$ and (10) gives
+\[
+   \oex_t^{|S|}g_t(S)\le\oex_u^{|S|}g_u(S).
+\]
+
+For $i\le s$ let $h_i$ be the average of $g_u(S)$ on the $i$th layer. The sequence is nonincreasing by taking successive prefixes of a uniform permutation of $W$. Define $v_i=\binom ni\oex_u^i$ and $b_i=(\oex_t/\oex_u)^i$. Since $b_i$ increases while $h_i$ decreases,
+\[
+ \left(\sum_{i\le s}v_i b_i h_i\right)\left(\sum_{i\le s}v_i\right)
+ \le \left(\sum_{i\le s}v_i b_i\right)\left(\sum_{i\le s}v_i h_i\right).
+\]
+Twice the difference of the left and right sides is the sum of $v_i v_j(b_i-b_j)(h_i-h_j)$ over ordered pairs. Use $g_t\le g_u$ and combine with the upper layers, observing that $P_s(\oex_t)/P_s(\oex_u)\ge1$. This gives
+\[
+ \frac{Z_K(t)}{Z_K(u)}
+       \le B(W)\,\frac{P_s(\oex_t)}{P_s(\oex_u)}=R(\varnothing). \tag{15}
+\]
+Equality is attained by the downset $\{Y:|Y\cap W|\le s\}$, as follows directly from (14). This proves the last equality in (15).
+
+\newpage
+\section{7. What remains to be paid}
+
+We use one consequence of optimality from \old, Lemma 3. For a maximizing downset $K$ at an independent $X$ and $S\in K$,
+\[
+              R(X\cup S)\ge 4^{-|S|}R(X). \tag{16}
+\]
+For completeness, remove all supersets of $S$ from $K$. If $K_S$ is the downset of $Y$ with $S\cup Y\in K$, the decrease in $Z_K(v)$ is exactly $(1-\e^{-v})^{|S|}Z_{K_S}(v)$. The remaining downset has $Z(t)\le R(X)Z(u)$, including if it is empty. Subtracting from the maximizing equality gives
+\[
+  \frac{Z_{K_S}(t)}{Z_{K_S}(u)}
+   \ge \left(\frac{1-\e^{-u}}{1-\e^{-t}}\right)^{|S|}R(X).
+\]
+Use $t\le4u$ and the admissibility of $K_S$ at $X\cup S$.
+
+Now apply (16) to the optimizer in (15). Every subset of $W$ of size at most $s$ passes the score test at $\varnothing$. Every $k$-subset of $W$ is an inclusion-minimal edge of (9), since each edge of the other type uses a point in $D$. Hence all $\binom nk$ of these differences survive. In addition $R(\varnothing)\ge B(W)$, so
+\[
+        d(\varnothing)\le pn\le Mp/(2q).
+\]
+The payment at the empty prefix therefore satisfies
+\[
+ \ccost(\varnothing)=\primecost(\varnothing)
+  \ge \binom nk q^k\ge\left(\frac{z^2}{2b}\right)^k. \tag{17}
+\]
+Indeed $n\ge2k$ and $\binom nk\ge(n/(2k))^k$.
+
+This computation also exhibits a cheaper cover for the very same surviving differences. All the singletons in $W$ suffice. Later we will need the distinction between the price of such a local cover and that of a cover of the entire disjoint union.
+
+\newpage
+\section{8. An upper bound for the normalizing sum}
+
+Write $L=\sum_X\oex_a^{|X|}R(X)$. The two estimates
+\[
+ R(X)\le B(W)12^k,\qquad
+ R(X)\le B(W)12^k B(D)\quad\text{if }|X\cap W|>s \tag{18}
+\]
+hold uniformly. For the first use (14) with an admissible downset at $X$. No term above layer $k-1$ occurs and $g_t\le g_u$. For the second, every permitted continuation must miss all of $D$.
+
+Sum over $X$, allowing arbitrary subsets of $D$ at both ranges in (18). Only $|X\cap W|<k$ matters. This gives
+\[
+ L\le B(W)12^k\e^{a d_0}
+       \left(P_s(\oex_a)+B(D)P_{k-1}(\oex_a)\right).
+\]
+In (11) one can use $\oex_a\le2a$ for $a\le1/4$, so
+\[
+   P_i(\oex_a)\le z^{2i}\e^{2k}\le z^{2i}9^k.
+\]
+Using $m=k-1-s$ and (10) now gives
+\[
+   L\le B(W)\,J,\qquad J=2048^k z^{2s+m}. \tag{19}
+\]
+In particular $\nu(\varnothing)\ge 1/J$. Combining this with (17),
+\[
+  \Exp_\nu\ccost(X)\ge\frac{z^{m+2}}{(4096b)^k}.
+\]
+Since $qN\le2an=2kz^2\le 2^k z^2$, this proves Theorem 1.
+
+\parhead{One numerical instance.}
+For $k=4$, $s=2$, $p=1/2$, $t=3/8$, $a=1/8$, $q=1/8192$ and $n=10^{64}$, the factor in (5) exceeds $3500$. The large size reflects the slack in the estimates. The next two sections show why rare empty samples alone do not explain away the failure.
+
+\newpage
+\section{9. Exact products of optimized scores}
+
+Suppose $H=H_1\cup H_2$ with disjoint ground sets $U_1,U_2$. Write $X_i=X\cap U_i$, and let $R_i$ denote the corresponding scores. Then
+\[
+              R(X)=R_1(X_1)R_2(X_2). \tag{20}
+\]
+If $X$ is dependent both sides vanish. Otherwise the product of two optimizers is admissible, giving one inequality.
+
+For the reverse inequality take an arbitrary admissible downset $K$ at $X$. Write $Z(v,w)$ for its probability with intensities $v,w$ on the respective parts. Each section at fixed second coordinate is an admissible downset for $X_1$, possibly empty. Integrating over the second coordinate gives
+\[
+    Z(t,t)\le R_1(X_1)Z(u,t).
+\]
+Now condition on the first coordinate instead. One obtains
+\[
+    Z(u,t)\le R_2(X_2)Z(u,u).
+\]
+The restrictions defining $K$ may couple the two parts. Taking the maximum proves (20). Since the unweighted $Q_a$ is a product, the probability measure $\nu$ also factors.
+
+\parhead{Surviving differences.}
+For each independent $X$, any difference in the first component that is minimal and nonempty stays minimal in the union. A nonempty difference in the second part cannot be a subset of it. For $B$ in the first part, (20) gives
+\[
+   \frac{R(X\cup B)}{R(X)}
+     =\frac{R_1(X_1\cup B)}{R_1(X_1)}.
+\]
+Thus all surviving differences of the first component survive in the union. This works for either part, so $\primecost(X)$ is at least either component's payment before truncation.
+
+Finally $\tau_q$ adds under disjoint unions. A nonempty test used in one component cannot be used in another. Ordinary avoidance probabilities multiply. These facts allow us to replicate (9) without sacrificing (4).
+
+\newpage
+\section{10. Amplification and clipping}
+
+Fix $c\ge16$ and choose $n$ arbitrarily large with
+\[
+ z\ge64,\quad qn\ge16k,\quad z^m\ge(c+1)(8192b)^k.
+\]
+This is possible since $m\ge1$. Then $16d_0\le n$. For example, in the calculation for (10), use
+$16(11+2(z-1))+32\le2z^2$ and $p\le1$ to absorb the rounding. By (12), the price of one component is at least $15qn/16$, which is at least $7q(n+d_0)/8$.
+
+Take $j=\lceil cJ\rceil$ disjoint copies, with $J$ as in (19). Now $N=j(n+d_0)$. By (20), the chance that no component has empty prefix is at most
+\[
+          (1-1/J)^j\le\e^{-j/J}\le\e^{-c}.
+\]
+On the complementary event at least one component alone supplies a bill covering the full singleton price, since
+\[
+ \begin{aligned}
+    qN&\le j\cdot 2^k z^2\le(c+1)2048^k z^{2s+m}2^k z^2\\
+       &\le(z^2/(2b))^k\le\primecost(X).
+ \end{aligned} \tag{21}
+\]
+The third inequality uses the lower bound on $z^m$ and $2s+2m+2=2k$. The last uses (17) and Section 9.
+
+For $M\ge2qN$, condition (6) ensures all payments are included. By additivity, every cover $G$ of the union costs at least $7qN/8$. Therefore
+\[
+ \Exp_\nu\min\{\wq(G),\ccost(X)\}\ge (1-\e^{-c})(7qN/8)
+       \ge13qN/16>3qN/4.
+\]
+This proves (7), hence Theorem 2. The rank, step parameters and $c$ are fixed before the size of the new ground set is chosen. Clipping separately inside each component would give a different estimate.
+
+\newpage
+\section{11. A schedule for both positive bounds}
+
+In the rank reduction of \old, a backward step from $s$ to $k$ can be used if $s<k\le 2s$ and an integer $j\ge0$ satisfies
+\[
+        j(k-s-1)\le k,\qquad B\le 2^jk. \tag{22}
+\]
+Here $B=3M$ for the probability proof and $B=M$ for the container proof. If $B\le2^\ell$, consider a dyadic level $u=2^i$ with current rank at least $u$. Put $j=\max(1,\ell-i)$.
+
+If $j\le u$, take $j$ increments of size $e=\lceil u/j\rceil$. Each obeys (22) because $j(e-1)<u$, and the rank becomes at least $2u$. If $j>u$, use $u$ unit increments. The left side in (22) is then zero. This gives $\Cc$ steps from rank one to at least $2^h$. It saves the redundant steps on small ranks in \old, Section 8.
+
+\parhead{Consequences.}
+For any $H$ of rank at most $2^h$, $h\ge1$, the same induction as in \old, Sections 11--14, with $a=1024q$ and $M=2^\ell/3$, gives
+\[
+ \Prob(U_p\in\Ind(H))\le
+    \exp\!\left[-\frac{p}{3q}\min\{\tau_q(H),2^\ell/3\}\right]
+     \quad(4096q\Cc\le p\le1). \tag{23}
+\]
+For $0<\delta\le1$ and $M=\delta qN\le2^\ell$, the proof of \old, Theorem 1, gives simultaneous maps $S=f(I)$, $C=g(S)$ for all independent sets with
+\[
+  S\subseteq I\subseteq C\subseteq U,\quad
+  |S|\le 2048\,q\Cc(N-|C|)/\delta,\quad
+  \tau_q(H[C])\le\delta q|C| . \tag{24}
+\]
+Only (22), the bound on the number of steps and the ability to start at a rank at least $2^h$ are used from that schedule. The companion Lean development includes both inductions.
+
+\newpage
+\section{12. The cost of crossing a level}
+
+For the upper estimate in Theorem 3 take $B=3M=12qn\le 2^{\ell+5}$. Apply the preceding schedule with $\ell+5$. The hypothesis on $p$ leaves room for $1024q$ per step. In reverse order the intensities $t$ can start at $p-1024q C_{\ell+5,h}$ at the smallest rank and increase by $1024q$ as the rank grows. The mean estimate in \old, equation (22), is valid at each step by (22) above. Also $C_{\ell+5,h}\le6\Cc$, since the summands increase by at most five and each is at least one.
+
+\parhead{Lower estimate.}
+Now assume $2^\ell\le qn$. Write
+\[
+ u_i=2^i,\quad c_i=\min\{u_i,\max(1,\ell-i)\}.
+\]
+Consider an admissible step $k\to s$ that overlaps the real interval $[u_i,2u_i]$ in positive length. Then $s<2u_i$ and $k\le 2s\le4u_i$. Put $b=a/q\ge1$. We claim
+\[
+             c_i(k-s)\le360\,u_i b. \tag{25}
+\]
+This holds immediately if $k=s+1$ or $\ell-i<6$, since $c_i\le u_i$ in the first case and $c_i\le6$ in the second.
+
+Otherwise let $J_0=\ell-i\ge6$. We have
+\[
+      z^2=an/k\ge qn/k\ge 2^{J_0-2}\ge16,
+       \qquad 2^{J_0}\le z^4.
+\]
+Apply Theorem 1 to this step. Its witness satisfies (4), so (3) and (6) require $z^{k-1-s}\le(8192 b)^k$. Since $J_0\le8\ln z$ and $\ln(8192b)\le11b$,
+\[
+               J_0(k-1-s)\le88kb.
+\]
+Multiply out $k-s=(k-1-s)+1$, use $c_i\le J_0$ on the first term and $c_i\le u_i$ on the second, and recall $k\le4u_i$. This proves (25).
+
+\newpage
+\section{13. Summing the costs and interpreting the bounds}
+
+For $v\ge1$, measure the fraction of level $i$ traversed from one to $v$ by
+\[
+   \lambda_i(v)=\frac{\min(v,2u_i)-\min(v,u_i)}{u_i}.
+\]
+Define $\Phi(v)=\sum_{i<h}c_i\lambda_i(v)$. Then $\Phi(1)=0$, and $\Phi(v)=\Cc$ for $v\ge2^h$. Any step $k\to s$ with $k\le2s$ overlaps at most two levels in positive length. For each such level the decrease in the corresponding term is at most $c_i(k-s)/u_i$. Thus by (25),
+\[
+         \Phi(k)-\Phi(s)\le720\,a/q .
+\]
+Sum over all steps to prove (8) and Theorem 3.
+
+\parhead{Regimes.}
+Straight from the formula,
+\[
+ h\le \Cc\le\min\{2^h-1,\ h+\ell\min(\ell,h)\}.
+\]
+For every integer $v$ with $2v\le h$ and $3v\le\ell$, levels $i=v,\ldots,2v-1$ each contribute at least $v$, giving $\Cc\ge v^2$. In particular for $qn$ between two fixed positive powers of $2^h$ the order is $h^2$. At $\ell\ge2^h+h$ we have $\Cc=2^h-1$.
+
+The unit-step improvement of Section 11 is useful for very large prices. It makes no order-of-magnitude change in the polynomial regime. The main consequence here is the converse bound on the cost of a specified proof.
+
+\parhead{What is left open.}
+The direct replacement of $\primecost(X)$ by $\tau_q(\A_X)$ in (3) would allow groups of differences to share one test. It does not follow from the clipped estimate in Theorem 2, whose cap concerns $H$. Another possibility is to choose a good prefix without proving a mean bound for every instance. Theorems 1--3 do not exclude either route.
+
+\newpage
+\section{14. Verification and references}
+
+The companion package contains the full Lean proofs for these results, including the upper bounds inherited from \old. The code represents a downset by forbidden sets. All extremizations are over finite families. Probability weights are real, with no numerical approximations. The assertions on asymptotic orders above follow from finite inequalities.
+
+\parhead{Proof locations.}
+In the namespace \lean{Flagship.Containers.Routing.RatioBound.Barrier}, the following names are useful starting points.
+
+\begin{itemize}\tightlist
+\item \lean{optimum}, \lean{central\_remains}, \lean{gross}, \lean{necessary}. The empty optimizer, retained differences, large bill and one-step obstruction.
+\item \lean{product\_score}, \lean{keeps\_remain}, \lean{Witness.merge}, \lean{repeated}. Exact products and Theorem 2. The test for a small bill uses an unnormalized numerator with the same positive normalizing sum on both sides.
+\item \lean{lower\_schedule}, \lean{budget}, \lean{constructive}, \lean{quadratic}. Theorem 3 and the polynomial regime.
+\item \lean{priced\_plan}, \lean{clipped}, \lean{route}, \lean{maps}. Equations (23) and (24). The stronger size inequality in (24) is carried by \lean{route}.
+\end{itemize}
+
+\parhead{Separate checks.}
+The Python script checks the optimization on $|W|=4,|D|=2,k=4,s=2$. With test odds $1,4$ the unique nonempty maximizer among $4\,704\,778$ downsets including the empty one is the proposed downset. These odds are for an independent test of (15) outside the step parameters. A second check uses the actual intensities in Section 8. Neither calculation is a premise of the proofs.
+
+\hypertarget{old}{\parhead{[RS]}} \emph{Integral covers, containers and exponential avoidance}, accompanying manuscript, Sections 4--14. See the bounds manuscript and the proof index in the repository.
+
+\parhead{\cc} Marcelo Campos and Xinbu Cheng. See \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Conjecture 1.3} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Conjecture 5.2}. We use the integral covering convention with no empty test.
+\end{document}

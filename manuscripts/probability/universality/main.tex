@@ -1,0 +1,1023 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={The hitting time of bounded-degree universality}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}The hitting time of bounded-degree universality\hfil\textsf{RESEARCH DRAFT}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}Bounded-degree universality\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.45em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\cm}{\href{https://arxiv.org/pdf/2612.11595v2}{[CMMR]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://arxiv.org/abs/2408.06617}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\hk}{\href{https://doi.org/10.1002/rsa.21218}{[HKMP]}}
+\newcommand{\lsz}{\href{https://people.math.sc.edu/lu/papers/randinj.pdf}{[LS]}}
+\newcommand{\cdmm}{\href{https://arxiv.org/pdf/2612.15401}{[CDMM]}}
+\newcommand{\fkl}{\href{https://arxiv.org/abs/1612.06026}{[FKL]}}
+\newcommand{\KK}{K_d}
+\newcommand{\zm}{Z_{-}}
+{\small\color{accent}\textsf{\textbf{RANDOM GRAPHS}\quad/\quad 16 DECEMBER 2026\quad/\quad REVISION 2}}\par
+{\LARGE\bfseries\color{ink}\raggedright The hitting time of\\bounded-degree universality\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\dd}{\mathsf D}
+\newcommand{\bad}{\mathsf L}
+\newcommand{\ccn}{\mathsf C}
+\newcommand{\cut}{P_n}
+\newcommand{\pred}{\mathbf 1}
+\newcommand{\bill}{\mathcal B}
+\newcommand{\prefix}{\mathcal P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\step}{[S]}
+\newcommand{\sL}{\operatorname{err}}
+\newcommand{\pow}{\mathsf P}
+\newcommand{\rep}{\mathsf Q}
+\newcommand{\dl}{\operatorname{dist}}
+\newcommand{\vz}{\mathcal V}
+\newcommand{\ball}{\mathcal A}
+\textbf{Abstract.}
+We identify the first step of the random graph process at which every graph of a given order and bounded maximum degree occurs as a subgraph. The order may fall short of the host order by any bounded number of vertices. We prove a general estimate on the cost of avoiding a hypergraph and deduce a universality theorem in terms of maximum one-density. Using the clique-factor hitting theorem, we then embed the components other than $K_d$ while reserving a tileable complement. When the order is not divisible by the clique size, the embedding can absorb one prescribed vertex.
+
+\section{The process and the critical window}
+Fix integers $\Delta\ge2$ and $h\ge0$. Put $d=\Delta+1$, $b=\binom d2$. Start from the empty graph on $[n]$ and add its pairs in uniformly random order, writing $G_i$ for the graph after $i$ additions. Write $\ZZ(G)$ for the vertices in no copy of $K_d$ in $G$, and $Z(G)=|\ZZ(G)|$. Call a vertex outside $\ZZ(G)$ covered.
+
+Write $\UU_a(G)$ if $G$ contains every simple graph on $n-a$ vertices of maximum degree at most $\Delta$ as a subgraph. The injections, including their omitted sets, may vary with the target.
+
+\parhead{Theorem A.}
+With probability tending to one, simultaneously at all steps $i$ and for all integers $0\le a\le h$,
+\[
+ \UU_a(G_i)\quad\Longleftrightarrow\quad
+ Z(G_i)\le k_a,\qquad k_a=a+\pred_{\{d\nmid(n-a)\}}.              \tag{H}
+\]
+In particular the two first times are equal. Write
+\[
+ x_n(p)=\binom{n-1}{d-1}p^b-\ln n,\qquad
+ F_x(k)=\Prob(\Pois(e^{-x})\le k).
+\]
+Then, uniformly for $p\in[0,1]$ and $0\le a\le h$,
+\[
+ \Prob(\UU_a(G(n,p)))=F_{x_n(p)}(k_a)+o(1).                    \tag{W}
+\]
+For any fixed real $x$, use $p=P_n(x)=((\ln n+x)/\binom{n-1}{d-1})^{1/b}$ to get $x_n(p)=x$ for all large $n$. The error in (W) is absolute.
+
+For example, if $\Delta=2$ and $a=0$, at $x=0$ the limiting probability is $1/e$ along multiples of three and $2/e$ along each of the other two classes. The distinction persists in the limit even though the multiplicative thresholds agree.
+\newpage
+\section{The obstruction and the embedding problem}
+\parhead{Consequences.}
+Set $p_*=P_n(0)$. For every fixed $0<\epsilon<1$ the probability of universality tends to zero at $(1-\epsilon)p_*$ and to one at $(1+\epsilon)p_*$, uniformly over the indicated omissions. Indeed the two values of $x_n$ tend to $-\infty$ and $+\infty$. Throughout, logarithms are natural unless a base is specified.
+
+For $\Delta=2$ the correct order of $p_*$ was established by \fkl. The general order question is discussed in \cm, Introduction. For $d\mid n$ and $a=0$, (H) says that as soon as every vertex is covered by a $K_d$, the graph is already universal. A $K_d$-factor at that instant is the subject of \hk, Theorem 1.7. We use this result on divisible orders. The other targets require a simultaneous embedding argument, since a high probability statement for any single prescribed target does not justify a union bound over the class.
+
+A related result concerns arbitrary edge-colourings. For fixed $t\ge2$ and $\Delta\ge2$, Campos, Dahia, Marciano and Mota \cdmm, Theorem 1.2, find a single colour class universal for the targets in a host of order $N\ge Cn$ at $p\ge CN^{-2/(\Delta+2)}$. This allows linear slack in the host order. Here the slack is bounded and we study uncoloured graphs throughout.
+
+\subsection{How the proof is organized}
+Consider first the spanning case. Every $K_d$ in a target is a component. Deleting them leaves a $K_d$-free graph $J$ on $m$ vertices. When $m$ is linear in $n$ we can choose the cliques first and use a weaker exponent on the remaining $m$ vertices. When $m$ is small, that argument loses the scale of the host. Choosing a copy of $J$ first presents a different difficulty. A graph may have a clique factor and lose all such factors after a small prescribed deletion. We will use a family of embeddings of $J$ whose complements admit factors.
+
+Sections 1--6 prove the avoidance estimate and the one-density theorem. The latter uses the reduction of \cm, Section 5.1, with the preparation argument of that paper given in Appendix A. Sections 7--11 treat complements in a fixed graph, and compute the distribution of the obstruction.
+
+In the process, the set of uncovered vertices depends on the edges already sampled. In Sections 12--17 we control this selection, and arrange for a fresh random graph to complete the embeddings without changing which vertices are covered along the relevant part of the process. A target consisting of $d$-cliques and one smaller clique explains the upper limit of one extra uncovered vertex. Sections 18--25 prove that the extra vertex can indeed be used, even for targets with no isolated vertices. Section 26 records the formal statements and the scope of the external input.
+
+The parameter $a$ always counts omissions in (H) and (W). In Sections 1--11, which concern separate auxiliary statements, letters including $a$, $h$ and $q$ have local meanings.
+\newpage
+\section{1. Statements}
+Let $H$ be a hypergraph on $W$, where $|W|=N$. A cover is a family $A$ of nonempty sets such that each edge of $H$ contains some $F\in A$. We may discard members contained in no edge. Put
+\[
+ w_q(A)=\sum_{F\in A}q^{|F|},\qquad
+ \tau_q(H)=\min\{w_q(A): A\text{ covers } H\}.
+\]
+We exclude the empty edge unless stated otherwise. Write $\Ind(H)$ for the family of sets containing no edge and $W_p$ for independent sampling with probability $p$ per point.
+
+\parhead{Theorem 1.}
+Suppose $H$ has rank at most $r\ge1$, and choose integers $j\ge1$, $\ell\ge1$ with $N\le 2^j$ and $r\le 2^\ell$. Whenever $q>0$ and $4096j\ell q\le p\le1$,
+\[
+ \Prob(W_p\in\Ind(H))\ \le\ \exp\!\left(-\frac{p}{3q}\tau_q(H)\right).
+ \tag{1}
+\]
+In particular $\tau_q(H)\ge3\delta q N$ gives an upper bound of $e^{-\delta pN}$. The assertion phrased with a finite lower bound on all cover costs holds also for a hypergraph containing the empty edge, whose avoidance probability is zero. We will sometimes weaken the denominator $3q$ to $4q$ for a nonnegative lower bound on the price.
+
+\parhead{Theorem 2.}
+Fix an integer $\Delta\ge2$, a real $\lambda\ge1$ and $\varepsilon>0$. If $p\ge n^{-1/\lambda+\varepsilon}$, then with probability tending to one $G(n,p)$ contains, simultaneously, all $n$-vertex graphs $J$ satisfying
+\[
+ \Delta(J)\le\Delta,\qquad
+ m_1(J):=\max_{\substack{F\subseteq J\\v(F)\ge2}}\frac{e(F)}{v(F)-1}\le\lambda.
+ \tag{2}
+\]
+For the full degree class this gives the upper exponent $-2/(\Delta+1)$, since $2e(F)\le\min\{v(F)(v(F)-1),\Delta v(F)\}\le (\Delta+1)(v(F)-1)$. The process statement in Theorem A requires additional work.
+
+\subsection{How the two estimates interact}
+Theorem 1 controls the cost of failure even when the least cover costs much more than one. For a small remaining graph on $m$ vertices we need a failure bound exponentially small in $m\log n$, since there can be $n^{O(m)}$ labelled choices. Theorem 2 handles the large remaining graphs, where their lower one-density compensates for taking only a prescribed subset of the host. This division avoids requiring a quantitative convergence rate in Theorem 2.
+
+\newpage
+\section{2. Comparison and method}
+Theorem 2 gives \cm, Conjecture 5.1. Theorem 1.3 there gives a sufficient condition in terms of maximum two-density, leading to the exponent $-2/(\Delta+2)$ for the full degree class. We use the spanning case of \cm, Lemmas 2.9 and 2.10, and their reduction in Section 5.1. The new input to that reduction is (1). It applies directly to the integral cost left after the first random graph is sampled.
+
+For $r,N\ge2$ and $0<q<\delta<1/2$, compare sufficient lower bounds on $p$ when the desired failure bound is $e^{-\delta pN}$ and every cover costs at least $4\delta qN$. Suppressing absolute multipliers, the three scales for $p/q$ are
+\[
+\begin{array}{ll}
+ \cc\text{, Theorem 1.2} & (\log N)(\log r)\log(1/\delta)/\delta,\\
+ \text{Theorem 1 above} & (\log N)(\log r),\\
+ \cc\text{, Conjecture 1.3} & \log r .
+\end{array}
+\]
+For fixed $\delta$ the first two scales have the same order. The removal of the density dependence matters when $\delta$ is polynomially small. For example, the application in Section 6 requires an exponential bound at a price of order $n^{1-\alpha}$ on a ground set of size $\binom n2$, with $q$ of order $n^{-1/\lambda+2\alpha}$. The proof of Theorem 2 does not require $q<\delta$ or a conversion to a density parameter.
+
+The logarithmic rank question in \cc\ and the related question of \cs\ remain. In particular we do not obtain the general $O(qN\log r/\delta)$ fingerprint bound of \cc, Conjecture 5.2. The conjecture numbered 5.2 in \cm\ concerns avoidance, with a $\log N$ sampling factor. Equation (1) does not reach that scale either.
+
+\subsection{Relative survival}
+We give the version that suffices for all three embedding arguments. The same proof with a cutoff on the integral price can sometimes reduce the number of rounds. For this application the elementary bound $\tau_q(H)\le qN$ suffices.
+
+Take $u=p/4$, $\rho(t)=1-\e^{-t}$ and $Q_t=W_{\rho(t)}$. Independent rounds add their times under union. For $3p/4\le t\le p$, define
+\[
+ Z_K(t,X)=\Prob(X\cup Q_t\in\Ind(K)),\qquad
+ R_{H,t}(X)=\max_K\frac{Z_K(t,\varnothing)}{Z_K(u,\varnothing)}.
+\]
+Allow any family $K$ of forbidden sets on $W$ for which
+\[
+      Y\in\Ind(K)\quad\Longrightarrow\quad X\cup Y\in\Ind(H).
+\]
+Equivalently, maximize over all downsets of admissible continuations. A zero denominator gives a zero score by convention. The maximum exists by finiteness. It lies in $[0,1]$ and is positive precisely for $X\in\Ind(H)$. Write $d_{H,t}(X)=-\ln R_{H,t}(X)$ on these sets. By taking $K=H$ we get
+\[
+          d_{H,p}(\varnothing)\le -\ln Z_H(p,\varnothing).   \tag{3}
+\]
+
+\newpage
+\section{3. Optimizers and exposure}
+For fixed $H,t$ abbreviate the score and loss by $R(X)$ and $d(X)$. Write $Z_K(t)=Z_K(t,\varnothing)$.
+
+\parhead{Lemma 3.}
+For $X\in\Ind(H)$ and an optimizer $K$ at $X$,
+\[
+       R(X\cup Y)\ge 4^{-|Y|}R(X) \qquad(Y\in\Ind(K)).       \tag{4}
+\]
+Indeed, forbidding $Y$ still gives an admissible downset. The decrease in $Z_K(t)$ is $\rho(t)^{|Y|}Z_K(t,Y)$ by conditioning on the inclusion of $Y$. Since the new ratio is at most $R(X)$, subtracting the new mass inequality from the original equality gives
+\[
+  \rho(t)^{|Y|}Z_K(t,Y)\ge R(X)\rho(u)^{|Y|}Z_K(u,Y).
+\]
+Here $Z_K(u,Y)>0$ and $\rho(t)\le\rho(4u)\le4\rho(u)$. The residual downset $\{V:Y\cup V\in\Ind(K)\}$ is admissible at $X\cup Y$, proving (4).
+
+Let $J(X)=\{v:R(X\cup\{v\})<R(X)/4\}$. Every such $v$ is forbidden by $K$ even on its own, by (4). In a union of two independent samples at times $u,t-u$, the first must be legal and the second must miss $J(X)$ for the union to be legal. Hence $R(X)\le \exp(-(t-u)|J(X)|)$ and
+\[
+                  q|J(X)|\le 2(q/p)d(X).                    \tag{5}
+\]
+
+\parhead{Lemma 4.}
+Take $a=1024q$, $a+t\le p$. Under the law of $X=Q_a$ tilted by $R(X)$, with expectation $\Exp_*$, we have
+\[
+              \Exp_* d(X)\le d_{H,a+t}(\varnothing).         \tag{6}
+\]
+To prove this, take an optimizer $K$ at the empty set for time $a+t$. The residual downset at $X$ gives
+\[
+  Z_K(t,X)\le R(X)Z_K(u,X)\le R(X) Z_K(u).
+\]
+Averaging for unweighted $Q_a$ gives $0<R_{H,a+t}(\varnothing)\le\Exp R(X)$ by union of independent samples. Concavity of $-z\ln z$, extended by zero at zero, gives
+\[
+    \Exp_*d(X)=\frac{\Exp[-R(X)\ln R(X)]}{\Exp R(X)}
+                      \le -\ln\Exp R(X).
+\]
+The fixed reference time $u$ in both optimizations is essential here.
+
+\newpage
+\section{4. Paying for the large differences}
+Suppose $H$ has rank at most $k$ and $s<k\le 2s$ with an integer $m\ge1$ satisfying $m(k-s-1)\le k$ and $2^j\le 2^m k$. For $X\in\Ind(H)$ put in $G_X$ all nonempty subsets $U$ of edges of $H$ with $|U|\le s$ and $R(X\cup U)<4^{-|U|}R(X)$. By (4) every optimizer at $X$ is admissible at the empty set for $G_X$. Thus
+\[
+          d_{G_X,t}(\varnothing)\le d(X).                    \tag{7}
+\]
+Let $\mathcal A_X$ consist of the inclusion-minimal differences $E\setminus X$ for $E\in H$ that survive this test. More precisely, take the minimal differences first and keep those containing no member of $G_X$. Each edge contains such a difference or a member of $G_X$. Consequently
+\[
+          \tau_q(H)\le w_q(\mathcal A_X)+\tau_q(G_X).         \tag{8}
+\]
+
+\parhead{Lemma 5.} With $\Exp_*$ as in Lemma 4,
+\[
+         \Exp_*w_q(\mathcal A_X)\le 2^{1-k}(q/p)\Exp_*d(X). \tag{9}
+\]
+For each $F\in\mathcal A_X$ choose a largest $B\subseteq F$ with $R(X\cup B)\ge4^{-|B|}R(X)$. Every subset of $F$ of size at most $s$ qualifies. The whole of $F$ fails since $X\cup F$ contains an edge. With $Y=X\cup B$ and $T=F\setminus B$ we obtain $|B|\ge s$, $1\le |T|\le k-s$ and $T\subseteq J(Y)$ by maximality.
+
+Given $Y,T$, fix any edge of $H$ inside $Y\cup T=X\cup F$. Every such edge contains $F$ since its difference with $X$ is a subset of $F$. There are at most $2^k$ choices for $F$, and $X=Y\setminus F$. This is the minimum-fragment argument of \pp\ with additional labels $T$.
+
+The tilted weight is proportional to $w(X)=(\e^a-1)^{|X|}R(X)$. Since $B$ misses $X$,
+\[
+    w(X)q^{|F|}\le w(Y)(4q/a)^{|B|}q^{|T|}\le w(Y)16^{-k}q^{|T|}.
+\]
+At each $Y$ the sum of $q^{|T|}$ over all eligible nonempty label sets is at most $4^k q |J(Y)|$, as shown on the next page. Counting the $2^k$ choices and applying (5) gives (9).
+
+\newpage
+\section{5. Proof of Theorem 1}
+To verify the label estimate put $x=q|J(Y)|$ and $b=2^m$. Since $4096q\le1$ and $N\le bk$, $x/b\le k/4096$. For $1\le i\le k-s$, $b^{i-1}\le 2^k$. Thus
+\[
+ \sum_{\substack{\varnothing\ne T\subseteq J(Y)\\ |T|\le k-s}}q^{|T|}
+ \le 2^k b\big[(1+q/b)^{|J(Y)|}-1\big]
+ \le 2^k x\exp(x/b)\le 4^k x .
+\]
+
+\parhead{The schedule.}
+Start with rank one. For $i=0,\ldots,\ell-1$ put $b_i=2^i$, $j_i=\max(1,j-i)$ and make $j_i$ increments of size
+\[
+        e_i=\lfloor(b_i-1)/j_i\rfloor+1.
+\]
+At the start of the block the current rank is at least $b_i$, since $j_i e_i\ge b_i$. Each increment from $s$ to $k=s+e_i$ has $s<k\le2s$ and $j_i(k-s-1)\le k$. Also $2^{j_i}k\ge2^j$ since $j_i+i\ge j$ and $k\ge2^i$. This verifies both conditions in Section 4 with $m=j_i$. The schedule reaches at least $2^\ell$ after $L=\sum_i j_i\le j\ell$ increments.
+
+\parhead{Induction.}
+Put $t_0=p-La\ge3p/4$, $\alpha_k=3-2^{1-k}$. For $k$ reached after $n$ increments we claim for every target of rank at most $k$ that
+\[
+      \tau_q(H)\le\alpha_k(q/p)d_{H,t_0+na}(\varnothing).     \tag{10}
+\]
+At rank one each singleton edge belongs to $J(\varnothing)$ as a point, so (5) applies. For an increment from $s$ to $k$, use $t=t_0+(n-1)a$ and average (8). By induction on $G_X$ and by (7) and (9), the bound is
+\[
+     (\alpha_s+2^{1-k})(q/p)\Exp_*d(X)
+       \le\alpha_k(q/p)d_{H,a+t}(\varnothing)
+\]
+by (6). This proves (10). The formal induction truncates the price at $2^j/3$, which has no effect because $\tau_q(H)\le qN\le2^j/4096$. At $n=L$, apply (3). The retention $\rho(p)$ is at most $p$, so avoidance at probability $p$ is no more likely. This gives (1).\hfill$\square$
+
+\newpage
+\section{6. Simultaneous spanning embeddings}
+Here is the special case of the preparation estimate needed for the reduction. Work on the vertex set $[n]$. For a target $J$ and a graph $G$ let
+\[
+ \mathcal F_J(G)=\{E(J')\setminus E(G): J'\text{ is a relabelling of }J\}
+\]
+on the ground set $W=E(K_n)$. If some difference is empty, $J$ is already present. In that case statements about all covers are vacuous.
+
+\parhead{Preparation estimate.}
+For this section reuse $b,\alpha$ as sampling parameters. Fix $\Delta\ge2$ and $\alpha>0$, set $\omega=n^\alpha$, and let $b=b(n)\in(0,1]$. With probability $1-o(1)$, $G_1\sim G(n,b)$ has the following property for every $n$-vertex graph $J$ of maximum degree at most $\Delta$ satisfying
+\[
+ n^{v(F)} b^{e(F)}\ge n\omega^{8e(F)}
+ \quad\text{for all }F\subseteq J\text{ with }e(F)>0.
+ \tag{11}
+\]
+Every cover of $\mathcal F_J(G_1)$ costs at least $n/\omega$ at $q=b/\omega^6$.
+
+This is the combined conclusion of \cm, Definition 2.4 and Lemmas 2.9 and 2.10, with $m=n$, $\delta=\omega^{-1}$ and their $\varepsilon=\alpha$. Appendix A proves this special case, with failure probability at most $1/n$ for all large $n$ and every $0<b\le1$. It suffices to test (11) after removing isolates.
+
+\parhead{Proof of Theorem 2.}
+It suffices to take $0<\varepsilon\le1/\lambda$. Put $\alpha=\varepsilon/16$ and $b=n^{-1/\lambda+8\alpha}$. Eventually $2b\le p$. Condition (2) gives $v(F)-e(F)/\lambda\ge1$, so (11) holds. Condition on any $G_1$ in the event above. Independently take $G_2\sim G(n,b)$. For a fixed target $J$, failure of $G_1\cup G_2$ to contain $J$ is exactly avoidance of $\mathcal F_J(G_1)$ by $E(G_2)$. Choose $j=4+2(1+\lfloor\log_2 n\rfloor)$ and $\ell=j$, so the ground size and the rank are at most $2^j$. For large $n$,
+\[
+ \frac bq=\omega^6\ge 4096j^2=4096j\ell.
+\]
+Equation (1) bounds this conditional failure probability by $\exp(-n\omega^5/4)$. There are at most $2^{2j n\Delta}$ labelled targets, by counting lists of up to $n\Delta$ edges. A union bound therefore costs at most $e^{-n}$ eventually. The probability that the first graph is exceptional is added only once. Finally $G_1\cup G_2$ has edge probability $2b-b^2\le p$ with independent edges. Monotonicity gives the assertion.\hfill$\square$
+
+
+\newpage
+\section{7. The gap left by removing copies of the largest clique}
+Fix $d=\Delta+1$ as in Theorem A and take a spanning target. For each target, remove all $K_d$ components. The remaining $m$-vertex graph $J$ is $K_d$-free since $d-1=\Delta$. It can have isolated vertices, and $m$ belongs to the residue class of $n$ modulo $d$. All constants from this point on may depend on $\Delta$.
+
+\parhead{Density gap.}
+Set
+\[
+ \alpha=\frac2d,\qquad \rho=\frac d2-\frac1{2d},\qquad
+ \theta=\frac{1/\rho-\alpha}{4}>0 .
+\]
+Then $\rho\ge1$ and $m_1(J)\le\rho$ for any $K_d$-free $J$ of maximum degree at most $\Delta$. Indeed, with $v=v(F)$, if $v<d$ use $e(F)\le\binom v2$. For $v=d$ subtract one edge from that bound. For $v\ge d+1$ use
+\[
+ \frac{e(F)}{v-1}\le\frac{(d-1)v}{2(v-1)}
+ \le\frac{(d-1)(d+1)}{2d}=\rho .
+\]
+We will use $q=n^{-\alpha-2\theta}$ for the cover cost and $u=n^{-\alpha-\theta}$ for an independent graph. The ratio $u/q=n^\theta$ absorbs the logarithmic terms in (1). The advantage of $\rho$ over $d/2$ will also pay for a few prescribed vertices in each component of an embedding.
+
+\subsection{Sizes used for the repair}
+Put
+\[
+       \zeta=\frac{\theta}{\alpha+3\theta},\qquad a=n^{-\zeta}.
+\]
+The division at $m=an$ is chosen so that $(1-\zeta)(\alpha+3\theta)=\alpha+2\theta$. This will allow us to use Theorem 2 on the larger remainders. On the smaller ones we can use a uniform estimate for deletions of a sublinear number of vertices.
+
+Choose an integer $D$ with $D\theta\ge2$. A closed ball of radius $2D$ in $J$ contains at most $L=(2\Delta+1)^{2D}$ points. Fix integers $K=8(2\Delta+1)$ and $B\ge\max\{2,96[8(2L+1)]^2\}$, and set $\gamma=1/B$.
+
+For $1\le m\le an$ in the required residue class, take $s=m$ if $m\le4Bd$. Otherwise choose $s\equiv m\bmod d$ with
+\[
+               \gamma m\le m-s\le2\gamma m . \tag{12}
+\]
+This is possible since the interval for $m-s$ has length greater than $d$. The spare $m-s$ places are used when a preliminary set chosen using the proposed cover has to be modified.
+\newpage
+\section{8. Tileable complements at every smaller size}
+A set is \emph{available} if its complement has a $K_d$-factor. We first give a transfer that works for any graph, including a graph revealed up to a stopping time.
+
+\parhead{One-size transfer.}
+Let $G$ be a fixed graph of order $n$ in which at least $15/16$ of the $k$-sets are available. Let a random graph $R$ on the same vertices have a law invariant under relabelling. Suppose it contains $k$ disjoint $d$-cliques with probability at least $3/4$. Add $j$ independent copies of $R$ to $G$. Except with probability at most $(k+1)2^{-j}$, for every $0\le s\le k$ with $s\equiv k\bmod d$, at least three quarters of the $s$-sets are available in the union.
+
+\textbf{Proof.}
+Fix $s$ and expose one copy $R$. If there is a packing of size $k$, for each $s$-set $S$ let $U_S$ be its union with $(k-s)/d$ blocks of the packing disjoint from $S$. At most $s$ blocks meet $S$. Apply a uniform permutation $\sigma$ to $R$. The set $\sigma U_S$ is a uniform $k$-set. If available in $G$, then $\sigma S$ is available in $G\cup\sigma R$. As $S$ ranges over all $s$-sets so does $\sigma S$. The expected fraction of failures, given this packing, is at most $1/16$. Thus the probability of more than a quarter failing is at most $1/4$ by Markov. Adding the probability of no packing gives at most $1/2$ for a single layer, by invariance. Independence, monotonicity and a union bound give the claim.\hfill$\square$
+
+\parhead{Lemma 6.}
+Set $k=(n\bmod d)+d\lceil n^{1-\zeta}\rceil$, $j=4+2(1+\lfloor\log_2 n\rfloor)$ and $w=n^{-\alpha-\zeta/(2b)}$. Start from any graph with a fraction at least $15/16$ of available $k$-sets. For all large $n$, adding $j$ independent copies of $G(n,w)$ gives the conclusion of the one-size transfer with the stated error. This includes all $s\le an$ congruent to $n$ modulo $d$.
+
+\textbf{Proof.}
+It suffices to check the packing hypothesis. If the packing fails, a maximal packing leaves a clique-free set of size at least $n-kd$. For any fixed set of size $n-kd$, the successive conditioning calculation in Section 11 gives probability at most
+\[
+    \exp\bigl(-\tfrac12\tbinom{n-kd}{d} w^b\bigr)
+        =\exp\bigl(-\Omega(n^{1-\zeta/2})\bigr).
+\]
+There are at most $n^{kd}$ choices, and $kd\log n=o(n^{1-\zeta/2})$. Thus this packing exists with high probability.\hfill$\square$
+\newpage
+\section{9. An avoidance criterion for permutations}
+We record the local lemma for permutations in the form we need. This is an application of the method of \lsz, also used for the pre-embedding argument in \cm. We give the short proof to specify the constants.
+
+\parhead{Lemma 7.}
+For a uniform bijection of two sets of size $m\ge1$, let a finite indexed list of forbidden events each prescribe an injection on $k\ge1$ domain points. Assign such an event charge $(8/m)^k$. Suppose for each domain point and each image point the sum of charges of events using that point on the corresponding side is at most $1/8$. Some bijection avoids all events.
+
+\textbf{Proof.}
+Call events neighbours if they share a domain point or share an image point. For an event $A$ on $k$ points the unconditioned probability is $1/(m)_k\le(\e/m)^k$. Indeed the geometric mean of the largest $k$ factors of $m!$ is at least $(m!)^{1/m}\ge m/\e$.
+
+For any list of non-neighbours of $A$, conditioning on avoiding them cannot increase the probability of $A$, provided the conditioning has positive probability. Starting with a uniform bijection, impose the prescribed images of $A$ one by one by swapping the current image at a domain point with the required image. Each successive bijection is uniform given the prescriptions so far, since every such bijection has the same number of preimages. Every non-neighbour event already present persists. Bayes' rule now gives the assertion.
+
+Write $x_A=(8/m)^k$. Each $x_A\le1/8$ and the sum over neighbours of $A$ is at most $k/4$. Thus
+\[
+ x_A\prod_{B\sim A}(1-x_B)\ \ge\ (8/m)^k\exp(-k/2)
+ \ \ge\ (\e/m)^k .
+\]
+For completeness, induction on the number of avoided events gives $\Prob(A\mid\text{avoid }S)\le x_A$ whenever $A\notin S$, and positivity of the conditioning. For the probability bound, first condition on the non-neighbours in $S$. The numerator is bounded by the unconditioned probability of $A$, while the conditional probability of avoiding the neighbours in $S$ is at least the product of their $1-x_B$ by the induction hypothesis and the chain rule. Positivity at the next size follows by adding one event with conditional probability strictly below one. This proves the lemma.\hfill$\square$
+
+\newpage
+\section{10. The integral cost on a small remainder}
+The next lemma is deterministic. It allows the embedding of $J$ to use the entire host while requiring all unused vertices to be tiled in a graph fixed in advance. The packing used in the proof can depend on the proposed cover.
+
+\parhead{Lemma 8.}
+Fix $1\le m\le an$ congruent to $n$ modulo $d$ and choose $s$ as in Section 7. Suppose that at least three quarters of the sets of each of the two sizes $s$ and $n\bmod d$ are available in $G_0$. Let $J$ be an $m$-vertex graph of maximum degree at most $\Delta$ with $m_1(J)\le\rho$. On the ground set $\binom{[n]}2$ consider the hypergraph
+\[
+ \calF_J=\big\{E(\varphi J):\ \varphi:V(J)\hookrightarrow[n],
+                          \ \varphi(V(J))\text{ available}\big\}.
+\]
+For all sufficiently large $n$, uniformly in these choices,
+\[
+                             \tau_q(\calF_J)\ge m . \tag{13}
+\]
+
+\textbf{Proof.}
+The edgeless case is immediate since the near-factor at size $n\bmod d$ gives available sets of size $m$ by releasing whole blocks. Suppose a cover $\calC$ costs less than $m$. Discard redundant sets and regard each $C\in\calC$ as a graph without isolates. Let $v,c,h$ denote its number of vertices, connected components and edges, respectively. Every $C$ embeds into $J$. By applying the density bound to each component,
+\[
+                     v\le2h,\qquad v-c\ge h/\rho . \tag{14}
+\]
+The distinction between $v-c$ and $v-1$ is important for disconnected members.
+
+
+\subsection{Why testing before repair is possible}
+We would like to put the $m$ vertices of $J$ at random on an available set, avoiding all members of the proposed cover. Some vertices of the host may be involved in too many members for a direct application of Lemma 7. We measure the load of these vertices on a smaller set $U$ of size $s$ and then modify $U$ to avoid the overloaded points. This modification can involve vertices outside $U$. We therefore test every member of the cover that could occur after a modification subject to one constraint. The points added to $U$ will have to be far apart in $J$. This restriction limits the number of added points in each connected component of a member of the cover.
+\newpage
+\subsection{10.1. Testing the cover before repairing the set}
+Choose a uniform $s$-set $U$, initially without conditioning on availability. Call $C$ eligible if there is a set $P\subseteq V(C)$ with
+\[
+         |P|\le c+2h/D,\qquad V(C)\setminus P\subseteq U .
+\]
+The set $P$ allows for vertices of the final embedding outside $U$. Equivalently at least $\max\{0,v-c-\lfloor2h/D\rfloor\}$ vertices must lie in $U$. Define
+\[
+ \ell(C)=(K/m)^v m^c,\qquad
+ T(U)=\sum_{C\text{ eligible}}(v+1)\ell(C).
+\]
+For a fixed $P$, the probability that all the other vertices lie in $U$ is at most $(m/n)^{v-|P|}$ by sampling without replacement. It follows that
+\[
+\begin{aligned}
+ \ell(C)\Prob(C\text{ eligible})
+ &\le (2K)^v m^{c-v}(m/n)^{v-c-2h/D}\\
+ &\le (2K)^v n^{-(v-c)+2h/D}\\
+ &\le (2K)^{2h} n^{-\theta h}q^h .
+\end{aligned}
+\]
+Here $1/\rho=\alpha+4\theta$ and $2/D\le\theta$. The factor $v+1$ is at most $3^h$. Hence $\Exp T(U)\le n^{-\theta/2}m$ for all sufficiently large $n$. By Markov's inequality and the hypothesis on $G_0$, fix an available $U$ with $T(U)\le4n^{-\theta/2}m$. This $U$ may depend on the whole proposed cover. Put
+\[
+ Z=\left\{x\in[n]:
+       \sum_{\substack{C\text{ eligible}\\x\in V(C)}}\ell(C)>1/32\right\}.
+\]
+Summing over vertices gives $|Z|\le32T(U)=o(m)$, uniformly. For bounded $m$ this implies $Z=\varnothing$.
+
+\subsection{10.2. Repair by two packings}
+Let $M$ be a factor outside $U$. Choose a second packing $M_0$ of $\lfloor n/d\rfloor$ cliques covering $Z$. Indeed, at size $n\bmod d$ at most $(d-1)|Z|/n=o(1)$ of the possible omitted sets meet $Z$, while at least three quarters are available. This includes the case of an empty omitted set.
+
+\newpage
+Keep the blocks of $M_0$ meeting $Z$, at most $|Z|$ of them. Delete from $M$ every block meeting one of these kept blocks, at most $d|Z|$ blocks. Use the retained blocks of both packings together. They are disjoint and cover $Z$. Their uncovered set $W'$ satisfies
+\[
+                 s-d|Z|\le |W'|\le s+d^2|Z|,\qquad
+                 |U\setminus W'|\le d|Z|.
+\]
+For large $n$ we have $d^2|Z|\le\gamma m$ and $d|Z|\le\gamma m$. Thus $|W'|\le m$ by (12), with equality in the small case. Release further blocks from the first packing until the uncovered set $W$ has size exactly $m$. This is possible since both sizes are congruent modulo $d$ and the kept blocks of $M_0$ occupy $o(m)\le n-m$ vertices. We have obtained
+\[
+  W\text{ available},\qquad W\cap Z=\varnothing,\qquad
+  |W\setminus U|\le m-s+d|Z|\le3\gamma m. \tag{15}
+\]
+No property of typical sets is assumed after this operation.
+
+\subsection{10.3. The permutation}
+Choose a bijection from $W$ to $V(J)$. Forbid the following prescriptions.
+\begin{itemize}
+\item For each eligible $C$ with $V(C)\subseteq W$, forbid each injection from $V(C)$ to $V(J)$ mapping every edge of $C$ to an edge of $J$.
+\item For any two distinct points of $W\setminus U$, forbid their mapping to any two distinct vertices within distance $2D$ in $J$.
+\end{itemize}
+For the first list, a spanning forest gives at most $m^c\Delta^{v-c}$ injections. For a specified image vertex the bound is $v m^{c-1}\Delta^{v-c}$, by choosing its preimage and rooting that component there. Thus the charge at any domain point is at most $1/32$ by exclusion of $Z$. At any image point it is at most $T(U)/m\le1/32$ for large $n$.
+
+For the second list the number at a given domain point is at most $3\gamma m^2 L$. At an image point the same bound follows by choosing its preimage among the new points, its partner there and the partner's image. Count each prescription once per pair of domain points. Thus the charge at any point is at most $192\gamma L\le1/32$.
+
+
+\newpage
+Lemma 7 supplies a bijection avoiding both lists. Its inverse embeds $J$ on $W$. Suppose the embedded graph contains $C\in\calC$. Then $P=V(C)\setminus U$ maps to vertices of $J$ at pairwise distance greater than $2D$. In a connected component of $C$ with two or more points of $P$, the closed balls of radius $D$ about those points are disjoint inside the component. Each has at least $D$ vertices, by taking a path to another point. A component with $h_i$ edges has at most $2h_i$ vertices. Allowing one exceptional point in each component therefore gives $|P|\le c+2h/D$. Hence $C$ is eligible and was forbidden by the first list, a contradiction proving (13).\hfill$\square$
+
+\section{11. Spanning embeddings and the clique obstruction}
+\parhead{A prepared host.}
+Let $G_0$ be any fixed graph on $n$ vertices with at least three quarters of the $s$-sets available at every $s\le an$ congruent to $n$ modulo $d$. Add $Y\sim G(n,u)$, with $u$ as in Section 7. Write $j$ as in Lemma 6. The chance of failure for any given remainder size $m$ is at most $2^{-j}$ for large $n$.
+
+If $m=0$, take a clique factor. If $0<m\le an$, apply Theorem 1 to $\calF_J$ with $\ell=j$. The ground set and the rank both have size at most $2^j$. Since $u/q=n^\theta$, the sampling requirement holds for large $n$. By Lemma 8 the probability that $Y$ fails to contain an allowed copy is at most
+\[
+                         \exp(-mn^\theta/4).
+\]
+For this $m$ there are at most $(m^2+1)^{m\Delta}$ labelled choices of $J$, by listing edges with padding. Their total probability of failure is at most $\exp(-mn^\theta/8)\le 2^{-j}$ for large $n$. Each successful copy leaves a clique factor in $G_0$.
+
+If $m>an$, take $(n-m)/d$ cliques from one fixed packing of $\lfloor n/d\rfloor$ cliques in $G_0$. The remaining $m$ vertices are determined by $G_0$ and $m$. On them $Y$ contains the union of $j$ independent graphs of probability $m^{-1/\rho+\theta}$ in a coupling. Indeed $jm^{-1/\rho+\theta}=O(n^{-\alpha-2\theta}\log n)\le u$ for large $n$.
+
+By Theorem 2, each such graph has probability at least $1/2$ of being universal for the required remainders, uniformly in $m>an$ for large $n$. Failure for this $m$ has probability at most $2^{-j}$. A union bound over $m$ bounds the total error by $(n+1)2^{-j}$. Reusing $Y$ across sizes requires no independence between these events.\hfill$\square$
+
+\newpage
+\subsection{The obstruction and its probability}
+Let $Z$ count vertices of $G(n,p)$ contained in no $K_d$. For later use we give the standard calculation of its factorial moments. In the range $p=O(p_*)$ put $\mu=\binom{n-1}{d-1}p^b$. For each fixed positive integer $t$ and any specified $t$ vertices,
+\[
+ \Prob(\text{all $t$ vertices lie in no $K_d$})=\exp(-t\mu+o(1)).\tag{16}
+\]
+To see this, list the cliques meeting any specified vertex, taking each clique once. There are $t\binom{n-1}{d-1}+O_t(n^{d-2})$ such cliques. For a current edge set $A$ let $R$ be the event of avoiding all earlier cliques. For a Bernoulli edge set $X$, forcing gives
+\[
+ \Prob(A\subseteq X,\ R(X))=p^b\Prob(R(X\cup A)).
+\]
+As $R$ is decreasing, the conditional probability of $A\subseteq X$ given $R$ is at most $p^b$. To bound it below, if $R(X)$ holds but $R(X\cup A)$ fails, an earlier edge set $F$ meets $A$ and $F\setminus A\subseteq X$. The conditional probability of this last inclusion given $R$ is at most $p^{|F\setminus A|}$ by the same argument. Thus the conditional probability for $A$ is at least $p^b(1-\xi)$ with
+\[
+ \xi\le\sum_{i=2}^{d-1}O_d\left(n^{d-i}p^{b-\binom i2}\right)
+ \le\sum_{i=2}^{d-1}n^{-(i-1)(d-i)/d+o(1)}.
+\]
+Here $i$ counts shared vertices. In particular $\xi\log n=o(1)$. Multiply the successive conditional avoidance probabilities and use $n^{d-1}p^{2b}=o(1)$ to get (16).
+
+For $0<\epsilon<1$ and $p=(1-\epsilon)p_*$, set $\kappa=(1-\epsilon)^b<1$. Taking $t=1,2$ in (16) gives $\Exp Z\sim n^{1-\kappa}$ and $\operatorname{Var}Z=o((\Exp Z)^2)$. With high probability $Z>h+d-1$, ruling out a packing of $\lfloor(n-a)/d\rfloor$ cliques for any $a\le h$. Such a packing, completed by isolates, is among the targets. This proves the subcritical bound independently of \hk.
+
+\parhead{The critical window.}
+For $\mu=\log n+c$ with fixed $c$, (16) gives $\Exp (Z)_t\to e^{-ct}$ for all fixed $t$, so $Z$ converges in distribution to a Poisson variable of mean $e^{-c}$. This observation alone gives no sufficiency result for universality inside the window.
+\newpage
+\section{12. What must be transferred}
+For a graph on $N$ vertices call a set $U$ \emph{available} if deleting $U$ leaves a $K_d$-factor, a partition into $d$-cliques. Use the parameters
+\[
+ \alpha=2/d,\quad \rho=d/2-1/(2d),\quad
+ \theta=(1/\rho-\alpha)/4,\qquad \zeta=\theta/(\alpha+3\theta).
+\]
+These are the constants of Section 7. Put
+\[
+ k(N)=(N\bmod d)+d\lceil N^{1-\zeta}\rceil,\qquad
+ j(N)=4+2(1+\lfloor\log_2 N\rfloor).
+\]
+A graph is \emph{ready} if at least $15/16$ of its $k(N)$-sets are available. Set
+\[
+ \eta=\theta/4,\quad \delta=\tfrac12\min\{\zeta/(2b),\eta\},\quad
+ q_n=j(n)n^{-\alpha-\delta}+n^{-\alpha-\theta}.
+\]
+In particular $q_n=o(n^{-\alpha}/\ln n)$. Write $\sL(N)=(N+1)2^{-j(N)}$.
+
+\parhead{Lemma 9 (reserve).}
+Fix $s\ge0$ and let $N=n-s$. Start with any fixed ready graph on $N$ vertices. On its own vertex set, or after adjoining a single isolated vertex, add a fresh random graph of edge probability $q_n$ on the resulting vertices. For all sufficiently large $n$ we have the following bounds.
+\begin{itemize}
+\item On $N$ vertices the chance of failing spanning universality is at most $2\sL(N)$.
+\item On $N+1$ vertices, provided $d\nmid N+1$, the chance of failing spanning universality is at most $\sL(N)+1/(N+1)+\sL(N+1)$.
+\end{itemize}
+The first assertion follows from Sections 8 and 11 as shown in Section 18. Sections 18--25 also address one prescribed vertex. The congruence assumption in the second assertion ensures a nonempty remainder after removing the $K_d$ components from the target.
+
+\parhead{Plan.}
+Theorem 1.7 of \hk\ supplies a factor at full coverage on divisible orders. Section 13 transfers this to readiness on all orders. The set of uncovered vertices is random, and the law of the remaining graph need not be ordinary. Sections 14--16 control this selection and make the fresh graph available throughout a process. Section 17 proves necessity and (W).
+
+\newpage
+\section{13. Readiness at every fully covered step}
+For this section write $n$ for the order under consideration, and set $k=k(n)$. Draw $B\sim G(n,p)$ for $0\le p\le1$ and an independent uniform order $\prefix$ of all pairs. Let $\prefix_B$ be the uniform chain formed by moving $B$ to the front, preserving relative order within both classes. It contains $B$, and restriction to a fixed set of pairs gives an ordinary order. Put $M_n(p)=\Exp Z(B)$. Let $h_m$ be the probability that some stage of an ordinary $m$-vertex process is fully covered yet has no $K_d$-factor. By \hk, Theorem 1.7, $h_m=o(1)$ for $d\mid m$, since a factor persists.
+
+Let $\dd$ be the event that some $G\in\prefix_B$ containing $B$ has $Z(G)=0$ but is not ready. For $k\le n$ we claim
+\[
+ \frac{\Prob(\dd)}{16}\ \le\
+ h_{n-k}+M_{n-k}(p)-M_n(p)+\frac{dk}{n}M_n(p).                \tag{17}
+\]
+
+\parhead{A deterministic count.}
+Fix the order and $B$. For each $v\in\ZZ(B)$ choose one clique $C_v$ witnessing its first coverage in $\prefix_B$. Use $\{v\}$ if coverage never occurs. For a $k$-set $U$ call $v$ intact when $C_v\cap U=\varnothing$ and let $I_U$ count the intact vertices. These vertices survive the deletion and are uncovered in $B-U$. At every fully covered $G$ of the suffix they are covered in $G-U$.
+
+Let $D_U$ indicate failure of availability for this $U$ at some fully covered stage of the suffix. Let $H_U$ indicate the ordinary factor failure event on the chain restricted to pairs outside $U$. Then
+\[
+                      D_U+I_U\le H_U+Z(B-U).
+\]
+Indeed $I_U\le Z(B-U)$ always. If $D_U=1$ and $H_U=0$, there is a fully covered $G$ for which $G-U$ has an uncovered vertex. This vertex was uncovered already in $B-U$ and is additional to the intact ones.
+
+Average first over a uniform $U$. If $\dd$ occurs, more than a sixteenth of the $D_U$ equal one. Each $C_v$ is hit with probability at most $dk/n$. Thus the average on the left is at least $\pred_{\dd}/16+(1-dk/n)Z(B)$. Now average over $B$ and $\prefix$. For every fixed $U$, the restricted chain is ordinary and $B-U$ has the binomial law on $n-k$ vertices. Linearity gives (17). These two random objects need not be independent.
+
+Take $p=P_n(x)$ for fixed $x$. By (16), $M_n(p)\to e^{-x}$ and $Z(B)$ has limiting law $\Pois(e^{-x})$. Since $k\ln n=o(n)$,
+\[
+ \binom{n-k-1}{d-1}p^b=\ln(n-k)+x+o(1).
+\]
+Thus $p\ge P_{n-k}(y)$ eventually for each $y<x$, giving $\limsup M_{n-k}(p)\le e^{-y}$. Let $y\uparrow x$ in (17). We get $\Prob(\dd)=o(1)$. A fully covered stage before the cut forces $Z(B)=0$, at limiting cost $F_x(0)$. Letting $x\to-\infty$ proves that with high probability every fully covered stage is ready.
+
+\newpage
+\section{14. Transfer to a random complement}
+Construct a uniform order of all pairs by sampling $B\sim G(n,P_n(x))$ and an independent uniform order $\pi$, then putting the pairs of $B$ first, preserving the order within both classes. Symmetry gives a uniform order and $B$ is a stage. Write $R_{-S}$ for the resulting order restricted to the complement of $S$, with some fixed relabelling. Each restricted order is uniform before conditioning on noncoverage.
+
+\parhead{Lemma 10.}
+Fix $x$ and a nonnegative integer $s$. Let $0\le f_{S}\le1$ depend on $R_{-S}$, with $\sup_{|S|=s}\Exp f_{S}=o(1)$. Then
+\[
+ \sum_{|S|=s}\Exp\left[f_{S}\,\mathbf 1_{\{S\subseteq\ZZ(B)\}}\right]=o(1). \tag{18}
+\]
+
+\parhead{Proof.}
+Choose $T$ disjoint from $S$ of the same size. Put $D=[n]\setminus(S\cup T)$. The event that $S$ is uncovered implies that there is no $d$-clique with exactly one vertex in $S$ and the remaining vertices in $D$. Denote the latter, weaker event by $A_S$, with $A_T$ defined symmetrically. Given $B[D]$, these events are independent and have equal conditional probability $u$. Moreover $f_S$ depends only on $\pi$ and on the edges with both ends outside $S$. Thus
+\[
+ \Exp[f_S\mathbf 1_{\{S\subseteq\ZZ(B)\}}]
+ \le \Exp[f_S u]\le (\Exp f_S)^{1/2}\Prob(A_S\cap A_T)^{1/2}.
+\]
+Here conditioning on the entire graph off $S$ and on $\pi$ does not change the conditional probability of $A_S$ given $B[D]$. We use the second moment of the conditional probability, without assuming any independence of the actual last uncovered set.
+
+For clarity, in the upper bound for noncoverage in (16), retain just the cliques with exactly one point in $S\cup T$. The sum of their individual probabilities is
+\[
+ 2s\binom{n-2s}{d-1}P_n(x)^b=2s(\ln n+x)+o(1).
+\]
+The overlap error is at most the original $o(1)$ since terms are nonnegative. This gives $\Prob(A_S\cap A_T)\le e^{1-2sx}n^{-2s}$ for all large $n$, uniformly in the sets. Summing proves (18). The case $s=0$ is immediate.\hfill$\square$
+
+The estimate is useful even when no explicit convergence rate is known for $\Exp f_S$. The $n^{-s}$ from the square root cancels the number of possible sets. We only need a common function after relabelling. It will charge all failures of readiness in the restricted process and an upper bound for the conditional failure of the reserve.
+
+\newpage
+\section{15. Tracking a random reserve at all later steps}
+Take $B\sim G(n,p)$ and the order $\prefix$ as in Section 13. Draw an independent reserve $A\sim G(n,q)$ and set $F=B\cup A$, $r=p+q-pq$. Use the same uniform order $\prefix$ for both suffixes. Define
+\[
+ \mathcal E=\{\exists H\in\prefix\text{ with }\ZZ(B\cup H)\ne\ZZ(F\cup H)\}.
+\]
+For $p>0$,
+\[
+       \Prob(\mathcal E)\le M_n(p)-M_n(r)+\frac{q}{r}bM_n(r). \tag{19}
+\]
+The probability of a discrepancy already at the cut is bounded by $\Exp[Z(B)-Z(F)]$. For discrepancies that remain to be considered, fix $F$ and $\prefix$. For each $v\in\ZZ(F)$ mark the edges of one clique witnessing its first coverage in $\prefix_F$ if it becomes covered. The set $\bill$ of marked edges has size at most $bZ(F)$ and is determined by these data.
+
+If $\ZZ(B)=\ZZ(F)$ and $A\cap\bill=\varnothing$, each marked clique present by $F\cup H$ is present by $B\cup H$, so there is no discrepancy anywhere on the suffix. Given $F,\prefix$, each edge of $F$ belongs to $A$ with probability $q/r$ and each other edge with probability zero. This proves (19). Equivalently one may multiply the finite indicator sums by $r$ and use the identity
+\[
+ \Exp\big[\pred_{\{e\in A\}} f(F)\big]=
+ q\,\Exp f(F\cup\{e\})
+\]
+for a fixed pair $e$ and a function of the union. The corresponding identity for $\pred_{\{e\in F\}}$ has coefficient $r$.
+
+\parhead{Within the window.}
+Put $p=P_n(x)$ and $q=q_n$. For each fixed $y>x$,
+\[
+             p\le r\le p+q\le P_n(y)
+\]
+eventually, since $(q/p)\ln n=o(1)$. Thus
+\[
+ \limsup_{n\to\infty}\Prob(\mathcal E)\le e^{-x}-e^{-y},\qquad
+ \limsup_{n\to\infty}\Prob(Z(F)\le h+1)\le F_y(h+1).
+\]
+Let $y\downarrow x$. The first bound tends to zero. We keep the second bound for the next section.
+
+This is a comparison of suffixes indexed by the same $H$. They can progress at different speeds since a new pair in $H$ may already be in $F$. Every stage after $F$ in the order $\prefix_F$ occurs as $F\cup H$, which is all the comparison requires.
+
+\newpage
+\section{16. Sufficiency with any bounded number of omissions}
+We prove the reverse implication in (H). Fix $x$ as in Section 15. Condition on $B$ and $\prefix$ while leaving $A$ unexposed. For each $S\subseteq\ZZ(B)$ of size $s\le h+1$, choose the first base stage $G=B\cup H$ with $\ZZ(G)=S$, if there is one. At this stage $G-S$ is fully covered, since a covering clique cannot use a point of $S$. It is a stage of $R_{-S}$ of Section 14.
+
+For clarity, fix an omission count $a\le h$ and take $s\le k_a$. Put $N=n-s$. If $G-S$ is ready, use the following alternatives.
+\begin{itemize}
+\item When $s\le a$, apply the first part of Lemma 9 to $G-S$. Pad an arbitrary target with $a-s$ isolated vertices. A spanning embedding on $N$ vertices yields the required copy on $n-a$ vertices.
+\item Otherwise $s=a+1$ and $d\nmid n-a$. Choose any one point of $S$ by a fixed rule. Append it to $G-S$ with all incident edges suppressed. The second part of Lemma 9 applies on $N+1=n-a$ vertices.
+\end{itemize}
+
+For this pair $(S,a)$ the conditional cost of failure is at most
+\[
+ f_S=\min\{1,\pred_{\{\text{some fully covered stage of } R_{-S}
+                     \text{ is not ready}\}}+\lambda_N\},
+\]
+where $\lambda_N=3\sL(N)+1/(N+1)+\sL(N+1)$ bounds both errors in Lemma 9. A missing stage has zero actual cost. The displayed bound is defined for all $S$, including sets not contained in $\ZZ(B)$. The chosen stage depends on the base process only. Each successful embedding persists at all later stages having the same uncovered set.
+
+Section 13 gives $\Exp f_S=o(1)$ uniformly for $|S|=s$. Apply (18) and sum over the boundedly many $(s,a)$. With probability $1-o(1)$ every required base stage succeeds upon adding $A$. This calculation precedes any restriction to $\mathcal E^c$. Conditioning $A$ on agreement of the suffixes would not justify Lemma 9.
+
+On $\mathcal E^c$ and $Z(F)>h+1$, all stages in question in the ordinary chain $\prefix_F$ are on its suffix and have the required base stages. Thus the limiting upper bound on failure is $F_x(h+1)$. Let $x\to-\infty$.
+
+\newpage
+\section{17. Necessity and the limiting law}
+Consider a target made of disjoint $d$-cliques and a final clique of order $(n-a)\bmod d$. Any copy forces $Z(G)\le a+d-1$. If $\ZZ(G)$ is independent, at most one uncovered vertex can lie in the final clique and none can if it is empty. This gives the count bound of (H).
+
+We verify independence simultaneously whenever $Z(G)\le h+d-1$. Use two independent graphs $B,F$ with probabilities $p=P_n(x)$ and $q=P_n(y)$. First move $F$ to the front of the uniform order and then move $B$ to the front, keeping relative orders as before. The order is uniform and $B,B\cup F$ are stages. Outside the events $Z(B)\le h+d-1$ and $Z(F)>0$, it suffices to exclude pairs of $\ZZ(B)$ in $B\cup F$. Their expected number is at most
+\[
+ (p+q)\,\Exp\binom{Z(B)}2=o(1).
+\]
+For $F$ use independence. For $B$ use that forcing a fixed pair to be present can only reduce the chance that both ends are uncovered. The last estimate uses the second factorial moment from (16). Take $n\to\infty$, then $x\to-\infty$ and $y\to\infty$. No restriction on how many vertices a single edge might cover is needed.
+
+\parhead{Passage to any cut.}
+Let $\epsilon_n$ be the probability that at least one equivalence in (H) fails at some stage. By Sections 16 and 17, $\epsilon_n=o(1)$. For arbitrary $p\in[0,1]$ realize $G(n,p)$ as the front cut of a uniform order, as in Section 13. This gives
+\[
+ \left|\Prob(\UU_a(G(n,p)))-\Prob(Z(G(n,p))\le k_a)\right|
+ \le\epsilon_n
+\]
+uniformly in $p$ and $0\le a\le h$. For fixed $k$, the probability on the right inside the absolute value with $k$ in place of $k_a$ is nondecreasing in $p$. At $p=P_n(x)$ it tends to $F_x(k)$ by (16). Choose a finite grid of fixed $x$ at which $F_x(k)$ takes the values $i/M$ for $1\le i<M$. This is possible by continuity and the limits at $\pm\infty$. For all large $n$ the errors on this grid are below $1/M$. By monotonicity of both functions the error from $F_{x_n(p)}(k)$ on every interval, including the two tails, is at most $2/M$. Let $M$ grow and use the finitely many $k\le h+1$. This proves (W).\hfill$\square$
+
+\parhead{What the extra vertex costs.}
+For $d\nmid n-a$, requiring $Z\le a$ instead would lose limiting probability
+\[
+             \exp(-e^{-x})\frac{e^{-(a+1)x}}{(a+1)!}.
+\]
+Targets need not have an isolated vertex to place at the extra point, even when $n-a\equiv1\bmod d$. A cycle of order at least four already illustrates this for degree two. We now prove the embedding claim used in Section 16.
+
+\newpage
+\section{18. Preparing the host in Lemma 9}
+Keep $N$ for the number of old vertices. Put $w=N^{-\alpha-\zeta/(2b)}$. Add $j(N)$ independent graphs of edge probability $w$ on these vertices. By Lemma 6, with error at most $(k(N)+1)2^{-j(N)}\le\sL(N)$, at least three quarters of the sets of each size $i\le k(N)$ congruent to $N$ modulo $d$ are available. Indeed a single such graph contains $k(N)$ disjoint $d$-cliques with probability at least $3/4$ for large $N$, as proved there. Only readiness of the starting graph is required.
+
+\parhead{On the old vertices.}
+Use an independent graph at $N^{-\alpha-\theta}$. By Section 11, after removing all $K_d$ components of a target, the probability of failing for some remainder of any given size is at most $2^{-j(N)}$. A zero remainder uses the factor already available. Summation gives another error at most $\sL(N)$. The total edge probability is at most $j(N)w+N^{-\alpha-\theta}\le q_n$ for large $n$.
+
+\parhead{With one additional vertex.}
+For the remainder of this proof write $n$ locally for $N+1$ and $v_*$ for the added vertex. Assume $d\nmid n$. Denote by $G$ the prepared graph with $v_*$ isolated. For every positive $i\le k(N)+1$ congruent to $n$ modulo $d$, at least three quarters of all $i$-sets containing $v_*$ are available in $G$. Delete $v_*$ from such sets to see this. We add two independent graphs $X,Y$, with respective rates
+\[
+ y=\min\{\eta,\zeta\},\qquad
+ p_X=n^{-1/\rho+8y},\qquad u=n^{-\alpha-\eta}.
+\]
+Here $1/\rho=\alpha+16\eta$, so $p_X\le u$. Including all layers, the sum of the rates is at most $j(N)w+2u$. Since $\delta<\min\{\zeta/(2b),\eta\}$, this is smaller than $q_{N+s}$ for any fixed original omission parameter $s$ and all large $N$. Success is increasing, so coupling by independent pairs suffices.
+
+We need the preliminary graph $X$ only for a bounded part of a small remainder. The final graph $Y$ must work for all remainders simultaneously.
+
+\newpage
+\section{19. A bounded part of the target and two deletion sizes}
+After deleting every $K_d$ component, write $J$ for the remainder and $m$ for its order. As $d\nmid n$, we have $m\ge1$. A $K_d$ cannot be a proper part of a component by the degree bound. Section 7 thus gives $e(F)\le\rho(v(F)-1)$ for every nonempty edge subgraph $F$ of $J$.
+
+If $m>n^{1-\zeta}$, choose a fixed available $m$-set by releasing whole cliques from a packing missing $n\bmod d$ vertices. Theorem 2 gives probability at least $1/2$ of universality for this density class at rate $m^{-\alpha-3\theta}$ for large $m$. Since $(1-\zeta)(\alpha+3\theta)=\alpha+2\theta$, we can fit $j(n)$ independent trials inside $Y$. The failure probability is at most $2^{-j(n)}$ per size.
+
+Henceforth $1\le m\le n^{1-\zeta}\le k(N)+1$. Put $\omega=n^y$. Choose integers $L,D$ with $Ly\ge1$ and $D\eta\ge2$. Put $a_0=\alpha+4\eta$ and take a fixed integer $K$ with
+\[
+ (1+\rho)(2\Delta+1)^{2L+1}\le (1-a_0\rho)K.
+\]
+Choose any root $o$ of $J$. Among supersets $A$ of its ball of radius $2L+1$ minimize $|A|-a_0 e(J[A])$. The minimum is at most the ball size and at least $(1-a_0\rho)|A|$. Hence $l=|A|$ and $e(J[A])$ are at most $K$. Adjoining the endpoints of any set $F$ of edges of $J$ having no edge inside $A$ gives
+\[
+                         |V(F)\setminus A|\ge a_0 |F|.       \tag{20}
+\]
+Only vertices at distance greater than $2L$ from $o$ in $J[A]$ can have neighbours outside $A$. Call these far vertices the fringe.
+
+Write $r=m-l$, $R=(2\Delta+1)^{2D}$. Fix a large integer
+\[
+ B\ge\max\{2,96[8(2R+1)]^2,1536(K+1)R\}.
+\]
+Reusing $s$ for a deletion size, take $s=r$ if $r\le4Bd$, otherwise choose $s\equiv r\bmod d$ with $r\le B(r-s)\le2r$. The second size $t=(n-l)\bmod d=r\bmod d$ satisfies $t\le r$.
+
+\newpage
+\section{20. Many placements through a prescribed point}
+Call an $l$-set $Z$ containing $v_*$ good if for each $i\in\{s,t\}$ a uniform $i$-set $U$ of $[n]$ has probability at least $1/4$ of being disjoint from $Z$ with $Z\cup U$ available in $G$. We call such a $U$ legal.
+
+For uniform $Z$ and independent $U$ the probability of disjointness is at least $1-Km/n\ge15/16$. Given disjointness their union is uniform among $(l+i)$-sets containing $v_*$. Each of $l+s,l+t$ is at most $m$ and congruent to $n$ modulo $d$, so the average legal probability is at least $45/64$. The fraction of $Z$ failing the $1/4$ test is at most $(1-45/64)/(1-1/4)=19/48$ for each size. Thus at least $1/8$ of all $Z$ are good.
+
+\parhead{Counting in $X$.}
+List injections of $J[A]$ taking $o$ to $v_*$ with good image. With $c=16(K+1)$ there are at least $n^{l-1}/c^K$ of them, by counting orders of the other $l-1$ vertices. Let $g=e(J[A])$ and $\mu=n^{l-1}p_X^g$. By the density bound,
+\[
+          n^{|V(I)|}p_X^{|I|}\ge n\omega^{8|I|}
+                \qquad(\varnothing\ne I\subseteq E(J[A])).
+\]
+In particular $\mu\ge\omega^8$ if $g>0$. By Appendix A.2--A.3, the overlap sum for any injection in the list is at most $A_1\mu/\omega^8$, with $A_j=2^K(2jK+3)^K$. Restricting the list only decreases this bound. Apply (A2) there with parameter $8c^K\omega^4/\mu$. Except with probability at most $\exp(-\omega^4)$, at least $\mu/(8c^K)$ listed injections are present. The edgeless case is deterministic.
+
+For each fringe vertex and each prescribed second image, the probability of at least $\sqrt\omega A_j\mu/n$ present injections through the two points is at most $\omega^{-j/2}$ by (A5). The distance condition is used there if a connected overlap joins the two prescribed points.
+
+\newpage
+\section{21. Selecting the placement after seeing a cover}
+Take $j=2L(3+5K+4)$ in the last estimate. There are at most $n^{5K}$ labelled templates before choosing a root, since at most $K$ vertices and $K$ edges are used. The lower count also uses the root and $s$, with $t$ determined. For the upper count we may use all injections, with at most $n^3$ further choices of root, fringe vertex and second image. A union bound gives both estimates for all choices with error at most $1/n$ for large $n$. The graph $G$ is fixed throughout.
+
+Consequently for any set $E$ of at most $m\le n/\omega$ host vertices, a present injection with good image can be chosen with its fringe avoiding $E$. Indeed at most $K|E|\sqrt\omega A_j\mu/n\le K A_j\mu/\sqrt\omega$ injections are lost. This uniformity permits $E$ to depend on $X$.
+
+\parhead{The cover to be tested.}
+On the pairs of $[n]$ consider the hypergraph of residual edge sets
+\[
+ \calF_J=\{E(\varphi J)\setminus E(X):\
+       \varphi:V(J)\hookrightarrow[n],\quad
+       \varphi(V(J))\ \text{available in }G\}.
+\]
+Suppose a family $\calC$ of nonempty tests covers it, meaning each residual set contains a test, and
+\[
+                   \sum_{C\in\calC} q_0^{|C|}<m,\qquad
+                   q_0=n^{-\alpha-2\eta}.                   \tag{21}
+\]
+Discard tests contained in no residual set. Each remaining test is a graph without isolates that embeds in $J$ and has no edge of $X$.
+
+Declare a host vertex exceptional if $\sum_{C:\,v\in V(C)}(q_0/4)^{|C|}\ge1$. There are at most $m$ such vertices by (21) and $2h/4^h\le1$ for $h\ge1$. Choose the injection above for this exceptional set. Fix its image $Z$ and the inverse labelling $e:Z\to A$. All edges prescribed within $Z$ are already in $X$. If $r=0$, goodness forces $Z$ itself to be available, producing an empty residual set and a contradiction. Hence suppose $r>0$.
+
+\newpage
+\section{22. Two costs on a preliminary set}
+Discard any test $C$ that cannot be mapped edgewise into $J$ by an injection on $V(C)\cup Z$ extending $e$. These cannot occur in the embeddings we will use. From now on use $h$ for the number of edges in a test. Put $h=|C|$, $i=|V(C)|$, $v=|V(C)\setminus Z|$. Let $c$ count the components disjoint from $Z$. A test meeting $Z$ is called rooted. No test edge lies inside $Z$ as it would have to belong to $X$. Thus any point of a rooted test in $Z$ is on the fringe, and is nonexceptional. Consequently
+\[
+          \sum_{C\ \mathrm{rooted}}(q_0 n^{-\eta/2})^{|C|}\le K. \tag{22}
+\]
+Apply (20) to the images of all components meeting $Z$, and the one-density bound to the others, one component at a time. This gives $v-c\ge(\alpha+4\eta)h$, in particular $v\ge1$.
+
+Choose a uniform $s$-set $U$ without conditioning. A test is eligible if at most $c+2h/D$ vertices outside $Z$ lie outside $U$. Give it charge
+\[
+ \ell(C)=(8/r)^v (2\Delta+1)^i
+ \begin{cases}
+ r^c &\text{if unrooted},\\
+ m^c &\text{if rooted}.
+ \end{cases}
+\]
+There are at most $2^v$ ways to specify the exceptions. Any $k$ prescribed points are included with probability at most $(r/n)^k$. Since $m\le(K+1)r$ and $i\le2h$, for a constant $C_0$ we have
+\[
+\begin{aligned}
+ (v+1)\ell(C)\Prob(C\text{ eligible})
+ &\le C_0^h r^{c-v}(r/n)^{v-c-2h/D}\\
+ &\le C_0^h n^{-(\alpha+3\eta)h}.
+\end{aligned}
+\]
+By (21) and (22), the expectation of the eligible unrooted sum of $(v+1)\ell(C)$ is $o(r)$ and that of the eligible rooted sum of $\ell(C)$ is $o(1)$, uniformly. By Markov and goodness we may fix a legal $U$ with respective sums at most
+\[
+                  r/(256Bd^2)\qquad\text{and}\qquad 1/64.     \tag{23}
+\]
+
+\newpage
+\section{23. Repair while keeping the prescribed part fixed}
+Let $H$ consist of the points for which the sum of charges of incident eligible unrooted tests exceeds $1/32$. In particular $H\cap Z=\varnothing$. By (23),
+\[
+               |H|\le32\sum_{\text{eligible unrooted }C} v\ell(C)
+                    \le r/(8Bd^2).
+\]
+Thus $H$ is empty when $r\le4Bd$. Start with a factor $M$ outside $Z\cup U$. Choose a legal $t$-set $U_0$ disjoint from $H$. Indeed, a uniform $t$-set meets $H$ with probability at most $t|H|/n=o(1)$, while the chance of legality is at least $1/4$. We now have a second factor $M_0$ outside $Z\cup U_0$, covering $H$ and avoiding $Z$.
+
+Keep every block of $M_0$ that meets $H$, at most $|H|$ blocks, and discard all blocks of $M$ meeting a kept block, at most $d|H|$ of them. The resulting packing is disjoint from $Z$. Write $W'$ for its uncovered set outside $Z$. Then
+\[
+             |W'|\le s+d^2|H|,\qquad |U\setminus W'|\le d|H|.
+\]
+If $r\le4Bd$, the first packing is unchanged and $W'=U$. Otherwise the slack $r-s\ge r/B$ gives $|W'|\le r$. Drop enough of the old blocks to obtain an uncovered set $W$ outside $Z$ of size exactly $r$. This is possible because $|W'|\equiv r\bmod d$ and the kept blocks from $M_0$ occupy at most $d|H|\le n-m$ vertices. Consequently
+\[
+ \begin{gathered}
+    Z\cup W\ \text{is available},\quad W\cap H=W\cap Z=\varnothing,\\
+    T=W\setminus U,\qquad |T|\le r-s+d|H|\le3r/B .           \tag{24}
+ \end{gathered}
+\]
+The vertices of $T$ were not accounted for as sampled vertices in (23). We will separate their images from each other and from the whole prescribed part. The estimate (23) will only be applied to the original $U$.
+
+\newpage
+\section{24. Completing the permutation}
+Use Lemma 7 for a bijection $W\to V(J)\setminus A$. A forbidden prescription on $k\ge1$ points has charge $(8/r)^k$. At any one domain or image point the sum of incident charges must be at most $1/8$. Use four lists.
+
+\parhead{Unrooted tests.}
+For each eligible unrooted test supported on $W$ forbid all edge-preserving injections. A spanning forest gives at most $r^c(2\Delta+1)^i$ choices, and at most $v/r$ times this bound through a given image by choosing its preimage and rooting that component there. The charge at each domain point is at most $1/32$ as $W$ avoids $H$. At an image point it is at most $1/(256Bd^2)$ by (23).
+
+\parhead{Rooted tests.}
+For each eligible rooted test on $Z\cup W$ forbid its free assignments extending $e$ and respecting its edges. Start each anchored component at an already assigned vertex. The forest bound is now $m^c(2\Delta+1)^i$, giving charge at most $1/64$ in total by (23).
+
+\parhead{Two distance lists.}
+Forbid distinct points of $T$ from mapping within distance $2D$ of one another in $J$. At a domain or image point there are at most $|T|rR$ prescriptions, giving charge at most $192R/B\le1/32$. Also forbid each point of $T$ from mapping within distance $2D$ of $A$. At a domain point this costs at most $8KR/r\le1/64$ if $T$ is nonempty, since $r\ge B/3$. At an image point it costs at most $8|T|/r\le1/64$.
+
+Lemma 7 gives a bijection avoiding all four lists. For any realized test the points in $T$ map far apart. In each component containing such points, each has a path of length at least $D$ towards a point of $Z$ or another such point, unless it is the only such point in an unrooted component. The radius-$D$ balls in the test are disjoint. Thus there are at most $c+2h/D$ such points, using $i\le2h$. The test is eligible and was forbidden. This contradicts (21), by inverting the completed labelling on the available set $Z\cup W$.
+
+\newpage
+\section{25. Final sampling for Lemma 9}
+Given the successful choices of $G$ and $X$, every integral cover of $\calF_J$ by nonempty tests has cost at least $m$ at $q_0$, for every small remainder $J$. The ground set has $\binom n2$ points and the rank is at most $m\Delta$. Since $u/q_0=n^\eta$ dominates the logarithms in Theorem 1, the probability that $Y$ contains no residual set is at most $\exp(-mn^\eta/4)$. An empty edge makes failure impossible.
+
+For a given $m$, at most $(m^2+1)^{m\Delta}$ labelled graphs need be considered. Their total failure probability is at most $2^{-j(n)}$ for large $n$, uniformly in $m\ge1$ in the small range. A successful residual set gives the copy of $J$ in $X\cup Y$. Fill the complementary vertices with the required $K_d$ components in $G$. With the large remainders of Section 19 this costs at most $\sL(n)$ in probability. Adding $\sL(N)$ from Section 18 and $1/n$ from Section 21 proves the second part of Lemma 9.\hfill$\square$
+
+\subsection{What determines the precision of the result}
+There are two separate uses of slack. The polynomial gap $1/\rho-2/d$ absorbs both the logarithmic loss of Theorem 1 and the constraints on images imposed by a proposed cover. The resulting reserve costs $o(p_*/\ln n)$. This is what makes the estimate in Section 15 small, even when the leading constant in front of $p_*$ cannot be increased. The clique-factor theorem itself needs no quantitative slack.
+
+The proof uses a fixed degree bound in the size of the local configurations and in the density gap. The bound on the number of omissions enters differently. For instance, in (18) we sum a second moment estimate for a fixed number of deleted points. The resulting constants depend on that number. A bound on the rate of convergence for arbitrary orders would be required to use this estimate directly for growing numbers of omissions. Neither a uniform rate in those parameters nor relative error in the tails is claimed here.
+\newpage
+\section{26. Verification and dependencies}
+The Lean 4 proof of (H) and (W) takes one literature result as an explicit argument. On orders divisible by $d$, the first times of coverage and of a $K_d$-factor agree with high probability (\hk, Theorem 1.7). No rate is needed. Theorems 1 and 2 and the subcritical bound have no such input. The proof of Theorem 2 includes the spanning case of the preparation argument in \cm. The Appendix describes the exact estimates verified here.
+
+\subsection{A guide to the statements}
+All names below have prefix \texttt{Flagship.Containers.Routing.} We abbreviate the namespaces \texttt{Sprinkle}, \texttt{Universality} and \texttt{Universality.Pivot} by S, U and P. Write R for \texttt{RatioBound}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+Continuations and averaging & \texttt{R.local\_ratio}, \texttt{R.aggregate}\\
+Small forbidden sets & \texttt{R.inherit\_debt}, \texttt{R.price\_gate}\\
+Encoding and summation & \texttt{R.mail}, \texttt{R.dispatch}, \texttt{R.average}\\
+Induction and Theorem 1 & \texttt{R.descend}, \texttt{R.logarithms}, \texttt{R.fourth}\\
+Two random graphs & \texttt{S.two\_round}, \texttt{U.finite\_transfer}\\
+Theorem 2 & \texttt{P.preparation}, \texttt{P.one\_density\_universal}\\
+One-size transfer & \texttt{P.lift\_smaller}, \texttt{P.plenty}, \texttt{P.single\_supply}\\
+Permutation and cost & \texttt{P.integral\_price}, \texttt{P.conditional\_failure}\\
+Poisson law for the obstruction & \texttt{P.window\_poisson}\\
+Clique-factor input & \texttt{P.EdgeOrders.FactorInput}, \texttt{P.EdgeOrders.ordinary}\\
+Random deletion and selection & \texttt{P.Hit.trial\_bound}, \texttt{P.Hit.Twins.bias}\\
+Agreement on the suffix & \texttt{P.Hit.track\_bound}\\
+Prescribed point & \texttt{P.Pin.prepare}, \texttt{P.Pin.integral}, \texttt{P.Pin.boosted}\\
+Theorem A, (H) and (W) & \texttt{P.Hit.Last.every\_prefix}, \texttt{P.Hit.Last.all\_rates}\\
+Uniform edge ordering & \texttt{P.EdgeOrders.average}, \texttt{P.EdgeOrders.process}\\
+Multiplicative threshold & \texttt{P.Hit.Last.sampling\_threshold}
+\end{tabular}
+\end{center}
+
+\texttt{P.EdgeOrders.process} uses a uniform bijection and includes equality of first times. Use \texttt{P.EdgeOrders.probability} for (W) with the same input. The lower bound on the threshold is independent of that input (\texttt{P.Hit.Last.below\_all}).
+
+\subsection{References}
+{\small
+\cc\ M.~Campos and X.~Cheng. \emph{Containers meets Park--Pham}. arXiv:2612.07914v1.\par
+\cdmm\ M.~Campos, G.~Dahia, J.~P.~Marciano and G.~O.~Mota. \emph{Size-Ramsey for bounded-degree graphs via containers}. arXiv:2612.15401.\par
+\cm\ M.~Campos, P.~Morris, R.~Morris and O.~Riordan. \emph{Universality in random graphs via containers}. arXiv:2612.11595v2.\par
+\cs\ M.~Campos and W.~Samotij. \emph{Towards an optimal hypergraph container lemma}. arXiv:2408.06617.\par
+\fkl\ A.~Ferber, G.~Kronenberg and K.~Luh. \emph{Optimal threshold for a random graph to be 2-universal}. arXiv:1612.06026.\par
+\hk\ A.~Heckel, M.~Kaufmann, N.~M\"uller and M.~Pasch. \emph{The hitting time of clique factors}. Random Structures \& Algorithms (2024), \href{https://pure.tue.nl/ws/portalfiles/portal/334987413/Random_Struct_Algorithms_-_2024_-_Heckel_-_The_hitting_time_of_clique_factors.pdf\#page=5}{Theorem 1.7, p.~278}.\par
+\lsz\ L.~Lu and L.~A.~Sz\'ekely. \emph{Using Lov\'asz local lemma in the space of random injections}. Electron. J. Combin. 14 (2007), R63.\par
+\pp\ J.~Park and H.~T.~Pham. \emph{A proof of the Kahn--Kalai conjecture}. arXiv:2203.17207.\par}
+
+\newpage
+\section{Appendix A. Preparation at spanning order}
+
+We prove the estimate of Section 6, following the strategy of \cm, Sections 3 and 4. Our assumptions allow a shorter counting argument. We have polynomial slack and need to reserve only vertices. We give the details both to specify the uniformity and to document the proof of \texttt{P.preparation}. We do not use the general form of the preparation lemmas, which also controls prescribed pairs.
+
+Throughout this appendix fix $\Delta$ and $\alpha>0$, put $\omega=n^\alpha$ and take $0<b\le1$. All estimates for large $n$ are uniform in $b$. Let $H$ be any target on $[n]$ satisfying (11) with maximum degree at most $\Delta$. In this appendix $G$ denotes the first random graph, of edge probability $b$. Put
+\[
+ L=\lceil 1/\alpha\rceil+1,\qquad B=2\Delta+1,\qquad
+ K=(2L+1)B^{2L+1},\qquad D=4LK+1.
+\]
+Every closed ball of radius $i$ in $H$ has at most $B^i$ vertices. Write $V(F)$ for the endpoints of the edge set $F$.
+
+\subsection{A.1. A closed neighbourhood}
+
+Call $W\subseteq[n]$ closed in $H$ if, for every $F\subseteq E(H)$ with no edge wholly in $W$,
+\[
+ n^{|V(F)\setminus W|}(b/\omega^7)^{|F|}\ge1. \tag{A1}
+\]
+For any $o\in[n]$, let $S$ be its closed ball of radius $2L+1$. Among supersets $W$ of $S$ minimize
+\[
+                   n^{|W|}(b/\omega^7)^{e(H[W])}.
+\]
+Then (A1) holds by comparing with $W\cup V(F)$. Indeed, at least $|F|$ new edges are induced and $b/\omega^7\le1$.
+
+For any nonempty vertex set $U$, its displayed value exceeds one. If it spans an edge then (11) gives a lower bound $n\omega^{e(H[U])}$, and otherwise its value is $n^{|U|}$. Thus every component of $H[W]$ meets $S$, since deleting a disjoint component would decrease the value. Comparing with $S$ gives $e(H[W])\le L|S|$ because $n\le\omega^L$. All vertices outside $S$ in $W$ are incident to these edges. In particular
+\[
+ |W|,\ e(H[W])\le K,\qquad W\subseteq B_H(o,2L+1+K).
+\]
+Every vertex of $W$ with a neighbour outside $W$ is at distance greater than $2L$ from $o$ in $H[W]$. It is this last fact that pays for a second prescribed image.
+
+\newpage
+\subsection{A.2. Two finite estimates for witness counts}
+
+Consider a finite list of sets $A_i$ of $h$ edges each, with repetitions allowed. Write $X$ for the random set of edges, $Y=\sum_i\mathbf{1}_{A_i\subseteq X}$, and $\mu_0=\Exp Y$. All edges are independent with probability $b$. Put
+\[
+          B_i=\sum_{j:\,A_i\cap A_j\ne\varnothing} b^{|A_j\setminus A_i|}.
+\]
+If $0<t\le1$ and $t B_i\le1/2$ for each $i$, then
+\[
+               \Prob(Y\le z)\le \exp(-tz),\qquad 0\le z\le\mu_0/8. \tag{A2}
+\]
+Here and below the edge sets are fixed before sampling.
+
+To see this, append the witnesses one at a time. Let $Y'$ count a prefix, let $g(X)=\exp(-tY')$ and let $A_i$ be the next witness. Forcing $A_i$ increases the count in the prefix by at most
+\[
+ Z=\sum_{j\text{ in prefix}:\,A_i\cap A_j\ne\varnothing}
+             \mathbf{1}_{A_j\setminus A_i\subseteq X}.
+\]
+Hence $g(X\cup A_i)\ge (1-tZ)g(X)$. For a prescribed set $E$,
+$\Exp[\mathbf{1}_{E\subseteq X}g(X)]=b^{|E|}\Exp g(X\cup E)\le b^{|E|}\Exp g(X)$.
+Consequently
+\[
+ \Exp[\mathbf{1}_{A_i\subseteq X}g(X)]\ge b^h(1-tB_i)\Exp g(X)\ge b^h\Exp g(X)/2 .
+\]
+Appending $A_i$ reduces $\Exp g$ by at least $tb^h\Exp g/4$, since $1-\exp(-t)\ge t/2$. Iteration gives $\Exp\exp(-tY)\le\exp(-t\mu_0/4)$, which implies (A2).
+
+For a positive integer $l$, if
+\[
+                 \sum_i b^{|A_i\setminus F|}\le Z_0
+             \quad\text{whenever }|F|\le lh,
+\]
+then $\Exp Y^l\le Z_0^l$. Indeed, expand into ordered $l$-tuples. With the first $j$ entries fixed and union $F$, summing the next term multiplies their joint probability by at most $Z_0$. In particular, for $x>0$,
+\[
+                          \Prob(Y\ge x)\le (Z_0/x)^l. \tag{A3}
+\]
+These elementary estimates are proved as \texttt{P.amount\_low} and \texttt{P.amount\_high}. Their roles differ. The lower tail must allow many sets of forbidden vertices. The upper bound needs to hold for every pair of prescribed images.
+
+\newpage
+\subsection{A.3. Embedding counts and the cost of an overlap}
+
+Consider any rooted graph $C$ on $W\subseteq[n]$ with root $o$, with $k=|W|\le K$, $h=e(C)\le K$, satisfying (11). Isolates are permitted. We count injections on $W$ itself. Put
+\[
+             \mu=n^{k-1} b^h,\qquad A_l=2^K(2lK+3)^K.
+\]
+Fix a set $F$ of at most $lK$ host edges. For an injection $f$ write $I$ for the edges of $C$ sent to $F$. Given $I$ and prescribed images on $P\subseteq W$, $|P|\le2$, there are at most
+\[
+ (2lK+3)^K n^{k-|V(I)\cup P|}
+\]
+such injections. The vertices in $V(I)$ must map to endpoints of $F$. Thus to bound the sum of $b^{|f(C)\setminus F|}$, it suffices to bound
+\[
+          \frac{A_l\, n^k b^h}{n^{|V(I)\cup P|} b^{|I|}} \tag{A4}
+\]
+uniformly in the relevant overlap $I$. The factor $2^K$ already counts the choices of $I$.
+
+With $P$ empty and only nonempty overlaps included, (11) gives denominator at least $n\omega^8$. For the list of images under any collection of injections, we therefore have $B_i\le A_1\mu/\omega^8$ in (A2).
+
+Now let $P=\{o,v\}$ where $v$ is at distance greater than $2L$ from $o$ in $C$, allowing infinite distance. The denominator in (A4) is at least $n^2$ even for the empty overlap. If either prescribed vertex is absent from $V(I)$ and $I\ne\varnothing$, use (11) and the extra vertex. If the overlap has two or more nonempty components, use (11) in each. In the remaining case $I$ connects the two prescribed vertices, so $|I|\ge L$ and $\omega^{8|I|}\ge n$.
+
+For any fixed pair of images, (A3) now gives
+\[
+ \Prob\left(\#\{\text{present injections through the pair}\}
+              \ge \sqrt{\omega}\,A_l\mu/n\right)\le \omega^{-l/2}. \tag{A5}
+\]
+For $h=0$ the same argument applies with $F$ empty. There is no conditioning on the vertices that will later be exceptional.
+
+\newpage
+\subsection{A.4. Simultaneous choice in reservoirs}
+
+Take $L$ fixed disjoint reservoirs in $[n]$, each of size $2\lfloor n/(2L)\rfloor$. Put $c=4L$, $A=8c^K$, $M=\lceil(K+1)\omega\rceil$. For a reservoir $T$, nonempty root set $U$ and forbidden set $S$, assume
+\[
+      |S|\le M|U|,\qquad |T\setminus S|\ge n/c+K .
+\]
+Count all injections of $C$ with root in $U$ and all other vertices in $T\setminus S$. The expected number is at least $|U|\mu/c^K$ by sequential choice. We claim that the chance of at most $|U|\mu/A$ present injections is at most
+\[
+                              \exp(-\omega^4|U|). \tag{A6}
+\]
+For $h=0$ this is immediate. Otherwise $\mu\ge\omega^8$ by (11). Use (A2) with $t=A\omega^4/\mu$. Eventually $t\le1$ and $t B_i\le A A_1/\omega^4\le1/2$. This proves (A6).
+
+Here are explicit union bounds. Write $d_0=5K+4$ and choose $l=2L(3+d_0)$. Per fixed $C,W,o,T$, the union of (A5) over the three remaining labels costs at most $n^{-d_0}$. For (A6), at size $u=|U|\ge1$ we have at most $n^u$ root sets and $n^{2Mu}$ possible $S$, since the number of subsets of size at most $j$ is at most $(j+1)n^j\le n^{2j}$. Eventually
+\[
+             (1+2M+d_0+2)\log n\le\omega^4.
+\]
+Summing over $u$ costs at most $n^{-d_0}$. There are at most $n^{2K}$ choices of $W$, $n^{3K}$ choices of up to $K$ edges and $n$ choices each of root and reservoir. Both tests therefore hold simultaneously except with probability at most $1/n$ for large $n$.
+
+On this event, take \emph{any} $X$ of size at most $n/\omega$. The number of injections in our list sending a vertex at distance greater than $2L$ into $X$ is at most
+\[
+       |U| K |X|\,\sqrt\omega\, A_l\mu/n \le |U|\mu\,K A_l/\sqrt\omega.
+\]
+This is eventually smaller than $|U|\mu/A$. Thus there is a present injection avoiding $X$ at every such vertex. Only the two tests, and never the choices of $X$ or $H$, were charged in the union bound.
+
+\newpage
+\subsection{A.5. Reserving the exceptional vertices}
+
+Continue on this event, and take any $H$ and $X$ as above. We use the reverse selection of \cm, Section 3.5. We may choose a fresh neighbourhood for each attempted placement. At most $|X|$ placements will be attempted. To choose the next centre, exclude in $H$ the balls of radius $2D+2L+1+K$ about all previously used vertices. They contain at most $K |X| B^{2D+2L+1+K}=o(n)$ vertices altogether. Section A.1 supplies a closed region, within distance $2L+1+K$ of the new centre, at distance greater than $2D$ from all previous regions.
+
+In each round let $U_0$ be the vertices of $X$ still needing a placement as a root. Use one fresh reservoir $T$. With $U\subseteq U_0$ the roots still needed during this round, take $S$ to be $U_0$ together with all images used in this round. While $|U|\omega>|U_0|$,
+\[
+      |S|\le(K+1)|U_0|\le M|U|,\qquad |T\setminus S|\ge n/c+K
+\]
+for large $n$. Apply Section A.4 to the next region. Its root image belongs to $U$, its other images lie in $T\setminus S$, and its boundary avoids $X$. Delete this root image from $U$. Images in a single round are disjoint. At the end of the round at most $|U_0|/\omega$ roots remain, so $L$ rounds suffice by $|X|<\omega^L$.
+
+Inspect the rounds in reverse order. Keep each placement unless its root image is already covered. A later placement can meet an earlier one only at the earlier root image, since the reservoirs are disjoint and all future roots were excluded from the non-root images. This gives disjoint images covering $X$.
+
+\parhead{Closure of the union.}
+Write $Z$ for the union of the kept regions in $H$. Consider a connected edge set $F$ in (A1) with $h$ edges. If it meets at most one region use (11) or that region's closure. If it meets $j\ge2$, choose one vertex from each intersection. They are pairwise farther apart than $2D$ in $F$. Their radius-$D$ balls are disjoint and each contains at least $D$ points, so $jD\le 2h$. In particular $L|V(F)\cap Z|\le h$. Hence $n^{|V(F)\cap Z|}\le\omega^h$, as required by (11). Multiplying over components proves (A1) for $Z$.
+
+We have embedded $H[Z]$ with $|Z|\le K|X|$, covering $X$ by interior points. There are no cross edges between the regions. The estimate is simultaneous in both $H$ and $X$.
+
+\newpage
+\subsection{A.6. Charging the remaining permutation}
+
+Suppose a cover $\calC$ of the missing edge sets costs less than $n/\omega$ at $q=b/\omega^6$. Retain only nonempty members contained in some missing edge set. Write $w(C)=(q/4)^{e(C)}$, and take $X$ to consist of the vertices $x$ for which
+\[
+                       \sum_{C:\,x\in V(C)}w(C)\ge1 .
+\]
+Then $|X|\le\sum_C 2e(C)w(C)<n/\omega$. Apply Section A.5. Let $W$ be the image of $Z$ and $f:W\to Z$ the inverse map. The remaining $m=n-|W|$ points on each side are to be matched by a bijection, in the direction from host to target. Eventually $m\ge n/2$.
+
+Discard a member $C$ unless some bijection extending $f$ sends its edges into $H$. Every retained member is disjoint from $G$ in edges. Thus none of its edges can have both ends in $W$. Moreover it has no endpoint in $X$, because all neighbours of its prescribed image there lie in $Z$. After discarding, the incident sum of $w$ is therefore at most one everywhere.
+
+For each retained $C$, write $v=|V(C)|$, $h=e(C)$, $k=|V(C)\setminus W|$. Forbid each possible prescription on the $k\ge1$ free vertices of $C$ obtained from a compatible bijection. Their number is at most
+\[
+                           P_C=B^v n^k (b/\omega^7)^h. \tag{A7}
+\]
+For a connected component with an anchor in $W$, start a spanning tree at that anchor. There are at most $B^v$ choices, and the remaining factor in (A7) is at least one by (A1) for its image in $H$. With no anchor there are at most $nB^v$ choices, and (11) pays the extra $n$. Multiply over components.
+
+Fix an image vertex $y$ in $H\setminus Z$. Call $C$ remote if no $x\in W\cap V(C)$ has $f(x)$ within distance $2h$ of $y$ in $H$. For remote $C$ the number of prescriptions using $y$ is at most $v P_C/n$. Indeed the component containing its preimage cannot have an anchor. Choose that preimage and start the spanning tree there, saving the factor $n$.
+
+\newpage
+\subsection{A.7. The two sides of the local lemma}
+
+Let $R=2 B^2$. Uniformly in all retained members, for sufficiently large $n$,
+\[
+                (v+1)P_C (8/m)^k \le \frac{w(C)}{32 R^h}. \tag{A8}
+\]
+To check this, use $v+1\le2^v$, $n/m\le2$ and $k\le v\le2h$. The left side is at most $[(32B)^2 b/\omega^7]^h$. It suffices that $\omega\ge32\cdot4R(32B)^2$.
+
+At a domain point, the incident sum of $w$ is at most one, so (A8) bounds the charge by $1/32$. At an image point $y$, the remote members together cost at most $\sum_C w(C)/(32n)\le1/32$. For the others, at a fixed $h$ sum $w(C)$ first over anchored vertices $x$ whose images are in $B_H(y,2h)$. There are at most $B^{2h}$ such vertices because $f$ is injective. Each contributes at most one. Thus all these charges sum to at most
+\[
+                  \sum_{h\ge 1}\frac{B^{2h}}{32 R^h}\le\frac1{32}.
+\]
+Both budgets satisfy Lemma 7. An avoiding bijection gives a relabelling of $H$ whose missing edges contain no member of the proposed cover. This contradiction proves the preparation estimate.\hfill$\square$
+
+\subsection{Reading the formal proof}
+
+The argument uses only finite counts until its last step. The following entries, with prefix P from Section 26, describe the main links.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+Minimization and radius & \texttt{tightZone.closed}, \texttt{tightZone.radius}\\
+Concentration & \texttt{amount\_low}, \texttt{amount\_high}, \texttt{far\_mass}\\
+Uniform tests & \texttt{reservoir\_low}, \texttt{pair\_upper}, \texttt{all\_reservoirs}\\
+Region selection & \texttt{ReadyPatches.round}, \texttt{Batch.combine}\\
+Closure and placement & \texttt{Roster.closed}, \texttt{ReadyPatches.pinned}\\
+Counting & \texttt{Anchors.trace\_count}, \texttt{Anchors.trace\_range}\\
+Weights & \texttt{PaidList.near\_sum}, \texttt{FeasibleAnchor.light}\\
+Cost bound & \texttt{prepared\_price}, \texttt{finite\_preparation}\\
+Conclusion & \texttt{preparation\_bound}, \texttt{one\_density\_universal}
+\end{tabular}
+\end{center}
+\end{document}

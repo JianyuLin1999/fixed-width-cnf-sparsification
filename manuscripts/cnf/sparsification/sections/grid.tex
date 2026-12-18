@@ -1,0 +1,95 @@
+\section{An explicit grid at every fixed width}\label{sec:grid}
+
+The following input separates two issues in the density bound. A single
+missing clause already forces an output to lose a nearby satisfying
+assignment. This accounts for the power of $1/\eps$ at every fixed width.
+An explicit cover of the same input will show the limit of this argument.
+
+Fix integers $k\ge2$ and $h,t\ge1$. In each of $t$ blocks put $k$ rows
+of $h$ Boolean variables. A cell $z=(z_1,\ldots,z_k)\in[h]^k$ picks
+one variable in each row. The input is
+\[
+ F_{t,k,h}=\bigwedge_{r=1}^t\ \bigwedge_{z\in[h]^k} P_{r,z},
+ \qquad P_{r,z}=\bigvee_{j=1}^k x_{r,j,z_j}.
+\]
+Its $th^k$ clauses are distinct and all $n=kht$ variables occur. A block
+is satisfied exactly when some row is entirely true. If every row has a
+zero, choosing one zero per row gives a violated clause.
+
+\begin{proposition}[Finite grid bound]\label{thm:grid}
+Let $C\ge0$ and put
+\[
+ \rho=1-\frac{1}{k^2}\!\left(1-\frac{kC}{h^{k-1}}\right).
+\]
+Every exact cover of $F_{t,k,h}$ by signed width-at-most-$k$ formulas
+on its original variables, with at most $Cn$ clauses per formula, has
+at least $\rho^{-t}$ members.
+\end{proposition}
+
+\begin{proof}
+Set the selected $k$ variables of one cell to zero and all other
+variables of its block to one. This assignment violates the block.
+For each $j\in[k]$, changing its selected variable in row $j$ to one
+repairs it. Use $(z,j)$ as the label of this repair, giving an alphabet
+of size $q=kh^k$. Labels can encode the same assignment. Every label
+word on $t$ blocks decodes to a solution, so any exact cover also
+covers all $q^t$ label words, including multiplicities.
+
+Fix an output $G$ and let $S$ be its accepted label words. For any
+$w\in S$, keep the blocks outside $r$ fixed as in $w$. If $G$ accepts
+all $k$ repairs of cell $z$, consider a clause of $G$ false on the
+unrepaired assignment. Such a clause exists by soundness. To become
+true on each of the $k$ repairs it must contain the positive literal
+$x_{r,j,z_j}$ for each $j$. These literals already use its entire width,
+so the clause is $P_{r,z}$ itself. Thus every cell whose clause is
+absent from $G$ contributes a rejected label. If $d_r(w)$ is the
+number of labels rejected when substituted at $r$, distinct cells
+contribute distinct labels, and
+\[
+ \sum_r d_r(w)\ \ge\ th^k-|G|\ \ge\ th^k-Ckht.
+\]
+This counts missing clauses across the whole output and allows its
+budget to be spent unevenly across blocks.
+
+Read the blocks in a uniformly random order $\pi$. Let $a_r(w,\pi)$
+be the number of labels at $r$ consistent with some word of $S$ agreeing
+with $w$ on all earlier blocks. Each rejected replacement has a clause
+of $G$ false after that replacement. The clause touches $r$ and at most
+$k-1$ other blocks. With probability at least $1/k$ all those blocks
+have already been read. The replacement is then impossible for every
+extension of the prefix. Adding these probabilities gives
+\begin{equation}\label{eq:grid-options}
+ \mathbb E_\pi\sum_r a_r(w,\pi)
+ \ \le\ tq-\frac{1}{k}\sum_r d_r(w)\ \le\ tq\rho.
+\end{equation}
+If $S$ is nonempty, choose $W$ uniformly from $S$ independently of
+$\pi$. The prefix inequality \eqref{eq:prefix} and concavity of the
+logarithm give
+\[
+ \frac{\log_2|S|}{t}
+ \ \le\ \frac{1}{t}\mathbb E_{W,\pi}\sum_r \log_2 a_r(W,\pi)
+ \ \le\ \log_2\!\left(\frac{1}{t}\mathbb E_{W,\pi}
+                              \sum_r a_r(W,\pi)\right)
+ \ \le\ \log_2(q\rho).
+\]
+Thus $|S|\le(q\rho)^t$, including when $S$ is empty. Summing over
+the outputs counts all $q^t$ words and yields the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gridpower}]
+Put $b_k=2k^2/(2k^2-1)$ and $\delta_k=\log_2 b_k$.
+Choose $h=1+\lfloor(2kC)^{1/(k-1)}\rfloor$. Then
+$h^{k-1}\ge2kC$ and $\rho\le1/b_k$. For fixed $k,C,\eps$, an exact
+cover with the allowed number of members must therefore satisfy
+$b_k^t\le A(1+kht)^d 2^{\eps kht}$ for all sufficiently large $t$.
+Take base-two logarithms, divide by $t$, and let $t$ tend to infinity.
+This gives $\delta_k\le\eps kh$. For $0<\eps\le\delta_k/(2k)$ it
+follows that $(2kC)^{1/(k-1)}\ge\delta_k/(k\eps)-1
+\ge\delta_k/(2k\eps)$, giving the asserted lower bound for the grid family.
+
+For the upper bound, let $0<\eps\le1$. If
+$kh\eps\ge\log_2 k$, enumerate one entirely true row in every block.
+There are $k^t\le2^{\eps n}$ choices, each described by $ht$ unit
+clauses. Otherwise retain the input itself, whose density is
+$h^{k-1}/k\le (\log_2 k/(k\eps))^{k-1}/k$. The unit-clause covers have density $1/k$. Together the two choices give a uniform $O_k(\eps^{-(k-1)})$ density on this family.
+\end{proof}

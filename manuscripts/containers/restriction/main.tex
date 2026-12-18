@@ -1,0 +1,313 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Integral covers after a random restriction}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Integral covers after a random restriction\hfil\textsf{METHOD NOTE}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.45em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tauq}{\tau_q}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+
+
+\newcommand{\de}{\mathrm d}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\ev}{\mathbb E}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\cost}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\state}{\mathcal S}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\heading}[1]{{\small\color{accent}\textsf{\textbf{INTEGRAL COVERS}\quad/\quad #1}}\par}
+\heading{SUPPLEMENT TO THE CONTAINER REPORT}
+{\LARGE\bfseries\color{ink}\raggedright Integral covers after a random restriction\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+
+\parhead{Question.}
+Keep each vertex of a hypergraph with probability $1/2$. How much must the price per vertex increase to keep the expected minimum cost of a cover at least as large as the original cost? If we retain every test wholly present from a \emph{fixed} cover and double the price, its expected total cost is unchanged. A cover chosen after the sample is known can cost considerably less.
+
+\parhead{Setting.}
+All graphs here are finite hypergraphs. Write $H[X]$ for the edges wholly in $X$ and call $X$ independent if $H[X]$ is empty. Unless indicated otherwise, no edge is empty. A cover $G$ consists of nonempty sets, at least one contained in each edge. Put
+\[
+  \tau_w(H)=\min_{G\ \mathrm{covers}\ H}
+       \sum_{F\in G}\prod_{v\in F}w_v,\qquad w_v\ge0 .
+\]
+A scalar subscript means a common price. The optimization is integral with no cap at one. Write $W_p$ for a product sample of the ground set $W$, and use natural logarithms.
+
+\parhead{A conditional implication.}
+Let $w_K(x)=x(1+\sqrt{Kx})$. For fixed $K>0$ and rank bound $r\ge2$, consider the following hypothesis for \emph{every} instance of rank at most $r$ and every indicated scale,
+\[
+ \tau_{w_K(x)}(H)\ \le\
+ \ev\,\tau_{w_K(2x)}(H[W_{1/2}]),
+ \qquad 0<x,\quad 128Kx\le1 .\tag{H}
+\]
+If (H) holds with $K=O(\log r)$, it implies Conjectures 1.3 and 5.2 of Campos and Cheng \cc. Pages 2 and 3 detail the transfer. We have no proof of (H) in this generality.
+
+\parhead{Unconditional results.}
+We give an exact formula for the cost on a restricted blow-up. On a complete $r$-partite transversal family with $m$ vertices per part, start at price $1/m$. As $r\to\infty$ and $\log r=o(m)$, the infimum price restoring unit expected cost is
+\[
+ \frac{2}{m}\left(1+(1+o(1))\sqrt{\frac{2\log r}{m}}\right).
+\]
+A separate finite calculation at $m=\lceil1882\log r\rceil$ forces $K>16\log r$ in (H) for all sufficiently large $r$. This last constant depends on the chosen price function and cutoff. It gives no such lower bound for either conjecture.
+
+\newpage
+\section{1. From one restriction to avoidance}
+\parhead{Proposition 1.}
+Assume (H). For $q>0$ and $2048Kq\le p\le1$,
+\[
+ \prb(W_p\text{ is independent})\le
+     \exp\!\left(-\frac{p}{4q}\tau_q(H)\right).\tag{1}
+\]
+Thus if $\tau_q(H)\ge4\delta q |W|$ the right side is at most $\exp(-\delta p|W|)$. With an empty edge the probability is zero and there is nothing to prove.
+
+\parhead{A deletion estimate.}
+Write $X_a=W_{1-\e^{-a}}$, put $D(a)=-\log\prb(X_a\text{ is independent})$, and let $\kappa(X)$ be the fewest deletions making $X$ independent. We use
+\[
+                    \ev\,\kappa(X_a)\le D(2a). \tag{2}
+\]
+Here is a short proof. If $f$ increases by between zero and one on adding a vertex, then $\ev\,\e^{-f(X_{2a})}\le\e^{-\ev f(X_a)}$. For induction expose one vertex. If $x,y$ are the two conditional means at intensity $a$ then $0\le d=y-x\le1$. With $s=\e^{-a}$ the scalar step after division by $\e^{-y}$ is
+\[
+ 1+s^2(\e^d-1)\le \e^{sd}.
+\]
+For $s(\e^d-1)\le d$ use $\e^{sd}\ge 1+sd$. Otherwise $d\e^d=d+d(\e^d-1)\le (1+s)(\e^d-1)$, and use $\e^{sd}\ge\e^d(1-(1-s)d)$. Take $f=\kappa$ and bound the indicator of independence by $\e^{-\kappa}$.
+
+\parhead{Iteration.}
+Choose a dyadic $u=2^{-j}$ with $p/32\le u\le p/16$ and let $a=-\log(1-u)$. Since $64Kq\le u$, the last input $q/(2u)$ meets the cutoff. Every restricted instance has the required rank. Successive independent restrictions give
+\[
+ \tau_q(H)\le \tau_{w_K(q)}(H)
+   \le\ev\,\tau_{w_K(q/u)}(H[X_a])
+   \le\frac{9q}{8u}\ev\,\kappa(X_a)
+   \le\frac{9q}{8u}D(2a).
+\]
+The deletion set provides a cover by singletons. With $j'=\lfloor p/(2a)\rfloor$ we have $15a\le16u$ and $j'u\ge9p/32$. The union of independent product samples adds intensities and can be independent only if each sample is. Hence $D(p)\ge j'D(2a)\ge p\tau_q(H)/(4q)$. Finally $1-\e^{-p}\le p$, proving (1).
+
+\newpage
+\section{2. Two maps valid for all independent sets}
+\parhead{Proposition 2.}
+Assume (H) and take $q>0$, $0<\delta\le4$. There are maps $f,g$ such that for each independent $I$, with $S=f(I)$ and $C=g(S)$,
+\[
+ S\subseteq I\subseteq C\subseteq W,\qquad
+ |S|\le\frac{8192Kq}{\delta}|W|,\qquad
+ \tau_q(H[C])\le\delta q|C|.\tag{3}
+\]
+This also holds vacuously in the presence of the empty edge.
+
+\parhead{Proof.}
+We include the decision rule to specify the quantifiers. Set $a=2048Kq$ and $\beta=\delta/4$. If $a\ge\beta$, return $S=C=I$. Otherwise $a<1$ and the proof on page 2 gives $\tau_q\le 4qD(a)/a$ on every residual instance.
+
+Maintain an accepted set $S$ and a set $U$ of undecided vertices, initially $\varnothing,W$. Discard edges outside $S\cup U$ and remove $S$ from each remaining edge. For an independent accepted set, these residual edges are nonempty and have rank at most $r$. For the downset $\mathcal L$ of independent residual sets let
+\[
+ z=\e^a-1,\quad B=\sum_{J\in\mathcal L}z^{|J|},
+ \qquad B_v=\sum_{J\in\mathcal L:\,v\in J}z^{|J|-1}.
+\]
+Its loss is $a|U|-\log B$. Stop if this is at most $\beta a|U|$. The bound above gives a residual cover of cost at most $\delta q|U|$, which also covers the edges on $C=S\cup U$.
+
+Otherwise some $v\in U$ has $B_v\le(1-\beta)B$. Indeed the downset bound
+\[
+          (1+z)\log(1+z)\sum_{v\in U} B_v\le B\log B
+\]
+would be violated. To see the bound, induct by splitting $B=A+zD$ into the no and yes sections, with $0\le D\le A$. The extra inequality needed is
+\[
+ (A+zD)\log(A+zD)\ge A\log A+zD\log D+(1+z)\log(1+z)D.
+\]
+It holds at $A=D$, and the derivative of the difference in $A$ is nonnegative. Use $0\log0=0$.
+
+Choose the first such $v$ in a fixed order, ask if it belongs to $I$ and remove it from $U$. On yes, add it to $S$. The mass never increases and every yes reduces it by a factor at most $\e^{-\beta}$. It starts at most $\e^{a|W|}$ and remains at least one. This gives the size bound. The final $S$ records every yes answer, so it reconstructs the path and $C$.
+
+\newpage
+\section{3. A formula valid after any restriction}
+For $m\ge1$ replace every $v\in V$ by a row of $m$ clones. The lift $H^{(m)}$ contains all copies of each edge using one clone of each of its vertices. Let $Z$ be any subset of the clone set. Write $Z_v$ for the number of survivors in row $v$.
+
+\parhead{Proposition 3.}
+For $y\ge0$ and $w_v=y Z_v$,
+\[
+                 \tau_y(H^{(m)}[Z])=\tau_w(H). \tag{4}
+\]
+Both optima allow arbitrary integral covers. In particular, (4) allows covers on the left to mix clones from different rows and to use different rules for different copies of an edge.
+
+\parhead{Proof.}
+Lift a cover of $H$ in all possible ways using surviving clones. A test $F$ contributes at most $y^{|F|}\prod_{v\in F} Z_v$. This proves one direction.
+
+Conversely, choose a uniform surviving clone independently in each nonempty row. For a fixed optimal cover on the left, retain its tests fully contained in this section and project to $V$. Add a singleton for each empty row at cost zero. Every edge of $H$ avoiding empty rows has a lifted copy in the section. That copy contains a test of the original cover. The resulting projection therefore covers $H$. Each original test uses at most one clone per row after discarding unused tests. Its expected projected contribution is exactly $y^{|F|}$, by cancellation of the factors $Z_v$. Taking expectations proves (4).
+
+\parhead{A deterministic estimate.}
+The function $w\mapsto\tau_w(H)$ is nondecreasing and increasing a coordinate by $h\ge0$ costs at most $h$. To see the second assertion, consider an optimal family at the old price and let $A$ be the coefficient of $w_v$ in its price. If $A\le1$, use the same family. If $A>1$, replace all tests containing $v$ by the singleton $\{v\}$, whose new price is at most $A w_v+h$. Changing the coordinates one by one gives
+\[
+  \tau_b(H)\le \tau_y(H^{(m)}[Z])+\sum_{v\in V}(b-yZ_v)_+ .\tag{5}
+\]
+Here $z_+=\max(z,0)$. Also $\tau_{cq}(H)\ge c\tau_q(H)$ for $c\ge1$ since all tests are nonempty. Both estimates use the uncapped cost.
+
+\parhead{What (4) does not give.}
+If there is one clone per point, the random weights are zero or $y$. The cost reduction can occur through a change of minimizing family. An estimate using only the mean of each weight would overlook exactly this change.
+
+\newpage
+\section{4. A price sufficient for every cloned instance}
+From now on retain each clone independently with probability $1/2$ and write
+\[
+ M_m(H,y)=\ev\,\tau_y(H^{(m)}[Z]),\qquad B\sim{\rm Bin}(m,1/2).
+\]
+For $t>0$ let $z=\tanh t$, $I(t)=tz-\log\cosh t$ and $s=m(1-z)/2$.
+
+\parhead{Proposition 4.}
+Suppose $q>0$, $y\ge0$ and $L\tau_q(H)\ge |V|q$, with $L\ge0$. Then
+\[
+ y\left(s-\frac{L}{2t}\e^{-mI(t)}\right)\ge q
+ \quad\Longrightarrow\quad M_m(H,y)\ge\tau_q(H). \tag{6}
+\]
+One may also take $s=m/2-d$, $d>0$, and replace $\e^{-mI(t)}/(2t)$ by $(m/(4d))\exp(-2d^2/m)$.
+
+\parhead{Proof.}
+The inequality $u_+\le\e^u$ and the moment formula $\ev \e^{t(m-2B)}=(\cosh t)^m$ give
+\[
+ \ev(s-B)_+\le\frac{\e^{-mtz}(\cosh t)^m}{2t}
+                  =\frac{\e^{-mI(t)}}{2t}.
+\]
+For the second choice use $t=2d/m$ and $\cosh t\le\e^{t^2/2}$. Denote either upper bound by $a$. The premise implies $ys\ge q$. Applying (5) at $b=ys$ yields
+\[
+ M_m(H,y)\ge\frac{ys}{q}\tau_q(H)-|V|ya
+            \ge\frac{y(s-La)}{q}\tau_q(H).
+\]
+In particular the scales in (6) do not require a union bound over all possible covers of the lift.
+
+\parhead{A test case.}
+Take $V=[r]$ and $H=\{V\}$, $r\ge1$. The lift $P_{m,r}=H^{(m)}$ is the complete transversal family. Its original cost at $1/m$ is one by (4) on the full ground set. For sampled $Z$, the same identity reduces the cost to
+\[
+             \min_{\varnothing\ne F\subseteq [r]}\prod_{v\in F}y Z_v .
+\]
+In particular it is at most $y\min_v Z_v$. The minimum can be strictly smaller than this upper bound when several rows have price below one. The lower bound in (6), with $L=r$ and $q=1$, allows all products at once.
+
+\parhead{Example.}
+With two groups of two, at price $1/2$ the mean cost is $1/4$. At prices $y\ge1$ the mean is $5y/8$ since $\ev\min(Z_1,Z_2)=(3/4)^2+(1/4)^2$. Thus the restoring price is $8/5$, well above twice the original price.
+
+\newpage
+\section{5. A necessary price on the same family}
+Keep the notation of page 5. Define
+\[
+  \pi=\tfrac12\exp(-mI(t)-2t\sqrt m),\qquad
+  U=s+\tfrac32\sqrt m+\tfrac12mz\,\exp(-r\pi).
+\]
+\parhead{Proposition 5.}
+For any $m,r\ge1$ and $t>0$ we have
+\[
+                 M_m(\{[r]\},y)\le y U. \tag{7}
+\]
+The estimates below have no prefactor depending polynomially on $m$. This matters if $\log r$ is small compared with $\log m$.
+
+\parhead{One row.}
+We first show $\prb(B\le s+\sqrt m)\ge\pi$. Tilt the law by the density $L_t=\exp(t(m-2B))/(\cosh t)^m$ and put $F=m-2B-mz$. Under the tilted law,
+\[
+ \ev_t\e^{uF}=
+ \exp\{m[\log\cosh(t+u)-\log\cosh t-u\tanh t]\}
+ \le\e^{mu^2/2}.
+\]
+Indeed $(\log\cosh t)''=1/\cosh^2 t\le1$. Taking $u=\pm2/\sqrt m$ gives $\prb_t(|F|\le2\sqrt m)\ge1-2\e^{-2}\ge1/2$. In this window $B\le s+\sqrt m$ and $L_t\le\exp(mI(t)+2t\sqrt m)$. Removing the tilt gives the claimed bound.
+
+\parhead{Combining the rows.}
+Take $a=\min\{s+\sqrt m,m/2\}$. For any realization,
+\[
+ \min_v Z_v\le a+(m/2-a)\mathbf1_{\{\min_v Z_v>a\}}+(Z_1-m/2)_+ .
+\]
+If $a=m/2$, the indicator term vanishes. Otherwise independence bounds its mean contribution by $(mz/2)(1-\pi)^r\le(mz/2)\e^{-r\pi}$. The expected last term is at most $\sqrt m/2$ by the variance of $B$, or by $u_+\le\e^{u-1}$ at $u=2(B-m/2)/\sqrt m$. Multiplication by $y$ now proves (7).
+
+\parhead{A reciprocal threshold.}
+Put $A=A(m,r)=\sup(\{0\}\cup\{x>0:M_m(\{[r]\},1/x)\ge1\})$. The bounds (6) and (7) give
+\[
+                 s-\frac r{2t}\e^{-mI(t)}\le A\le U.\tag{8}
+\]
+When $A>0$, the infimum of the restoring prices is $1/A$. No assumption that the displayed supremum is achieved is necessary.
+
+\newpage
+\section{6. The first correction and the cutoff in (H)}
+\parhead{Theorem 6.}
+Write $b=\sqrt{2\log r}$. Whenever $b>4$,
+\[
+ 1-\frac{b^2}{2m}-\frac8b
+ \ \le\ \frac{m-2A(m,r)}{\sqrt m\, b}
+ \ \le\ 1+\frac1{b^2}. \tag{9}
+\]
+Hence for $r\to\infty$ with $\log r=o(m)$, $A$ is eventually positive and
+\[
+        \frac{m/(2A(m,r))-1}{\sqrt{2\log r/m}}\ \longrightarrow\ 1.
+\]
+
+\parhead{Proof.}
+In the second form of (6), use $d=\sqrt m\, b/2$. The aggregate shortfall is at most $\sqrt m/(2b)$, giving the right inequality. For the other direction take $t=(b-4)/\sqrt m$. Applying the tangent bound on page 6 at $u=-t$ gives $I(t)\le t^2/2$. Consequently
+\[
+ \log r-mI(t)-2t\sqrt m\ge 2b,\qquad
+ r\pi\ge\tfrac12\e^{2b}\ge b,\qquad \e^{-r\pi}\le 1/b.
+\]
+Also $t(1-t^2/2)\le\tanh t\le t$ by $\sinh t\ge t$, $\cosh t\le\e^{t^2/2}$ and the derivative bound for $\tanh$. Thus $mz\ge\sqrt m\,(b-4)-\sqrt m\,b^3/(2m)$ and $mz\exp(-r\pi)\le\sqrt m$. Substitute in $A\le U$. Under the limit assumptions, $b/\sqrt m\to0$, so taking the reciprocal preserves the first correction.
+
+\parhead{Proposition 7.}
+For $1882\log r\ge10^{14}$, (H) implies $K>16\log r$.
+
+\parhead{Proof.}
+Take $m=\lceil1882\log r\rceil$. If $K\le16\log r$, continuity gives $x>0$ with $w_K(x)=1/m$ and $128Kx\le1$ since $128K\le m(1+\sqrt{1/128})$. Put $y=w_K(2x)$. For $u=\sqrt{2Kx}\le1/8$, we have $0.96745(1+u)<1+u/\sqrt2$, whence $0.96745\,y<2/m$. Applying (H) yields $A\ge1/y>0.96745\,m/2$.
+
+Instead put $t=0.03258$ in (7). Using $\sqrt m\le m/10^7$ gives $\log r-mI(t)-2t\sqrt m\ge2\cdot10^6$ and $\exp(-r\pi)\le10^{-6}$. Since $z\ge t(1-t^2/2)$, this gives $A\le U\le0.96745\,m/2$, a contradiction. The constants are chosen for a finite check. No optimality is asserted.
+
+\newpage
+\section{7. Scope and verification}
+\parhead{What is missing.}
+The estimate (6) needs information about the ratio $|V|q/\tau_q(H)$ and a large enough number of clones to control row fluctuations. Neither input is available for a general half restriction. The fact that price can be concentrated on an atypically small row shows why one cannot commute expectation and minimization. It does not show that these multipartite examples are worst among all rank-$r$ families.
+
+\parhead{Two separate tests.}
+A proof of (H) with $K=C\log r$ would settle the two stated conjectures by Propositions 1 and 2. A counterexample for every constant $C$ would only invalidate this particular sufficient condition. In particular, Proposition 7 concerns the cutoff and square root correction in (H). It does not replace the lower bound for the original avoidance conjecture given by transversal examples in the container report.
+
+\parhead{Verification guide.}
+Within \lean{Flagship.Containers.Routing.Half}, the following entries are in \lean{research/lean/methods}. The proposition \lean{Step} is a hypothesis throughout the implication results. None of the price estimates on pages 4--6 or (9) uses it.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}p{.28\linewidth} >{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\textbf{Claim} & \textbf{Statements to inspect} \\\hline
+(H) and (1) & \lean{Step}, \lean{iterate}, \lean{sampled}, \lean{price\_bound}, \lean{tail}, \lean{density} \\
+Simultaneous maps & \lean{maps} and the surrounding namespace's \lean{route} \\
+(4) and (5) & \lean{compression}, \lean{full\_price}, \lean{budget}, \lean{deficit} \\
+Uniform sufficient cost & \lean{shortfall}, \lean{sharp\_debt}, \lean{pay\_step}, \lean{universal} \\
+(7) and (8) & \lean{rare\_lower}, \lean{row\_cap}, \lean{price\_sandwich}, \lean{price\_upper}, \lean{price\_lower} \\
+(9) and the limit & \lean{critical}, \lean{correction\_limit}, \lean{premium\_limit} \\
+Restriction on (H) & \lean{ticket\_root}, \lean{required}, \lean{incompatible}, \lean{obstruction} \\
+\end{tabular}
+\endgroup
+
+A separate enumeration in \lean{restriction.py} checks (4) on all hypergraphs on three labelled base points without empty edges, using two clones, every restriction and five rational prices.
+
+The Lean formulation of (6) includes a general estimate with real $L$ and the stated cost condition for integer $L$ in \lean{universal}. The formal limit uses the reciprocal threshold defined on page 6. The probability law with intensity $a$ has inclusion probability $1-\exp(-a)$, while \lean{coin} uses an actual probability.
+
+\parhead{Reference.}
+For Conjectures 1.3 and 5.2 see Marcelo Campos and Xinbu Cheng, \href{https://arxiv.org/pdf/2612.07914v1}{\emph{Containers meets Park--Pham}}, arXiv:2612.07914v1. The distance and decision arguments are included from the accompanying container report. Binomial tilting and estimates for the minimum of independent samples are standard tools.
+
+\end{document}

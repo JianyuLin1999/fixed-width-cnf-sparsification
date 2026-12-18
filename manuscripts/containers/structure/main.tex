@@ -1,0 +1,2667 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Exact hypergraph containers and integral covers}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Exact hypergraph containers\hfil\textsf{RESEARCH DRAFT \ \ / \ \ 85}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.45em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad RESEARCH REPORT\quad/\quad 16 DECEMBER 2026}}\par
+{\LARGE\bfseries\color{ink}\raggedright Exact hypergraph containers, integral covers\\and the probability of independence\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\textbf{Abstract.}
+We partition the independent sets of a hypergraph into exact cells. A local overlap argument controls the degree of every link by the insertion deficit at its center. This gives the absolute parameter $19/4$ in a weighted codegree bound. We determine the exact threshold at which an exponential insertion test alone forces bounded link loads. We also compare the minimum cost of an integral cover with avoidance probabilities. A bound in terms of sampled neighborhood size applies without intersection assumptions. Several structured classes admit estimates independent of that size.
+
+\section{How to read this report}
+The questions of \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Conjecture 5.2} ask for a sampling multiplier and a fingerprint multiplier of order $\ln r$ for rank at most $r$. \textbf{Both general questions remain open here.} A cover in this report consists of actual sets. We separate upper bounds, conditional implications and obstructions to the proposed proofs.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}p{.22\linewidth}p{.67\linewidth}r@{}}
+\hline
+\textbf{Location} & \textbf{Main question} & \textbf{Page}\\
+\hline
+Sections 1--6 & Which independent sets reach a given cell? How far can an insertion test control degrees? & \pageref{statement}\\
+Section 7 & How informative are distinct unions of edges? A sharp inequality and a rank-three counterexample. & \pageref{sec:unions}\\
+Sections 8--10 & Can small sets far from independence prove the general bound? The proposed transfer has at least linear loss. & \pageref{sec:resist}\\
+Sections 11--12 & Can the vertices to delete be fixed in advance? Equal sampling rates do not suffice. & \pageref{sec:heads}\\
+Sections 13--17 & Local matroid constraints, disjoint formulas and the optimal sampling multiplier $4/3$ for read-once AND/OR formulas. & \pageref{sec:local}\\
+Section 18 & Main statements and Lean declarations. & \pageref{sec:scope}\\
+\hline
+Appendix A & General estimate with multiplier $O(\log^3(2+qL))$, where $L$ bounds the union size through one point. & \pageref{app:A}\\
+Appendix B & Forbidding all suppressed sets can cost a linear factor. & \pageref{app:B}\\
+Appendix C & Nested intersections and a density caveat for sharp examples. & \pageref{app:C}\\
+Appendix D & The limitation of a single conditional mean. & \pageref{app:D}\\
+\hline
+\end{tabular}
+\endgroup
+
+{\small Each appendix has local notation and local theorem and equation numbers, so that it can be reviewed separately. All logarithms without subscripts are natural.}
+\clearpage
+\section{1. Statement}\label{statement}
+
+Let \(H\) be a hypergraph on a finite set \(V\) of size \(n\), with nonempty edges of sizes at most \(r\), where \(r\ge2\). Write \(\mathcal I(H)\) for the family of independent sets, and \(H[C]\) for the induced hypergraph. A hypergraph \(G\) covers \(H[C]\) if each edge of \(H[C]\) contains an edge of \(G\). Let \(0<q<1/2\), \(0<\beta\le1/(8r)\). Put \(w_q(G)=\sum_{E\in G}q^{|E|}\).
+
+\textbf{Theorem 1.} There is a family of fingerprints \(S\subseteq V\), each determining \(C=C_S\supseteq S\) and an antichain \(G=G_S\) of sets of size between 2 and \(r\) in \(C\setminus S\), such that \[
+\mathcal I(H)=\bigsqcup_S\{S\cup J:J\subseteq C_S\setminus S,\ J\in\mathcal I(G_S)\}.
+\tag{1}
+\] We regard \(G_S\) as a hypergraph on \(C_S\) with \(S\) isolated. Every \(G_S\) covers \(H[C_S]\). We have \[
+|S|\le256q\bigl(|C_S\setminus S|+(n-|C_S|)/\beta\bigr)
+\quad (q<1/256),
+\qquad |S|\le256qn/\beta\quad\text{for all }q.
+\tag{2}
+\]
+For the codegree application we will also use
+\[
+  |S|\le128q\bigl(|C_S|+(n-|C_S|)/\beta\bigr) \qquad(q<1/256).
+  \tag{2a}
+\]
+For each nonempty \(A\subseteq C_S\setminus S\) and integer \(d\ge1\), \[
+\#\{E\in G_S:A\subseteq E,\ |E|=|A|+d\}
+\le \beta|A|(2q)^{-d}.
+\tag{3}
+\] In particular \[
+\sum_{E\in G_S:E\supsetneq A}q^{|E|-|A|}\le\beta|A|,
+\qquad
+w_q(G_S)\le\tfrac12\beta q|C_S\setminus S|.
+\tag{4}
+\] For a fixed input \(I\) routed to the cell \(S\), both \(S\subseteq I\subseteq C_S\) and \(I\in\mathcal I(G_S)\) hold. The same covering family works simultaneously for every input routed to that cell.
+
+\textbf{Position relative to existing statements.} Set \(\beta=\min\{\delta,1/(8r)\}\). The fingerprint bound is \(O(qn\max\{r,1/\delta\})\) with the two additional cover properties asked about in \href{https://arxiv.org/pdf/2612.07914\#page=18}{Campos and Cheng, Section~5.2}, namely that the routed set survives and there are no singleton edges. In particular it gives their Conjecture 5.2 in the regime \(\delta\le (\ln r)/r\), with an absolute constant. The factor for \(\delta\) bounded away from zero is still linear in \(r\). It does not settle the full logarithmic conjecture. For general \(\delta\) the improved fingerprint in their Theorem 1.1 can be smaller at large \(r\) and moderate \(n\), but that theorem has different requirements on the covering family.
+
+The codegree form below is especially useful. Its full range of parameters for uniform hypergraphs corresponds to \(\delta\le 1/r\). The proof is elementary and uses the conditioning framework of \href{https://arxiv.org/pdf/2408.06617\#page=15}{Campos and Samotij, Theorem E and Section~6}. Their results include the construction of fingerprints, the hard-core insertion method, and the entropy bound used below. \href{https://arxiv.org/pdf/2612.07914\#page=19}{Campos and Cheng, Appendices A and B} already use the insertion deficit and a refined fingerprint estimate. The new step for the codegree bound is the half-overlap argument in (11). Section~5 establishes the exact limit of a weaker test by a separate, weighted intersection count. We give all details so the argument can be checked separately.
+
+\section{2. Consequence for the codegree form}\label{consequence-for-the-codegree-form}
+
+Let \(H\) be \(r\)-uniform, \(e=e(H)>0\), and \(\Delta_j=\max_{|A|=j}\#\{E\in H:A\subseteq E\}\). Let \(0<\tau<1\), \(K\ge r\). Suppose \[
+\Delta_1\le K e/n,\qquad
+\Delta_j\le 8r\left(\frac{\tau}{2048 r}\right)^{j-1}\frac en
+\qquad(2\le j\le r).
+\tag{5}
+\] Then there are fingerprints as in (1) with \(|S|\le\tau n\), and \[
+ e(H[C_S])\le e/2,\qquad |C_S|\le(1-1/(2K))n.
+\tag{6}
+\] Indeed set \(\beta=1/(8r)\) and \(q=\tau/(2048r)\). The fingerprint bound follows from (2). Since every edge of \(H[C]\) contains a member of \(G\), no singleton is used, and (4) holds, \[
+e(H[C])\le\sum_{F\in G}\Delta_{|F|}
+\le \frac{8re}{qn} w_q(G)
+\le \frac{e|C\setminus S|}{2n}\le e/2 .
+\] At most \((n-|C|)\Delta_1\) edges meet \(V\setminus C\), giving the second conclusion. The edge-count conclusion uses no assumption on \(\Delta_1\). The same proof applies to nonnegative edge weights with \(e\) the total mass and each codegree replaced by its weighted analogue. It also applies to a hypergraph of rank at most \(r\).
+
+For comparison, the last codegree condition in the \href{https://arxiv.org/pdf/2408.06617\#page=14}{remark on p.~14 of Campos and Samotij} has coefficient \((\tau/(64r\log r))^{j-1}\) for \(j\ge2\) in place of \(8r(\tau/(2048r))^{j-1}\). Their \href{https://arxiv.org/pdf/2408.06617\#page=5}{Theorem C} uses \(K(\tau/(32Kr^2))^{j-1}\). In (5) the pair condition alone is \(\Delta_2\le (\tau/256)e/n\).
+
+More directly, consider \href{https://arxiv.org/pdf/2612.07914\#page=17}{Campos and Cheng, Theorem 5.1} for an \(r\)-uniform input. Suppose \[
+\Delta_j\le \delta^{-1}q^{j-1}e/n\qquad (1\le j\le r).
+\] Then \(\delta\le1/r\) since \(\Delta_1\ge re/n\). For \(q<1/256\), set \(\beta=\delta/8\). The same cover calculation gives \(e(H[C])\le e/16\). Writing \(D=n-|C|\), we get \[
+D\ge \delta n/2,\qquad
+|S|\le 256 qn+2048qD/\delta\le2560qD/\delta.
+\tag{7}
+\] \textbf{Corollary 2 (arbitrary rank, weighted).}
+Assume $e>0$, $\delta>0$, $0<q<1/256$ and
+$\Delta_j\le \delta^{-1}q^{j-1}e/n$ for all $j\ge1$.
+Every edge is nonempty and has nonnegative weight. Write $e$ for
+the sum of all edge weights and $\Delta_j$ for the
+maximum mass of edges containing a prescribed $j$-set, interpreted
+as zero when there is no such set. There are maps $I\mapsto S\mapsto C$
+with $S\subseteq I\subseteq C$ for every $I\in\mathcal I(H)$ such that
+\[
+  |C|\le n-\max\left\{\frac{\delta n}{2},
+             \frac{\delta(|S|-qn)}{2^9\kappa q}\right\}.
+\]
+The following two guarantees hold, with a separate choice of maps for
+each row.
+\[
+\begin{array}{c|c|c|c}
+  \kappa & e(H[C])/e\ \text{at most}&\beta&\text{truncation rank}\\ \hline
+  19/4 & 1/2 & \delta/17 & \lfloor17/(8\delta)\rfloor\\
+  17   & 17/64 & \delta/32 & \lfloor4/\delta\rfloor
+\end{array}
+\]
+In particular the parameter range $0<q<\delta/(2^9\kappa)$ suffices
+in both cases.
+
+\textbf{Proof.}
+Summing first degrees shows $\sum_E |E|w(E)\le e/\delta$ for edge
+weights $w(E)$, so $\delta\le1$. Remove edges larger than
+$s=\lfloor1/(8\beta)\rfloor$ and apply Theorem~1 with rank $s\ge2$.
+Every original independent set is eligible. The removed mass is at
+most $8\beta e/\delta$. Each surviving induced edge contains a member
+of $G$, all of size at least two. Summing the original codegree bounds
+over $G$ and applying (4) gives induced mass from the surviving edges
+at most $e w_q(G)/(\delta qn)\le\beta e/(2\delta)$.
+At $\beta=\delta/17$ this gives $8e/17+e/34=e/2$. At
+$\beta=\delta/32$ it gives $e/4+e/64=17e/64$.
+
+In either case $D=n-|C|\ge\delta n/2$ by the first-degree bound.
+At $\beta=\delta/17$, estimate (2a) gives
+\[
+   |S|\le128q(n+17D/\delta)\le2432qD/\delta.
+\]
+Here $2432=2^9(19/4)$. At $\beta=\delta/32$, (2) gives
+$|S|\le256q(n+32D/\delta)\le8704qD/\delta$, with $8704=2^9\cdot17$.
+This proves the stated bounds. Thus the logarithmic parameter in the
+codegree statement of \href{https://arxiv.org/pdf/2612.07914\#page=17}{Campos and Cheng, Theorem~5.1}
+can be replaced by an absolute constant. Truncation preserves its container conclusions. The exact partition (1) and the cheap covering family after truncation refer only to the truncated hypergraph. This distinction matters for general inputs. The stronger integral cover required for the applications of their Theorem 1.1 is a separate problem. The corollary makes no improvement claim for the universality or size-Ramsey applications.
+
+\section{3. Conditional law and a decision tree}\label{conditional-law-and-a-decision-tree}
+
+For \(q\ge1/256\) take \(S=C=I\) for every \(I\in\mathcal I(H)\) and \(G=\varnothing\). Assume from now on \(p=128q<1/2\). Keep the whole vertex set \(V\) in the product space, including fingerprint vertices that no longer occur in edges. For an antichain \(B\) of nonempty forbidden sets on \(V\), let \(R\) be a Bernoulli \(p\) subset of \(V\), \(Z_B=\Pr(R\in\mathcal I(B))\) and \(X\) have the law of \(R\) conditional on independence. For \(U\subseteq V\) write \[
+w_B(U)=\Pr(X\cup U\in\mathcal I(B)).
+\] Independence is downward closed, so \[
+w_B(U)=\frac{\Pr(R\cup U\in\mathcal I(B))}{Z_B},
+\qquad \Pr(U\subseteq X)=p^{|U|}w_B(U).
+\tag{8}
+\]
+
+Start with the minimal edges of \(H\) and an empty fingerprint. Take all nonempty proper subsets \(U\) of current edges for which \(w_B(U)<1-\beta |U|\). If this list is empty, stop. Otherwise take the first in a fixed order. Query whether \(U\subseteq I\) for the independent set being routed.
+
+\begin{itemize}
+\tightlist
+\item
+  On a yes answer, insert \(U\) in the fingerprint, delete its elements from every edge of \(B\) and retain minimal edges. The normalizer is multiplied by \(w_B(U)\).
+\item
+  On a no answer, add \(U\) as a forbidden set and retain minimal edges. The multiplier is \(1-p^{|U|}w_B(U)\).
+\end{itemize}
+
+The identities follow from (8). A proper subset of an antichain edge is independent. Neither branch creates an empty edge, and both strictly decrease the sum of edge sizes. At all times the fingerprint is disjoint from the current edges. The sets represented at a node are precisely the current independent sets containing its fingerprint, by induction on the two branches. This also proves that the terminal cells partition \(\mathcal I(H)\). The final fingerprint \(S\) recovers the path since an earlier query \(U\) received a yes answer exactly when \(U\subseteq S\). Thus one fingerprint determines one terminal state.
+
+At a leaf let \(C\) be \(V\) minus the vertices forming singleton edges and let \(G=B[C]\). The antichain property ensures that \(B\) is the union of these singleton edges and \(G\). Also \(G\) is disjoint from \(S\). This proves (1). Every original edge contains a current edge, an invariant preserved by both operations. Hence \(G\) covers \(H[C]\). For each \(v\in C\setminus S\), \(w_B(\{v\})\ge1-\beta\) by the stopping rule or because \(v\) is isolated. For \(v\in S\) this probability is one. For every nonempty proper subset \(U\) of an edge of \(G\), we have \[
+w_G(U)=w_B(U)\ge 1-\beta |U|\ge 7/8.
+\tag{9}
+\] Here the conditional law on \(C\setminus S\) is precisely the product law conditioned on independence in \(G\) since the fixed singleton exclusions are on disjoint coordinates.
+
+The product of the yes multipliers gives $-\ln Z_B\ge\beta |S|$.
+We give a finite entropy argument for the reverse inequality. Put
+$t=p/(1-p)$, $c=\ln(1+t)$ and $A=\sum_{Y\in\mathcal I(B)}t^{|Y|}$.
+For every decreasing set family, including the empty family,
+\[
+ A\ln A \ \ge\ \frac{c}{p}\sum_Y |Y|t^{|Y|},\qquad 0\ln0=0.
+\]
+To prove it, split on one coordinate. Denote the two partition sums
+with that coordinate removed by $a,b$ with $a\ge b$, so $A=a+tb$.
+The induction starts on the empty ground set. The extra moment on the
+right from the exposed coordinate is $(c/p)tb=(1+t)cb$.
+For $f(x)=x\ln x$, convexity gives
+$f(a)+f((1+t)b)\le f(a+tb)+f(b)$ because the two inner arguments lie
+between the outer ones and have the same sum. Consequently
+$f(a+tb)-f(a)-tf(b)\ge (1+t)cb$, as required.
+
+Now $Z_B=A/(1+t)^n$ and (8) gives $\mathbb E|X|=p\sum_v w_B(\{v\})$.
+Use the isolated fingerprint vertices and the stopping rule to obtain
+\[
+ \beta |S|\le-\ln Z_B
+ \le c\sum_v(1-w_B(\{v\}))
+ \le c\bigl(n-|C|+\beta(|C|-|S|)\bigr).
+\]
+Using $c\le2p$ gives (2). The improvement in (2a) uses
+$c\le p/(1-p)$ and keeps the term $-\beta |S|$ inside the parentheses.
+Multiplication by $1-p$ cancels $-p\beta|S|$ on the two sides,
+leaving $\beta|S|\le p(n-|C|+\beta |C|)$.
+
+\section{4. A local degree estimate that keeps the insertion deficit}\label{a-local-degree-estimate-that-keeps-the-insertion-deficit}
+
+Fix a terminal \(G\) on \(C\setminus S\) and use the corresponding law \(X\) of (8). For nonempty \(A\) and \(d\ge1\) put \[
+\mathcal F=\{E\setminus A:E\in G,\ A\subseteq E,\ |E|=|A|+d\},
+\qquad L(A,d)=p^d |\mathcal F|.
+\] For the induction set \(L(A,0)=\mathbf1[A\in G]\). We show simultaneously for all \(d\ge1\) that \[
+L(A,d)\le 64^d(1-w_G(A))\le64^d\beta |A|
+\quad\text{whenever }\mathcal F\ne\varnothing .
+\tag{10}
+\] The last comparison follows from the stopping rule. In particular \(L(A,d)\le64^d\) without any side condition, including \(d=0\).
+
+For \(F\in\mathcal F\), write \(E=A\cup F\). An independent set \(Y\) witnesses \(F\) when it contains \(F\) and for at least \(\lceil d/2\rceil\) elements \(u\in F\), \[
+(Y\setminus\{u\})\cup(E\setminus\{u\})\in\mathcal I(G).
+\tag{11}
+\] First, \(\Pr(X\text{ witnesses }F)\ge p^d/2\). In fact \(X\cup F\) is independent with probability at least \(7/8\) by (9), using that \(A\) is nonempty. For each \(u\in F\), the probability that \(X\cup(E\setminus\{u\})\) fails independence is at most \(1/8\). By Markov's inequality, with probability at least \(1-1/8-1/4>1/2\), \(X\cup F\) is independent and at least half of those insertions succeed. On this event \(Y=X\cup F\) satisfies (11) by downward closure. Under the unconditioned product law the event that \(R\cup F\) witnesses \(F\) depends only on coordinates outside \(F\) and implies that \(R\) is independent. Requiring \(F\subseteq R\) multiplies its probability by \(p^d\). Dividing by the normalizer proves the claim.
+
+Second, if \(Y\) witnesses \(F\) and contains \(F'\in\mathcal F\), every good \(u\) from (11) belongs to \(F'\). Otherwise the edge \(A\cup F'\) would be inside (11). Thus \(|F\cap F'|\ge\lceil d/2\rceil\).
+
+Let \(W\) count members of \(\mathcal F\) witnessed by \(X\) and set \(L=L(A,d)\). We have \(\mathbb E W\ge L/2\). For the second moment group pairs by the exact intersection \(D=F\cap F'\) and then allow all edges containing \(A\cup D\). Using (8) and the induction hypothesis at smaller \(d\) gives \[
+\begin{aligned}
+\mathbb E W^2
+&\le \sum_{F\in\mathcal F}p^d
+\sum_{D\subseteq F,\ |D|\ge d/2} L(A\cup D,d-|D|)\\
+&\le L\,2^d 64^{\lfloor d/2\rfloor}.
+\end{aligned}
+\] The key point is that \(W>0\) forces \(X\cup A\) to contain an edge. Cauchy--Schwarz restricted to this event gives \[
+L^2/4\le (\mathbb E W)^2
+\le \Pr(W>0)\mathbb E W^2
+\le(1-w_G(A))L\,2^d64^{\lfloor d/2\rfloor}.
+\] Since \(4\cdot 2^d64^{\lfloor d/2\rfloor}\le64^d\) for \(d\ge1\), (10) follows. Taking \(p=128q\) proves (3). The first bound in (4) follows by summing \(2^{-d}\) for \(d\ge1\). Sum it over singletons \(A\), multiply by \(q\) and use \(|E|\ge2\) for the second bound. This completes the proof.
+
+\section{5. The exact threshold for exponential insertion tests}
+\label{sec:threshold}
+
+How much of the local degree conclusion can one recover from a
+weaker stopping rule? In this section the only hypothesis about
+insertions is the exponential test from
+\href{https://arxiv.org/pdf/2612.07914\#page=6}{Campos and Cheng,
+Theorem~2.1}. We allow any finite antichain $G$ of nonempty edges
+of rank at most $r$, with $r\ge2$, and $0<p<1/2$. We use the
+conditional law and the insertion probability $w_G$ of (8).
+
+\textbf{Theorem 3 (sharp threshold).}
+Fix $0\le a\le1$. Suppose that for every independent set $U$,
+\[
+    w_G(U)\ge a^{|U|}.
+    \tag{12}
+\]
+Let $i=\lfloor r/2\rfloor$, $j=\lceil r/2\rceil$ and
+$\eta=a^i+a^j-1$. There is a finite constant $C=C(r,a)>0$
+such that
+\[
+ L(A,d)=p^d\#\{E\in G:A\subseteq E,\ |E|=|A|+d\}\le C^d
+\]
+for every such $G,p$, every nonempty $A$ and every $d\ge1$ if and
+only if $\eta>0$. More precisely, for $\eta>0$,
+\[
+ L(A,d)\le(2r/\eta^2)^d(1-w_G(A)).
+ \tag{13}
+\]
+For $\eta\le0$, even among $r$-uniform examples with $|A|=i$ and
+$d=j$, $L(A,j)$ is unbounded. The examples can be taken with $p$
+below any prescribed positive number.
+
+For even $r$ and $a=1-\beta$ the test works exactly when
+$\beta<1-2^{-2/r}$. Thus the obstruction for this inference is already
+present at order $1/r$. The bound in (13) depends on rank. Section~4
+uses the stronger half-overlap to obtain an absolute base.
+
+\subsection{5.1. A nonempty intersection suffices above the threshold}
+
+Fix $A,d$ with a nonempty link as in Section~4 and let $\eta>0$.
+For $E=A\cup F$ in this link, $A$ and $F$ are independent by
+minimality. Since $|A|+|F|\le r$ and $0\le a\le1$,
+\[
+ w_G(A)+w_G(F)-1\ge a^{|A|}+a^{|F|}-1\ge\eta .
+\]
+For the last inequality, first increase the sum of the two exponents
+to $r$ and then balance the two parts. Moving one unit from the larger
+to the smaller part cannot increase the sum of the two powers when
+their exponents differ by at least two.
+
+For an independent set $Y$ let $P_F(Y)$ mean that $F\subseteq Y$ and
+$(Y\setminus F)\cup A$ is independent. The event $P_F(R\cup F)$ for
+the unconditioned Bernoulli set $R$ only depends on coordinates outside
+$F$ and implies that $R$ is independent. Forcing $F$ in $R$ therefore
+gives
+\[
+ \Pr(P_F(X))=p^d\Pr(P_F(X\cup F))\ge p^d\eta .
+\]
+Indeed, independence of both $X\cup A$ and $X\cup F$ suffices on the
+right. If $P_F(Y)$ holds and $F'\in\mathcal F$ is contained in $Y$,
+then $F\cap F'\ne\varnothing$, as otherwise $A\cup F'$ survives the
+deletion of $F$.
+
+Put $u=\eta^2/(2r)$ and $W=\sum_{F\in\mathcal F}\mathbf1_{P_F(X)}$.
+Induct on $d$ simultaneously for all nonempty centers, starting with
+$L(A,0)\le1$. At smaller distances use $u^sL(B,s)\le1$. Writing
+$L=L(A,d)$, we have $\mathbb EW\ge\eta L$ and
+\[
+\begin{aligned}
+ u^d\mathbb EW^2
+ &\le \sum_{F\in\mathcal F}p^d
+    \sum_{\varnothing\ne D\subseteq F} u^d L(A\cup D,d-|D|)\\
+ &\le L((1+u)^d-1)\le L\eta^2 .
+\end{aligned}
+\]
+To get the first line, group by the exact intersection $D$ before
+enlarging the collection of second edges. The joint probability is
+at most $p^{2d-|D|}$ by (8). The last step uses $du\le\eta^2/2\le1/2$
+and $e^z\le1+2z$ for $0\le z\le1/2$. Since $W>0$ forces failure
+of insertion of $A$, Cauchy--Schwarz gives
+\[
+             \eta^2 L^2\le(1-w_G(A))u^{-d}L\eta^2.
+\]
+This proves (13) and completes the induction. Only proper faces of
+edges were tested in this direction.
+
+\subsection{5.2. Two matchings give the converse, including equality}
+
+First suppose $0<a<1$ and $a^i+a^j\le1$. Take $m$ disjoint left
+blocks of size $i$ and $n$ disjoint right blocks of size $j$, on
+disjoint vertex sets. The edges are all unions of one block from
+each side. A set is independent exactly when at least one side
+contains no completed block. For the unconditioned Bernoulli set
+the respective probabilities of this avoidance are
+\[
+                P=(1-p^i)^m,\qquad Q=(1-p^j)^n .
+\]
+Its probability of independence is $Z=P+Q-PQ$. We shall choose
+$m,n,p$ with
+\[
+    p\le1-a,\qquad a^iP=a^jQ,\qquad np^j\ \text{arbitrarily large}.
+    \tag{14}
+\]
+The first two conditions imply $a^i(P+Q)\le Q$ and
+$a^j(P+Q)\le P$.
+
+Consider any independent $U$ with $\ell$ vertices on the left and
+$t$ on the right. On a side with no completed block, forcing the
+vertices of $U$ into the Bernoulli set reduces the avoidance probability
+by a factor at worst $a$ per inserted vertex. Indeed, a block of
+size $h$ meeting $U$ in $0<s<h$ vertices contributes
+$1-p^{h-s}\ge1-p\ge a^s(1-p^h)$. Disjointness gives the product
+bound. If $U$ completes no block on either side, the two probabilities
+after insertion are at least $a^{|U|}P$ and $a^{|U|}Q$. For
+$J(x,y)=1-(1-x)(1-y)$ one has $J(cx,cy)\ge cJ(x,y)$ on $[0,1]^3$.
+Independence of the two sides now gives an insertion numerator of
+at least $a^{|U|}Z$. If $U$ completes a left block, it completes no
+right block, and its numerator is at least
+\[
+                 a^t Q\ge a^{i+t}(P+Q)\ge a^{|U|}Z .
+\]
+The remaining case is symmetric. Division by $Z$ proves (12).
+Taking $A$ equal to a fixed left block gives $L(A,j)=np^j$.
+
+It remains to prove (14) with integral block counts. Fix an
+arbitrarily small $b\in(0,\min\{1/2,1-a\})$. For $i=j$ take
+$p=b$, $m=n$ and let $m$ grow. Otherwise $j=i+1$. Take an integer
+$K$ with $Kb\ge2$, and $0<x<b$ with $Kx<1$. Put
+\[
+                  X(y)=1-y^i,\qquad Y(y)=(1-y^{i+1})^K .
+\]
+Bernoulli's inequality gives $Y(x)>X(x)$. At the other endpoint
+\[
+ Y(b)\le(1+Kb^{i+1})^{-1}\le 1-b^i=X(b).
+\]
+The first inequality follows from
+$(1-z)^K(1+Kz)\le1$ for $0\le z\le1$. The second uses $b^i\le1/2$
+and $Kb\ge2$. Take $m$ so large that $aY(x)^m\ge X(x)^m$ and
+$mx^j$ exceeds the prescribed bound. Continuity gives
+$p\in[x,b]$ with $aY(p)^m=X(p)^m$. With $n=Km$ this is the exact
+balance in (14). This step gives equality even for the critical
+choice $a^i+a^j=1$, where rounding an approximate balance need
+not preserve both inequalities. For $a=0$, take the examples for
+$a=1/4$. This completes the proof.
+
+The conclusion concerns an implication from a particular insertion
+test to a local degree bound. A cheaper family covering the edges may
+exist even if the links of the tested hypergraph are unbounded.
+For example, either entire matching covers the hypergraph above.
+The examples do not disprove the general integral-cover conjecture.
+
+\section{6. Implication for signed exact CNF partitions}\label{implication-for-signed-exact-cnf-partitions}
+
+For clarity we give a direct translation back to the problem that led to the argument. Let \(F\) be a signed CNF of width at most \(r\), with \(r\ge2\), on \(N\) variables and discard tautologies and repeated literals. In the presence of an empty clause use the empty partition. For \(0<\varepsilon\le1\), write \[
+ L=\ln(2/\varepsilon),\qquad u=\varepsilon/(64L),\qquad
+ \beta=1/(8r),\qquad q=u/(2048r).
+\] Use \(2N\) formal vertices, one per literal, and make every clause a forbidden edge of false literals. By (2) the fingerprints have size at most \(2Nu\). There are at most \[
+ \exp\big(2Nu\ln(e/u)\big)\le 2^{\varepsilon N}
+\] of them by binomial counting. For the inequality, \(\ln(e/u)=1+\ln32+L+\ln L\le 9L\) for \(L\ge\ln 2\). This estimate is valid without a polynomial factor.
+
+For each fingerprint \(S\), force literals in \(S\) to be false by units, force literals outside \(C\) to be true by units, and include the clauses from \(G_S\). Restoring complementary-literal identities amounts to restricting (1) to the original assignment cube. Thus these CNFs form an exact disjoint partition after empty cells are omitted. No additional variables are introduced.
+
+Given any prescribed set of \(a\ge1\) literals, the number of size-\(j\) clauses containing them in one piece is bounded, for \(j>a\), by \[
+ \frac{a}{8r}\left(\frac{65536 r L}{\varepsilon}\right)^{j-a}.
+\] This follows by substituting the parameters into (3). Unit clauses contribute only when \(j=a=1\), where duplicates may be discarded. For \(j=a\) the trivial bound of one always applies. Put
+$B=65536rL/\varepsilon$. For one literal, the count is at most
+$1+\sum_{d=1}^{r-1} B^d/(8r)\le B^{r-1}/(2r)$, since $B\ge 4r$.
+Both polarities of any variable occur at most $B^{r-1}/r$ times
+in total. Summing over variables bounds the total number of literals
+and hence the number of clauses in a nonempty cell by $NB^{r-1}/r$.
+These are existence statements. Computing the conditional probabilities
+efficiently is a separate question.
+
+\setcounter{equation}{14}
+\section{7. Integral covers and distinct unions}\label{sec:unions}
+Let $H$ be a finite family of nonempty sets. For $q>0$ define
+\[
+ \tau_q(H)=\min_{G\text{ covers }H} w_q(G),\qquad
+ w_q(G)=\sum_{F\in G}q^{|F|}.
+\]
+A cover $G$ consists of nonempty sets and each edge contains a member of $G$. We may discard unused members. For a family $G$, let $\mathcal U(G)$ consist of the \emph{distinct} unions of its subfamilies, including $\varnothing$. Put
+\[
+ B_G(x)=\sum_{Y\in\mathcal U(G)}x^{|Y|},\qquad
+ J_q(H)=\min_{G\text{ covers }H} \ln B_G(q).
+\]
+
+\paragraph{Theorem 4 (growth bound).}
+For every $b>q>0$,
+\[
+ \tau_q(H)\le
+ \frac{q}{\ln(1+b)-\ln(1+q)}
+ \left(\ln B_H(b)-\ln B_H(q)\right).
+ \tag{U1}
+\]
+Equality holds for a single singleton. The right side may be minimized over preliminary covers $G$ in place of $H$, since a cover of $G$ covers $H$.
+
+\paragraph{Proposition 4a (optimized reverse comparison).}
+If $\max_{E\in H}|E|\le2$ and $0<q\le1$, then
+\[
+ \tfrac18 \tau_q(H)\le J_q(H)\le e^2\tau_q(H).
+ \tag{U2}
+\]
+For each integer $s\ge64$ there is a $3$-uniform $H_s$ with $q=s^{-6}$ and $\tau_q(H_s)=s^{-7}$ for which \emph{every} cover $G$ satisfies
+\[
+ \ln B_G(q)\ge q/4,\qquad
+ \ln B_G(2q)-\ln B_G(q)\ge q/16 .
+ \tag{U3}
+\]
+Thus even the logarithmic increment in (U1) can be arbitrarily large relative to the minimum cost after optimization.
+
+\subsection{7.1. One disjointness argument}
+For vertex costs $\mathbf q=(q_v)_{v\in W}\ge0$ on a common ground set $W$, write $\mathbf q^F=\prod_{v\in F}q_v$, and define $w_{\mathbf q}$ and $B_H(\mathbf q)$ using these monomials. For each $X\in\mathcal U(H)$ take the family $\mathcal L_X$ of inclusion-minimal \emph{nonempty} differences $E\setminus X$ with $E\in H$. The family
+\[
+ G_X=\{\{v\}:v\in X\}\cup\mathcal L_X
+\]
+covers $H$. Fix the cheapest such cover $G_*$ at prices $\mathbf q$. In the following argument the chosen cover is independent of the later weights $\mathbf w$.
+
+\paragraph{Incoming differences.}
+For each $F\in\mathcal L_X$ put $Y=X\cup F$. This is again a union, since $F=E\setminus X$ for some edge $E$. In the inclusion order on $\mathcal U(H)$ there is no union strictly between $X$ and $Y$. Indeed a larger union contained in $Y$ uses an edge with a point outside $X$, and the nonempty difference of this edge must be all of $F$. Two distinct immediate predecessors of $Y$ have union $Y$. Their complements in $Y$ are therefore disjoint.
+
+For $\mathbf w\ge\mathbf q$, each incoming pair $X,F$ and each $v\in F$ satisfy
+\[
+ \mathbf w^X \mathbf q^F\le q_v\mathbf w^{Y\setminus\{v\}}.
+\]
+Sum first at each $Y$ using disjointness, then include the singleton costs at each $X$. This gives
+\[
+ \begin{aligned}
+ w_{\mathbf q}(G_*)B_H(\mathbf w)
+ &\le\sum_{X\in\mathcal U(H)}\mathbf w^X
+   \left(\sum_{v\in X}q_v+\sum_{F\in\mathcal L_X}\mathbf q^F\right)\\
+ &\le \sum_{Y\in\mathcal U(H)}\sum_{v\in Y}
+      q_v(1+w_v)\mathbf w^{Y\setminus\{v\}} .
+ \end{aligned}
+ \tag{U4}
+\]
+No upper bound on edge sizes was used.
+
+\paragraph{Integrating.}
+Put $w_v(t)=(1+q_v)e^{tq_v}-1$ for $t\ge0$. The last expression in (U4) is the derivative of $B_H(\mathbf w(t))$. Since $B_H\ge1$, division and integration give
+\[
+ t w_{\mathbf q}(G_*)\le
+ \ln B_H(\mathbf w(t))-\ln B_H(\mathbf q).
+ \tag{U5}
+\]
+Taking $q_v=q$ and $t=(\ln(1+b)-\ln(1+q))/q$ proves (U1). For one singleton $B_H(x)=1+x$ and $\tau_q(H)=q$. The constant is therefore sharp.\hfill$\square$
+
+\subsection{7.2. The reverse estimate for graphs}
+Assume every edge has size one or two. Any preliminary cover $G$ without unused members has the same rank bound. Apply (U1) to $G$ at prices $q/2$ and $q$. Because
+\[
+ \ln(1+q)-\ln(1+q/2)\ge \frac{q}{2(1+q)}\ge q/4,
+\]
+we get $\tau_{q/2}(G)\le 2\ln B_G(q)$. Doubling the price multiplies the cost of a rank-two cover by at most four. Therefore
+\[
+ \tau_q(H)\le\tau_q(G)\le4\tau_{q/2}(G)\le 8\ln B_G(q).
+\]
+
+For the other direction take $G$ to be a minimum cost cover of $H$ at price $q$. Each point $u$ satisfies
+\[
+ \sum_{F\in G:\,u\in F}q^{|F|}\le q.
+\]
+Indeed one may replace all these sets by $\{u\}$. Each summand is at least $q^2$, so the number of sets through $u$ is at most $1/q$. In particular there are at most $1/q$ other points sharing an edge of $G$ with $u$.
+
+Fix a union $Y\in\mathcal U(G)$. Take a maximal matching $M$ in $G[Y]$, allowing singleton edges, and let $X=\bigcup M$. Each point of $Y\setminus X$ belongs to some edge of $G[Y]$, and every such edge meets $X$. Hence the extra points lie in a fixed set of size at most $|X|/q$ once $M$ is specified. The total weight of all possible $Y$ for $M$ is at most
+\[
+ q^{|X|}(1+q)^{|X|/q}\le(e q)^{|X|}
+ =\prod_{F\in M}(e q)^{|F|}.
+\]
+Summing first over matchings, then enlarging to all subfamilies,
+\[
+ B_G(q)\le\prod_{F\in G}(1+(e q)^{|F|})
+ \le \exp\big(e^2 w_q(G)\big).
+\]
+This proves (U2). We make no claim that either constant is best.\hfill$\square$
+
+\paragraph{Why optimize first?}
+For a star with $d$ leaves one has $B_H(q)=1+q((1+q)^d-1)$, which is arbitrarily large at fixed $q$. The center alone is a cover of cost $q$, with polynomial $1+x$. Thus the star does not answer the optimization question. A counterexample needs to force high union weight even after the freedom to replace edges by subsets.
+
+\subsection{7.3. Private vertices force the obstruction}
+Take two disjoint classes of $s^3$ points each. For each of the $s^6$ pairs with one endpoint in each class, introduce $s^5$ private points. Form all triples consisting of a pair and one of its private points. There are $s^{11}$ triples. Set $q=s^{-6}$. Buying the triples costs $s^{11}q^3=s^{-7}$, and this is optimal. A generator of size two covers at most $s^5\le q^{-1}$ triples. A singleton covers at most $s^{11}\le q^{-2}$. Thus charging $q^3$ per covered triple to each generator proves the matching lower bound.
+
+Let $G$ be any cover. A singleton immediately gives $B_G(q)\ge1+q$. Otherwise call a pair paid if the pair itself belongs to $G$. If at least half the pairs are paid then
+\[
+ B_G(q)\ge1+\tfrac12 s^6 q^2=1+q/2 .
+\]
+In both cases $\ln B_G(q)\ge q/4$.
+
+If fewer than half are paid, at least $s^{11}/2$ private points must occur in members of $G$ contained in their own triples. Choose one such member for each of these points. Distinct subcollections have distinct unions, since the private points identify the subcollection. Even charging every union for all $2s^3$ original points, we have
+\[
+ B_G(q)\ge q^{2s^3}(1+q)^{s^{11}/2},\qquad
+ \ln B_G(q)\ge -12s^3\ln s+s^5/4\ge1 .
+\]
+Here $s\ge64$ and $\ln s\le s$. This proves the first inequality of (U3). For the second, write $B=B_G(q)$. Each nonconstant monomial at least doubles, whence
+\[
+ \frac{B_G(2q)}{B_G(q)}
+ \ge 2-B^{-1}\ge 1+q/8 ,
+\]
+using $B\ge1+q/4$. Taking logarithms proves (U3).\hfill$\square$
+
+\paragraph{Consequence and limitation.}
+For any fixed $K>0$, $\tau_{Kq}(H_s)\le K^3s^{-7}$ by buying all triples. The ratio in (U3) to this upper bound grows at least as $s/(16K^3)$. Even the negative logarithm of the probability of avoiding the triples at sampling probability $Kq$ is at most $2K^3s^{-7}$ for large $s$, by the union bound. This rules out controlling the optimized increment by that logarithm with a universal factor. It leaves open the general avoidance conjecture of Campos and Cheng, \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Conjecture 1.3}.
+\section{8. Avoidance at a prescribed distance}\label{sec:resist}
+
+We give a sufficient condition for the general integral-cover conclusion.
+The probability estimate in this section is unconditional. Section~9
+shows that a proposed additional combinatorial hypothesis would be sufficient, and proves a lower bound that prevents its use at the desired scale. The argument uses the residual-set
+switch of \href{https://arxiv.org/abs/2203.17207}{Park and Pham}.
+We allow a failed round to be discarded while preserving the old
+family, and track how many points are still missing.
+
+Write $R(u)$ for a product sample on a finite set $W$ at inclusion
+probability $1-e^{-u}$. Write $\tau_q(A)$ for the least $q$-weight of
+a cover of $A$ by nonempty sets. A set used by a cover can always be
+assumed to lie in at least one edge. If $A$ has an empty edge, set
+$\tau_q(A)=+\infty$. All logarithms without subscripts are natural.
+
+\textbf{Theorem 5 (distance).}
+Let $h\ge1$ and $\ell,m\ge0$ be integers, $q\ge0$, $a\ge1024q$.
+Suppose $A$ is a family of subsets of $W$, each of size less than
+$h2^\ell$, and $\tau_q(A)\ge2^{-h}$. Then
+\begin{equation}\label{eq:dist}
+ \Pr\bigl(\, |U\setminus R(ma)|\ge h\ \text{for every }U\in A\,\bigr)
+ \ \le\ 2^{(2\ell-m)h}.
+\end{equation}
+In particular, suppose that for every independent set $I$ of $H$,
+each $U\in A$ has $|U\setminus I|\ge h$. Then the left side of
+\eqref{eq:dist} bounds the probability that $R(ma)$ is independent
+in $H$ from above. Equivalently, every $H[U]$ requires the removal
+of at least $h$ vertices to become independent.
+
+\paragraph{The switch.}
+Consider a family of rank at most $2s-1$, where $s\ge1$.
+If $X=R(a)$ contains no edge of $A$, let $L_X$ and $B_X$ be the
+inclusion-minimal differences $U\setminus X$ of sizes at least $s$
+and less than $s$, respectively. Minimality is taken before the split.
+Then
+\begin{equation}\label{eq:switch}
+ \mathbb E\big[\mathbf1_{\{X\in\mathcal I(A)\}}w_q(L_X)\big]
+ \le 2^{-8s}.
+\end{equation}
+For $F\in L_X$ set $Y=X\cup F$. Every edge of $A$ inside $Y$
+contains $F$, since its difference from $X$ is nonempty and contained
+in $F$. At least one such edge exists. Given $Y$, fix one of these
+edges canonically. There are at most $2^{2s-1}$ choices for its
+subset $F$, and $X=Y\setminus F$. At odds $t=e^a-1\ge1024q$,
+\[
+    t^{|X|}q^{|F|}\le 2^{-10s}t^{|Y|}.
+\]
+Summing over the whole cube and cancelling the normalizer proves
+\eqref{eq:switch}. In particular, this is an unconditional estimate
+with an indicator. Conditioning and omitting the cost of the
+normalizer would not give the same bound.
+
+\paragraph{The induction.}
+We prove \eqref{eq:dist} assuming only
+$\tau_q(A)\ge u_\ell=2^{-h}-2^{-h-\ell-1}$.
+The bound is immediate for $m=0$. For $\ell=0$ the positive
+lower bound on $\tau_q(A)$ ensures that $A$ is nonempty, and no
+member has $h$ points. For a step with parameters $\ell+1,m+1$,
+put $s=h2^\ell$ and $z=u_{\ell+1}-u_\ell=2^{-h-\ell-2}$.
+Expose the first round $X=R(a)$, independently of the remaining
+sample $Y=R(ma)$. Their union has the required law.
+
+If $X$ contains a member of $A$ the event fails. If it is independent
+and $w_q(L_X)\le z$, a cover of $B_X$ together with $L_X$ covers
+$A$, so $\tau_q(B_X)\ge u_\ell$. The event for $X\cup Y$ requires
+every member of $B_X$ to miss at least $h$ points of $Y$. The rank
+bound for $B_X$ is strict, as required at level $\ell$.
+Finally the probability of an independent $X$ with $w_q(L_X)>z$ is
+at most $2^{-8s}/z\le2^{-h-1}$ by \eqref{eq:switch}. On this branch
+discard $X$ and apply the old condition to $Y$ at level $\ell+1$.
+For $P_{i,j}=2^{(2i-j)h}$ the resulting upper bound is
+\[
+ P_{\ell,m}+2^{-h-1}P_{\ell+1,m}
+   = (2^{-2h}+2^{-h-1})P_{\ell+1,m}
+   \le P_{\ell+1,m+1}.
+\]
+This proves the theorem. In this proof, discarding a round means
+keeping an upper bound on a failure probability. We have not built
+an independent sample by deleting some elements of a product sample.
+
+\section{9. A conditional transfer and its limitation}\label{sec:dist}
+
+The general conjecture asks for maps $I\mapsto S\mapsto C$ with
+$S\subseteq I\subseteq C$, $|S|\le Kqn/\delta$ and
+$\tau_q(H[C])\le\delta q|C|$, with $K=O(\log r)$ independent of $n$.
+This conclusion does not require the stronger cell identity (1).
+
+\paragraph{The certificate hypothesis.}
+Fix $r\ge2$ and an integer $\ell\ge1$. Let $d,b>0$ be constants.
+Suppose there are $q_0>0$ and $x\ge0$ such that for all $0<q<q_0$,
+every finite hypergraph $H$ of rank at most $r$ with nonempty edges
+and $T=\tau_q(H)\ge x$, $T>0$, admits an integer $h\ge1$ and a
+family $A$ on the same ground set satisfying
+\begin{equation}\label{eq:supply}
+ \begin{gathered}
+  T\le bh,\qquad |U|<h2^\ell\quad(U\in A),\qquad
+      \tau_{dq}(A)\ge2^{-h},\\
+  |U\setminus I|\ge h
+       \qquad(U\in A,\ I\in\mathcal I(H)).
+ \end{gathered}
+\end{equation}
+The cutoffs $x$ and $q_0$ may depend on $r$. The choice of $A$
+may depend on $H$ and $q$. Asking for \eqref{eq:supply} for all
+$0<T'\le T$ with $T'\ge x$, using $T'$ on the left of the first
+inequality, is equivalent by monotonicity.
+
+\textbf{Theorem 6 (conditional transfer).}
+If \eqref{eq:supply} holds as above, put $\kappa=4096d\ell$,
+$B=4096db$. Then for $0<q<\delta<1/2$ with $\delta\le B$ the
+maps above exist with $K=2B\kappa$. In particular $\ell=O(\log r)$
+and absolute $d,b$ would suffice for Conjecture~5.2. Proposition~6a below rules out such choices.
+
+\paragraph{Cost versus avoidance.}
+Put $D_H(u)=-\ln\Pr(R(u)\in\mathcal I(H))$. Taking $m=4\ell$ and
+$a=1024dq$ in Theorem~5 gives $D_H(\kappa q)\ge2\ell h\ln2\ge\ell h$.
+Consequently
+\begin{equation}\label{eq:loss}
+             \kappa\tau_q(H)\le B D_H(\kappa q).
+\end{equation}
+First remove the restriction on $T$ by disjoint copies. Avoidance
+losses add by independence. Cover costs also add since every set in
+the cover is nonempty and belongs to just one copy. Zero cost needs
+no argument. Next replace every vertex by $N$ clones and every edge
+by all choices of one clone from each of its vertices. At intensity
+$\kappa q/N$ the set of vertices with at least one selected clone
+has exactly the old law, so the loss is unchanged. Intersect a
+cover of the new hypergraph with a random transversal, retaining
+only sets wholly in the transversal, and project to the old vertices.
+The projection is a cover and a set of size $j$ survives with
+probability $N^{-j}$. Hence the new minimum at price $q/N$ dominates
+the old minimum at price $q$. Taking $N$ sufficiently large proves
+\eqref{eq:loss} for every $q>0$.
+
+\paragraph{Recovering simultaneous maps.}
+If $2B\kappa q\ge\delta$, take $S=C=I$. Otherwise write
+$u=\kappa q\le1/2$, $t=e^u-1\le2u$ and $\beta=\delta/B$.
+Maintain the vertices $S$ already accepted and the set $W$ of
+undecided vertices, starting from $\varnothing,V$. For an input still
+present, $S$ is independent. Let $J$ have edges $E\setminus S$
+for $E\in H[S\cup W]$, and define
+\[
+   Z=\sum_{Y\subseteq W:\ S\cup Y\in\mathcal I(H)}t^{|Y|}.
+\]
+If $D_J(u)=u|W|-\ln Z\le\beta u|W|$, then \eqref{eq:loss} gives
+$\tau_q(J)\le\delta q|W|$. Such a cover also covers $H[S\cup W]$.
+Stop and output $C=S\cup W$.
+
+Otherwise some $v\in W$ has a yes section of mass $Z_v\le(1-\beta)Z$,
+where the yes section adjoins $v$ to $S$ and removes it from $W$.
+Indeed the entropy estimate in Section~3 gives
+$Z\ln Z\ge(1+t)u\sum_{v\in W} Z_v$.
+Ask whether $v\in I$, always using the same tie-breaking rule.
+The no section has mass at most $Z$. Since the mass starts at
+most $e^{un}$ and stays at least one on a routed input, the number
+of yes answers is at most $un/\beta$, which is sufficient.
+As before the final $S$ recovers the path. This proves Theorem~6.
+
+\subsection{9.1. A necessary cost for the certificate hypothesis}
+\textbf{Proposition 6a.}
+Assume the certificate hypothesis, with $r\ge2$ and $\ell\ge1$. It forces
+\[
+ r-1<2(1+8db)(\ell+1),\qquad 1\le8bd^j\quad(1\le j\le r).
+ \tag{D2}
+\]
+Consequently $r\le256d^2b\ell$, including when $b,d,\ell$ are all chosen as functions of $r$.
+
+\paragraph{Proof. Complete layers with a private vertex.}
+Put $s=r-1$. In one block take $2s$ core vertices. For each $s$-set $S$ of the core, add a private vertex $v_S$ and the single edge $S\cup\{v_S\}$. Take $n$ disjoint blocks, using $n$ locally for the number of blocks. Each vertex now receives $m$ copies, and each original edge gives all choices of one copy of each of its vertices. Call the resulting $r$-uniform hypergraph $H$. We use $q=1/m$.
+
+\paragraph{The cover price.}
+At unit price before copying, the cost equals the minimum number of vertices meeting every edge, since we can replace a nonempty test by any of its points. In a block a selected $v_S$ can always be replaced by an element of $S$. Hitting all $s$-sets of a $2s$-set costs $s+1$. Thus
+\[
+                        \tau_{1/m}(H)=n(s+1).                       \tag{D3}
+\]
+For the lower bound select uniformly one copy of every original vertex, independently, and keep only tests contained in this transversal. These tests project to a cover before copying. Their expected number is the original cost. Conversely, take all copies of an optimal set of hitting points. We may choose $n$ and $m$ arbitrarily large and independently, beyond both cutoffs in \eqref{eq:supply}.
+
+\paragraph{The deletion inequality.}
+Write $C$ for the $2snm$ copies of core vertices. For any $U$ such that $|U\setminus I|\ge h$ for every independent set $I$, and any $0\le z\le1$,
+\[
+       h\le z|U\cap C|+(1-z)^s|U|.                            \tag{D4}
+\]
+Independently delete each original core position with probability $z$, deleting all its copies. Remove also the copies of $v_S$ whenever every position in $S$ survives. This leaves an independent set. The expected number deleted from $U$ is at most the right side of (D4). The same choices of positions may be reused across different blocks.
+
+\paragraph{An upper benchmark for these inputs.}
+At $b=d=1$ take $h=n(s+1)$ and let $A$ consist of all transversals of all vertices. Each transversal induces the original hypergraph. Its deletion requirement is exactly $h$, and its family has price at least one by the same random transversal argument. Each transversal has size at most $n(2s+4^s)<h2^{2s+1}$. Hence \eqref{eq:supply} holds for this family with $\ell=2s+1$. The proof code includes unused private vertices for subsets of other sizes, which only changes this upper count to its displayed bound.
+
+\paragraph{Controlling the core.}
+Fix any $A,h$ obeying \eqref{eq:supply} in the construction of Section~9.1. Some $U\in A$ must satisfy
+\[
+                   |U\cap C|\le h+4dq\,|C|.                    \tag{D5}
+\]
+Indeed if all intersections are larger, their distinct values form a cover of $A$ by nonempty sets. Its cost is at most
+\[
+ \sum_{\substack{F\subseteq C\\ |F|>h+4dq\,|C|}}(dq)^{|F|}
+ \le 2^{-h-4dq\,|C|}(1+2dq)^{|C|}<2^{-h}.
+\]
+The last inequality uses $2\ln 2>1$. The cover would contradict \eqref{eq:supply}.
+
+Combining (D3) and (D5) gives $|U\cap C|\le h+8dsn\le(1+8db)h$. Put $z=1/(2(1+8db))$. From (D4),
+\[
+                  \tfrac12 h\le (1-z)^s |U|<e^{-sz}h2^\ell.
+\]
+Thus $sz<(\ell+1)\ln2$, which gives the first bound in (D2). This argument allows the witnesses, their intersections and the deletion parameter to be chosen after seeing all the copies.
+
+\paragraph{The independent scale test.}
+Let $1\le j\le r$ and take $H$ to be $n$ disjoint $j$-sets. For $0<q\le1$ this costs $T=nq^j$, since a test lies in at most one edge and a full edge is the cheapest choice for it. Choose $q<q_0$ and then $n$ large enough to meet the cost cutoff. Any $U$ from \eqref{eq:supply} contains at least $h$ whole edges, since deleting one point of each such edge would leave an independent set. The unions of $h$ distinct edges therefore cover $A$, giving
+\[
+                2^{-h}\le \binom nh(dq)^{jh}.
+\]
+Multiplying by $4^h$ and summing the binomial expansion yields
+\[
+  2^h\le(1+4(dq)^j)^n\le\exp(4d^jT)\le\exp(4d^jbh).
+\]
+This proves the second assertion of (D2), using $\ln 2>1/2$.
+
+\paragraph{Changing the parameters.}
+If $d\ge1/2$ use $1\le 8bd$ to obtain
+\[
+ r\le 2(r-1)<4(1+8db)(\ell+1)
+       \le 128bd\ell\le256d^2b\ell .
+\]
+If $d\le1/2$, apply $1\le 8bd^r$ to get $8bd^2\ge2^{r-2}$. Since $r\le2^{r-1}$, already $r\le16bd^2$. This completes the proof.\hfill$\square$
+
+\paragraph{What the bound rules out.}
+Theorem~6 takes \eqref{eq:supply} as input. Its conclusion assigns each $I\in\mathcal I(H)$ a set $S\subseteq I$ from which a container $C_I\supseteq I$ is recovered, with
+\[
+ |S|\le K q|W|/\delta,\qquad \tau_q(H[C_I])\le\delta q|C_I|.
+\]
+For $0<q<\delta<1/2$, $\delta\le4096db$, its multiplier is
+\[
+ K=2(4096db)(4096d\ell)\ \ge\ 131072 r .
+\]
+The numerical coefficient reflects choices in the transfer. The obstruction is the linear growth. Improving absolute constants in that calculation cannot yield a multiplier $O(\ln r)$ from \eqref{eq:supply}.
+
+This leaves the probability estimate on sets at a prescribed distance intact. It prevents using the displayed universal certificate condition and this transfer to obtain \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Campos and Cheng, Conjecture 5.2}. Neither that conjecture nor their \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Conjecture 1.3} requires \eqref{eq:supply}. The example has
+\[
+ \frac{T}{q|W|}=\frac{s+1}{2s+\binom{2s}s}\le
+ \frac{(s+1)(2s+1)}{4^s}
+\]
+if unused vertices are omitted. The inequality holds because the central binomial coefficient is the largest of $2s+1$ terms summing to $4^s$. Adding unused vertices only lowers the ratio. A proof that needs \eqref{eq:supply} only at much larger relative cost is outside this obstruction.
+
+
+\subsection{9.2. The actual avoidance probability}
+The same examples exhibit a direct separation. For the hypergraph of Section~9.1 let $P(p)$ denote the probability that a sample, containing each point independently with probability $p$, is in $\mathcal I(H)$. For $0\le p\le1$ we have
+\[
+  (1-p)^{mT}\ \le\ P(p)\ \le\ 2^{2sn}(1-p)^{mT}. \tag{D6}
+\]
+In particular
+\[
+ P(p)\le\exp\bigl(-pT/(4q)\bigr)\quad(p\ge2q),\qquad
+ P(p)\le\exp\bigl(-pT/(2q)\bigr)\quad(p\ge3q).
+\]
+
+\paragraph{Proof.}
+Avoiding all copies of an optimal set of $T$ hitting points works, giving the lower bound.
+
+In each block record the set $X$ of core positions for which the sample contains at least one copy. An independent sample must miss every copy of the other core positions and also every copy of $v_S$ when $S\subseteq X$. For each choice of the $n$ recorded sets, these required absences meet every edge before copying. Indeed either a core position in $S$ is absent or the private vertex is absent. Thus they comprise at least $T$ positions by (D3).
+
+There are $2^{2sn}$ possible records. Each requires at least $mT$ given points to be missed. Taking a union bound gives (D6), hence
+\[
+ P(p)\le\exp\bigl((2\ln 2-pm)T\bigr).
+\]
+Now use $2\ln 2<3/2$ and $m=1/q$.\hfill$\square$
+
+Taking $m$ arbitrarily large keeps the range $3q\le p\le1$ nonempty. The first exponent already gives the probability conclusion of Conjecture 1.3 whenever its density condition $T\ge4\delta q|W|$ holds on these examples.
+
+\section{10. A deterministic hypothesis on blocked vertices}
+
+For an independent set $X$ let $N_H(X)$ be the set of $v\in W$
+such that $X\cup\{v\}$ contains an edge of $H$. These vertices are
+outside $X$. The following estimate uses a bound on the number of such
+vertices for every independent set. The proof pays for several blocked
+vertices in one switch and keeps the original rank in the counting
+bound, even when the active family has smaller rank.
+
+\textbf{Theorem 7.}
+Let $H$ be a hypergraph with nonempty edges on $W$, $n=|W|$,
+of rank at most $r\ge2$. Put $j=1+\lfloor\log_2 r\rfloor$.
+Let $q>0$, $x,d\ge0$ and suppose
+\begin{equation}\label{eq:thin}
+     q|N_H(X)|\le x+d|X|\qquad(X\in\mathcal I(H)).
+\end{equation}
+If $4dj^2\le1$ then
+\begin{equation}\label{eq:link-price}
+    \tau_q(H)\le24x+73728dqn j^2.
+\end{equation}
+In particular if $|N_H(X)|\le D|X|$ throughout, one may take
+$x=0$, $d=qD$. In this case the bound $73728Dq^2nj^2$ is also valid
+when $4dj^2>1$, by using all nonisolated singleton vertices.
+
+\subsection{10.1. The active family and a weighted switch}
+
+Take an active subfamily $A\subseteq H$ of rank at most $k$.
+The ambient rank bound is still $r$. Choose $0\le s<k$, with
+$k-s=1$ or $k-s\le s$. For independent $X$ write $H_X$ for the
+family of differences $E\setminus X$ of edges $E\in H$, and $A_X$
+for the analogous family. Both have nonempty edges.
+For each inclusion-minimal $F\in A_X$, do the following.
+If some edge of $H_X$ in $F$ has size at most $s$, keep all
+inclusion-minimal such edges for the next round. Their union as a
+family is denoted by $A'(X)\subseteq H_X$. Otherwise place $F$ in
+$L(X)$. A cover of $A'(X)$ together with $L(X)$ covers $A$.
+Every subset of a member of $L(X)$ of size at most $s$ can be
+added to $X$ without creating an edge of $H$.
+
+For $p=256q$ give each independent $X$ weight
+\[
+ M(X)=p^{|X|}\exp(q|N_H(X)|).
+\]
+We claim that
+\begin{equation}\label{eq:marked}
+ \sum_X M(X)w_q(L(X))\ \le\ f(r,k,s)\sum_Y M(Y)q|N_H(Y)|,\qquad
+ f(r,k,s)=2^k256^{-s}
+ \begin{cases}
+ 1&k-s=1,\\
+ \binom{r}{k-s}&k-s>1 .
+ \end{cases}
+\end{equation}
+Both sums range over independent sets in the same ambient hypergraph.
+The estimate is related to the switch in Lemma~4.8 of
+\href{https://arxiv.org/pdf/2612.07914\#page=15}{Campos and Cheng}.
+Here we charge the whole active difference. Besides recording one
+blocked vertex, we record positions in a single edge of the ambient
+hypergraph and sum over sets of additional blocked vertices.
+
+\paragraph{Encoding.}
+Given $X$ and $F\in L(X)$, take a maximal $B\subseteq F$ for which
+$Y=X\cup B$ is independent. Then $|B|\ge s$ and
+$\varnothing\ne T=F\setminus B\subseteq N_H(Y)$. Choose $v\in T$.
+For $k-s>1$ take the first edge of $H$ in $Y\cup\{v\}$ in a fixed
+order. It contains at least $s$ points of $B$. Indeed, otherwise this
+edge would be contained in $X$ together with at most $s$ points of
+$F$. Record a set $P$ of $k-s$ of these points in $B$. Thus
+\[
+  T\subseteq J_P:=N_H(Y)\setminus N_H(Y\setminus P)
+           \subseteq N_H(Y)\setminus N_H(X).
+\]
+The first inclusion follows since $|B|-|P|+1\le s$, and the second
+uses $X\subseteq Y\setminus P$. For $k-s=1$ we have $T=\{v\}$ and
+use $P=\varnothing$. In both cases $T\setminus\{v\}\subseteq J_P$.
+
+Record $T\setminus\{v\}$. Now $Y\cup T=X\cup F$ contains an edge of
+$A$, and all edges of $A$ inside it contain $F$ by minimality in $A_X$.
+Marking a subset of the first such edge recovers $F$ with at most
+$2^k$ choices. The decoder recovers $X=Y\setminus F$. This last use
+of the active family avoids a factor $2^r$.
+
+\paragraph{The total weight of the extra vertices.}
+For each record the input weight satisfies
+\[
+ M(X)q^{|F|}\ \le\ M(Y)\,256^{-s}q\,
+            e^{-q|J_P|}q^{|T\setminus\{v\}|}.
+\]
+For fixed $Y,v,P$, summing over all subsets of $J_P$ gives a factor
+$e^{-q|J_P|}(1+q)^{|J_P|}\le1$. Counting the choices of $v,P$ and
+of the last subset proves \eqref{eq:marked}. The exponential factor
+in $M$ is used precisely to cancel the sum over these extra vertices.
+
+\subsection{10.2. Iteration and the price of a round}
+
+Normalize $M$ to a probability distribution. Its normalizer is at least
+one by the term for $\varnothing$. The bound
+\[
+ \sum_X M(X)\exp\bigl(|X|-q|N_H(X)|-3pn\bigr)
+    \le e^{-3pn}(1+ep)^n\le1
+\]
+implies $\mathbb E|X|\le\mathbb E q|N_H(X)|+3pn$.
+Using \eqref{eq:thin} and $d\le1/2$ gives
+$\mathbb E|X|\le2(x+3pn)$. Keep $W$ as the ambient set throughout.
+For $H_X$ the bound \eqref{eq:thin} holds with $x$ replaced by
+$x'=x+d|X|$, since a legal extension by $Z$ has blocked set
+$N_H(X\cup Z)$. Consequently for $B_m(x)=x+2d(3pn)m$ we have
+\[
+      \mathbb E B_m(x')\le(1+2d)B_{m+1}(x).
+\]
+
+Set $\rho=1+1/(2j)$ and $b_k=8(1-2^{-k})$. We prove for every
+active family with $k<\rho^m$ that
+\begin{equation}\label{eq:recursive}
+    \tau_q(A)\le b_k(1+2d)^m B_m(x).
+\end{equation}
+For $m=0$ or $k=0$ the family is empty. For the step from $m$ to
+$m+1$, set $u=\max\{1,\lfloor k/j\rfloor\}$ and $s=k-u$.
+Then $s\rho\le k$, so $s<\rho^m$, and either $u=1$ or $u\le s$.
+The count of choices of $P$ is at most $2^k$, using
+$r^u\le2^{ju}\le2^k$ when $u>1$. Thus
+\[
+ f(r,k,s)\le 2^{2k-8s}\le8\,2^{-k}\le b_k-b_s.
+\]
+Since $q|N_H(X)|\le B_m(x')$, \eqref{eq:marked} and the induction
+hypothesis for $H_X,A'(X)$ yield
+\[
+\begin{aligned}
+ \tau_q(A)
+ &\le\mathbb E\big[w_q(L(X))+\tau_q(A'(X))\big]\\
+ &\le \big(f(r,k,s)+b_s(1+2d)^m\big)\mathbb E B_m(x')\\
+ &\le b_k(1+2d)^{m+1}B_{m+1}(x).
+\end{aligned}
+\]
+This proves \eqref{eq:recursive}. Start with $A=H$, $k=r$ and
+$m=2j^2$, using $\rho^{2j}\ge2$. Then $(1+2d)^m\le e<3$.
+Substitution gives \eqref{eq:link-price}.
+
+\paragraph{Limits of this argument.}
+Two issues prevent a deduction of the general conjecture.
+First, a fixed proportional rank reduction in \eqref{eq:marked}
+would leave a large binomial factor when $k$ is small compared with
+$r$. Our choice of $s$ takes order $(\log r)^2$ rounds.
+Second, \eqref{eq:thin} refers to \emph{every} independent set
+of the ambient hypergraph. If a decision procedure were to ask
+about arbitrary large sets $U$ with many blocked vertices, a negative
+reply could introduce an edge $U$ much larger than the original
+rank. The ambient rank in \eqref{eq:marked} would then change.
+Neither issue is addressed by the conditional transfer in Section~9.
+
+\section{11. Specifying one vertex of each edge in advance}\label{sec:heads}
+
+In this section $p(a)=1-e^{-a}$ and $R(a)$ denotes the corresponding
+product sample. Each edge of $H$ is nonempty. Before seeing the sample,
+designate a vertex $\sigma(E)\in E$ for every edge. Let
+\[
+  B_\sigma(X)=\{\sigma(E):E\in H,\ E\subseteq X\},\qquad
+  M_H(a)=\min_\sigma \mathbb E|B_\sigma(R(a))|.
+\]
+The same vertex may be designated arbitrarily often and is counted once.
+Also set
+\[
+  c_H(X)=\min_{I\in\mathcal I(H)} |X\setminus I|,\qquad
+  K_H(a)=\mathbb E c_H(R(a)).
+\]
+We have $K_H(a)\le M_H(a)$, since $X\setminus B_\sigma(X)$ is independent.
+The choice attaining $c_H(X)$ is allowed to depend on $X$.
+For a single assignment write
+\[
+  P_\sigma(a)=\sum_{v\in W}
+  \Pr\big(\exists E\in H:\ \sigma(E)=v,\ E\setminus\{v\}\subseteq R(a)\big).
+\]
+Independence of the sample at $v$ gives $\mathbb E|B_\sigma(R(a))|=p(a)P_\sigma(a)$.
+Write $P_H(a)=\min_\sigma P_\sigma(a)$. These minima also allow multiple
+designations per edge. Keeping just one can only decrease the cost.
+
+\textbf{Theorem 8.}
+Let $k\ge1$ be an integer, let $H$ have rank at most $2^k$ and take
+$q>0$, $a\ge4096kq$. Then
+\begin{equation}\label{eq:before}
+ M_H(u)\le\tau_{p(u)}(H)\quad(u\ge0),\qquad
+ p(k)\,p(a)\,\tau_q(H)\le q M_H(a).
+\end{equation}
+In particular the second inequality uses an integral cover, even for an
+assignment with very large cost.
+
+\paragraph{Proof.}
+Given a cover, choose one vertex per covering set and assign each original
+edge the vertex chosen for one of its covering sets. The number of distinct
+vertices charged is bounded by the number of covering sets in the sample.
+Taking expectations proves the first inequality.
+
+We first record the following capped form of Theorem~5. For any $G$ of rank
+strictly below $2^k$,
+\begin{equation}\label{eq:cap}
+  p(k)\min\{1,\tau_q(G)\}
+    \le \Pr(R(a)\text{ contains an edge of }G).
+\end{equation}
+An empty edge makes the right side one. Otherwise put
+$y=\min\{1,\tau_q(G)\}$. The case $y=0$ is immediate.
+Take $m=\lceil1/(2y)\rceil$ disjoint copies. Then
+$1/2\le my\le1$. Their union has cover price at least $1/2$.
+Apply Theorem~5 with distance one, $\ell=k$, and $4k$ rounds of intensity
+$a/(4k)$. Taking logarithms gives
+$m D_G(a)\ge 2k\ln 2\ge k$. Thus $D_G(a)\ge ky$. The chord bound
+$1-e^{-ky}\ge y(1-e^{-k})$ proves \eqref{eq:cap}.
+
+For each vertex $v$ apply \eqref{eq:cap} to
+$G_v=\{E\setminus\{v\}:\sigma(E)=v\}$. Cover its star by adjoining $v$
+to every member of an optimal cover of $G_v$, or by the single set $\{v\}$
+if this costs less. Ignore empty stars. This costs
+$q\min\{1,\tau_q(G_v)\}$. Duplicate covering sets may be discarded.
+Sum over $v$ and minimize over the assignments. This gives \eqref{eq:before}.
+The cost cap is important since the individual links can have
+arbitrarily large cover prices.
+
+\subsection{11.1. A comparison with adaptive deletions}
+
+\textbf{Lemma 9.} For every $a\ge0$ one has
+\begin{equation}\label{eq:edit}
+ K_H(a)\le D_H(2a),\qquad
+ D_H(a)\le \ln(1+e^a)K_H(2a).
+\end{equation}
+Here $D_H$ is the negative logarithm of the avoidance probability in Section~9.
+The dimension and the rank do not enter these inequalities.
+
+\paragraph{Proof.}
+We include the elementary product-measure calculation. If a real function
+$f$ on subsets increases by between zero and one on adding one vertex, then
+\begin{equation}\label{eq:unit}
+ \mathbb E e^{-f(R(2a))}\le \exp(-\mathbb E f(R(a))).
+\end{equation}
+Induct on the number of vertices. The two sections on the last coordinate
+have expectations $x,y$ at intensity $a$, where $d=y-x\in[0,1]$.
+Applying the induction hypothesis separately and multiplying the desired
+inequality by $e^y$ leaves, with $s=e^{-a}$,
+\[
+   1+s^2(e^d-1)\le e^{sd}.
+\]
+If $s(e^d-1)\le d$, this follows from $e^{sd}\ge1+sd$.
+Otherwise $d e^d\le(1+s)(e^d-1)$, using $d\le1$.
+Multiply by $1-s$ and use $e^{sd}\ge e^d(1+sd-d)$.
+This proves the induction. Take $f=c_H$. The indicator of independence
+is bounded above by $e^{-f}$, which gives the first inequality.
+
+For the second inequality, thin $R(2a)$ independently at retention
+probability $1/(1+e^{-a})$. Conditional on $X=R(2a)$, fix one optimal
+deletion set for $H[X]$. With probability $(1+e^a)^{-c_H(X)}$ no
+vertex of this deletion set survives. The thinned sample has law $R(a)$.
+Taking expectations and applying Jensen's inequality gives the result.
+
+\subsection{11.2. What would suffice}
+
+\textbf{Corollary 10 (conditional).}
+Fix $d\ge1$ and $b\ge1$. Suppose that for all hypergraphs of rank at most
+$r$ and all $0<a\le1$ there is an assignment satisfying
+\begin{equation}\label{eq:advance}
+          \mathbb E|B_\sigma(R(a))|\le b K_H(da).
+\end{equation}
+For $k=\lceil\log_2 r\rceil$ and $r\ge2$, the maps in Section~9 then
+exist with $K=131072\, b d^2 k$.
+Thus absolute choices of $b,d$ would imply Conjecture~5.2.
+
+\paragraph{Proof.}
+Take $a=4096kq\le1$. By \eqref{eq:before}, \eqref{eq:edit},
+$p(k)\ge1/2$ and $p(a)\ge a/2$,
+\[
+    \frac{2da}{q}\tau_q(H)
+        \le 8d M_H(a)\le 8db D_H(2da).
+\]
+Apply the routing argument of Section~9 with $\kappa=8192dk$ and
+$B=8db$. When $\kappa q>1/2$, or when $a>1$, the maps $S=C=I$
+satisfy the claimed size bound. In the other cases the routing only
+requires the estimate for the same $q$ and the same rank bound.
+This argument also works with a direct bound on $M_H(a)$ by
+$b D_H(da)$, using $\kappa=4096dk$ and $B=4db$.
+
+The next section rules out taking $d=1$ in either comparison. We do not
+know whether any absolute $d>1$ suffices. The reduction is one way.
+It requires an assignment shared across the entire probability space
+and makes no assertion that such assignments are necessary for the
+container conjecture.
+\section{12. Cloning and an obstruction at equal sampling rates}
+
+Write $H^{(m)}$ for the $m$-clone construction of Section~9, $m\ge1$.
+Every choice of one clone over each vertex of an edge is an edge.
+
+\textbf{Theorem 11.} For any $a\ge0$,
+\begin{equation}\label{eq:scale}
+       P_{H^{(m)}}(a)=m P_H(ma).
+\end{equation}
+In particular $M_{H^{(m)}}(a)=mp(a)M_H(ma)/p(ma)$ for $a>0$.
+The assignments on the left may distinguish the clones and depend
+on the full transversal specifying each edge.
+
+\paragraph{Proof.}
+A sample of clones at intensity $a$ projects to the set of occupied
+rows, with law $R(ma)$. An assignment in $H$ lifts to every transversal
+by designating the chosen clone above the assigned vertex. When a
+given clone is forced present, a lifted edge designating it occurs
+exactly when one of the corresponding base edges occurs with its
+row forced present. This proves the upper bound.
+
+Fix any assignment $\sigma$ on the clone graph. For a function
+$t:W\to[m]$ use $tX=\{(v,t(v)):v\in X\}$. Restrict $\sigma$ to this
+transversal, writing $\sigma_t(E)$ for the row of $\sigma(tE)$.
+For an assignment $\rho$ and set $X$ put
+\[
+  A_\rho(X)=\sum_v {\bf1}\{\exists E:\ \rho(E)=v,\ E\subseteq X\cup\{v\}\}.
+\]
+The sum runs over the relevant ground set. This is increasing in $X$
+and its mean is the corresponding $P_\rho$. For fixed $X\subseteq W$
+and uniformly random $t$, we have
+\begin{equation}\label{eq:rowcharge}
+          m\,\mathbb E_t A_{\sigma_t}(X)
+               \le \mathbb E_t A_\sigma(tX).
+\end{equation}
+For the summand indexed by $v$, average over a fresh replacement of
+$t(v)$ by $i\in[m]$. Whenever the modified assignment contributes at
+$v$, its witnessing edge lies in $tX\cup\{(v,i)\}$ and points to
+$(v,i)$. This stays true when $v$ is already in $X$. Summing over
+$i$ proves \eqref{eq:rowcharge}.
+
+Now take $X=R(ma)$ independently of $t$. The law of $tX$ is that of
+choosing one uniform representative in each occupied row of the
+clone sample. Conditional on the occupied rows these choices are
+independent and uniform by symmetry. This gives a coupling in which
+$tX$ lies inside the sample. By monotonicity the right side of
+\eqref{eq:rowcharge}, averaged over $X$, is at most $P_\sigma(a)$.
+Consequently some $t$ has $m P_{\sigma_t}(ma)\le P_\sigma(a)$.
+This proves \eqref{eq:scale}.
+
+\textbf{Proposition 12.} For every integer $r\ge2$ there is an
+$r$-uniform hypergraph $H$ on $r^2$ vertices for which, at
+$a=(\ln r)/r$,
+\begin{equation}\label{eq:equalgap}
+      D_H(a)\le1,\qquad K_H(a)\le2,\qquad
+      M_H(a)\ge (\ln r)/18.
+\end{equation}
+
+\paragraph{Proof.}
+Take all transversals of $r$ disjoint rows of $r$ vertices each.
+This is the $r$-clone construction for a single $r$-edge.
+The edge-occurrence probability is $(1-1/r)^r\in[1/9,1/2]$, using
+$e^{-2/r}\le1-1/r\le e^{-1/r}$. In particular $D_H(a)\le\ln2$.
+For the single edge, the expected number of distinct designated vertices
+equals its probability of occurrence, so
+\[
+   M_H(a)=r(1-e^{-a})(1-1/r)^{r-1}\ge (\ln r)/18
+\]
+by Theorem~11. The upper bound $M_H(a)\le\ln r$ also follows.
+After observing the sample, one can erase the least occupied row.
+This costs at most one unless every row has at least two sampled points.
+The probability of the exceptional event is
+\[
+ \left(1-\frac{1+r(e^a-1)}{r}\right)^r
+ \le \exp(-1-ra)\le 1/r.
+\]
+Paying $r$ in that event suffices. This proves \eqref{eq:equalgap}.
+
+Complete partite families are a familiar obstruction to threshold and
+container statements. Here the relevant calculation is the lower bound
+against \emph{every} advance assignment, including those that change
+the designated row from one transversal to the next. The same example
+does not give the same obstruction with fixed $d>1$. At intensity $da$
+an empty row has probability $r^{-d}$, so $D_H(da)\ge(d-1)\ln r$
+by a union bound. The original conjecture remains open.
+\clearpage
+\section{13. Intersections of local matroid constraints}\label{sec:local}
+
+Here is one setting in which the comparison from Section~11 works
+even at equal intensities. We use finite matroids $M_i$ on supports
+$L_i\subseteq W$, indexed by a finite set $D$. We require
+\begin{equation}\label{eq:local}
+ X\in\mathcal I(H)\quad\Longleftrightarrow\quad
+ X\cap L_i\in\mathcal I(M_i)\quad\hbox{for every }i\in D,
+ \qquad X\subseteq W.
+\end{equation}
+Each vertex belongs to at most $b$ supports. Neither the number of
+constraints nor their matroid ranks are bounded here. The parameter
+$r$ still bounds the sizes of the edges of $H$. A redundant edge of
+$H$ need not be a circuit.
+
+\textbf{Theorem 13.}
+Suppose \eqref{eq:local} holds with $b\ge1$, $r\ge2$ and $n=|W|$.
+\begin{enumerate}
+\item For $q>0$ and $0<\delta\le1$ there are maps as in Section~9
+with $K=524288\, b\ln r$. In particular there is an integral cover
+of $H[C]$ of price at most $\delta q |C|$ for every output container.
+\item For $q>0$ and $393216\,q\ln r\le p\le1$,
+\begin{equation}\label{eq:mtail}
+ \Pr(W_p\in\mathcal I(H))\le
+ \exp\left(-\frac{3p}{4bq}\tau_q(H)\right),
+\end{equation}
+where $W_p$ includes vertices independently with probability $p$.
+In particular, when $b\le3$ and $\tau_q(H)\ge4\delta qn$, this
+probability is at most $\exp(-\delta pn)$.
+\end{enumerate}
+
+For fixed $b$ the first part gives the order of the fingerprint bound
+asked for in
+\href{https://arxiv.org/pdf/2612.07914\#page=18}{Campos--Cheng, Conjecture~5.2}
+on this class. The last assertion gives their
+\href{https://arxiv.org/pdf/2612.07914\#page=3}{Conjecture~1.3}
+on the indicated subclass, with the stated coefficient $4$.
+These are upper bounds. In particular we do not establish the
+necessity of $\ln r$ for matroids.
+
+For example, take sets of items subject to quotas $|X\cap L_i|\le t_i$.
+These are uniform matroid constraints. One may include all
+$(t_i+1)$-subsets of each $L_i$ as forbidden edges. Even one large
+support can give very high vertex degrees and arbitrarily large edge
+sizes. If the items are edges of a bipartite graph and the quotas are
+imposed at the endpoints, then $b=2$. One can replace the individual
+quotas by any matroid constraints on the incident items.
+
+\subsection{13.1. One assignment for every sample}
+
+\textbf{Lemma 14.} Under \eqref{eq:local} there is a single assignment
+$\sigma$ such that
+\[
+           |B_\sigma(X)|\le b\,c_H(X)\qquad(X\subseteq W).
+\]
+In particular for a single matroid $M_H(a)=K_H(a)$ at every $a$.
+
+\paragraph{Proof.}
+Order the vertices once. For each edge $E$ choose an index $i$ at
+which $E\cap L_i$ is dependent, choose a circuit in this intersection,
+and designate its last vertex. For a sample $X$ scan $X\cap L_i$ in
+order and keep each element if independence is preserved. If the
+chosen circuit lies in $X$, its last vertex is rejected. Indeed, the
+earlier members of the circuit already span it, and the greedy
+independent set spans the entire earlier prefix. The total number of
+rejections on $L_i$ is $|X\cap L_i|-\operatorname{rk}_{M_i}(X\cap L_i)$.
+
+For any $I\subseteq X$ independent in $H$ this number is at most
+$|(X\setminus I)\cap L_i|$. Sum over $i$ and take an $I$ of maximum
+size. This proves the lemma. The equality when $b=1$ follows from
+$K_H(a)\le M_H(a)$. The exchange argument is the usual matroid greedy
+argument. Its role here is to give one assignment valid simultaneously
+for the whole cube.
+
+\subsection{13.2. The coefficient in the tail bound}
+
+For $a,m\ge0$, the first inequality of Lemma~9 extends to
+\begin{equation}\label{eq:scaled}
+              m K_H(a)\le D_H((m+1)a).
+\end{equation}
+Indeed, in \eqref{eq:unit} replace $f$ by $mf$ on both sides and
+$2a$ by $(m+1)a$ on the left, retaining the original step bound for
+$f$. In the same induction, put $s=e^{-a}$ and $z=m(y-x)\in[0,m]$.
+It suffices to check
+\[
+   e^{-(m+1)a}(e^z-1)\le e^{sz}-1.
+\]
+The left side equals $s e^{z-ma}(1-e^{-z})$. We have
+$z-ma\le sz$ since $1-s\le a$, and
+$s(1-e^{-z})\le1-e^{-sz}$ by concavity. This proves the claim
+and hence \eqref{eq:scaled} by setting $f=c_H$.
+
+Choose $k=\max\{4,\lceil\log_2 r\rceil\}\le6\ln r$.
+For $65536 kq\le u\le1$ set $a=u/16$. Then $a\ge4096kq$,
+$p(k)\ge8/9$ and $p(a)\ge a/(1+a)\ge u/17$, writing
+$p(t)=1-e^{-t}$ as in Section~11. Using Theorem~8, Lemma~14
+and \eqref{eq:scaled} with $m=15$ gives
+\begin{equation}\label{eq:matprice}
+ u\tau_q(H)\le20\,p(k)p(a)\tau_q(H)
+ \le20q b K_H(a)\le(4b/3)q D_H(u).
+\end{equation}
+For the second assertion of Theorem~13, set $u=p$.
+Since $1-e^{-p}\le p$, the probability of independence at actual
+inclusion probability $p$ is at most $e^{-D_H(p)}$. This includes
+the endpoint $p=1$.
+
+\subsection{13.3. Passing to all decision nodes}
+
+Let $S$ be the independent set already accepted and let $W'$ be the
+remaining vertices. The residual hypergraph of Section~9 satisfies
+\eqref{eq:local} with the same $b$. For each $i$, contract $S\cap L_i$
+in $M_i$ and restrict to $L_i\cap W'$. The required equivalence is
+exactly that $S\cup X$ is legal for $X\subseteq W'$. Residuals still
+have rank at most $r$.
+
+Use $B=4b/3$, $\kappa=393216\ln r$ and $u=\kappa q$. If
+$Bu\ge\delta$, set $S=C=I$. Otherwise $u<1$ and
+\eqref{eq:matprice} applies at every node. Use the decision procedure
+in Section~9 with $\beta=\delta/B$. The initial mass is at most
+$(1+(e^u-1))^n=e^{un}$, giving at most $un/\beta$ yes answers.
+Thus $K=B\kappa$ suffices. The cover given at a leaf can contain
+singletons. In particular the two extra cover properties of
+Theorem~1 are not asserted here.
+
+\paragraph{Limitations.}
+One can always forbid a given edge by its own quota, but then the
+participation bound can grow with the degree. A proof for arbitrary
+inputs would have to eliminate that dependence or use a different
+argument. Proposition~12 rules out extending Lemma~14 to all
+hypergraphs with an absolute constant.
+\clearpage
+\section{14. Moving the participation cost to the sampling rate}
+
+The factor $b$ in the exponent of \eqref{eq:mtail} can be removed
+if the lower bound on the sampling probability is multiplied by $b$.
+The argument uses a single assignment on the entire cube.
+
+\textbf{Theorem 15.} Suppose $H$ has nonempty edges of sizes at most
+$r\ge2$. For some $b\ge1$, suppose one assignment $\sigma$ satisfies
+\begin{equation}\label{eq:static}
+           |B_\sigma(X)|\le b\,c_H(X)\quad\hbox{for all }X\subseteq W .
+\end{equation}
+Let $x\ge3$ be real and $k$ an integer such that $x\le k+1$ and
+$r\le2^k$. For $q>0$ and
+$4096\, b k q x(x+1)\le u\le1$ one has
+\begin{equation}\label{eq:tuned}
+  u\tau_q(H)\le \left(\frac{x+1}{x-1}\right)^2 q\,D_H(u).
+\end{equation}
+In particular for \eqref{eq:local}, with any $b\ge1$,
+\[
+ p\ge294912\, b(\ln r)q,\quad \tau_q(H)\ge4\delta q n
+ \quad\Longrightarrow\quad
+ \Pr(W_p\in\mathcal I(H))\le e^{-\delta pn}\quad(p\le1).
+\]
+Thus for every fixed $b$ the coefficient in Conjecture~1.3 is
+preserved. The large multiplier in the sampling condition is only
+a sufficient one. For large $b$, \eqref{eq:mtail} still has a
+different use because it starts at a lower sampling probability.
+
+\paragraph{Thinning an assignment.}
+We claim, for $0<a\le t$,
+\begin{equation}\label{eq:thinned}
+  p(t) P_\sigma(a)\le
+       \left(1+b\frac{p(a)}{p(t)}\right) K_H(t).
+\end{equation}
+First draw $X=R(t)$. Keep each point of $X$ independently at rate
+$\rho=p(a)/p(t)$ to obtain $Y$. For each $X$ choose a maximum
+independent subset $I\subseteq X$ before thinning. Consider
+\[
+  Z=\{v\in X:\ \exists E,\ \sigma(E)=v,\ E\setminus\{v\}\subseteq Y\}.
+\]
+Every point of $Z\cap I$ is charged on $I\cup Y$. Hence
+\[
+ |Z|\le |X\setminus I|+|B_\sigma(I\cup Y)|
+      \le |X\setminus I|+b|Y\setminus I|.
+\]
+This is the step that needs a single assignment on all sets.
+The expected right side is $(1+b\rho)K_H(t)$.
+For each $v$, the test on $E\setminus\{v\}$ uses no randomness at $v$.
+Therefore $\mathbb E|Z|=p(t)P_\sigma(a)$, proving \eqref{eq:thinned}.
+
+\paragraph{Choosing the intensities.}
+Put $a=4096 kq$, $t=u/x$. Then $a\le t$ and
+\[
+ p(t)\ge\frac{u}{x+1},\qquad
+ b p(a)\le b a\le \frac{p(t)}{x},\qquad
+ p(k)\ge\frac{x-1}{x}.
+\]
+By Theorem~8, \eqref{eq:thinned} and \eqref{eq:scaled} with $m=x-1$,
+\[
+ (x-1)p(t)p(k)\tau_q(H)
+ \le (x-1)q\,p(t)P_\sigma(a)
+ \le (1+1/x)q D_H(u).
+\]
+This gives \eqref{eq:tuned}. Set $x=3$ and use the same integer
+$k\le6\ln r$ as in Section~13. The factor becomes $4$.
+Apply Lemma~14 and use $u=p$ as in Section~13.2.
+
+The coefficient in \eqref{eq:tuned} can be made arbitrarily close
+to one by increasing the sampling multiplier. A coefficient below
+one is impossible in this intensity formulation, already for a
+single forbidden singleton, where $D_H(u)=u$ and $\tau_q(H)=q$.
+This observation does not establish any optimality of the multiplier.
+\clearpage
+\section{15. A sharp avoidance curve for read-once formulas}
+
+Consider the Boolean event that the sample contains an edge. Suppose
+it can be written with monotone AND and OR gates and distinct input
+variables, one per vertex used. In particular the supports of the
+children at each gate are disjoint. Give a leaf rank one, an OR gate
+the maximum of its children's ranks, and an AND gate the sum.
+This is the largest size of a minimal set causing the event.
+Indeed an OR gate takes the union of the two minimal families, while
+an AND gate takes all pairwise unions across the children. Both
+operations preserve minimality here. Unused vertices and redundant
+edges are allowed.
+
+\textbf{Theorem 16.} Let the formula have rank at most $r\ge1$ and
+put
+\[
+  C_r(t)=-\ln\big(1-(1-e^{-t})^r\big)\qquad(t\ge0).
+\]
+For $q>0$ and $a\ge0$,
+\begin{equation}\label{eq:read}
+              D_H(a)\ \ge\ C_r(a/q)\,\tau_q(H).
+\end{equation}
+For every $r$ and every positive integer $m$ there is equality
+simultaneously for all $a$ at $q=1/m$.
+For $r\ge2$ the maps of Section~9 exist with $K=4\ln r$ for
+$0<\delta\le2$. Moreover, for $\delta\ge0$,
+\begin{equation}\label{eq:read-tail}
+ p\ge \tfrac43(\ln r)q,\quad p\le1,\quad \tau_q(H)\ge4\delta q n
+ \quad\Longrightarrow\quad
+ \Pr(W_p\in\mathcal I(H))\le e^{-\delta pn}.
+\end{equation}
+No constant smaller than $4/3$ works in \eqref{eq:read-tail},
+even with $0<q<\delta<1/2$ and arbitrarily large $r$.
+
+The sharp constant concerns the sampling condition for the tail,
+with natural logarithms. We do not know the optimal fingerprint
+constant. The lower example is also a necessary test for general
+hypergraphs. The upper bound here uses the disjoint children at
+every gate and leaves both general conjectures open.
+
+\subsection{15.1. A scalar estimate for the AND gate}
+
+Write $p(z)=1-e^{-z}$. Suppose $A,B,C\ge0$ and $p(C)=p(A)p(B)$.
+For $x,y\ge0$ we claim
+\begin{equation}\label{eq:gate}
+ p\big(C\min\{x,y,xy\}\big)\le p(Ax)p(By).
+\end{equation}
+First, for $0\le x\le1$ and $0\le v\le1$, if $p(C)\le v p(A)$
+then $p(Cx)\le v p(Ax)$. This follows by taking the $x$-th power
+of $e^{-C}\ge(1-v)+v e^{-A}$ and using concavity. Applied twice,
+this gives \eqref{eq:gate} when both factors are at most one.
+If just one is at most one, reduce the other to one by monotonicity.
+
+It remains to consider $x,y\ge1$. By monotonicity reduce both to
+$z=\min\{x,y\}$. Put $u=e^{-A}$ and $v=e^{-B}$. The numbers
+$uv,u+v-uv$ have sum $u+v$, and their interval contains $u,v$.
+Convexity of the $z$-th power now gives
+\[
+      u^z+v^z\le (uv)^z+(u+v-uv)^z.
+\]
+Since $u+v-uv=e^{-C}$, this is the remaining case of \eqref{eq:gate}.
+
+\subsection{15.2. Induction on the formula}
+
+We produce a nonempty-set cover whose actual cost can replace
+$\tau_q(H)$ in \eqref{eq:read}. For a leaf the cost is $q$ and
+$C_1(a/q)q=a$. Suppose the children have ranks $j,k$ and the
+costs already obtained are $x,y$. Write $t=a/q$.
+
+At an OR gate, take the union of the covers, at cost at most $x+y$.
+The log losses add by independence. The coefficient $C_r(t)$
+is nonincreasing in $r$, which proves the step.
+
+At an AND gate, either child's cover works for the parent.
+Alternatively take all pairwise unions of one set from each cover.
+Disjointness gives cost $xy$ for this last option. The parent
+event has probability at least $p(C_j(t)x)p(C_k(t)y)$, again by
+independence. As $p(C_{j+k}(t))=p(C_j(t))p(C_k(t))$, inequality
+\eqref{eq:gate} completes the induction. A cover of the minimal
+triggers covers every redundant edge. Discard any unused covering sets.
+
+\subsection{15.3. From the curve to the two bounds}
+
+The union bound $1-(1-e^{-t})^r\le r e^{-t}$ gives
+$C_r(t)\ge t-\ln r$. The event of independence at actual inclusion
+probability $p$ has probability at most $\exp(-D_H(p))$.
+If $p\ge(4/3)(\ln r)q$, then $C_r(p/q)\ge p/(4q)$,
+which gives \eqref{eq:read-tail}.
+
+For the fingerprint bound set $u=2q\ln r$. At every decision node
+fix the accepted inputs to one and the discarded ones to zero.
+Simplifying the gates leaves a read-once event of rank at most $r$,
+possibly constant false. Constant true is excluded by independence
+of the accepted set. Thus \eqref{eq:read} gives
+$u\tau_q(J)\le2q D_J(u)$ for the residual $J$.
+The exact initial mass bound from Section~13.3, with $\beta=\delta/2$,
+gives $4(\ln r)qn/\delta$ yes answers.
+
+\subsection{15.4. Equality and the optimal multiplier}
+
+Take the complete transversal family on $r$ rows of $m$ points each,
+the AND of $r$ disjoint OR gates. Put $q=1/m$. Any row gives a
+singleton cover of price one. A uniform transversal contains any
+fixed covering set $F$ with probability at most $m^{-|F|}$,
+so every cover costs at least one. At intensity $a$ each row is
+occupied with probability $1-e^{-ma}$, independently. This proves
+equality in \eqref{eq:read}.
+
+For $t\ge\ln r$ we also have
+\[
+  1-(1-e^{-t})^r\ge1-\exp(-r e^{-t})\ge r e^{-t}/2 ,
+  \qquad C_r(t)\le t-\ln r+\ln 2.
+\]
+Fix $\gamma<4/3$. Choose $\max\{1,\gamma\}<x<4/3$ and
+$x<c<1+x/4$. For arbitrarily large $r$ let $t=c\ln r$,
+so $C_r(t)< x\ln r/4$. Choose $m>4r$ sufficiently large that
+$p=1-e^{-t/m}$ satisfies $m p > x\ln r$. This follows already
+from $m p\ge t/(1+t/m)$. Put $\delta=1/(4r)$ and $n=rm$.
+Then $0<q<\delta<1/2$, $\tau_q(H)=1=4\delta q n$
+and $p\ge\gamma q\ln r$. But
+\[
+     \Pr(W_p\in\mathcal I(H))=e^{-C_r(t)}
+           > e^{-m p/4}=e^{-\delta p n}.
+\]
+The example is the usual coupon collector. The content of the
+matching result is the uniform bound over all allowed trees,
+including arbitrarily many alternating levels.
+\clearpage
+\section{16. Matroid gates on disjoint sets of variables}
+
+Consider a rooted tree. Each leaf tests one variable, and no variable
+is used twice. A leaf fires when its vertex is sampled. At an internal
+node put a finite matroid on the set of its children. The node fires if
+the set of firing children is dependent. Suppose that the root fires
+exactly when the sample contains an edge of $H$. An unused variable is
+allowed. Neither tree depth nor the number of children is bounded.
+
+An OR of $m$ variables uses a matroid of rank zero. An AND uses the
+uniform matroid of rank $m-1$. A gate that fires when any two out of
+three children fire is also allowed. We continue to use $r$ for the
+rank bound on the hypergraph, independent of the matroid ranks.
+
+\textbf{Theorem 17.}
+For such a tree, with the notation of Section~11,
+\begin{equation}\label{eq:response}
+          P_H(a)\le D'_H(a) \quad(a>0), \qquad
+          (t-a)P_H(a)\le D_H(t)-D_H(a) \quad(0<a<t).
+\end{equation}
+In particular for $k\ge1$, $r\le2^k$, $q>0$ and
+$4096 kq\le a<t$,
+\begin{equation}\label{eq:gateprice}
+ (t-a)(1-e^{-k})\tau_q(H)\le q\bigl(D_H(t)-D_H(a)\bigr).
+\end{equation}
+For $r\ge2$ the maps of Section~9 exist with $K=196608\ln r$ when
+$0<\delta\le4$. For $q>0$, $\delta\ge0$ and $49152(\ln r)q\le p\le1$,
+\[
+  \tau_q(H)\ge4\delta qn
+  \quad\Longrightarrow\quad
+  \Pr(W_p\in\mathcal I(H))\le e^{-\delta pn}.
+\]
+The constants in these two consequences are sufficient bounds.
+Section~15 has much smaller constants for the two Boolean gates.
+
+\subsection{16.1. Passing a bound through a gate}
+
+Fix $a>0$. Write $X=R(a)$ and $s=1-e^{-a}$. For a node with support
+$U$ let $A$ be the event that it does not fire. Write $N=|X\cap U|$.
+We construct an increasing set-valued function $F(X)\subseteq X\cap U$,
+depending only on $X\cap U$, such that
+\begin{equation}\label{eq:inductive-f}
+        F(X)=\varnothing\ \Longleftrightarrow\ A,\qquad
+        \mathbb E|F(X)|\le\mathbb EN-\mathbb E[N\mid A].
+\end{equation}
+A leaf returns its intersection with $X$, giving equality. The sets
+$F(X)$ can be chosen anew at each $a$.
+
+For the children of a gate use indices $i$ and subscripts on the
+notation above. Write $B_i=\mathbf 1_{A_i^c}$, $z_i=\mathbb E B_i$,
+$C=\{i:B_i=1\}$ and choose $w_i\ge0$ with
+\[
+                 w_i z_i=\mathbb E |F_i(X)|.
+\]
+When $z_i=0$ take $w_i=0$. Scan the elements of $C$ in decreasing
+order of $w_i$, with a fixed rule for ties. Keep each element that
+preserves independence. With $J(C)$ the kept set, return
+\[
+                  F(X)=\bigcup_{i\in C\setminus J(C)} F_i(X).
+\]
+An active element is rejected precisely when a circuit containing it
+lies in the active prefix ending there. Thus rejections persist when
+other elements are activated. This proves monotonicity and the empty-set
+condition in \eqref{eq:inductive-f}. Whether a child would be rejected
+if active depends only on the other children. By disjointness,
+\[
+       \mathbb E |F(X)| = \mathbb E\sum_{i\in C\setminus J(C)}w_i .
+\]
+
+The greedy algorithm gives a maximum-weight independent subset of
+$C$. Indeed the number kept up to each prefix is its rank. Summing
+these prefix counts against successive weight differences proves
+optimality. In particular the kept weight is increasing as a function
+of $X$. By the product-measure correlation inequality for an increasing
+function and a decreasing event, its mean cannot increase on
+conditioning on $A$. This elementary form follows by induction on
+the coordinates, using the opposite order of the two conditional
+means at each split. Since $J(C)=C$ on $A$, we obtain
+\[
+        \mathbb E |F(X)|
+          \le \sum_i w_i\bigl(z_i-\mathbb E[B_i\mid A]\bigr).
+\]
+
+It remains to compare this drop in weight to the drop in the number
+of leaves. Keep all children other than $i$ fixed. As a function of
+the $i$-th child the indicator of $A$ is $l+h\mathbf 1_{A_i}$,
+where $l,h$ depend only on the others and $h\ge0$. Hence, for any
+observable $Y_i$ of the $i$-th child,
+\[
+ \Pr(A)\bigl(\mathbb E Y_i-\mathbb E[Y_i\mid A]\bigr)
+   =\mathbb E h\cdot\Pr(A_i)
+      \bigl(\mathbb E Y_i-\mathbb E[Y_i\mid A_i]\bigr).
+\]
+Apply this to $Y_i=w_iB_i$ and $Y_i=N_i$. The first drop under
+$A_i$ is $w_i z_i=\mathbb E|F_i(X)|$. The second is at least this
+large by induction. The same comparison therefore holds under $A$.
+Summing proves \eqref{eq:inductive-f}. Unused leaves do not change
+the difference of means. No factor is lost at a gate.
+
+\subsection{16.2. From the root to covers and maps}
+
+For every edge $E$ designate an element of $F(E)$. Monotonicity shows
+that all designated vertices charged to $X$ lie in $F(X)$. At the
+root $A$ is independence in $H$. Differentiating the finite sum for
+$\Pr(A)$ gives
+\[
+            D'_H(a)=n-\frac{\mathbb E[|X|\mid A]}{s}.
+\]
+Since $\mathbb E |X|=ns$, dividing \eqref{eq:inductive-f} by $s$
+gives the first part of \eqref{eq:response}. Each assignment's
+$P_\sigma$ is nondecreasing. Apply the mean value theorem to $D_H$
+on $[a,t]$ and take an assignment at the intermediate point. This
+gives the second part, without differentiating an optimal assignment.
+Theorem~8 now proves \eqref{eq:gateprice}.
+
+Take $k=\max\{4,\lceil\log_2 r\rceil\}\le6\ln r$ and $a=t/2$.
+For $t\ge49152(\ln r)q$ we get $t\tau_q(H)\le4qD_H(t)$.
+The probability bound follows at $t=p$. For the maps take
+$t=49152(\ln r)q$. The representation survives fixing variables to
+zero or one when the fixed ones are independent. At each gate contract
+the children already forced to fire and ignore the children permanently
+off. The forced set is independent at any gate still being evaluated.
+The remaining matroid records exactly which further children can
+fire without making the gate fire. Thus the same estimate applies
+at each decision node. Apply the argument in Section~13.3 with
+$\beta=\delta/4$ to get the stated size.
+
+\clearpage
+\subsection{16.3. A family outside both earlier hypotheses}
+
+Take $r+1$ rows of $m$ vertices apiece, $r\ge2$, and all edges
+using one vertex in each of any $r$ rows. Each row is an OR gate
+and the root uses a uniform matroid of rank $r-1$ on $r+1$ inputs.
+
+Force one vertex present in each of $r-2$ rows and otherwise retain
+just the last three rows. A pair in different remaining rows is
+forbidden. On choosing one variable from each of the three, the
+event is two out of three. This event cannot be computed by a
+read-once AND/OR tree. At an OR split no minimal pair can cross
+the split, so all three variables must go to one child. At an AND
+split with both children nonconstant, two variables on one side
+already give a forbidden pair without the other child. Simplifying
+fixed inputs proves the exclusion.
+
+In any description by local matroids from Section~13, the same
+restriction gives local matroids of no larger participation bound,
+by contraction and deletion. Fix a vertex $v$ in the first remaining
+row. The second row is independent and all its $m$ vertices make
+forbidden pairs with $v$. In one matroid with $\{v\}$ independent,
+at most one vertex in that row can make such a pair dependent.
+Otherwise the two vertices of the row would be independent but
+neither could augment $\{v\}$. Thus $v$ belongs to at least $m$
+supports. This proves strict enlargement of the range of examples
+with bounds independent of $m$. It gives no impossibility result
+for other approaches to these rows.
+\section{17. A graph obstruction to the derivative comparison}
+
+\textbf{Proposition 18.}
+There exists $d>1$ such that for arbitrarily small $a>0$ some
+graph $H$ satisfies
+\begin{equation}\label{eq:smallgap}
+             D_H(da)-D_H(a)<(d-1)aP_H(a).
+\end{equation}
+In particular neither inequality in \eqref{eq:response} holds in
+full generality. This example concerns the coefficient one, and the
+second inequality only at a particular ratio of intensities.
+
+\paragraph{Proof.}
+Let $T$ have three internally disjoint paths between vertices $0,1$,
+with intermediate vertices respectively $2$, then $3,4$, then $5,6$.
+Write $G$ for its complement. The graph $T$ has eight edges and
+girth five. Hence the independent sets of $G$ consist of the empty
+set, the seven singletons and the eight edges of $T$. At $u=\ln100$
+the odds are $99$. The derivative formula from Section~16 gives
+\[
+    D'_G(u)=7-\frac{7\cdot99+16\cdot99^2}
+                  {(99/100)(1+7\cdot99+8\cdot99^2)}
+       <4.989 .
+\]
+Consider any assignment. If $j$ edges designate $v$, its contribution
+to $P_\sigma(u)$ is $1-100^{-j}$. The vertices designated by no
+edge are independent in $G$, so at most two exist. With at most one
+such vertex the sum is at least $6\cdot0.99$. With exactly two, at
+most one other vertex can be designated by a single edge. Otherwise
+these four vertices induce at most two edges of $G$. This would leave
+at least four edges of $T$ on four vertices and therefore a cycle
+of length at most four. We have proved
+\[
+                  P_G(u)\ge 0.99+4\cdot0.9999 = 4.9896.
+\]
+Consequently for some $t>u$ the secant slope on $[u,t]$ is smaller
+than $P_G(u)$. Set $d=t/u$. For the $m$-clone graph $H=G^{(m)}$
+at $a=u/m$ the two losses equal the two base losses, by Section~9,
+and $P_H(a)=mP_G(u)$ by Theorem~11. This proves \eqref{eq:smallgap}.
+The proof uses the full minimum over assignments, without an
+assumption about vertex order.
+
+The numerical difference is small. It rules out extending the
+exact comparison by merely dropping the tree assumption. In
+particular it leaves open bounds allowing a larger coefficient
+or a larger sampling rate, and it has no negative implication for
+either of the two conjectures.
+\clearpage
+\section{18. Formal scope}\label{sec:scope}
+\begingroup\small
+All entries below have prefix \texttt{Flagship.Containers}. The verifier
+checks the typed statements, including both maps before the input $I$.
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Result & Lean entry point\\ \hline
+Theorem 1 & \texttt{exact\_containers}\\
+Corollary 2 & \texttt{full\_maps\_19\_4}, \texttt{full\_maps\_17}\\
+Theorem 3 & \texttt{Test.sharp}, \texttt{Test.failure}\\
+Signed partition & \texttt{exact\_partition}\\
+Theorem 4 & \texttt{Fragments.Growth.weighted}, \texttt{uniform}\\
+Proposition 4a & \texttt{graph}, \texttt{graph\_floor}, \texttt{Private.no\_reverse}\\
+Theorem 5 & \texttt{Routing.shortfall}, \texttt{Routing.exponential}\\
+Theorem 6, conditional & \texttt{Routing.supplied}\\
+Proposition 6a & \texttt{Routing.Leaves.price\_floor}, \texttt{multiplier\_floor}\\
+Section 9.2 & \texttt{Routing.Leaves.separates}, \texttt{chance\_half}\\
+Weighted switch & \texttt{Routing.marked\_switch}\\
+Theorem 7 & \texttt{Routing.link\_cover}, \texttt{Routing.square\_log}\\
+Theorem 8 & \texttt{Routing.orient\_cover}, \texttt{Routing.point\_cover}\\
+Lemma 9 & \texttt{Routing.clean\_loss}, \texttt{Routing.reverse\_clean}\\
+Corollary 10, conditional & \texttt{Routing.advance\_maps}, \texttt{Routing.head\_maps}\\
+Theorem 11 & \texttt{Routing.clone\_pressure}\\
+Proposition 12 & \texttt{Routing.equal\_rate\_gap}, \texttt{Routing.no\_equal\_price}\\
+Theorem 13 & \texttt{Routing.local\_maps}, \texttt{Routing.local\_tail}\\
+Inequalities \eqref{eq:scaled}, \eqref{eq:matprice} & \texttt{Routing.scaled\_loss}, \texttt{Routing.local\_comparison}\\
+Lemma 14 & \texttt{Routing.local\_assignment}\\
+Theorem 15 & \texttt{Routing.precision\_local}, \texttt{Routing.all\_local\_tail}\\
+Inequalities \eqref{eq:tuned}, \eqref{eq:thinned} & \texttt{Routing.static\_comparison}, \texttt{Routing.pressure\_inflation}\\
+Theorem 16, curve & \texttt{Routing.exact\_tree\_tail}, \texttt{Routing.tree\_comparison}\\
+Theorem 16, bounds & \texttt{Routing.tree\_maps}, \texttt{Routing.tree\_tail}\\
+Equality example & \texttt{Routing.transversal\_heavy}, \texttt{Routing.transversal\_loss}\\
+Sharp multiplier & \texttt{Routing.tree\_sharp}\\
+Theorem 17, response & \texttt{Routing.gate\_derivative}, \texttt{Routing.gate\_interval}\\
+Theorem 17, conclusions & \texttt{Routing.gate\_price}, \texttt{Routing.gate\_maps}, \texttt{Routing.gate\_tail}\\
+Examples in Section 16.3 & \texttt{Routing.Quota.separation}\\
+Proposition 18 & \texttt{Routing.Seven.derivative\_gap}, \texttt{Routing.small\_rate\_gap}\\ \hline
+\end{tabular}
+\end{center}
+Shared prefixes are omitted within rows. Proposition~4a uses \texttt{Fragments.Growth}. Theorem~6 assumes \texttt{Routing.Supply}. Proposition~6a shows that its universal form forces linear loss. Corollary~10 assumes \texttt{Routing.Advance}. The code uses families of designated edges which can overlap at no advantage. Theorem~11 is expressed as an equivalence for all proposed budgets. In Proposition~12 the Lean statement records the three inequalities in \eqref{eq:equalgap}. The formal proof uses
+$Z\le e^{tn}\le e^{2un}$, explaining the factor two in Theorem~6.
+Theorem~13 uses finite independence axioms on the stated supports.
+The code proves \eqref{eq:matprice} and the probability comparison
+\texttt{Routing.probability\_bound} separately for general $b$.
+The endpoint \texttt{Routing.local\_tail} is the combined conclusion
+with coefficient $4$ for $b\le3$.
+Theorem~15 allows a different lower bound on the sampling probability.
+Theorem~16 uses \texttt{Routing.TreeModel} and \texttt{Routing.ReadTree}
+with the rank defined by the two operations in Section~15. The code
+works with acceptance, the complement of the event computed by the
+formula. Its sharpness statement quantifies over every proposed smaller
+constant and every lower bound on the rank.
+Theorem~17 uses \texttt{Routing.MatModel}. Its matroid gates may have unbounded finite fan-in, and the subtrees of each gate have pairwise disjoint supports.
+We make no efficiency claim for the decision rules. Comparisons with
+prior work are prose judgments. AI tools assisted with proofs, code
+and exposition. This is a working manuscript.\par\endgroup
+\clearpage\begingroup
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tauq}{\tau_q}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+\phantomsection\label{app:A}\pdfbookmark[1]{Appendix A}{supp-A}\nopagebreak
+{\small\color{accent}\textsf{\textbf{APPENDIX A}\quad/\quad LOCAL ESTIMATES}}\par
+{\LARGE\bfseries\color{ink}\raggedright Integral covers and exponential avoidance\\from sampled neighborhood size\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\textbf{Abstract.}
+For a hypergraph on $N$ points let $L$ bound the size of the union of the edges through any one point. We give an exponential estimate for avoiding all edges with a sampling threshold $O(q\log^3(2+qL))$. Its exponent uses the entire minimum cost of an integral cover at price $q$. The same quantity $qL$ controls a simultaneous container map. The main step replaces a union bound over rare sets by a bound on their conditional expected number, followed by thinning. No bound on the number or size of the connected components is needed.
+
+\subsection{A.1. Two consequences of the same inequality}
+Let $H$ be a family of nonempty subsets of a finite set $W$, $|W|=N$. An integral cover $\G$ consists of nonempty sets such that every edge contains a member of $\G$. Put
+\[
+  w_q(\G)=\sum_{S\in\G}q^{|S|},\qquad
+  \tauq(H)=\min_{\G\text{ covering }H} w_q(\G).
+\]
+Unused members can be discarded. Let $V_p$ include each point of $W$ independently with probability $p$. Write $\Ind(H)$ for the independent sets and $H[C]$ for the edges contained in $C$. Assume $q>0$ and
+\[
+ \left|\bigcup_{E\in H:\,v\in E}E\right|\le L\qquad(v\in W).
+\]
+Thus $qL$ bounds the expected number of points of $V_q$ in any one of these unions when $q\le1$. Set $i=\max\{48,\lceil\log_2(1+qL)\rceil\}$ and $K=2^{19}i^3$.
+
+\parhead{Theorem 1.}
+For $Kq\le p\le1$,
+\[
+ \Prob(V_p\in\Ind(H))\ \le\ \exp\left(-\frac{p}{4q}\tauq(H)\right).
+ \tag{1}
+\]
+For each $0<\delta\le 1$ there are functions $f,g:2^W\to 2^W$ such that simultaneously for every $I\in\Ind(H)$, with $S=f(I)$ and $C=g(S)$,
+\[
+ S\subseteq I\subseteq C,\qquad |S|\le4KqN/\delta,\qquad
+ \tauq(H[C])\le\delta q |C| .
+ \tag{2}
+\]
+In particular $\tauq(H)\ge4\delta qN$ implies the bound $\exp(-\delta pN)$ in (1). The constants are for convenience. Even the minimum $K$ exceeds $10^{10}$. The improvement concerns the dependence on parameters in large families.
+
+\newpage
+\subsection{A.2. What the local parameter buys}
+The questions in \cc, Conjectures 1.3 and 5.2, ask for $O(\log r)$ in place of $K$ when $r\ge2$ bounds the rank. The relevant ranges there include $0<q<\delta<1/2$. The conclusion in (1) retains the factor $1/4$ for arbitrary cover costs. The argument applies to nonuniform families.
+
+\parhead{Comparison.}
+Our earlier global estimate for (1) takes $K=8192j^2\ell$ for $j\ge4$, $N\le2^j$ and $r<2^\ell$. Its two factors of $j$ arise in separate steps. We replace each use of a count of potential subsets on all $N$ points. We also pay for the largest edges directly. The formal parameter version below retains the improvement when $r$ is small.
+\[
+\begin{gathered}
+ j\ge10,\quad z=2^j,\quad r\ge1,\quad
+ \min\{r,z\}<2^\ell,\quad B=32768j^2\ell,\\
+ 128 B(1+qL)\le z .
+ \tag{3}
+\end{gathered}
+\]
+Here $j,\ell,r$ are integers. Under (3), both conclusions hold with $K=B$.
+
+Taking $j=2i$ and $\ell=2i+1$ gives Theorem 1. Indeed $B\le2^{19}i^3$ and $2^{26}i^3\le2^i$ for $i\ge48$, by induction. We may instead take $\ell$ to be the smaller of $2i+1$ and $1+\lfloor\log_2 r\rfloor$. This gives a sufficient multiplier of order at most
+\[
+ (1+\ln(1+qL))^2\min\{1+\ln r,1+\ln(1+qL)\}.
+\]
+In particular the requested orders follow if $\ln^3(2+qL)=O(\ln r)$, with constants depending on the implied bound.
+
+\parhead{Scope.}
+One can always take $L=N$. For $qN=(\ln N)^a$ with $a>0$ fixed the multiplier is then $O_a((1+\ln\ln N)^3)$, with no structural hypothesis. There is also a gain when neighborhoods overlap heavily but are small compared to $W$. For instance, take a cyclically ordered sequence of blocks of size $b$ and allow arbitrary edges in each pair of consecutive blocks. Then $L=3b$ works for any number of blocks, even for a connected hypergraph. There is no requirement that these local constraints form matroids.
+
+For $qL$ polynomially large in $r$ our estimate can still cost three logarithms in $r$. At fixed small rank an estimate linear in the rank can be better. For uniform large edges with $qL$ small, the direct argument of Section A.6 can suffice. The main use of the recursion is to handle short and intermediate edges. Neither general conjecture follows.
+
+\parhead{Setup.}
+Use the independent sample $R_t=V_{v(t)}$ at intensity $t$, with $v(t)=1-\exp(-t)$. For independent $X$ define
+\[
+ Z_X(t)=\Prob(X\cup R_t\in\Ind(H)),\qquad D_X(t)=-\ln Z_X(t).
+\]
+Use $Z_X(t)=0$ for illegal $X$, and write $D_H(t)=D_{\varnothing}(t)$ with $H$ made explicit.
+
+
+\newpage
+\subsection{A.3. Counting suppressed sets}
+Fix an independent $X$, $0<t\le1$ and $v=v(t)$. Suppress the argument $t$ in $Z_X,D_X$. Write $\mathcal E$ for the event $X\cup R_t\in\Ind(H)$. For any $F\subseteq W$,
+\[
+ \Prob(F\subseteq R_t\mid\mathcal E)=v^{|F|}Z_{X\cup F}/Z_X .
+ \tag{4}
+\]
+Indeed conditioning on $F\subseteq R_t$ has the same effect as adjoining $F$ to an independent sample.
+
+\parhead{Lemma 2.}
+Suppose $\A$ consists of $b$-sets, $b\ge1$, each contained in an edge of $H$, with $Z_{X\cup F}\le Z_X/8$ for every $F\in\A$. If $h\ge1$ and $vL\le bh$, then
+\[
+ |\A|v^b\le16(16h)^b D_X.
+ \tag{5}
+\]
+
+\parhead{Proof.}
+First suppose $\Lambda\ge1$ bounds
+\[
+ \sum_{F'\in\A:\,F'\cap F\ne\varnothing} v^{|F'\setminus F|}
+ \quad(F\in\A).
+\]
+Put $\beta=1/(2\Lambda)$. For $\mathcal B\subseteq\A$ write $M_{\mathcal B}(Y)$ for the number of its members contained in $Y$, and $g(Y)=\exp(-\beta M_{\mathcal B}(Y))$. Let $Y=R_t$. The conditional mean of $M_\A(Y)$ given $\mathcal E$ is at most $|\A|v^b/8$, by (4). Jensen's inequality gives
+\[
+ \Exp \exp(-\beta M_\A(Y))\ \ge\ Z_X \exp(-\beta |\A|v^b/8).
+\]
+For the opposite bound insert $F\in\A\setminus\mathcal B$ next. Pointwise,
+\[
+ g(Y\cup F)\ge g(Y)\left(1-\beta
+   \sum_{F'\in\mathcal B:\,F'\cap F\ne\varnothing}
+   {\bf1}_{F'\setminus F\subseteq Y}\right).
+\]
+Since $g$ decreases, forcing any $J$ gives $\Exp[g(Y){\bf1}_{J\subseteq Y}]\le v^{|J|}\Exp g(Y)$. Consequently
+\[
+ \Exp[g(Y){\bf1}_{F\subseteq Y}]=v^b\Exp g(Y\cup F)\ge v^b\Exp g(Y)/2.
+\]
+Each insertion thus multiplies the mean by at most $1-(1-\exp(-\beta))v^b/2\le\exp(-\beta v^b/4)$. Comparison with the preceding lower bound gives $|\A|v^b\le16\Lambda D_X$.
+
+For each $u\in F$ let $U_u$ be the union of edges through $u$. Every intersecting $F'$ lies in some $U_u$. Summing even over all subsets of $U_u\cup F$ costs at most
+\[
+ h^b\sum_{J\subseteq U_u\cup F}(v/h)^{|J\setminus F|}
+ \le h^b 2^b\exp(vL/h)\le(8h)^b.
+\]
+Here $h^b$ covers the change in weights on sets of size $b$. Summing over $b\le2^b$ choices proves (5).\hfill$\square$
+
+\newpage
+\subsection{A.4. Preserving the logarithm by thinning}
+Set $z=2^j\ge1024$ and $c=z^{-4}$. For an integer $s\ge1$ let $G_X$ be the family of nonempty sets $F$ of size at most $s$ contained in edges of $H$ and satisfying
+\[
+ Z_{X\cup F}(t)< c^{|F|}Z_X(t).
+ \tag{6}
+\]
+It inherits the same bound $L$. Its edges are allowed to be independent in $H$.
+
+\parhead{Lemma 3.}
+Suppose $X$ is independent, $0<t\le1$, $16Lv(t)\le z$ and $t/z\le a\le t$. Then
+\[
+ D_{G_X}(t-a)\le\left(1+\frac1{8z}\right)D_X(t).
+ \tag{7}
+\]
+\parhead{Proof.}
+Let $Y=R_t$ and let $M(Y)$ count the edges of $G_X$ contained in $Y$. For each size $b$ apply Lemma 2 with $h=z/16$. Combining (4) with (6) gives
+\[
+ \Exp[M(Y)\mid\mathcal E]
+ \le16 D_X(t) \sum_{b=1}^s (zc)^b
+ \le32z^{-3}D_X(t).
+ \tag{8}
+\]
+This need not be less than one. In particular Markov's inequality need not give any positive probability of avoiding all members of $G_X$.
+
+Thin $Y$ independently, deleting each of its points with probability $\exp(-4z)$. Conditional on $Y$ it is enough to delete one designated point of each of the $M(Y)$ edges. Repetitions of a designated point help. Hence the probability that the result is independent in $G_X$ is at least
+\[
+\begin{aligned}
+ \Exp[\exp(-4z M(Y)){\bf1}_{\mathcal E}]
+ &\ge Z_X(t)\exp\big(-4z\Exp[M(Y)\mid\mathcal E]\big)\\
+ &\ge \exp\left(-D_X(t)\left(1+\frac1{8z}\right)\right).
+\end{aligned}
+\]
+The marginal retention probability is $v(t)v(4z)$. As $\exp(-t)\ge1/4$,
+\[
+ v(t)-v(t-a)=\exp(-t)(e^a-1)\ge a/4
+ \ge t/(4z)\ge v(t)e^{-4z}.
+\]
+Thus $v(t-a)\le v(t)v(4z)$ and (7) follows by monotonicity.\hfill$\square$
+
+\parhead{Why the scale is local.}
+A bound on the entire number of candidate subsets would involve $N$ even for a disjoint union of identical examples. The conditional count in (8) is proportional to $D_X(t)$ and can grow with the number of components. Thinning converts this count to an additive cost on the logarithmic scale, also proportional to $D_X(t)$. It works in the same way without a decomposition into components.
+
+
+\newpage
+\subsection{A.5. The switch with local suffixes}
+Assume $2\le k\le z$ bounds the rank of $H$, $2q\le t\le1$, $64Lt\le z$. Put
+\[
+ d=4j,\quad a_0=512q,\quad a=d a_0,\quad
+ m=\max\{1,\lfloor k/j\rfloor\},\quad s=k-m .
+\]
+Tilt the law of $X=R_{a_0}$ by $g(X)=Z_X(t)^{1/d}$, and denote the result by $\mu$. Its support consists of independent sets. For $d$ independent untilted copies $X_i$, the survival probability after their union is at most $\prod_i g(X_i)$, since it is bounded by each $g(X_i)^d$. Hence
+\[
+ e^{-D_H(t+a)}\le(\Exp g)^d,\qquad
+ \Exp_\mu D_X(t)=-d\frac{\Exp[g\ln g]}{\Exp g}
+ \le-d\ln\Exp g\le D_H(t+a).
+ \tag{9}
+\]
+We take $0\ln0=0$.
+
+Take the inclusion-minimal members of $\{E\setminus X:E\in H\}$, then retain only those containing no member of $G_X$. Call the resulting family $\Lset_X$. Every edge contains one of the minimal differences. Therefore
+\[
+ \tauq(H)\le \tauq(G_X)+w_q(\Lset_X).
+ \tag{10}
+\]
+
+\parhead{Lemma 4.}
+With the preceding parameters,
+\[
+ \Exp_\mu w_q(\Lset_X)\le 2^{-k}(q/t)\Exp_\mu D_X(t).
+ \tag{11}
+\]
+\parhead{Proof.}
+For each $F\in\Lset_X$, $X\cup F$ is illegal, so (6) forces $|F|>s$. Fix a $B'\subseteq F$ of size $b=|F|-m$ and set $Y=X\cup B'$ and $T=F\setminus B'$. Then $k/2\le b\le s$. In fact $|F|=k$ when $m=1$, and otherwise $m\le k/4$. Failure of (6) for $B'$ gives $g(Y)\ge2^{-b}g(X)$. Since $F$ misses $X$,
+\[
+ \mu(X) q^{|F|}\le\mu(Y) (2q/(e^{a_0}-1))^b q^m
+ \le\mu(Y)16^{-k} q^m .
+ \tag{12}
+\]
+For given $Y,T$ fix any one edge $E_0\subseteq Y\cup T$. Then $E_0\setminus X\subseteq F$ and minimality gives equality. Thus $F\subseteq E_0$ and $X=Y\setminus F$. There are at most $2^k$ possible pairs $X,F$. Moreover $T$ is contained in an original edge, so the set of possible suffixes at $Y$ inherits $L$.
+
+\newpage
+For each independent $Y$, take all $m$-sets $T$ contained in some edge with $Y\cup T$ illegal. If $m=1$, every successful extension must omit all these points. Thus their number times $t$ is at most $D_Y(t)$. If $m\ge2$, their number $A$ satisfies
+\[
+ A v(t)^m\le16(16z/64)^m D_Y(t)\le z^m D_Y(t)\le 2^k D_Y(t).
+\]
+This is (5) with $h=z/64$, followed by $16\le4^m$ and $jm\le k$. Since $q\le t/2\le v(t)$, we have $q^m\le2(q/t)v(t)^m$. In either case the total suffix weight is at most $2^{k+1}(q/t)D_Y(t)$. Combining with (12) and the decoding multiplicity yields (11) since $16^{-k}2^k2^{k+1}\le2^{-k}$.\hfill$\square$
+
+\subsection{A.6. Short edges and long edges}
+We first work at intensities $T$ satisfying
+\[
+ Bq\le T\le1,\qquad T\le zq,\qquad 64LT\le z.
+ \tag{13}
+\]
+For $1\le k\le z$ put
+\[
+ b_k=\tfrac32-2^{-k}+k/(4z),\qquad
+ \gamma=1+1/(2j),\qquad u=3T/4.
+\]
+Then $1\le b_k\le2$, and for $1\le s<k\le z$,
+\[
+ 2^{-k}+b_s(1+1/(8z))\le b_k.
+ \tag{14}
+\]
+Indeed $2^{-s}-2^{-k}\ge2^{-k}$ and $b_s/(8z)\le(k-s)/(4z)$.
+
+\parhead{Claim.}
+For any family of rank at most $k$ with the same neighborhood bound, any integer $n\ge0$ with $k<\gamma^n$, and any $2na+u\le T'\le T$,
+\[
+ \tauq(H)\le b_k(q/u) D_H(T').
+ \tag{15}
+\]
+The case $n=0$ is empty. For rank one this follows from $\tauq(H)=q D_H(T')/T'$. For the induction use $t=T'-a$. We have $u\ge 2q$, $t\le za$ and $u+2(n-1)a\le t-a$. Moreover $m\ge k/(2j)$, so $s\gamma\le k$ and $s<\gamma^{n-1}$. Use (15) for $G_X$ at time $t-a$ and apply (7). Averaging (10) and using (11) gives
+\[
+ \tauq(H)
+ \le \left(2^{-k} +b_s(1+1/(8z))\right)(q/u)\Exp_\mu D_X(t).
+\]
+Now (14) and (9) prove the claim. In particular, the time cost of thinning has been counted on every round.
+
+
+\newpage
+Take $k=\min\{r,z\}$, $n=2j\ell$. Then $\gamma^{2j}\ge2$, so $k<\gamma^n$ by (3), and $2na=8192j^2\ell q\le T/4$. Apply (15) to $H_{\le z}$, the family of edges of size at most $z$. Since removing edges decreases $D$, we obtain
+\[
+ T\tauq(H_{\le z})\le (8/3)q D_H(T)\le 3qD_H(T).
+ \tag{16}
+\]
+
+\parhead{Long edges.}
+Cover each remaining edge by itself. For $k>z$ the family of $k$-edges has size $A_k$ with
+\[
+ A_k v(T)^k\le16\cdot16^k D_H(T)
+\]
+by (5) at $X=\varnothing$, $h=1$, as $Lv(T)\le z$. Since $T\ge65536q$ and $v(T)\ge T/2$,
+\[
+ 16\cdot16^k\frac{T q^{k-1}}{v(T)^k}
+ \le 512 \left(\frac{32q}{T}\right)^{k-1}\le 2^{-k}
+ \qquad(k\ge2).
+\]
+Thus $T\sum_{k>z} A_k q^k\le qD_H(T)$. Combining with (16) proves
+\[
+ T\tauq(H)\le4qD_H(T).
+ \tag{17}
+\]
+The argument for these long edges alone does not require rank recursion.
+
+\parhead{All larger intensities.}
+For arbitrary $p\in[Bq,1]$ let $n=\lfloor p/(Bq)\rfloor\ge1$ and $T=p/n$. Then $Bq\le T\le2Bq$, so (3) implies (13). The union of $n$ independent copies of $R_T$ has the law of $R_p$, and independence of the union requires independence of every copy. Consequently $D_H(p)\ge nD_H(T)$ and
+\[
+ p\tauq(H)\le4qD_H(p).
+ \tag{18}
+\]
+Since $v(p)\le p$, this gives (1) with $K=B$. No extra loss is paid in passing from the short interval to $p$.
+
+\parhead{Why the two logarithms remain.}
+To lower rank by $m$ we need to control the sum over the $m$ remaining points in Section A.5. Our proof arranges $z^m\le2^k$ for $m>1$, giving $O(j\ell)$ rounds. Independently we pay $O(jq)$ intensity per round because (6) was defined with $c=z^{-4}$. The proof allows $L$ much smaller than $N$ but gives no absolute substitute for $j$.
+
+\newpage
+\subsection{A.7. From the exponential estimate to one map}
+Assume (3) and put $t=Bq$, $\eta=\delta/4$. If $\eta\le t$, use $S=C=I$. Otherwise $0<t<1$. For a fixed independent input $I$, maintain a set $S\subseteq I$ of accepted points and a set $U$ of undecided points, starting at $\varnothing,W$, with $I\subseteq S\cup U$. Use the residual family
+\[
+ A=\{E\setminus S:E\in H,\ E\subseteq S\cup U\}.
+\]
+Its edges are nonempty, it has rank at most $r$, and its neighborhoods are subsets of the original ones. Write $w=e^t-1$ and
+\[
+ M=\sum_{Y\subseteq U:\, S\cup Y\in\Ind(H)} w^{|Y|}
+   =\exp(t |U|-D_A(t)).
+\]
+Here $D_A$ is evaluated on $U$. While $D_A(t)>\eta t|U|$ there is a point for which the section $M_1$ obtained by accepting that point and removing it from $U$ satisfies $M_1\le(1-\eta)M$. To see this, give $Y$ probability proportional to $w^{|Y|}$ among legal choices. If every point had larger $M_1$, then
+\[
+ \Exp |Y| > (1-\eta)w|U|.
+\]
+On the other hand $\ln M=\mathsf H(Y)+(\ln w)\Exp|Y|$, with entropy in nats. Reveal the points in any fixed order. Each conditional inclusion probability $x$ is at most $v(t)$ by downward closure. Writing $h$ for binary entropy, concavity on $[0,v(t)]$ gives $h(x)+x\ln w\ge xt/v(t)$. The chain rule yields
+\[
+ \ln M\ge (t/v(t))\Exp |Y| \ge (1-\eta)t |U|,
+\]
+a contradiction. The argument in Lean proves the same entropy inequality by induction.
+
+Use fixed tie breaking. Test membership in $I$, remove the tested point from $U$, and insert it into $S$ on a yes. On a no, $M$ cannot increase. A yes multiplies $M$ by at most $e^{-\eta}$. Since $1\le M\le\exp(tN-\eta|S|)$, the final $S$ has size at most $4BqN/\delta$. At termination $D_A(t)\le\eta t|U|$, so (18) for $A$ gives $\tauq(A)\le\delta q|U|$. The same cover works in $C=S\cup U$. The tests are reconstructible from the final $S$, since each tested point received a yes exactly when it lies in $S$. This proves (2).\hfill$\square$
+
+{\raggedright\parhead{Sources and checks.}
+\cc\ M.~Campos and X.~Cheng, \emph{Containers meets Park--Pham}, v1, pp.~3 and 18.
+\cs\ M.~Campos and W.~Samotij, \emph{Towards an Optimal Hypergraph Container Lemma}, Question 7.1.
+The tilt, the minimal differences and the decoding step also occur in our companion draft on spanning universality. The repository includes the dependencies. In \texttt{Sprinkle.Reach} see \texttt{near\_pack}, \texttt{rare\_local}, \texttt{ending\_total}, \texttt{price}, \texttt{cube\_tail} and \texttt{cube\_maps}.\par}
+\endgroup
+\clearpage\begingroup
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tauq}{\tau_q}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+\phantomsection\label{app:B}\pdfbookmark[1]{Appendix B}{supp-B}\nopagebreak
+{\small\color{accent}\textsf{\textbf{APPENDIX B}\quad/\quad A LIMIT OF ONE METHOD}}\par
+{\LARGE\bfseries\color{ink}\raggedright The cost of forbidding suppressed sets\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\textbf{Abstract.}
+We test a possible simplification of a rank reduction in our work on hypergraph avoidance. A short set may be extremely unlikely inside an independent sample. Forbidding all such sets at once can increase both the minimum cover cost and the negative logarithm of the avoidance probability by a factor linear in the rank. The example uses uniform families before and after the reduction. It leaves both conjectures of Campos and Cheng open.
+
+\subsection{B.1. A proposed reduction}
+On a finite set $W$ of $M$ vertices, let $H$ consist of nonempty edges. A cover is a family of nonempty sets such that each edge contains a member. Its cost at $q>0$ is the sum of $q^{|F|}$ over its members. Write $\tau_q$ for the minimum cost. Let $R_t$ include points independently with probability $v(t)=1-\exp(-t)$. Put
+\[
+ Z_A(t)=\Prob(A\cup R_t\text{ contains no edge of }H),\qquad
+ D_H(t)=-\log Z_\varnothing(t).
+\]
+For $0<c<1$, take $G$ to consist of every nonempty $A$ contained in an edge of $H$ with
+\[
+ |A|\le d,\qquad Z_A(t)< c^{|A|}Z_\varnothing(t). \tag{1}
+\]
+Conditional on avoiding $H$, the chance that $R_t$ contains such an $A$ is less than $(c v(t))^{|A|}$. This follows by forcing all points of $A$ present.
+
+\parhead{Theorem.}
+Fix an integer $d\ge2$, $0<c\le1/8$, $0<s\le1$, $t,q>0$ and $0<\varepsilon<1$. There are arbitrarily large $2d$-uniform $H$ such that every set of size at most $d$ is independent in $H$ and extends to an edge. The entire family $G$ in (1) is $d$-uniform. Moreover
+\[
+\begin{aligned}
+ \tau_q(H)&=qM/d, &\tau_q(G)&\ge (1-\varepsilon)qM,\\
+ D_H(t)&\le tM/d, &D_G(s)&\ge(1-\varepsilon)sM.
+\end{aligned}\tag{2}
+\]
+For $s=t\le1$ both ratios are at least $(1-\varepsilon)d$. The gap remains linear when $s=t/2\le1$. In particular $c$ can depend on $d$ alone and be as small as desired. The construction size depends on $c$.
+
+\parhead{Scope.}
+The local estimate in Section~A.4 makes $c$ small in terms of the size of a sampled neighborhood. Here that size is unbounded even for fixed $d$. The theorem rules out a uniform constant bound in the indicated replacement at an empty prefix. It leaves open reductions which choose a prefix or charge only selected tests.
+\newpage
+\subsection{B.2. Words with many copies}
+Set $\alpha=s\varepsilon^2/8$ and $\eta=c^d/4$. Choose positive integers $m,L$ so that
+\[
+ m\ge \frac{d^2}{\alpha\eta^2},\qquad
+ N=d^m,\qquad Lt\ge4N,\qquad qL\ge1.
+ \tag{3}
+\]
+In particular $m\ge12$, $\eta m\ge1$, $N\ge4d$ and $N\ge md$. Write $\Omega=(\mathbb Z/d\mathbb Z)^m$, $K=N/d$, $W=\Omega\times[L]$ and $M=NL$. A cell consists of all words with a specified letter in a specified position. There are $md$ cells, each of size $K$. For $Y\subseteq W$ write $\pi Y$ for its set of words, ignoring copies.
+
+Take as $H$ all $2d$-sets whose words meet every cell. Each set of size at most $d$ extends to an edge by adjoining one copy of each constant word, then filling to size $2d$. Missing any fixed cell guarantees avoidance. This gives both upper bounds for $H$ in (2).
+
+\parhead{Lemma 1.}
+If $U\subseteq\Omega$ has at least $N-K$ words and meets every cell, then some subset of $U$ of size at most $d+1$ meets every cell.
+
+\parhead{Proof.}
+Add a constant letter to all positions of a word. The orbits of these translations partition $\Omega$ into $K$ sets of $d$ words, each meeting every cell. If one orbit lies in $U$, we are done. Otherwise each orbit omits exactly one word from $U$.
+
+Choose $x\notin U$ and $y\in U$ differing in just one position $i$. Such a pair occurs on a path from any outside word to any inside word, changing one letter at a time. All other words in the orbit of $x$ lie in $U$. Replace $x$ by $y$. Only the cell prescribing $x_i$ at $i$ may now be missed. Add a word of $U$ in that cell.\hfill$\square$
+
+\subsection{B.3. The input price is exact}
+Take a cover $\G$ of $H$. Choose independently and uniformly one copy of each word. Every $2d$-set of words meeting all cells lifts to an edge on these copies. Retain the members of $\G$ lying entirely in this selection, and project them. Each member of size $b$ survives with probability at most $L^{-b}$ and has projected size $b$ if it survives. At price $qL$ the expected cost is therefore at most the original cost.
+
+Each retained member costs at least $qL$ by (3). Picking one word per member must hit every $2d$-set meeting all cells. Fewer than $K$ words cannot do this. Their complement meets every cell and has at least $2d$ words, so Lemma 1 applies and its witness can be enlarged to size $2d$. The original price is thus at least $qLK=qM/d$.
+\newpage
+\subsection{B.4. The conditional probabilities}
+Write $h(A)$ for the number of cells missed by $\pi A$. Put $u=Lt$ and $b=\exp(-uK)$. We claim that for every $A\subseteq W$,
+\[
+ \frac{h(A)}{2}\,b \ \le\ Z_A(t)\ \le\ (h(A)+1)b . \tag{4}
+\]
+The projection of $R_t$ includes each word independently with probability $1-\exp(-u)$. For each cell missed by $\pi A$, the chance that this cell remains empty is $b$. Two different cells have union of size at least $3K/2$. Indeed distinct letters at one position give disjoint cells, and for different positions the intersection has size $K/d$.
+
+For the lower bound, sum the probabilities of missing each cell and subtract the probabilities for ordered pairs of distinct missed cells. Even with this double subtraction the result is at least
+\[
+ h(A)b(1-md \exp(-uK/2))\ \ge\ h(A)b/2,
+\]
+since $uK\ge4md$ and $\exp(x)\ge1+x$. Missing any cell suffices.
+
+For the upper bound, account first for the same single-cell events. If $\pi(A\cup R_t)$ meets every cell and has at least $N-K$ words, Lemma 1 produces an edge after filling up to $2d$. In all remaining cases of avoidance, $\pi R_t$ misses at least $K+1$ words. By summing over all possible missing sets, this probability is at most $2^N\exp(-u(K+1))\le b$. Equivalently, exponential tilting from $u$ to $1$ gives the bound $\exp(N-u(K+1))\le b$ used in the formal proof. This proves (4).
+
+Since $h(\varnothing)=md$, we also have
+\[
+ tM/d-\log(2md)\le D_H(t)\le tM/d .
+\]
+For $1\le j=|A|<d$, each position misses at least $d-j$ letters, and $d\le2^j(d-j)$. Consequently
+\[
+ \frac{Z_A(t)}{Z_\varnothing(t)}\ \ge\
+ \frac{d-j}{4d}\ \ge\ 2^{-j-2}\ \ge\ c^j .
+\]
+Thus $G$ is $d$-uniform. On the other hand, if $1\le |A|\le d$ and $h(A)<\eta m$, then
+\[
+ Z_A(t)< 2\eta m b \le c^d Z_\varnothing(t) \le c^{|A|}Z_\varnothing(t).
+\]
+Every such $A$ belongs to $G$ by the extension property. Here $\eta m\ge1$ absorbs the extra term in (4).
+\newpage
+\subsection{B.5. A large family contains a suppressed set}
+\parhead{Lemma 2.}
+Suppose $U\subseteq\Omega$ contains no nonempty set of at most $d$ words missing fewer than $\eta m$ cells. Then
+\[
+ |U|/N\le d^2/(\eta^2m)\le\alpha .
+\]
+\parhead{Proof.}
+Assume $U\ne\varnothing$ and let $f(x)$ be Hamming distance to $U$. For a uniformly random word $x$, $\operatorname{Var} f(x)\le m$. To see this, average out a coordinate at a time. Each step preserves the mean and decreases the second moment by at most one, as the range in any single coordinate has length at most one. Averaging preserves that property in the remaining coordinates. Since $f=0$ on $U$,
+\[
+ (|U|/N)(\Exp f)^2\le m .
+\]
+For every constant shift $j$, choose a closest word in $U$ to $x+j$. These choices give a nonempty set of at most $d$ words. The original $d$ translates hit all cells, and changing a letter can lose at most one cell. Hence $\sum_j f(x+j)\ge\eta m$. Taking expectations gives $d\Exp f\ge\eta m$, as required.\hfill$\square$
+
+\subsection{B.6. The two costs after replacement}
+If $X$ avoids $G$, its words satisfy Lemma 2 by Section B.4, so $|X|\le\alpha M$. Moreover in any choice of one copy per word, a set of more than $\alpha N$ chosen vertices contains an edge of $G$. Repeat the random selection argument of Section B.3. At least $(1-\alpha)N$ words are needed to hit all the projected edges. Thus $\tau_q(G)\ge (1-\alpha)qM\ge (1-\varepsilon)qM$.
+
+For the probability estimate set $a=s\varepsilon/2$ and $B=1+2/\varepsilon$. We have $\exp(s)-1\le\exp(B)(\exp(a)-1)$, since $\exp(s)-1\le s\exp(s)$, $s\le1$ and $s=2a/\varepsilon$. Compare point probabilities of samples of size at most $\alpha M$ at the two intensities. Summing gives
+\[
+ \Prob(R_s\text{ avoids }G)\le
+ \exp\big((a-s+B\alpha)M\big)\le\exp\big(-(1-\varepsilon)sM\big).
+\]
+This completes (2).\hfill$\square$
+
+\parhead{Verification and context.}
+See \texttt{Words.example\_half} and \texttt{Words.Inflation} in the accompanying Lean files. The two conjectures of \href{https://arxiv.org/abs/2612.07914v1}{Campos and Cheng} concern the original hypergraph at logarithmic sampling rates. Neither asks for the replacement (1). In particular (2) is compatible with those conjectures.
+\endgroup
+\clearpage\begingroup
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://arxiv.org/abs/2408.06617}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\phantomsection\label{app:C}\pdfbookmark[1]{Appendix C}{supp-C}\nopagebreak
+{\small\color{accent}\textsf{\textbf{APPENDIX C}\quad/\quad STRUCTURAL RESULTS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Integral covers and exponential avoidance\\under restrictions on edge intersections\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\textbf{Abstract.}
+Suppose that on each edge of a hypergraph, the intersections of size at least two with the other edges form a chain under inclusion. The rank and vertex degrees may be arbitrarily large. We bound the probability of independence at sampling probability $p\ge 6q$ by $\exp(-p\tau_q/(4q))$, where $\tau_q$ is the full cost of a minimum integral cover. The estimate gives fingerprints of size at most $24qn/\delta$. It applies in particular to linear hypergraphs. When the chain condition includes the singleton intersections, we determine the exact rank-dependent price curve at every reciprocal integer $q$ and characterize the uniform sampling multipliers. We give a weaker local condition under which both logarithmic bounds asked for by Campos and Cheng hold.
+
+\subsection{C.1. What the hypotheses allow}
+Let $H$ be a family of nonempty subsets of a finite ground set $W$ with $n$ points. A set is \emph{legal} if it contains no member of $H$. Write $\Ind(H)$ for these sets. For $q>0$ put
+\[
+ \tau_q(H)=\min\left\{\sum_{S\in G}q^{|S|}:
+ \ \varnothing\notin G,\quad \forall E\in H\ \exists S\in G\ (S\subseteq E)\right\}.
+\]
+There is no truncation at one. The rank is an upper bound on edge size. A product sample $W_p$ retains each point independently with probability $p$. Write $\ch(t)=1-\e^{-t}$, $R_t=W_{\ch(t)}$, $Z_H(t)=\Prob(R_t\in\Ind(H))$ and $D_H(t)=-\log Z_H(t)$. Logs are natural.
+
+For each edge $E$, consider its traces $E\cap F$ with $F\in H$. We distinguish two hypotheses.
+\begin{itemize}\setlength\itemsep{2pt}
+\item[(C2)] On each $E$, the traces of size at least two form a chain under inclusion.
+\item[(C1)] On each $E$, all nonempty traces form a chain under inclusion.
+\end{itemize}
+Linear hypergraphs satisfy (C2), since distinct edges then meet in at most one point. So does every graph. In the other direction two large edges may agree in all but one point. The edges $\{a,b\},\{b,c\},\{c,d\}$ satisfy (C2) but violate (C1) on the middle edge.
+
+\newpage
+\subsection{C.2. Results and scope}
+A fingerprint bound with multiplier $K$ means that there are functions $f,g$ such that simultaneously for all $I\in\Ind(H)$, writing $S=f(I)$, $C=g(S)$,
+\[
+ S\subseteq I\subseteq C\subseteq W,\qquad |S|\le Kqn/\delta,\qquad
+ \tau_q(H[C])\le\delta q |C|. \tag{1}
+\]
+Here $H[C]$ consists of the edges contained in $C$.
+
+\parhead{Theorem 1.}
+Under (C2), for every $0<6q\le p\le1$,
+\[
+  \Prob(W_p\in\Ind(H))\le \exp\big(-p\tau_q(H)/(4q)\big). \tag{2}
+\]
+For every $q>0$ and $0<\delta\le1$ we have (1) with $K=24$.
+
+The multiplier in (2) suffices for Conjecture 1.3 of \cc\ on this class, since $\tau_q(H)\ge 4\delta q n$ gives the requested exponent. Conjecture 5.2 there asks for (1) with $K=O(\log r)$ for rank $r\ge2$. Neither constant in Theorem 1 is asserted to be best.
+
+\parhead{Theorem 2.}
+Under (C1), for rank at most $r\ge1$ we have
+\[
+ D_H(t)\ge f_r(t,q)\tau_q(H),\qquad
+ f_1=\frac tq,\qquad f_{i+1}=\frac{-\log(1-\ch(t)\ch(f_i))}{q}. \tag{3}
+\]
+For each $q=1/m$ with $m$ a positive integer, and each $r$, a single hypergraph of price one realizes equality simultaneously for all $t\ge0$.
+
+For $c,b>0$ the bound $D_H(-\log(1-cq))\ge b\tau_q(H)$ holds for all (C1) families of all ranks and all $0<cq<1$ if and only if
+\[
+                         b\le c(1-\e^{-b}). \tag{4}
+\]
+Thus the optimal uniform multiplier in place of $6$ in (2) for (C1) is $4\log(4/3)$. This concerns (2) for \emph{all} prices. The lower examples need not meet the density hypothesis of \cc.
+
+\parhead{Theorem 3.}
+For legal $X$ let $N(X)=\{v:X\cup\{v\}\notin\Ind(H)\}$. Suppose that
+\[
+ \forall X\in\Ind(H),\ E\in H\quad\exists v\in E:
+ \quad v\in N(X)\quad\text{or}\quad X\cup(E\setminus\{v\})\in\Ind(H). \tag{5}
+\]
+For rank at most $r\ge2$ this gives (2) when $98304 q\log r\le p\le1$ and (1) with $K=393216\log r$ for $0<\delta\le1$. The general conjectures remain open.
+
+\newpage
+\subsection{C.3. A local test and a product-measure comparison}
+If $E$ has no point blocked by $X$, consider all $F\in H$ with $F\subseteq X\cup E$. Each $E\cap F$ contains at least two points outside $X$. Under (C2) a smallest such trace is contained in all the others. Take $v$ outside $X$ in this smallest trace. Then no edge lies in $X\cup(E\setminus\{v\})$, proving (5).
+
+For a strict example, take all triples through $a$ on $\{a,b,c,d\}$. The traces $ab,ac$ on $abc$ are incomparable. If $a\notin X$, one can delete $a$ from any edge. Otherwise a legal $X$ has at most one other point, so one of the other points of the edge is blocked or can be omitted. This proves (5). If we add $bcd$, condition (5) fails with $X=\{d\}$ and $E=abc$.
+
+\parhead{Lemma 4.}
+Let $\A$ be a finite family of subsets of $W$, each $T\in\A$ equipped with its own down-set $L_T\subseteq 2^W$. If $X$ and $R$ are independent product samples with inclusion probabilities $x$ and $y$, respectively, $0\le y\le x\le1$, then
+\[
+ \Prob(\exists T\in\A:\ T\subseteq R,\ X\cup T\in L_T)
+ \le \Prob(\exists T\in\A:\ T\subseteq X,\ X\in L_T). \tag{6}
+\]
+
+\parhead{Proof.}
+For a fixed $P\subseteq W$, require $T$ to be present in $X$ on $P$ and in $R$ elsewhere. Keep the test $X\cup T\in L_T$. We add one point $v$ at a time to $P$ and show that the acceptance probability cannot decrease.
+
+Fix both samples off $v$. States $00,11$ have unchanged tests, writing the $X$ bit first. If $10$ passed the old test, a witness did not use $v$ and both $10,01$ pass the new test by downward closure. If only $01$ passed among the two mixed states, the old witness works in the new $01$ when it omits $v$ and in the new $10$ when it uses $v$. This suffices since $x(1-y)\ge(1-x)y$. Averaging and iterating gives (6).\hfill$\square$
+
+The proof is a coordinate compression. The part we need is that the choice among the certificates is made after the samples are seen. In particular there is no factor for the number or size of the eligible $T$.
+
+\subsection{The obstruction in the absence of (5)}
+For the four triples above, $X=\{d\}$ and $E=abc$, all three one-point deletions already create an edge with $X$. One could instead choose a smaller $T$ which becomes a witness only with the help of $X$. The new test that $X\cup T$ blocks $v$ is increasing in $X$, whereas (6) requires a down-set. The estimate does not pass to these new witnesses.
+
+\newpage
+\subsection{C.4. Charging vertices to a derivative}
+An assignment $\sigma$ designates one point $\sigma(E)\in E$ for each edge. For a fixed assignment and $v\in W$ put
+\[
+ H_v=\{E\setminus\{v\}:\sigma(E)=v\},\quad
+ P_\sigma(a)=\sum_{v\in W}\Prob(R_a\text{ contains a member of }H_v).
+\]
+An empty link family contributes zero. A family containing the empty set contributes one. Each summand is nondecreasing in $a$.
+
+\parhead{Lemma 5.}
+For every family satisfying (5) and every $a>0$ there is an assignment with $P_\sigma(a)\le 2D'_H(a)$. For $t>a>0$ there is an assignment with
+\[
+       (t-a)P_\sigma(a)\le 2(D_H(t)-D_H(a)). \tag{7}
+\]
+
+\parhead{Proof.}
+The exponential clock parametrization gives, for $X$ of law $R_a$,
+\[
+ -Z'_H(a)=\sum_{v\in W}\Prob(X\in\Ind(H),\ v\in N(X)),
+ \qquad D'_H(a)=\Exp\big[|N(X)|\mid X\in\Ind(H)\big]. \tag{8}
+\]
+Indeed add an independent round of duration $h$. A legal sample fails to first order precisely when one of its blocked points is added. The probability of at least two arrivals is $O_W(h^2)$. All probabilities here are smooth finite sums.
+
+For every legal $X$ designate a point as in (5) for each $E$, using fixed tie-breaking. Test this assignment on an independent $R$ of law $R_a$. For each $v$, the event of a charge and a legal $X$ is contained in the union of
+\begin{itemize}\setlength\itemsep{1pt}
+\item $X$ legal and $v\in N(X)$,
+\item some $E\ni v$ having $T=E\setminus\{v\}\subseteq R$ and $X\cup T$ legal.
+\end{itemize}
+The second probability is bounded by the first by applying (6) to all such $T$ with $L_T=\Ind(H)$. Indeed if $T\subseteq X$ and $X$ is legal, then $v\in N(X)$. Sum over $v$ and divide by $Z_H(a)>0$. By (8) some fixed legal $X$ gives the first claim. Apply that claim at the point $u\in(a,t)$ supplied by the mean value theorem for $D_H$, then use $P_\sigma(a)\le P_\sigma(u)$ for the resulting assignment. This proves (7).\hfill$\square$
+
+\parhead{Converting an assignment into an integral cover.}
+In each nonempty star one may choose $\{v\}$, or append $v$ to every set of a cover of $H_v$. Ignoring duplicate sets only helps. With $\tau_q=+\infty$ on families containing the empty set we obtain
+\[
+              \tau_q(H)\le q\sum_v\min(1,\tau_q(H_v)). \tag{9}
+\]
+
+\newpage
+\subsection{C.5. The sharp recursion for (C1)}
+First suppose (C1) holds. In every nonempty family choose one edge $E$. Pick $v$ in a smallest nonempty trace on $E$. Every edge meeting $E$ contains $v$. In fact all edges through $v$ are disjoint from all remaining edges. To see this, suppose $F$ contains $v$ and meets some $G$ omitting $v$. Then $F\cap E$ and $F\cap G$ are comparable. The first cannot be contained in the second because of $v$. The reverse inclusion forces $G$ to meet $E$, a contradiction.
+
+We can therefore split off a component with a common vertex, called its root. After deleting the root from each edge of the component, (C1) still holds. The proof follows by removing the same point from each trace. Components on disjoint supports have additive cost and additive $D$. A nonempty covering set cannot serve two such components.
+
+For a component with root $v$ and family $A$ below it, the probability of containing an edge is $\ch(t)\ch(D_A(t))$. Its log loss is
+\[
+             J_t(z)=-\log(1-\ch(t)\ch(z)),\qquad z=D_A(t).
+\]
+The function $J_t$ is increasing, concave on $[0,\infty)$ and vanishes at zero, as is seen by differentiation. The price of this component is at most $q\min(1,\tau_q(A))$ by (9). If $A$ contains the empty set the loss is simply $t$, the price is at most $q$ and $q f_i\le t$ for each $i$.
+
+\parhead{Proof of (3).}
+For rank one, count distinct singleton edges. At rank $i+1$ apply induction to $A$, when it has no empty edge. With $x=\min(1,\tau_q(A))$ we have
+\[
+        J_t(D_A(t))\ge J_t(f_i x)\ge x J_t(f_i)
+                  =q x f_{i+1}.
+\]
+Splitting into components proves the claim. The case $t=0$ is included.
+
+\parhead{Equality for $q=1/m$.}
+Start with $m$ disjoint singleton edges. Given the previous family of price one, add one new point to every edge and take $m$ vertex-disjoint copies of the resulting rooted component. Both operations preserve (C1). The component costs exactly $q$. The single root suffices. In any cover omitting the root singleton, deleting the root from every covering set leaves a cover of the old family by nonempty sets. Its cost is at most $1/q$ times the proposed cost, since $q\le1$. The union has price $mq=1$. Its log loss is $m J_t(f_i)=f_{i+1}$. This proves simultaneous equality for every $t$.\hfill$\square$
+
+\newpage
+\subsection{C.6. Uniform multipliers and the density caveat}
+We prove a slightly more precise form of (4). Fix $a\ge0$, $q>0$ and $b>0$. If
+\[
+                 \ch(bq)\le \ch(a)\ch(b), \tag{10}
+\]
+then $D_H(a)\ge b\tau_q(H)$ for every (C1) family. Indeed (10) says $J_a(b)\ge bq$. As $J_a(b)\le a$, we have $f_1\ge b$ and hence $f_i\ge b$ by induction.
+
+When (10) fails and $q=1/m$, a finite rank already violates this bound. Write $L(x)=J_a(x)/q$. Concavity and $L(0)=0$ give, for $x\ge b$,
+\[
+          x-L(x)\ge (x/b)(b-L(b))\ge b-L(b)>0 .
+\]
+Thus the sequence cannot stay above $b$ at all ranks. Apply the equality construction at the first rank below $b$.
+
+Now take $\ch(a)=cq$. If $b\le c\ch(b)$ then $\ch(bq)\le bq\le cq\ch(b)$, proving sufficiency in (4). Conversely if $b>c\ch(b)$, choose arbitrarily small reciprocal integers $q$ with $cq<1$ and
+\[
+                    c\ch(b)< b/(1+bq).
+\]
+Since $\ch(bq)\ge bq/(1+bq)$, condition (10) fails, giving necessity. The desired exponent in (2) corresponds to $b=c/4$. Hence (4) reduces to $1-\e^{-c/4}\ge1/4$, or $c\ge4\log(4/3)$. If $p=1$, avoidance is zero for nonempty $H$ and one otherwise. This finishes Theorem 2.\hfill$\square$
+
+\subsection{Why this does not give a matching example under a density assumption}
+The construction at rank $r$ has $m^r$ leaves and at least that many vertices. For rank at least two, $q=1/m$ and $\delta>q$ give $4\delta q n>4$ while the price is one.
+
+In fact any (C1) family has at most $n$ edges. In each edge $E$ choose a point outside its largest proper trace, taking the trace empty if necessary. Any other edge containing this point contains $E$ in full. Two different edges therefore cannot choose the same point. If there are $s$ singleton edges, the original edges themselves give
+\[
+                        \tau_q(H)\le s q+nq^2\quad(0<q<1).
+\]
+For $\tau_q(H)\ge4\delta qn$ with $\delta>q$ we get $s\ge(4\delta-q)n\ge 3\delta n$. Avoiding just these singletons already gives $\Prob(W_p\in\Ind(H))\le\e^{-\delta pn}$. The utility of (3) in our argument is to handle links at \emph{arbitrary} prices, including very small ones.
+
+\newpage
+\subsection{C.7. Avoidance without a rank parameter}
+Suppose (C2) holds. Every $H_v$ in Section C.4 satisfies (C1). Indeed, among the edges assigned to $v$, each nonempty trace after deleting $v$ comes from a trace of size at least two before deletion. Suppose $a,b>0$ satisfy
+\[
+                           bq\le\ch(a)\ch(b). \tag{11}
+\]
+By (10), $D_{H_v}(a)\ge b\tau_q(H_v)$ when the link has no empty edge. Concavity of $\ch$ then gives
+\[
+        \Prob(R_a\text{ contains a member of }H_v)
+           \ge\ch(b)\min(1,\tau_q(H_v)).
+\]
+The formula still holds for an empty edge. Use (9) for the assignment in (7). For $t>a$ we obtain
+\[
+                (t-a)\ch(b)\tau_q(H)
+                  \le 2q(D_H(t)-D_H(a)). \tag{12}
+\]
+
+\parhead{Actual sampling probability.}
+For $6q\le p\le1$ put
+\[
+          b=\log 5,\qquad a=-\log(1-3p/8),\qquad t=a+5p/8.
+\]
+Then $\ch(b)=4/5$ and (11) holds since $b\le 41/25$. Also $\ch(t)\le \ch(a)+5p/8=p$. By (12),
+\[
+                   p\tau_q(H)\le4qD_H(t).
+\]
+Monotonicity gives (2) at the advertised probability $p$.
+
+\parhead{Intensity used for the fingerprints.}
+For $u=6q\le1/4$ put $a=3u/8$, $t=u$ and keep $b=\log 5$. This time $\ch(a)\ge a/(1+a)\ge12u/35$. Thus $\ch(a)\ch(b)\ge48u/175\ge bq$, and (12) gives
+\[
+                         u\tau_q(H)\le4qD_H(u). \tag{13}
+\]
+The two parameter choices account for the difference between $\ch(u)$ and $u$. The numerical bound for $\log 5$ follows, for example, from $2\log 2+\log(5/4)<2(0.694)+1/4$.
+
+\parhead{Relation to (C1).}
+Unlike the components of a (C1) family, different stars in (C2) may overlap arbitrarily at single points. Adding the individual log losses would be unjustified. We add cover costs and control the sum of link probabilities by a single derivative of the full family.
+
+\newpage
+\subsection{C.8. The logarithmic bound under (5)}
+Here is the weaker substitute for the exact link estimate that suffices without (C2). We include the argument to specify the normalization. It uses the minimum-difference switch of \pp.
+
+\parhead{Lemma 6.}
+Let $k\ge1$ be an integer. For a family $A$ of rank strictly below $2^k$ and $a\ge4096 k q$,
+\[
+ \Prob(R_a\text{ contains a member of }A)\ge\ch(k)\min(1,\tau_q(A)). \tag{14}
+\]
+
+\parhead{Proof.}
+First suppose $\tau_q(A)\ge 1/2$. Use independent rounds of duration $a/(4k)$. For a family of rank below $2s$ and one round $X$ that misses every edge, form the inclusion-minimal differences $E\setminus X$. Let $L_X$ be those of size at least $s$, and $B_X$ the others. Then
+\[
+       \Exp\left[\mathbf1_{\{X\in\Ind(A)\}}\sum_{F\in L_X}q^{|F|}\right]
+              \le 2^{-8s}. \tag{15}
+\]
+Indeed put $Y=X\cup F$. Choose one edge inside $Y$ by a fixed rule. It contains $F$ by minimality. There are at most $2^{2s}$ choices of $F$ given $Y$, and $X=Y\setminus F$. The ratio of the charged mass to the probability of $Y$ is at most $1024^{-s}$ by the sampling odds.
+
+More precisely, at rank below $2^\ell$ and price at least $u_\ell=1/2-2^{-\ell-2}$ the chance of missing all edges in $j$ rounds is at most $2^{2\ell-j}$. Induct on $j$, the cases $j=0$ or $\ell=0$ being immediate. At level $\ell+1$ put $s=2^\ell$. If the sum in (15) is at most $u_{\ell+1}-u_\ell=2^{-\ell-3}$, then $B_X$ has price at least $u_\ell$ because its cover together with $L_X$ covers $A$. A later hit on $B_X$ suffices. Otherwise the probability of a miss in this round and this exception is at most $1/4$ by (15). Discard the exceptional round. The two induction bounds add to at most $2^{2\ell-j}+\tfrac14 2^{2(\ell+1)-j}=2^{2(\ell+1)-(j+1)}$.
+
+Consequently $D_A(a)\ge 2k\log 2$ at price at least $1/2$ when there is no empty edge. For $y=\min(1,\tau_q(A))>0$ take $m=\lceil 1/(2y)\rceil$ disjoint copies, so $my\ge1/2$ and $my\le1$. Additivity gives $D_A(a)\ge ky$, proving (14) by concavity. Zero price and an empty edge are immediate.\hfill$\square$
+
+\newpage
+\subsection{C.9. Proof of the remaining assertions}
+\parhead{Avoidance under (5).}
+Put $k=\max(4,\lceil\log_2 r\rceil)$, so $k\le 6\log r$. For $u\ge 98304 q\log r$ take $a=u/4\ge4096kq$. Each link $H_v$ has rank below $2^k$. By (14), (9) and (7) with $t=u$,
+\[
+             (u-a)\ch(k)\tau_q(H)\le 2qD_H(u).
+\]
+Since $\ch(k)\ge2/3$, this gives (13). Taking $u=p$ and using $\ch(p)\le p$ proves the probability assertion of Theorem 3.
+
+\parhead{Contractions.}
+For $S\in\Ind(H)$ and $U\subseteq W\setminus S$, put
+\[
+       H_{S,U}=\{E\setminus S:E\in H,\ E\subseteq S\cup U\}.
+\]
+All edges are nonempty and lie in $U$. The chain condition (C2) persists because the traces in the contraction are obtained by removing $S$ from the old ones. To see that (5) persists, lift a legal $X\subseteq U$ to $S\cup X$ and use (5) for the original edge. The chosen $v$ cannot be in $S\cup X$ in either alternative. The same point works for the contracted edge.
+
+\parhead{Routing.}
+Let $\kappa=6$ in Theorem 1 and $\kappa=98304\log r$ in Theorem 3. Put $u=\kappa q$, $\beta=\delta/4$. If $4u\ge\delta$, use $S=C=I$. Otherwise $u<1/4$ and (13) holds on every contraction. Keep the accepted set $S$ and the set $U$ of undecided points, initially $\varnothing$ and $W$. With $z=\e^u-1$ define
+\[
+ M=\sum_{Y\subseteq U:\ S\cup Y\text{ legal}}z^{|Y|},
+ \qquad \log M=u|U|-D_{H_{S,U}}(u).
+\]
+Stop when $D_{H_{S,U}}(u)\le\beta u|U|$. Then (13) gives $\tau_q(H_{S,U})\le\delta q |U|$, and this cover covers $H[S\cup U]$. Output $C=S\cup U$.
+
+Otherwise there exists a point whose acceptance decreases $M$ by a factor at most $1-\beta$, as shown on the next page. Test membership in $I$ of the first such point in a fixed order. Remove it from $U$ and add it to $S$ exactly in the affirmative case. A negative answer never increases $M$. On the actual path $1\le M\le\e^{un-\beta |S|}$, so $|S|\le 4\kappa qn/\delta$. The final $S$ determines all answers because a queried point belongs to $S$ exactly when accepted. This proves (1) in both theorems, subject to the mass inequality below.
+
+\newpage
+\subsection{C.10. The mass inequality and verification notes}
+Write $B_v$ for the new mass on accepting $v$. The down-set inequality we use is
+\[
+             (1+z)\log(1+z)\sum_{v\in U} B_v\le M\log M. \tag{16}
+\]
+Use $0\log0=0$. For the induction on $U$, split off one point and let $A,B$ be the two masses for rejection and acceptance, so $M=A+zB$ and $0\le B\le A$. Apply induction to the two sections. The remaining scalar inequality is
+\[
+  A\log A+zB\log B+(1+z)\log(1+z)B
+       \le (A+zB)\log(A+zB).
+\]
+This follows by comparing the increments of $x\log x$ from $B$ to $B+zB$ and from $A$ to $A+zB$. When we have not stopped, $\log M<(1-\beta)u|U|$. Since $\log(1+z)=u$, some $B_v\le(1-\beta)M$, as claimed.\hfill$\square$
+
+\subsection{Checking the mathematical statements}
+In the accompanying Lean files search the namespace
+\texttt{Flagship.Containers.Routing.Shadow}. The index of statements lists the actual hypotheses. In particular \texttt{Heavy q y H} means every integral cover costs at least $y$. The upper bounds accept any such $y$. In the equality example we also exhibit a cover of price one.
+
+{\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+Theorem 1 & \texttt{chain\_tail}, \texttt{chain\_maps}, \texttt{linear\_tail}, \texttt{linear\_maps}\\[3pt]
+Theorem 2, finite ranks & \texttt{nested\_loss}, \texttt{nested\_attainment}. The rank is the argument of \texttt{sequence} plus one.\\[3pt]
+Theorem 2, uniform comparison & \texttt{nested\_fixed}, \texttt{nested\_tail}, \texttt{nested\_obstruction}, \texttt{nested\_quarter}, \texttt{nested\_quarter\_sharp}\\[3pt]
+Section C.6, density & \texttt{Nested.edges}, \texttt{Nested.density}, \texttt{dense\_nested\_tail}\\[3pt]
+Theorem 3 & \texttt{exposed\_tail}, \texttt{exposed\_maps}\\[3pt]
+Lemmas 4 and 5 and (12) & \texttt{polar}, \texttt{exposed\_derivative}, \texttt{chain\_price}\\
+\end{tabular}
+}
+\subsection{Sources and limits}
+\cc\ M.~Campos and X.~Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1, especially Conjectures 1.3 and 5.2. \cs\ M.~Campos and W.~Samotij, \emph{Towards an optimal hypergraph container lemma}, Question 7.1. \pp\ J.~Park and H.~T.~Pham, \emph{A proof of the Kahn--Kalai conjecture}, on the minimum-fragment argument.
+
+The routing and the capped comparison are also used in our general work on integral covers. This note isolates a sufficient local condition, a bound independent of rank and a sharp benchmark for the links. The missing step for arbitrary families is a replacement for the designation estimate in Section C.4 or a different way to pay for the cover.
+\endgroup
+\clearpage\begingroup
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\phantomsection\label{app:D}\pdfbookmark[1]{Appendix D}{supp-D}\nopagebreak
+{\small\color{accent}\textsf{\textbf{APPENDIX D}\quad/\quad METHOD NOTE}}\par
+{\LARGE\bfseries\color{ink}\raggedright Integral covers from pivotal deletions\\and a limit of one round of sampling\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\textbf{Abstract.}
+For a hypergraph of rank at most $r$ we give a comparison of the probability of independence with the minimum cost of an integral cover. In Question~7.1 of Campos and Samotij one may take $K=(1+o(1))r/\ln r$. The order of this upper estimate follows already by summing a switching inequality of Campos and Cheng. We give an exact identity and prove a matching lower bound for the particular method of using the mean cost of all minimal differences at a single intensity. For the stronger exponent in the avoidance conjecture, this method requires a multiplier of order $r$. The optimal comparison over all integral covers remains open.
+
+\subsection{D.1. The comparison for arbitrary hypergraphs}
+Let $H$ be a hypergraph of nonempty edges of size at most $r$ on a finite set $W$, where $r\ge1$. An integral cover $G$ consists of nonempty subsets of $W$ such that every edge of $H$ contains a member of $G$. We may discard unused sets. Write
+\[
+  w_q(G)=\sum_{F\in G}q^{|F|},\qquad
+  \tau_q(H)=\min_{G\text{ covers }H}w_q(G).
+\]
+The set $W_p$ retains each point independently with probability $p$. A set is legal if it contains no edge of $H$. All logarithms are natural.
+
+\parhead{Theorem 1.} For $0<p\le1$, $q,b,x>0$, we have
+\begin{equation}\label{comp}
+ [r+b(\e^x-1)]q\le xp\quad\Longrightarrow\quad
+ \Prob(W_p\text{ legal})\le \exp(-b\,\tau_q(H)).
+\end{equation}
+In particular, with $b=1$ and $q=p/K$, the following choices suffice.
+\[
+ K=\frac{2r}{\ln(1+r)}\quad(r\ge1),\qquad
+ K=\frac{(1+\epsilon)r}{\ln r}\quad
+ \left(\epsilon>0,\ \ln r\ge\frac{(2+\epsilon)^2}{\epsilon^2}\right).
+\]
+Also $p\ge2rq$ suffices with $b=p/(4q)$.
+
+\parhead{Context.} \cs, Question 7.1, asks for the least $K$ in the case $b=1$. The discussion there gives a lower bound of order $\ln r$ and points out the consequence of a sublinear upper bound for the number of containers. The stronger Conjecture~1.3 of \cc\ asks for a tail under a density hypothesis. To obtain it by this route one would want $b=p/(4q)$ already for $p/q\ge C\ln r$. Indeed $\tau_q(H)\ge4\delta q|W|$ would give the exponent $\delta p|W|$. The next section distinguishes these two requirements.
+
+\parhead{Scale check.} At $r=1024$ the first explicit choice above is about $295.4$. At multiplier $100$, $1.01^{1024}>26000$ while $1+r=1025$. The necessary condition for the single mean in Section~D.2 therefore fails even for $b=1$. This calculation does not rule out a multiplier of $100$ for the covering problem itself.
+
+\newpage
+\subsection{D.2. What can one conditional mean prove?}
+Use the intensity parameter $a$. Thus $R(a)=W_{1-\e^{-a}}$, the odds are $w(a)=\e^a-1$, and
+\[
+  Z(a)=\Prob(R(a)\text{ legal}),\qquad D(a)=-\ln Z(a).
+\]
+Independence of the empty set gives $0\le D(a)\le a|W|$. For legal $X$, put
+\[
+ \mathcal F(X)=\min_{\subseteq}\{E\setminus X:E\in H\}.
+\]
+These are the distinct inclusion-minimal differences. They form a cover since every original edge contains its difference and hence some minimal difference. Write
+\[
+ M_q(a)=\Exp[w_q(\mathcal F(X))\mid X\text{ legal}],\qquad X=R(a).
+\]
+This includes $a=0$. We test a single proof strategy. Fix $r\ge1$ and $c,b>0$. For every $H$ as above and every $0<p\le1$ with $cp\le1$, is there \emph{some} $a\in[0,p]$ such that
+\begin{equation}\label{test}
+                       bM_{cp}(a)\le D(p)?
+\end{equation}
+The intensity may depend on the entire instance. An affirmative answer implies the comparison with $q=cp$, since $\tau_{cp}\le M_{cp}(a)$ and $1-\e^{-p}\le p$.
+
+\parhead{Theorem 2.} The following are sufficient and necessary conditions, respectively, for an affirmative answer to \eqref{test}.
+\begin{align}
+ &c[r+b(\e^x-1)]\le x\quad\text{for some }x>0 &&\text{(sufficient)},\label{yes}\\
+ &b[(1+c)^r-1]\le r &&\text{(necessary)}.\label{must}
+\end{align}
+In particular with $K=1/c$ the method has the following limits.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+\hline
+Exponent factor & Necessary & Sufficient for large $r$\\\hline
+$b=1$ & $K\ge r/\ln(1+r)-1$ & $K=(1+\epsilon)r/\ln r$ for fixed $\epsilon>0$\\
+$b=K/4$ & $K\ge(r-1)/6$ & $K=2r$\\\hline
+\end{tabular}
+\end{center}
+Thus the optimum of this test is asymptotic to $r/\ln r$ in the first row and of order $r$ in the second row. The second row imposes no density condition.
+
+\parhead{Why this distinction matters.} The counterexample to \eqref{test} uses all $r$-subsets of a large ground set as edges. In that example one can simply buy singletons. Averaging the cost of the full minimal family puts too much weight on unlikely samples. The necessity argument places no restriction on selecting a particularly good sample, changing the cover after the sample or combining several rounds.
+\newpage
+\subsection{D.3. Exact switching and the upper bounds}
+For illegal $Y$, let $C(Y)$ be the intersection of all edges contained in $Y$. Set $C(Y)=\varnothing$ on legal sets and $m(Y)=|C(Y)|$. For $a>0$ write $w=w(a)$ and draw $Y=R(a)$. Then
+\begin{equation}\label{moment}
+ Z(a)M_q(a)=\Exp\big[(1+q/w)^{m(Y)}-1\big],
+ \qquad \Exp m(Y)=w Z(a)D'(a).
+\end{equation}
+
+\parhead{Proof.} The map $(X,F)\mapsto(X\cup F,F)$ is a bijection between legal $X$ with $F\in\mathcal F(X)$ and pairs $(Y,F)$ with $\varnothing\ne F\subseteq C(Y)$. In the forward direction every edge in $X\cup F$ has a nonempty difference contained in $F$, which must equal $F$. In reverse, $X=Y\setminus F$ is legal and every edge in $Y$ has difference $F$ from $X$. Any smaller difference would also come from an edge in $Y$. The product weight of $X$ is that of $Y$ times $w^{-|F|}$. Sum over the nonempty subsets of $C(Y)$.
+
+For the linear coefficient, let $N(X)$ count points whose addition to a legal $X$ would make it illegal. Differentiating the finite product at intensity $a$ gives $-Z'(a)=\Exp[1_{\{X\text{ legal}\}}N(X)]$. Indeed, the derivative of the inclusion probability is the probability of absence. On the right of the bijection, singleton deletions count precisely $m(Y)$. This gives the second identity.
+
+\parhead{From the identity to the integral cover.} For $0<u\le a$ and $0\le m\le r$, convexity of the exponential, with coefficient $mu/(rw)\le1$, gives
+\[
+ (1+q/w)^m-1\le \e^{mq/w}-1
+       \le \frac{mu}{rw}(\e^{rq/u}-1).
+\]
+By \eqref{moment}, $r M_q(a)\le u(\e^{rq/u}-1)D'(a)$. Under the hypothesis of \eqref{comp}, put $u=rq/x<p$. The mean value theorem on $[u,p]$ gives an $a\in(u,p)$ with
+\[
+ bM_q(a)\le\frac{bq(\e^x-1)}{x(p-u)}[D(p)-D(u)]\le D(p).
+\]
+This proves \eqref{comp} and \eqref{yes}. For $b=1$ take $x=\ln(1+r)$, or $x=2\ln r/(2+\epsilon)$ for the near-unit coefficient. In the latter case $(2+\epsilon)\e^x\le\epsilon r$ follows from the stated lower bound on $\ln r$ and $\e^z\ge1+z$. For $p\ge2rq$ take $x=1$ and use $\e-1<2$.
+
+\parhead{Comparison with the earlier switch.} The intersection $C(Y)$ occurs already in \href{https://arxiv.org/pdf/2612.07914v1\#page=10}{[CC, Lemma 3.3]}. Summing that bound at inclusion probability $s=1-\e^{-a}$ gives $M_q(a)\le q(1+q/s)^rD'(a)$. At odds $w$ instead of $s$ the proof there gives the same estimate with $w$ in the denominator. Taking $a$ in a fixed final fraction of $[0,p]$ already gives the leading upper order. Identity~\eqref{moment} keeps all coefficients and permits an exact test below.
+
+\parhead{Where a loss occurs.} When there is just one edge and it has size $r$, the random variable $m(Y)$ takes only the values $0$ and $r$. Replacing $(1+q/w)^m-1$ by its chord as a function of $m$ is then exact. The replacement of the best cover by the mean of a particular family of covers is a separate step. The example on the next page tests that step directly.
+
+\newpage
+\subsection{D.4. A simultaneous obstruction for the whole interval}
+Take $H=\binom{[n]}{r}$ with $n\ge r$. Only sets of size exactly $r$ have a nonempty common intersection. Their intersection is the whole set. For $w=\e^a-1$, equation \eqref{moment} gives
+\begin{equation}\label{exact}
+ M_q(a)=
+ \frac{\binom nr\big[(w+q)^r-w^r\big]}
+      {\sum_{i=0}^{r-1}\binom ni w^i}.
+\end{equation}
+At $w=0$ the formula follows by continuity or by taking $X=\varnothing$.
+
+\parhead{A finite estimate.} Let $d>0$ satisfy $d(n-r+1)\ge r$. For $k=r-1$,
+\begin{equation}\label{denom}
+ \sum_{i=0}^k\binom ni w^i\le\binom nk(w+d)^k .
+\end{equation}
+Indeed, $\binom n{i-1}\le d\binom ni$ for $1\le i\le k$. Starting with $i=0$, the induction step amounts to $d(w+d)^{i-1}+w^i\le(w+d)^i$.
+
+Suppose $x>0$ satisfies $px\le q-d$ and $(w+d)x\le q-d$. With $z=(q-d)/(w+d)\ge x$, the geometric sum gives
+\[
+\begin{aligned}
+ (w+q)^r-w^r
+ &\ge (w+d)^r[(1+z)^r-1]\\
+ &= (w+d)^{r-1}(q-d)\sum_{i=0}^{r-1}(1+z)^i\\
+ &\ge (w+d)^{r-1}p[(1+x)^r-1].
+\end{aligned}
+\]
+Consequently
+\begin{equation}\label{lower}
+ r M_q(a)\ge(n-r+1)p[(1+x)^r-1].
+\end{equation}
+
+\parhead{Necessity in Theorem 2.}
+If \eqref{must} fails, choose $0<x<c$ with $b[(1+x)^r-1]>r$. Put $q=pc$, $d=p^2$, and choose $0<p\le1/2$ with $pc\le1$ and $p(3x+1)\le c-x$. For every $0\le a\le p$, $w\le p+2p^2$, so both hypotheses on $x$ hold simultaneously. Finally choose $n$ large enough for \eqref{denom} and for
+\[
+ (n-r+1)b[(1+x)^r-1]>rn .
+\]
+By \eqref{lower}, $b M_q(a)>pn\ge D(p)$ throughout the interval. To obtain the first row of the table, take logarithms in \eqref{must} and use $\ln(1+c)\ge c/(1+c)$. The second follows by retaining the linear and quadratic terms of $(1+c)^r-1$.
+
+{\raggedright\parhead{Verification.} In the namespace \texttt{Routing.Pivotal} use \texttt{moment}, \texttt{core\_total}, \texttt{leading}, \texttt{unit\_tail}, \texttt{MeanBound}, \texttt{full\_formula}, \texttt{barrier}, \texttt{necessary} and the two pairs of bounds ending in \texttt{\_floor} and \texttt{\_upper}. Sources are \cs\ M.~Campos and W.~Samotij, \emph{Towards an Optimal Hypergraph Container Lemma}, and \cc\ M.~Campos and X.~Cheng, \emph{Containers meets Park--Pham}, version 1.\par}
+\endgroup
+\end{document}

@@ -1,0 +1,77 @@
+\section{2. A test on several dual systems}
+
+Two different lower bounds will use the same local distribution. Its first task is to sample many labels with enough independence to see any prescribed dense set. Its second task is to realize a sample by the zeros of a positive CNF, without giving the input any private variables.
+
+Take a rank $1\le R\le k$, an integer $w\ge5$, and set
+\[
+ d=18(k+1)(w+1),\quad U=2^d,\quad g=U^{16k},\quad
+ \ell=U^{8k},\quad h=U^2g.
+\]
+In particular $h=2^{b_k(w+1)}$ with $b_k=18(k+1)(16k+2)$.
+A raw address consists of $R$ pairs $(x_i,y_i)$ of vectors of $\mathbb F_2^d$. A tag is an address satisfying $x_i\cdot y_i=1$ for all $i$. Two tags are compatible when $x_i\cdot y'_i=x'_i\cdot y_i=0$ for every $i$. Write $\mathcal T$ for the tags. A plan is an ordered list of $w$ pairwise compatible tags. The law of a plan is uniform over such lists.
+
+\textbf{Lemma 1.} Plans exist. If $f\colon\mathcal T\to[0,1]$ has mean at most $1-a$ with $a\ge0$, then
+\[
+ \mathbb E_{\rm plan}\prod_{i=1}^w f(z_i)
+ \ \le\ \exp\{w(4\cdot2^{-w}-a)\}.                         \tag{2}
+\]
+The test may depend on the entire tag.
+
+\textbf{Proof.}
+Let $A=U^{2R}$, $c=4^R$, and $s_0=A/2^{2(R+1)(w+1)}$.
+On the raw address space the kernel $c\,1_{\rm compatible}-1$ has sum of absolute value at most $s_0^2$ on each rectangle, also with a factor in $[0,1]$ on each side. Indeed, expanding the $2R$ zero tests gives $c-1$ nonconstant characters of bilinear forms of rank at least $d$. For any such form the square of its normalized correlation with two bounded functions is at most $2^{-d}$ by Cauchy--Schwarz on one side and character orthogonality on the other. Thus the discrepancy is at most $c A^2/\sqrt U\le s_0^2$. This is a product version of the dual test in the companion paper on width dependence.
+
+Extend $f$ by zero and write $T=\sum f$. Count ordered lists of $j$ mutually compatible addresses with vertex weights $f$ and factor $c^{\binom j2}$. The count lies between
+\[
+ (T-m_j)_+^j\quad\hbox{and}\quad(T+m_j)^j,\qquad
+ m_j=(2c)^j s_0 .
+\]
+Here $v_+=\max(v,0)$. To check the induction, fix the first address $x$ and restrict the remaining weights to its neighbors. Write $T_x$ for their total. Except on at most $s_0$ addresses in each direction we have $T-s_0\le cT_x\le T+s_0$ by the rectangle estimate. For the upper bound the good contribution at length $j+1$ is at most $T(T+s_0+c m_j)^j$. The bad contribution is at most $s_0 c^j(T+m_j)^j$. Both fit under $(T+m_{j+1})^{j+1}$ since $m_{j+1}\ge s_0+c m_j$ and $m_{j+1}\ge s_0 c^j$. For the lower bound use $(T-s_0)(T-s_0-cm_j)^j$ whenever $T\ge m_{j+1}$. Length one starts the induction.
+
+Since $|\mathcal T|=((U-1)U/2)^R\ge A/c$, we have $m_w\le2^{-w}|\mathcal T|$. Apply the lower bound to the tag indicator, which proves existence. Divide the upper bound for $f$ by this lower bound. The resulting $w$th root is at most $(1-a+2^{-w})/(1-2^{-w})$, giving (2). \hfill$\square$
+
+\section{3. Realizing the plans by positive clauses}
+
+For $i\in[R]$ take $U^2$ pools indexed by ordered pairs of vectors. Tag $z$ uses the pool
+\[
+             (i,x_i,y_{i+1})\qquad (i\text{ read cyclically}).
+\]
+Give each pool $g$ distinct point variables. A label is $(z,\alpha)$ with $z\in\mathcal T$ and $\alpha\in[g]^R$. Its core consists of the $R$ points in the indicated pools with these digits. The core determines the label. The number $X_R$ of labels satisfies $4^{-R}h^R\le X_R\le h^R$.
+
+We describe assignments by their zero sets. Introduce $w$ slot positions, each with a state for each tag, and a position for every pool, with states $0,1,\ldots,w$. For each state introduce $\ell$ distinct variables. Any nonempty subset of zeros among its representatives selects that state. All these variables are visible. Impose the following pair tests.
+\begin{itemize}\tightlist
+\item States selected at the same position must agree. Selected tags at different slots must be compatible.
+\item If slot $j$ and a pool position are selected, the pool state equals $j$ if and only if the tag at $j$ uses that pool.
+\item At most one point of a pool may be zero. State zero at a pool forbids every point there from being zero.
+\end{itemize}
+Include a positive clause for each $k$-set containing a violating pair. The resulting base permits exactly the sets passing all tests and all sets of size below $k$. Each variable occurs, since a point conflicts with another point in its pool, every state conflicts with a different state of the same position, and every such pair extends to a $k$-set. The variable count is
+\[
+ V_R=Rh+\ell\big(w|\mathcal T|+RU^2(w+1)\big)
+       \quad\text{with}\quad h\le V_R\le(R+1)h.
+\]
+
+Call a base assignment intact if it passes the tests and every position selects a state. It has a unique plan. No pool is used by two of the slots, by diagonal and cross orthogonality. Thus the pool states are forced. At each of the $Rw$ used pools one may choose no point or any one of its $g$ points. The remaining freedom consists of
+$A_0=(2^\ell-1)^{w+RU^2}$ choices of the nonempty sets of representatives.
+
+\textbf{The cycle argument.} Call a label active if all its core points are zero. On an intact assignment these are exactly the full slots, meaning the slots with all $R$ points chosen, with their indicated digits. Indeed if the $i$th pool of an active label comes from slot $j_i$, then $x_i$ comes from slot $j_i$ and $y_i$ from slot $j_{i-1}$. Their dot product is one, forcing $j_i=j_{i-1}$. The cycle forces a single slot. This argument prevents spurious labels formed by combining several slots.
+
+Call other base assignments damaged. Their count is at most
+\[
+ \sum_{i<k}\binom{V_R}{i}+
+ H\,B^H(g+1)^{RU^2}2^{\ell(H-1)}
+ \ \le\ A_0 e^{-w^2-w},                                      \tag{3}
+\]
+where $H=w+RU^2$ and $B=w|\mathcal T|+RU^2(w+1)$. For the second term guess one missing position, all states, every point choice and the subsets at the remaining positions. For the estimate use $A_0\ge 2^{(\ell-1)H}$, $B\le U^{2k+3}$, $H\le U^3$, $g+1\le U^{16k+1}$ and $V_R\le U^{16k+3}$. Each positive base-two logarithmic cost beyond $\ell(H-1)$, including the sum and the loss of $H$ bits, fits within $100(k+1)^2 d U^3\le \ell/2$. The remaining $\ell/2$ bits suffice for the displayed loss.
+
+\subsection{Three estimates for one block}
+Write $Z_R=A_0\,(\#\text{plans})\,g^{Rw}$ for the number with all slots full. The proxy $P(x)$ consists of the active labels on intact $x$ and is empty on damaged $x$. It is always contained in the actual label set. For $0\le\lambda\le w$, any set $B'$ of at most $w$ labels, and any set $D'$ of fraction $a$ of the labels, we have, summing over the base,
+\[
+\begin{split}
+ \sum_x e^{\lambda(w-|P(x)|+|P(x)\cap B'|)}&\le e^6 Z_R,\\
+ \sum_x e^{\lambda(w-|P(x)|)-|P(x)\cap D'|}&\le e^{6-aw/2} Z_R .
+\end{split}                                                       \tag{4}
+\]
+Both include the ordinary mass estimate at $B'=\varnothing$. For a fixed tag the nonfull words and up to $w$ specified full words fit under the extra allowance
+$e^w((g+1)^R-g^R+w)\le g^R/w$.
+Indeed $(1+1/g)^R-1\le2R/g$ and $g\ge w e^w(2R+w)$.
+For the second sum, after dividing by $g^R(1+1/w)$ the one-slot weight is at most one minus $(1-e^{-1})/(1+1/w)$ times the fraction of that tag's digits in $D'$. Its mean is at most $1-a/2$. Apply (2), use $(1+1/w)^w\le e$ and $4w2^{-w}\le4$, then add the damaged term using (3).

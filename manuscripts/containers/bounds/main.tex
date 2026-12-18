@@ -1,0 +1,618 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Relative survival and integral covers}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Relative survival and integral covers\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.19}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tauq}{\tau_q}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\C}{\mathcal C}
+
+\newcommand{\wt}{\mathsf{wt}}
+\newcommand{\proj}{\varphi}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\Leg}{\mathcal I}
+\newcommand{\steps}{L_{\ell,h}}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\bd}{\partial}
+\newcommand{\pay}{\operatorname{pay}}
+
+\newcommand{\score}{R}
+\newcommand{\debt}{d}
+\newcommand{\low}{\mathcal L}
+\newcommand{\labelset}{J}
+{\small\color{accent}\textsf{\textbf{INTEGRAL COVERS}\quad/\quad RELATIVE SURVIVAL}}\par
+{\LARGE\bfseries\color{ink}\raggedright Integral covers, containers and\\exponential avoidance\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+Let $H$ be a family of nonempty subsets of an $N$-element set $W$. Each edge has size at most $r$, where $r\ge2$. Its independent sets form the family $\Ind(H)$ of sets containing no edge. A cover $G$ is a family of nonempty sets such that each edge contains a member of $G$. We may discard unused members. Define
+\[
+   w_q(G)=\sum_{T\in G}q^{|T|},
+   \qquad \tau_q(H)=\min_{G\text{ covers }H}w_q(G).
+\]
+This price is integral and uncapped. Write $H[C]=\{E\in H:E\subseteq C\}$.
+
+\parhead{Theorem 1.}
+Let $q>0$ and $0<\delta\le1$. Choose integers $h\ge1$ and $\ell\ge0$ with $r\le2^h$ and $\delta q N\le 2^\ell$. Put
+\[
+  \steps=\sum_{i=0}^{h-1}\max\{1,\ell-i\},
+  \qquad D=\frac{\delta}{2048\,q\steps}.
+\]
+There are two maps $f,g$ on subsets of $W$ such that, for every independent $I$, its fingerprint $S=f(I)$ and container $C=g(S)$ satisfy
+\[
+  \boxed{\quad S\subseteq I\subseteq C\subseteq W,\qquad
+   D|S|\le N-|C|,\qquad
+   \tau_q(H[C])\le\delta q |C|.\quad} \tag{1}
+\]
+The same maps work simultaneously for all independent sets. In particular
+\[
+ |S|=O\!\left(\frac{qN}{\delta}
+      \left[\ln r+\ln^2(2+\delta qN)\right]\right). \tag{2}
+\]
+
+This gives the logarithmic order in Campos and Cheng \cc, Conjecture 5.2, whenever $\ln(2+\delta qN)=O(\sqrt{\ln r})$. The constant may depend on the constant in that growth condition. Theorem 2 treats exponential avoidance in the same range, including for vanishing $\delta$.
+
+\newpage
+\section{Avoidance under independent sampling}
+
+Let $W_p$ retain each point of $W$ independently with probability $p$.
+
+\parhead{Theorem 2.}
+For $q>0$, $h\ge1$ and $\ell\ge0$ with $r\le 2^h$, if $4096q\steps\le p\le1$, then
+\[
+ \boxed{\displaystyle
+ \Prob(W_p\in\Ind(H))
+ \le \exp\!\left[-\frac{p}{3q}
+                 \min\!\left\{\tau_q(H),\frac{2^\ell}{3}\right\}\right].}
+ \tag{A}
+\]
+In particular suppose $\tau_q(H)\ge 3\delta qN$, $\delta>0$, and take $\ell$ so that $9\delta qN\le2^\ell$. Then
+\[
+   4096q\steps\le p\le1
+      \quad\Longrightarrow\quad
+      \Prob(W_p\in\Ind(H))\le\e^{-\delta pN}. \tag{B}
+\]
+Alternatively use $2^\ell\ge3\tau_q(H)$ to get the exponent $-p\tau_q(H)/(3q)$ without a cutoff. A hypothesis requiring $p>1$ gives no information.
+
+\parhead{Comparison.}
+In \cc, Theorem 1.2, the hypotheses include $0<q<\delta<1/2$ and $\tau_q(H)\ge4\delta qN$. Their sufficient multiplier on $q$ has order
+\[
+       \delta^{-1}\ln(1/\delta)(\ln N)(\ln r).
+\]
+For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. Neither conjecture is settled here when $\delta qN$ is unrestricted.
+
+\parhead{Method.}
+For each prefix we optimize a ratio of two survival probabilities over all downsets of admissible continuations. Optimality forces every allowed insertion to preserve a definite fraction of this ratio. A single reference intensity works at every stage. The logarithmic loss then controls both the next target and the cost of the current step. The proof starts in Section~9.
+
+\newpage
+\section{1. Scale and comparison}
+
+For $h=\ceil{\log_2 r}$ put $M=\delta qN$ and take the smallest nonnegative integer $\ell$ with $M\le 2^\ell$. The elementary estimate
+\[
+     \steps\le h+\ell\min\{\ell,h\}
+\]
+follows by charging one per level, then at most $\ell$ extra on levels $i<\ell$. This improves (2) to
+\[
+ O\!\left(\frac{qN}{\delta}
+   [\,\ln r+\ln(2+M)\min\{\ln(2+M),\ln r\}\,]\right).
+\]
+In fact for $h\ge\ell\ge1$ we have $\steps=h+\ell(\ell-1)/2$.
+
+\parhead{What changes.}
+Campos and Cheng \cc, Theorem 1.1, obtain a coefficient of order $(\ln N)(\ln r)$ in front of $qN/\delta$. Their proof combines hard-core measures with the fragment method of Park and Pham \pp. We use a deterministic test on a whole legal set before estimating any probabilities. In the resulting auxiliary family, the price of the forbidden one-point extensions has a bound depending on sample size. We use that bound to sum the costs of sets of labels, including their cardinalities. This replaces the ambient size in the cost of a rank reduction.
+
+For example, take $\delta=1/8$, $q=r^{-2}$ and $N=\lceil r^2\exp(\sqrt{\ln r})\rceil$. Then $M$ exceeds every fixed power of $\ln r$. Theorem 1 uses a coefficient $O(\ln r)$ while the displayed coefficient in \cc\ has order $(\ln r)^2$. If instead $\delta=1/r$ and $N=\ceil{r^3\exp(\sqrt{\ln r})}$, keeping $q=r^{-2}$, the same $O(\ln r)$ multiplier suffices in (B) and the one in Theorem 1.2 of \cc\ grows as $r(\ln r)^3$. The comparisons concern sufficient bounds.
+
+\parhead{What remains.}
+When $\delta$ is fixed and $M$ grows as a positive power of $r$, the bound can still have order $(\ln r)^2$.  The cover in (1) can use singleton tests and need not keep $I$ independent. For the probability estimate the same schedule uses $9M$ in place of $M$.
+
+\newpage
+\section{2. From a boundary estimate to maps}
+
+Use a ground set $U$ of free points. Besides the current target family $A$ of rank at most $2^h$, keep an auxiliary family $K$ with
+\[
+       \Ind(K)\cap 2^U\subseteq\Ind(A).
+\]
+No rank bound is imposed on $K$. Call its independent sets legal. If $T\subseteq U$ is legal, let
+\[
+   \bd_K T=\{v\in U:T\cup\{v\}\notin\Ind(K)\}.
+\]
+It is disjoint from $T$. We use the following implication, proved in Section 8.
+\[
+ \left.
+ \begin{array}{l}
+ \varnothing\in\Ind(K),\quad\delta q|U|\le 2^\ell,\\
+ |\bd_K T|\le D|T|\quad\text{for every legal }T\subseteq U
+ \end{array}\right\}
+ \Longrightarrow
+       \tau_q(A[U])\le\delta q|U|. \tag{3}
+\]
+
+Start with $U=W$ and $K=A=H$. At a node with no legal input the maps may be chosen arbitrarily. When (3) applies, use the empty local fingerprint and all of $U$ as the local container. Otherwise choose the first legal $X\subseteq U$ in a fixed order with $|\bd_K X|>D|X|$. Ask whether the current independent input contains $X$.
+
+\textbf{No.} Add $X$ to $K$ as a forbidden set. The target and ground set stay the same. The legal family strictly decreases since it loses $X$.
+
+\textbf{Yes.} Put $X$ in the fingerprint and continue on
+\[
+ U'=U\setminus(X\cup\bd_K X),\qquad
+ A'=\{E\setminus X:E\in A,\ E\subseteq X\cup U'\}.
+\]
+Apply the same operation to $K$. The input with $X$ removed is legal in the new family since no point of $\bd_K X$ belonged to the input. Legality of $Y\subseteq U'$ for either new family is precisely legality of $X\cup Y$ for its predecessor. This preserves the implication between the two families and the rank bound on the target.
+
+\newpage
+\section{3. Decoding and the cost of a path}
+
+The yes branch strictly decreases $|U|$, including when $X$ is empty. In that case the forbidden one-point extensions are precisely the singleton edges at this node. Thus the pair consisting of $|U|$ and the number of legal subsets, in lexicographic order, strictly decreases on either branch. The procedure terminates.
+
+In a yes branch, add $X$ back to the local fingerprint and local container returned by the child. In a no branch use the child's output unchanged. All points ever recorded belong to the original input.
+
+\parhead{Uniqueness.}
+At a given node the remaining fingerprint $S$ contains the queried $X$ exactly when the answer was yes. In the yes case, remove $X$ from $S$ before decoding the rest. In the no case the entire remaining fingerprint is contained in an input which did not contain $X$. Since the queried set was fixed by the state, the unordered fingerprint determines the entire path. This also works if the node asks about the empty set.
+
+Write $C'$ and $S'$ for the child's output in a yes branch. A cover of $A'[C']$ covers $A[X\cup C']$. Indeed every edge in the latter family leaves an edge in the former after deletion of $X$. Its cost bound $\delta q|C'|$ is at most $\delta q|X\cup C'|$. Moreover
+\[
+\begin{aligned}
+ D|X\cup S'|+|X\cup C'|
+  &=D|X|+|X|+D|S'|+|C'|\\
+  &\le D|X|+|X|+|U'|< |U|.
+\end{aligned}
+\]
+The no branch preserves both inequalities. At a leaf the cost follows from (3), and the size inequality is an equality. Induction proves (1).
+
+\parhead{A limitation.}
+Deleting a large set after an affirmative answer is useful for the size bound. Negative answers can create forbidden sets much larger than $r$. Any proof of (3) relying on a rank bound for this auxiliary family would leave a gap in the argument.
+
+\newpage
+\section{4. Reducing the rank of the target}
+
+Keep $K$ and $U$ fixed throughout the proof of (3). Put $n=|U|$, $a=256q$. More generally suppose $0\le M\le2^\ell$, $0\le c\le1/4$ and
+\[
+   q|\bd_K T|\le b+c|T|\ \text{ for legal }T,\qquad
+   b+c(2an\steps)\le M/4.\tag{3a}
+\]
+For (3) take $M=\delta qn$, $b=0$ and $c=qD$. We keep a legal prefix $P$ and a target $A$ of rank at most $k$, with every $E\in A$ a nonempty subset of $U$. Our invariant is
+\[
+    P\cup X\text{ legal}\quad\Longrightarrow\quad X\in\Ind(A).
+    \tag{4}
+\]
+Initially use $P=\varnothing$ and restrict the target to $U$.
+
+\parhead{Lemma 1.}
+Suppose $1\le s<k\le2s$ and an integer $j\ge0$ satisfies
+\[
+     j(k-s-1)\le k,\qquad M\le 2^j k . \tag{5}
+\]
+Suppose also $|P|+2an\le 2an\steps$. There is an $X\subseteq U$ with $P\cup X$ legal and $|X|\le 2an$ for which one can pass to prefix $P\cup X$ and a new target $A'$ of rank at most $s$, preserving (4), with
+\[
+      \tau_q(A)\le 2^{-k} M+\tau_q(A'). \tag{6}
+\]
+
+For any legal extension $X$ let $A'$ consist of all nonempty subsets $J$ of edges of $A$ for which $|J|\le s$ and $P\cup X\cup J$ is illegal. This gives (4) at the new prefix. Form the family of inclusion-minimal differences
+\[
+ \mathcal F_X=\min_{\subseteq}\{E\setminus X:E\in A\}.
+\]
+All its members are nonempty by (4). Pay for a member $F$ of $\mathcal F_X$ only when it contains no member of $A'$. Write $R_X$ for the set of such members. The union of $R_X$ with any cover of $A'$ covers $A$, since each edge of $A$ contains a minimal difference. It remains to select $X$ with $w_q(R_X)\le 2^{-k}M$.
+
+\newpage
+\section{5. A record for each paid difference}
+
+Fix $F\in R_X$. Each subset $J\subseteq F$ of size at most $s$ keeps $P\cup X$ legal, but $P\cup X\cup F$ is illegal by (4). Choose $B\subseteq F$ of maximum size with $P\cup X\cup B$ legal. Set $Y=X\cup B$ and $T=F\setminus B$. Then
+\[
+ |B|\ge s,\qquad \varnothing\ne T\subseteq\bd_K(P\cup Y),
+ \qquad |T|\le m:=k-s . \tag{7}
+\]
+Maximality proves the middle inclusion point by point. Different choices among ties are harmless.
+
+\parhead{Recovery.}
+Fix a choice $E_0(Z)$ of one edge of $A$ contained in $Z$ whenever one exists. Such an edge exists for $Z=Y\cup T=X\cup F$. Every edge $E$ of $A$ contained in $Z$ satisfies $E\setminus X\subseteq F$, so minimality forces $E\setminus X=F$. In particular
+\[
+       F\subseteq E_0(Y\cup T),\qquad X=Y\setminus F .
+\]
+Consequently one can record the input pair $(X,F)$ by $Y$, a nonempty set $T$ of boundary labels and one of at most $2^k$ subsets $F$ of a fixed edge. The ability to choose this edge \emph{after} the labels are known is important. An edge of $K$ could have much larger size.
+
+\parhead{Weight.}
+The set $F$ is disjoint from $X$. The record has the following price inequality, since $k\le 2|B|$ and $q/a=1/256$.
+\[
+    a^{|X|}q^{|F|}
+      = a^{|Y|}(q/a)^{|B|}q^{|T|}
+      \le a^{|Y|}16^{-k}q^{|T|}. \tag{8}
+\]
+If $|X|\le z:=2an$, every resulting $Y$ has size at most $z+k$. Only this enlarged range is used to bound the cost of recording labels.
+
+\newpage
+\section{6. The weighted label count}
+
+For any finite set $J$, let $x=q|J|$. If $2x\le 2^j k$ and $j(m-1)\le k$, then
+\[
+   \sum_{\substack{\varnothing\ne T\subseteq J\\|T|\le m}} q^{|T|}
+       \le 4^k x . \tag{9}
+\]
+Indeed put $u=2^j$. For $1\le t\le m$ we have $u^{t-1}\le 2^k$. Thus the left hand side is at most
+\[
+    2^k u\left[(1+q/u)^{|J|}-1\right]
+    \le 2^k x \exp(x/u)\le 4^k x.
+\]
+Here $\exp(y)-1\le y\exp(y)$ for $y\ge0$ and $\exp(1/2)\le2$.
+
+Apply this to $J=\bd_K(P\cup Y)$, for a legal extension $Y$ of size at most $z+k$. Write $x_Y=q|\bd_K(P\cup Y)|$. By the boundary bound (3a) and (5),
+\[
+\begin{aligned}
+     x_Y &\le b+c(|P|+|Y|)\le b+c(2an\steps+k)\\
+         &\le M/4+k/4\le 2^j k/2 .
+\end{aligned}
+\]
+This is the only use of the upper size cutoff on the output $Y$.
+
+Let $\mathcal P$ be the family of all legal extensions of $P$ inside $U$. Combining (7)--(9) and counting the $2^k$ possible subsets of the fixed edge gives
+\[
+ \sum_{\substack{X\in\mathcal P\\ |X|\le z}} a^{|X|}w_q(R_X)
+    \le 2^{-k}\sum_{Y\in\mathcal P} a^{|Y|}x_Y . \tag{10}
+\]
+We have enlarged the last sum by nonnegative terms only after applying (9). Keeping the factor $x_Y$ in (9) matters when $M$ is small.
+
+\newpage
+\section{7. Averaging and the starting cases}
+
+The distribution on $\mathcal P$ assigning mass proportional to $a^{|Y|}$ is well-defined since $\varnothing\in\mathcal P$. We allow $Y$ to meet $P$. Write $Z=\sum_{Y\in\mathcal P}a^{|Y|}$. For each $v\in U$ deletion of $v$ is an injection on members that contain $v$, with image in $\mathcal P$. It removes one factor $a$. Summing over $v$ gives
+\[
+     \sum_{Y\in\mathcal P} a^{|Y|}|Y|\le an Z. \tag{11}
+\]
+The weight of $|Y|\le 2an$ is at least $Z/2$, also when $n=0$. Applying (11) once more,
+\[
+  \sum_{Y\in\mathcal P}a^{|Y|} x_Y
+     \le (b+c(|P|+an))Z\le M Z/4.
+\]
+The weighted mean of $w_q(R_X)$ over the smaller range in (10) is therefore at most $2^{-k}M/2$. In particular some such $X$ satisfies the required estimate in Lemma 1. The empty input family and the case $M=0$ require no strict inequality.
+
+\parhead{At rank one.}
+All target edges are singletons. If $\{v\}\in A$, then (4) implies that $v\in\bd_K P$. Thus
+\[
+    \tau_q(A)\le q|\bd_K P|\le b+c|P|\le M/4
+\]
+whenever $|P|\le 2an\steps$.
+
+\parhead{Adding costs.}
+Suppose there is a strictly decreasing sequence of ranks from an upper bound for the initial rank down to one. If each step satisfies (5) and the sequence has at most $\steps$ steps, (6) applies throughout. The prefix grows by at most $2an$ per step. The total cost is at most
+\[
+     M/4 + M\sum_{k\ge2}2^{-k}=3M/4.
+\]
+Equivalently, at rank $k$ the proof can use the inductive bound $(3/4-2^{-k})M$. It remains to give the sequence.
+
+\newpage
+\section{8. An integer schedule}
+
+Build the sequence backwards, starting with rank one. At level $i$ assume the current rank $s$ is at least $u=2^i$. Set
+\[
+     j=\max\{1,\ell-i\},\qquad
+     e=\left\lfloor\frac{u-1}{j}\right\rfloor+1 .
+\]
+Perform $j$ increments, each of size $e$. We have
+\[
+     1\le e\le u,\qquad j(e-1)\le u,\qquad je\ge u .
+\]
+For each increment, write $s$ for the rank just before it and $k=s+e$ for the next rank. Then $s<k\le 2s$. Also
+\[
+    j(k-s-1)\le u\le k,\qquad
+    M\le 2^\ell\le 2^j u\le 2^j k .
+\]
+The final rank on this level is at least $2u$. Continuing through level $h-1$ reaches a rank at least $2^h$ using exactly $\steps$ increments.
+
+Reversing this schedule proves the following statement, including when the starting upper bound on the rank is larger than any actual edge.
+
+\parhead{Lemma 2.} If $K$ has no empty edge, (3a) holds, and every legal subset of $U$ is independent in $A[U]$ of rank at most $2^h$, then $\tau_q(A[U])\le 3M/4$.
+
+This implies (3), completing the proof of Theorem 1.
+
+\parhead{Where the extra factor enters.}
+For $k\ge M$ one may take $j=1$ and double the rank in a single increment. For smaller $k$, (9) can cost much more than a constant to the power $k$. For instance, at $m=2$ the label sum is
+\[
+ q|J|+q^2|J|(|J|-1)/2.
+\]
+Dividing by $q|J|$ already gives a quantity unbounded in $|J|$ at fixed $q$. The schedule controls the loss by reducing the number of labels allowed at once. The obstacle concerns the estimate that counts all possible labels. A better proof could use additional restrictions on which records occur or a different representation. No lower bound for the conjecture follows from this calculation.
+
+\newpage
+\section{9. Optimizing a ratio of probabilities}
+
+For the rest of the proof $U=W$. Use the parametrization $\rho(t)=1-\e^{-t}$, $t\ge0$. Write $Q_t=W_{\rho(t)}$. The union of two independent samples $Q_a,Q_b$ has the law of $Q_{a+b}$. For any family $K$ on $W$ define
+\[
+ Z_K(t,X)=\Prob(X\cup Q_t\in\Ind(K)),\qquad Z_K(t)=Z_K(t,\varnothing).
+\]
+
+\parhead{Two elementary identities.}
+Forbidding the set $X$ decreases the probability by exactly
+\[
+ Z_K(t)-Z_{K\cup\{X\}}(t)=\rho(t)^{|X|} Z_K(t,X). \tag{12}
+\]
+Indeed the event being removed is that $Q_t$ is legal and contains $X$. The coordinates outside $X$ still have their independent product law.
+
+Next take $a,b\ge0$. For a union $X\cup Q_a\cup Q_b$ to be legal, the first sample must leave $X$ legal and the second must miss every point of $\bd_K X$. These two necessary events are independent. Hence
+\[
+    Z_K(a+b,X)\le \exp(-b|\bd_K X|)Z_K(a,X). \tag{13}
+\]
+Both statements include $X=\varnothing$.
+
+\parhead{The score.}
+Fix $0<p\le 1$ and set $u=p/4$. For $3p/4\le t\le p$ put
+\[
+ \score_{H,t}(X)=\max_K\frac{Z_K(t)}{Z_K(u)},\qquad
+ \debt_{H,t}(X)=-\ln \score_{H,t}(X). \tag{14}
+\]
+The maximum runs over all families $K$ on $W$ such that
+\[
+ Y\in\Ind(K)\quad\Longrightarrow\quad X\cup Y\in\Ind(H).
+\]
+Equivalently one may optimize over all downsets of valid continuations. The empty downset has score zero by convention. Scores lie in $[0,1]$ and are positive precisely on $\Ind(H)$. Use $\debt$ only there and set $0\cdot(-\ln 0)=0$ in averages. The maximum exists by finiteness. In particular
+\[
+ \debt_{H,p}(\varnothing)\le -\ln Z_H(p)
+\]
+by using $K=H$ and $Z_H(u)\le 1$.
+
+\newpage
+\section{10. Insertions at an optimizer}
+
+For fixed $H,t$ write $R(X)=\score_{H,t}(X)$ and $d(X)=\debt_{H,t}(X)$. Fix an independent $X$ and an optimizer $K$ in (14).
+
+\parhead{Lemma 3.}
+If $Y\in\Ind(K)$, then
+\[
+          R(X\cup Y)\ge 4^{-|Y|}R(X). \tag{15}
+\]
+Indeed, adding $Y$ to $K$ as a forbidden set still gives an admissible family. By optimality,
+\[
+ Z_{K\cup\{Y\}}(t)\le R(X) Z_{K\cup\{Y\}}(u).
+\]
+Subtract this from $Z_K(t)=R(X)Z_K(u)$ and use (12) to get
+\[
+ \rho(t)^{|Y|}Z_K(t,Y)\ge R(X)\rho(u)^{|Y|} Z_K(u,Y).
+\]
+The residual downset $\{V:Y\cup V\in\Ind(K)\}$ is admissible at $X\cup Y$. Its denominator is positive and its ratio is $Z_K(t,Y)/Z_K(u,Y)$. Finally $\rho(t)\le\rho(4u)\le4\rho(u)$ by subadditivity. This proves (15).
+
+\parhead{A bound on the number of labels.}
+Let
+\[
+   J(X)=\{v\in W:R(X\cup\{v\})<R(X)/4\}.
+\]
+By (15), every such $v$ lies in $\bd_K\varnothing$. Applying (13) with $a=u$ and $b=t-u\ge p/2$ gives
+\[
+ R(X)\le\exp\!\left(-\frac p2|\bd_K\varnothing|\right),\qquad
+ q|J(X)|\le2(q/p)d(X). \tag{16}
+\]
+The strict inequality defining $J(X)$ is used here. At rank one, every point forming a singleton edge of $H$ belongs to $J(\varnothing)$. It follows that $\tau_q(H)\le2(q/p)d(\varnothing)$ at that rank.
+
+Optimizing over all downsets is important. For a star with four leaves at retention rates $1/3$ and $2/3$, the ratio of high to low survival for the original graph is $83/178$. Forbidding the center gives $1/2$. This example illustrates the optimization with a different pair of intensities.
+
+\newpage
+\section{11. Exposing a sample at fixed reference intensity}
+
+Let $a\ge0$ be such that $a+t\le p$. Take $X=Q_a$, with $Q_a$ as in Section 9. We use the same $u=p/4$ at $t$ and $a+t$.
+
+\parhead{Lemma 4.}
+With the notation of Section 10,
+\[
+ \score_{H,a+t}(\varnothing)\le \Exp R(X),\qquad
+ \frac{\Exp[R(X)d(X)]}{\Exp R(X)}
+    \le \debt_{H,a+t}(\varnothing). \tag{17}
+\]
+To see this, take an optimizer $K$ for $\score_{H,a+t}(\varnothing)$. For every $X$ the residual downset at $X$ gives
+\[
+ Z_K(t,X)\le R(X) Z_K(u,X)\le R(X) Z_K(u).
+\]
+This includes the case where the residual downset is empty. Take expectations and use $\Exp Z_K(t,X)=Z_K(a+t)$. Division by $Z_K(u)>0$ proves the first inequality. Applying concavity of $z\mapsto -z\ln z$ on $[0,1]$ gives the second.
+
+\parhead{Lowering the rank.}
+Suppose $H$ has rank at most $k$. Let $1\le s<k\le 2s$. For $X\in\Ind(H)$ let $\low_X$ consist of the nonempty subsets $U$ of edges of $H$ with
+\[
+ |U|\le s,\qquad R(X\cup U)<4^{-|U|}R(X).
+\]
+For any optimizer at $X$, all its legal sets avoid every member of $\low_X$ by (15). Thus the same optimizer is admissible at the empty set for the new target and
+\[
+ \debt_{\low_X,t}(\varnothing)\le d(X). \tag{18}
+\]
+
+As in Section 4 let $\mathcal F_X$ be the minimal differences $E\setminus X$ for $E\in H$. Put $\mathcal A_X=\mathcal F_X\cap\Ind(\low_X)$. Each edge contains either a member of $\mathcal A_X$ or a member of $\low_X$, so
+\[
+      \tau_q(H)\le w_q(\mathcal A_X)+\tau_q(\low_X). \tag{19}
+\]
+
+\newpage
+\section{12. Encoding the differences in (19)}
+
+Fix $a=1024q$ with $p\ge4a$, $M\ge0$ and $j\ge0$ an integer. Require
+\[
+        j(k-s-1)\le k,\qquad 3M\le 2^j k.
+\]
+Write $z=Mp/(2q)$. We shall only need the cost in (19) for $X$ with $d(X)\le z$. Set
+\[
+  w(X)=(\e^a-1)^{|X|} R(X).
+\]
+This weight is proportional to the probability of $X=Q_a$ multiplied by $R(X)$.
+
+Fix such an independent $X$ and $F\in\mathcal A_X$. Choose a subset $B\subseteq F$ of largest size such that
+\[
+                R(X\cup B)\ge 4^{-|B|}R(X).
+\]
+All subsets of $F$ of size at most $s$ qualify. The whole set $F$ fails because $X\cup F$ contains an edge. Put $Y=X\cup B$, $T=F\setminus B$. We obtain
+\[
+ \begin{gathered}
+ |B|\ge s,\quad 1\le |T|\le k-s,\quad
+ d(Y)\le d(X)+|B|\ln4\le z+4k,\\
+ T\subseteq J(Y).
+ \end{gathered} \tag{20}
+\]
+For the last inclusion use maximality on $B\cup\{v\}$ for each $v\in T$. Section 5 recovers $(X,F)$ from $Y,T$ and a subset of a fixed edge of $H$ inside $Y\cup T$. In particular the decoder uses the original target, even though the optimizing downset may depend on $X$.
+
+Since $X$ and $B$ are disjoint and $k\le2|B|$, we have
+\[
+ \frac{w(X)q^{|F|}}{w(Y)}
+      \le \left(\frac{4q}{\e^a-1}\right)^{|B|}q^{|T|}
+      \le 16^{-k}q^{|T|}. \tag{21}
+\]
+The factor $4$ here is the price of changing the score. It has been absorbed into $a$.
+
+\newpage
+\section{13. A bound for the expected cost}
+
+Write $x_Y=q|J(Y)|$. On the output range in (20), the estimate (16) gives
+\[
+ \begin{aligned}
+   2 x_Y &\le4(q/p)(z+4k)\\
+         &=2M+16(q/p)k\le 2^j k,
+ \end{aligned}
+\]
+using $3M\le2^jk$, $j\ge0$ and $p\ge4096q$. Apply (9) to $J(Y)$ with $m=k-s$. Summing (21) over the records and using the $2^k$ possible subsets of the fixed edge yields
+\[
+ \begin{aligned}
+  \sum_{X:\, d(X)\le z} w(X)w_q(\mathcal A_X)
+      &\le 16^{-k} 2^k
+          \sum_{Y:\,d(Y)\le z+4k} w(Y)4^k x_Y\\
+      &\le 2^{1-k}(q/p)\sum_Y w(Y)d(Y).
+ \end{aligned} \tag{22}
+\]
+All sums here are over independent sets. The first inequality used the enlarged window. Only in the second inequality do we extend the range to all $Y$.
+
+Let $\nu$ assign mass proportional to $w(X)$ and put
+\[
+ c(X)=
+ \begin{cases}
+  w_q(\mathcal A_X)&\text{if }d(X)\le z,\\
+  0&\text{otherwise.}
+ \end{cases}
+\]
+By (17) and (22),
+\[
+ \Exp_\nu c(X)\le 2^{1-k}(q/p)\Exp_\nu d(X),\qquad
+ \Exp_\nu d(X)\le \debt_{H,a+t}(\varnothing). \tag{23}
+\]
+The coefficient $2^{1-k}$ is summable as the rank decreases. In particular there is no additive error proportional to the number of sampled points. Such an error could exceed the target expense when the cover price is a small fraction of $qN$.
+
+\newpage
+\section{14. Proof of Theorem 2}
+
+Use the schedule of Section 8 with $3M\le2^\ell$ in place of $M\le2^\ell$. Keep $p$, $u=p/4$, $a=1024q$ and $t_0=p-a\steps\ge 3p/4$ fixed.
+
+\parhead{Induction.}
+Let $k$ be the rank reached after $n$ increments from one. Set $\alpha_k=3-2^{1-k}$. For every family $H$ of rank at most $k$ we claim
+\[
+       \min\{M,\tau_q(H)\}\le
+       \alpha_k(q/p)\debt_{H,t_0+na}(\varnothing). \tag{24}
+\]
+For $k=1$ this follows from (16) since $\alpha_1=2$.
+
+For an increment from $s$ to $k$ write $t=t_0+(n-1)a$. At each independent $X$ with $d(X)\le z$, apply (19), the induction hypothesis at rank $s$, and (18). We obtain
+\[
+ \min\{M,\tau_q(H)\}\le c(X)+\alpha_s(q/p)d(X).
+\]
+Here we used $\min(M,b+x)\le b+\min(M,x)$ for $b\ge0$. When $d(X)>z=Mp/(2q)$ the same inequality follows from $\alpha_s\ge2$. Taking the $\nu$ average and using (23) gives the right hand side of (24), since
+\[
+       2^{1-k}+\alpha_s\le \alpha_k.
+\]
+This proves the induction for all ranks on the schedule.
+
+\parhead{Returning to the sampling probability.}
+Take $M=2^\ell/3$. At the final increment $n=\steps$, the intensity is $p$ and the rank is at least $2^h$. Since $\alpha_k\le3$, (24) gives
+\[
+      \min\{2^\ell/3,\tau_q(H)\}
+       \le 3(q/p)\debt_{H,p}(\varnothing)
+       \le -3(q/p)\ln Z_H(p).
+\]
+The actual retention $\rho(p)$ in $Z_H(p)$ is at most $p$, and independence is a decreasing event. Exponentiation gives (A), hence also (B). \hfill$\square$
+
+\newpage
+\section{15. Why the record may need several labels}
+
+Here is a test of the specific encoding in Section 12. For integers $k\ge4$ and $\ceil{k/2}\le s\le k-2$, take disjoint sets $A,D$ of sizes $k,8k^2$. Use one edge $A$, together with all edges
+\[
+          U\cup\{v\},\qquad U\in\binom{A}{s+1},\quad v\in D.
+\]
+The rank is $k$. Take $p=1/k$, $u=p/4$ and $3p/4\le t\le p$. We use the score from Section 9 at the empty prefix.
+
+If $B\subseteq A$ and $|B|\le s$, a valid continuation rule is to forbid every point of $A\setminus B$, leaving all other points free. Consequently
+\[
+ R(B)\ge \exp(-(t-u)(k-|B|))\ge \exp(-3/4)>1/4.
+\]
+Every such $B$ satisfies the test $R(B)\ge 4^{-|B|}R(\varnothing)$, including $B=\varnothing$ by equality.
+
+For $B\subseteq A$ with $|B|>s$, any admissible downset must forbid all points of $D$. By (13),
+\[
+    R(B)\le \exp(-(t-u)|D|)\le \exp(-4k)
+       <4^{-k}\exp(-3/4)\le4^{-|B|}R(\varnothing).
+\]
+Thus $F=A$ is an inclusion-minimal difference in $\mathcal A_{\varnothing}$. Every maximizing choice of $B$ in the encoding has size exactly $s$. The record uses $k-s$ labels. Each individual label could be added to $B$ while preserving independence in $H$.
+
+\parhead{Scope of this example.}
+It rules out a uniform one-label assertion for this particular optimization and encoding. Its small ground set also illustrates why it gives no lower bound of order $\ln^2 r$. It leaves open whether compatible label sets admit a cheaper description, or whether one can pay for different subsets of $F$ in (19). This illustrative calculation is separate from the formal proofs of the two theorems.
+
+\newpage
+\section{16. Reproducibility and references}
+
+The accompanying proof package uses Lean and Mathlib. The ground set is a finite subset of an arbitrary type. Within \lean{Flagship.Containers.Routing} the first four rows use \lean{Expansion}, the fifth uses \lean{DualTime} and the remainder use \lean{RatioBound}.
+
+\begingroup\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.30\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\textbf{Result} & \textbf{Declarations}\\\hline
+Maps and shrinkage & \lean{Routes}, \lean{route}, \lean{maps}, \lean{fork}\\
+Boundary criterion & \lean{Sparse}, \lean{terminal}, \lean{quiet\_cost}\\
+Rank reduction & \lean{maximal}, \lean{dispatch}, \lean{lengths}, \lean{drop\_rank}\\
+Integer schedule & \lean{Plan}, \lean{block}, \lean{make\_plan}, \lean{steps\_le}, \lean{execute}\\
+Two intensities & \lean{deletion}, \lean{pressure}\\
+Score and insertions & \lean{Allows}, \lean{value}, \lean{local\_change}, \lean{local\_ratio}\\
+Labels and exposure & \lean{labelsAt}, \lean{price\_gate}, \lean{split}, \lean{aggregate}\\
+New target & \lean{low}, \lean{inherit\_debt}, \lean{cover}, \lean{maximal}\\
+Encoding and cost & \lean{paid}, \lean{dispatch}, \lean{fits}, \lean{invoice}, \lean{average}\\
+Induction & \lean{transfer}, \lean{clip\_add}, \lean{descend}, \lean{comparison}\\
+Theorem 2 & \lean{full}, \lean{clipped}, \lean{density}
+\end{tabular}
+\endgroup
+
+Independent exact computations on all 7,580 antichains of nonempty edges on five points check 970,368 query paths and 98,410 score records. With retention probabilities $1/3,2/3$ the optimal ratio improves strictly on the original ratio in 1,855 cases. The computation uses the exact factor $\rho(u)/\rho(t)$ for (15). These tests concern finite instances.
+
+\textbf{\color{accent}References}\par
+\cc\ M. Campos and X. Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1, Theorems 1.1 and 1.2 and Section 5.2.
+
+\pp\ J. Park and H. T. Pham, \emph{A proof of the Kahn--Kalai conjecture}, arXiv:2203.17207.
+
+For related insertions and decisions see M. Campos and W. Samotij, \href{https://arxiv.org/abs/2408.06617}{\emph{Towards an optimal hypergraph container lemma}}, Section 6. The comparisons here concern stated bounds and hypotheses. Priority and literature coverage require independent review.
+\end{document}

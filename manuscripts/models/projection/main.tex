@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Robust Sparsification of Fixed-Width CNFs}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Worst-case sparsification\hfil\textsf{RESEARCH DRAFT \ \ / \ \ 27}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.45em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\small\color{accent}\textsf{\textbf{BOOLEAN FUNCTIONS}\quad/\quad 14 DECEMBER 2026}}\par
+{\LARGE\bfseries\color{ink}Robust Sparsification of Fixed-Width CNFs\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\textbf{Abstract.} Consider a union of at most $e^s$ projected pieces approximating a width-$k$ CNF. We determine the worst-case clause count at each auxiliary budget and the log size of a universal dictionary, uniformly from one piece to small exponential rates. The lower bounds use positive inputs and allow symmetric error relative to the solution count. A deterministic family forces a piece to retain almost every original clause at width $k$ under a bound on the total number of witness assignments. For the same input with $p$ clauses in $t$ disjoint blocks, increasing the width to $k+1$ permits a single exact piece on the original variables with no copied clauses and exactly $p+t$ clauses. This is optimal even at unrestricted width. A second family forces two simultaneous size inequalities when output widths and witness budgets can both vary from piece to piece.
+
+\section{1. Models and results}
+
+Fix \(k\ge2\). A signed input CNF on \(N\) variables has width at most \(k\). Write \(S\) for its solution set. Use at most \(\lfloor e^s\rfloor\) pieces with arbitrary overlaps. Their union \(U\) should satisfy \[
+|U\triangle S|\le \delta_* |S|,\qquad 0\le\delta_*<1-1/N .
+\] The error may depend on \(N\) and may be zero. An existential piece denotes the set of original assignments admitting some witness. False positives and false negatives are counted on original assignments, with no witness multiplicities. Costs are maxima over the pieces. We minimize that maximum and then maximize over inputs. A dictionary is a family of subsets of the cube fixed before choosing the input. Its cost is the natural logarithm of its cardinality. The selected members may depend arbitrarily on the input. The dictionary may depend on all numerical parameters. The probabilistic lower bound is for each predetermined dictionary, with a possibly different hard input for each such choice.
+
+Use natural logarithms. For \(0\le s\le c_k N\) define \[
+z=\max(1,s),\quad x=\min\{N,(N/z)\ln(eN/z)\},\quad P=Nx^{k-1},
+\] \[
+D=\ln(eN/x),\qquad D_a=D+\ln(1+\min\{a,N^k\}/N).
+\] The constant \(c_k>0\) can be sufficiently small. All statements below are for all sufficiently large \(N\), uniformly over this range and all budgets \(a\in\mathbb N\cup\{\infty\}\). Constants in the orders depend only on \(k\). The threshold for \(N\) depends only on \(k\).
+
+\textbf{Theorem A (explicit, no new variables).} The optimal worst-case number of clauses per piece is \(\Theta_k(P)\) even if the output width is unrestricted. The same order holds when counting only the number of \emph{distinct positive supports} in each piece. The lower bound uses a deterministic polynomial-time constructible family for each fixed \(k\) at each block scale.
+
+\textbf{Theorem B (description length and projection).} The following orders hold.
+
+\begin{itemize}
+\tightlist
+\item
+  The least possible cost of a universal dictionary is \(\Theta_k(PD)\).
+\item
+  With at most \(a\) existential variables per width-at-most-\(k\) piece, the optimal clause count is \[
+  \boxed{\displaystyle \Theta_k\!\left( P\frac{D}{D_a}\right).} \tag{1}
+  \]
+\item
+  With unrestricted witnesses, the optimal size is \(\Theta_k(PD/\ln(eN))\) for each of the following measures. One may count gates of fan-in at most two, total literal occurrences of a projected CNF of arbitrary width, or clauses of a projected CNF of any fixed width limit \(d\ge k\). For the last measure constants may also depend on \(d\).
+\item
+  If each accepted input must have exactly one witness within each piece, (1) still holds for \(k\ge3\). At width two the answer becomes \(\Theta(P)\) for every \(a\).
+\end{itemize}
+
+The lower bounds use positive inputs whose clauses have exactly \(k\) distinct variables, with every variable occurring. The matching upper bounds use exact partitions of the original solution set. The two lower bounds can use different hard inputs.
+
+\textbf{Reading (1).} For \(s=O(\ln N)\), \(x=\Theta(N)\), with constants allowed to depend on the polynomial exponent. With linearly many auxiliaries there is no asymptotic saving. With \(a=N^{1+\alpha}\) for a fixed \(\alpha>0\) one saves a factor of order \(\ln N\). For \(s=N^\alpha\), \(0<\alpha<1\) fixed, \(D=\Theta_\alpha(\ln N)\) and even unlimited auxiliaries give only a constant factor. For \(s=\varepsilon N\ln 2\) at fixed small \(\varepsilon\), the worst-case density in all these models is of order \((\varepsilon^{-1}\ln(1/\varepsilon))^{k-1}\). A fixed polynomial prefactor on the piece count adds \(O(\ln N)\) to \(s\).
+
+\textbf{Proof map.} Sections 2 and 3 realize a distribution on compatible dual systems by a positive formula. Sections 4--6 use random incidences to obtain a family with sharp leading dictionary cost. Section 7 gives the deterministic retention result and the exact effect of one extra unit of width. Sections 8 and 9 set the scale and prove Theorems A and B. Section 10 explains a limitation of the original polynomial construction. Sections 11 and 12 address simultaneous budgets, typical inputs and growing width.
+
+\textbf{Context.} The exact fixed-width benchmark is from \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/releases/tag/v1.2.0}{Lin, v1.2.0}. \href{https://www.pure.ed.ac.uk/ws/portalfiles/portal/17928327/Santhanam_Srinivasan_2012_On_the_Limits_of_Sparsification.pdf\#page=4}{Santhanam and Srinivasan, discussion of Theorem 1} consider small families of possible pieces for growing input width. \href{https://arxiv.org/pdf/2611.05614\#page=29}{Krapivin, Przybocki and Subercaseaux, Proposition 29} study counting bounds for single bounded-width encodings. Here the union can be selected after the input is known, and the number of possible unions can vastly exceed the number of inputs.
+
+\input{dual}
+\input{energy}
+\input{retention}
+\input{nocopy}
+\input{sizes}
+
+\section{10. Why the original polynomial blocks behave differently}
+
+Let \(p\) be prime, \(s_0\ge k\) and \(p\ge s_0^k\). In \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/releases/tag/v1.2.0}{Lin's polynomial block} the \(h_0=s_0p\) variables are points in \(s_0\) columns of \(\mathbb F_p\). A positive clause is present for every \(k\)-set contained in no retained graph of a polynomial of degree at most \(k-1\). Retention means that the leading coefficient is in a fixed initial half interval. Every zero set of size below \(k\) is legal. For larger zero sets legality is equivalent to having at most one zero per column and passing the leading-coefficient test for every occupied set of \(k\) distinct columns. Indeed a repeated pair extends to a forbidden \(k\)-set, and on distinct columns interpolation is unique.
+
+\textbf{Proposition.} This entire block function has a deterministic fan-in-two circuit of \(O_k(h_0)\) gates. It has a projected width-three encoding of \(O_k(h_0)\) clauses with unique extensions and \(O_k(h_0)\) auxiliary variables. Without uniqueness it has a width-three encoding of the same clause order with \(o(h_0)\) auxiliary variables as \(h_0\to\infty\).
+
+For the circuit, binary trees compute capped zero counts, duplicate flags, and the address of the zero in each column when unique. Pad to the next power of two. A node over \(2^i\) leaves combines two summaries using \(O_k(i+1)\) gates, so the cost per column is linear by \(\sum_i (i+1)/2^i<\infty\). For each \(k\)-set of columns check emptiness or the interpolation condition. The coefficient is a linear combination of the \(k\) addresses modulo \(p\) with constants depending only on the columns. Binary arithmetic and comparison cost \(O_k(\operatorname{polylog}p)\) per set. Thus the total extra cost is \(o(h_0)\) since \(s_0^{k-1}/p\le p^{-1/k}\). Accept also when the overall zero count is below \(k\). Full gate equivalences prove the unique-extension claim.
+
+For the smaller auxiliary budget use two tests joined by a single OR. In each column label its \(p\) points injectively by two digits in \([\lceil\sqrt p\rceil]\). Give each digit value in each digit position a flag. Put clauses \(x_v\vee y\) forcing the two corresponding flags for every zero point. The first test requires at most one flag per digit position in each column. When both positions have a flag, require a valid address, and when at least one lacks a flag treat the column as empty. Check interpolation on the resulting occupied columns as above. These decoded zeros contain all actual zeros, so passing implies validity by downward closure. Conversely when a valid zero set has at most one point per column choose exactly its flags. The flag summaries cost \(O_k(s_0\sqrt p)\) gates and bits.
+
+The second test detects fewer than \(k\) zeros. Choose a power of two \(q\) with \(\sqrt{h_0}\le q<2\sqrt{h_0}\) and map the points injectively to \(\mathbb F_q^2\). Take \(\binom k2+1\) distinct slopes \(a\) and use hashes \((u,v)\mapsto u+av\) for all sufficiently large \(h_0\). Each pair collides at most once, so every \(k\)-set has some injective hash. Use one flag per hash bucket and force it for each incident zero by a binary clause. Require fewer than \(k\) set flags in each hash. The test is feasible exactly for fewer than \(k\) zeros. All forcing clauses in both tests may remain active since the unneeded test can simply set every flag and compute its own outcome. Use equivalences for the summaries and accept their OR. The auxiliary count is \[
+O_k(s_0\sqrt p+\sqrt{h_0}+s_0^k\operatorname{polylog}p)=o(h_0)
+\] and the point-to-flag implications number \(O_k(h_0)\). No claim of uniqueness is made for this version.
+
+Thus the old explicit instance, despite its exact lower bound on the original variables, collapses to one piece of linear size in the projected model at \(k\ge3\). Repeating the block preserves the saving. The new worst-case lower bound requires a different source of information.
+
+\input{wide}
+\end{document}

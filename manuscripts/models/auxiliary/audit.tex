@@ -1,0 +1,50 @@
+
+\section{7. Verification guide}
+
+The Lean development uses \lean{Typical.Boxes} and the existing
+projection semantics in \lean{Flagship.Projected}. In particular,
+\lean{Realizes} charges the whole witness alphabet and additionally
+requires uniqueness for $k\ge3$. Lower bounds quantified through
+\lean{Low} require only an upper bound on the number of active names.
+The finite bit law uses one bit per possible edge, with \texttt{true}
+meaning present. In the companion notation the host is the complementary
+family of absent clauses.
+
+\begin{itemize}
+\item \lean{entropy_match} is the finite tail formulation of Theorem 1.
+\lean{Interval.build} and \lean{Interval.clauses} expand the two
+representation statements. \lean{unique_binary} is deterministic.
+\item \lean{uniform_entropy} and \lean{all_good} quantify over every
+injection and budget inside one event. The definition \lean{large}
+uses the exact binomial expression. The sufficient condition (2) is
+\lean{scale_large}.
+\item \lean{static_sides} and \lean{factor_lower} prove Theorem 3.
+The proof of \lean{entropy_upper} separately accounts for the
+factor four in the gate implementation.
+\item \lean{State.spay}, \lean{State.coupled}, \lean{moment} and
+\lean{rounding} give (4)--(9). \lean{fixed_alphabet} precedes
+the shift and thinning operations in \lean{one_stage}.
+\item \lean{Stage.independent} proves the product law of one fresh
+column. \lean{Stage.compose}, \lean{path}, \lean{efficient} and
+\lean{Stage.fixed} pass to Lemma 6. \lean{master_realizes} and
+\lean{finite_upper} assemble all tiles. \lean{entropy_lower} proves (3).
+\end{itemize}
+
+The statements are existential. Table selection, optimal conditional
+actions and seed selection use finite choice. No efficient algorithm
+for finding these objects is asserted. The proof covers fixed positive
+bias strictly below one. It does not identify a sharp constant at
+bounded $A/n$.
+
+\section{References}
+\begin{enumerate}
+\item A. Krapivin, B. Przybocki and B. Subercaseaux.
+\href{https://arxiv.org/abs/2611.05614}{\emph{The CNF Encoding Complexity
+of Boolean Functions}}. Preprint, 2026. See Theorem 4, Corollary 9
+and Proposition 30.
+\item S. Jukna and I. Sergeev.
+\href{https://igorssergeev.github.io/papers/linear.pdf}{\emph{Complexity
+of Linear Boolean Operators}}. Foundations and Trends in Theoretical
+Computer Science 9 (2013), 1--123. See Section 2, especially
+Theorem 2.4 and the density estimates attributed there to Nechiporuk.
+\end{enumerate}

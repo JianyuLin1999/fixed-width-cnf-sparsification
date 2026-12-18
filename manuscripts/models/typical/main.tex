@@ -1,0 +1,625 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Sharp Costs for Unions of Typical CNF Solution Sets}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Typical CNF solution sets\hfil\textsf{RESEARCH DRAFT \ \ / \ \ 26}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.45em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\small\color{accent}\textsf{\textbf{BOOLEAN FUNCTIONS}\quad/\quad 14 DECEMBER 2026}}\par
+{\LARGE\bfseries\color{ink}Sharp Costs for Unions of Typical CNF Solution Sets\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+\textbf{Abstract.} We ask how much information a single piece
+must retain in a union representing a typical positive $k$-CNF on $n$
+variables. Write $V=\binom nk$ and
+$r=((k-1)!\log_2 n)^{1/(k-1)}$. For $\exp((\alpha+o(1))r)$
+pieces and fixed relative error strictly between zero and one, the
+sharp log dictionary size is $(e^{-k\alpha}+o(1))V$ bits. Exact
+coverage has coefficient $\exp(-k\alpha/k^{1/(k-1)})$ for $k\ge3$.
+At $k=2$ the exact coefficient reaches $1/4$ at a linear piece
+count with critical constant between $0.251161$ and $0.251162$.
+At every higher integer exponent $h$ the transition occurs on
+the scale $n^h/(\log_2 n)^{h-1}$. To prove necessity we count
+cliques surviving arbitrary forbidden $h$-sets chosen after the
+graph is known. We also derive leading constants for binary circuits
+and bounded-width projected CNFs by sharing a table across simultaneous
+lookups.
+
+\textbf{Verification scope.} Lean~4 proofs establish the dictionary
+bounds for uniform positive inputs, including the error profile, the
+first graph window, the higher transition scales and the adaptive
+clique counts. Section~14 distinguishes these statements from the
+computational implementations and the transfer to general orientations.
+
+\section{1. A sharp typical-case question}
+
+Let \(k\ge2\) be fixed. Set \[
+V=\binom nk,\quad L=\log_2 n,\quad
+r=((k-1)!L)^{1/(k-1)},\quad M\ge1,\quad
+\ln M=(\alpha+o(1))r,\qquad 0\le\alpha<\infty .
+\] Here \(M=M(n)\) is an integer. First draw a positive input by including each possible size-\(k\) clause independently with probability \(1/2\). Its set \(S\) of satisfying assignments, viewed as zero sets, is the family of all cliques of the random \(k\)-graph \(H\) of \textbf{absent} clauses. All subsets of size less than \(k\) are cliques. A representation is a union \(U\) of at most \(M\) pieces, with arbitrary overlaps, satisfying \[
+|U\triangle S|\le\delta |S| .
+\] We measure error against the number of true solutions. A dictionary \(\mathcal D\) of subsets of the cube is fixed independently of \(H\). The input may determine the selected members by any rule. A projected piece is accepted on existence of a witness, counting each original assignment once.
+
+\textbf{Theorem 1 (typical description cost).} Write \(d=e^{-k\alpha}\). For any fixed \(\epsilon>0\), every dictionary of at most \(2^{(d-\epsilon)V}\) members has probability \(o(1)\) of giving such a representation, for any fixed \(0\le\delta<1\). For \(0<\delta<1\) there is a dictionary of log size at most \((d+o(1))V\) bits that succeeds with probability \(1-o(1)\). When \(\alpha=0\) the same upper bound holds for \(\delta=0\).
+
+\textbf{Theorem 2 (typical representation size).} Minimize the maximum size of a piece. For any fixed \(0<\delta<1\), with probability tending to one the optimal values are as follows. \[
+\begin{aligned}
+\text{fan-in-two gates per piece} &=
+ (d+o(1))\frac{V}{\log_2 V},\\
+\text{clauses per projected width-$w$ piece} &=
+ (d+o(1))\frac{V}{(w-1)\log_2 V},\qquad w\ge3 .
+\end{aligned} \tag{1}
+\] Here \(w\) is any fixed output width, even below \(k\). Gates may compute arbitrary binary Boolean functions. The circuit lower bound allows unrestricted existential input bits and the upper bound is deterministic. The CNF lower bound allows unrestricted auxiliary variables and the upper bound gives unique witnesses within each piece. Both equalities extend to \(\delta=0\) when \(\alpha=0\), including \(M=1\). For \(\alpha>0\) and \(\delta=0\) the same lower bounds hold. Sections 8 and 9 determine the exact constants in the regimes specified there. All normalized asymptotic equalities mean convergence in probability.
+
+The statements also hold for a uniform Boolean function among those expressible by a CNF of clauses of size exactly \(k\) on distinct variables. Indeed \href{https://arxiv.org/abs/2209.04894}{Balogh, Dong, Lidický, Mani and Zhao} prove that there are \((1+o(1))2^{n+V}\) such functions. Almost all are obtained by complementing a subset of input coordinates of a positive formula. To see the distributional transfer directly, a positive formula with all variables occurring has all variables essential, by testing zero sets equal to its clauses. Its orientation is then unique. The clause family is recovered from its falsifying zero sets of size \(k\). The probability of a missing variable is \(o(1)\), so these representations already account for a \(1-o(1)\) fraction of all functions. For a fixed orientation apply the lower bound to the reflected dictionary. The estimates are uniform in the dictionary, and the upper dictionary can include all \(2^n\) orientations at \(o(V)\) additional bits. In circuits one may add \(O(n)\) negations.
+
+\textbf{Example.} At width two, \(r=\log_2 n\). If \(M=n^{c+o(1)}\), the sharp fraction is \(2^{-2c}\) under fixed positive relative error. At width three the scale of \(\ln M\) becomes \(\sqrt{2\log_2 n}\). The cost refers to an individual piece. A direct count of all possible unions would lose a factor of \(M\).
+
+\textbf{Exact and vanishing-error regimes.} Sections 8 and 9 determine sharp exact costs, including a jump at a linear piece count for input width two. Sections 10 and 11 derive the dependence on vanishing error and determine the curve when \(M/n\) has a limit at the first integer exponent. In particular, for exact graph covers with \(M=n^{1+o(1)}\) and \(M/n\to\rho>0\), the single-piece coefficient reaches its floor \(1/4\) precisely at \(\rho\ge1-(1/\sqrt{2}+\sqrt{5/8})/2\). Sections~12 and 13 count the cliques surviving adaptive prohibitions and use this count to locate every higher transition. At a piece count with $\ln M/\ln n\to h\ge2$ integral, a fixed saving from the exact left limit $2\cdot4^{-h}$ needs at least a constant times $n^h/r^{h-1}$ pieces. A sufficiently large constant already gives the floor $4^{-h}$. The three size measures have the same coefficient after the normalizations in (1) and Theorem 1.
+
+\textbf{Method.} The lower bound is a statement about one arbitrary set of assignments. A piece with enough true positives and modest precision reveals almost all adjacency bits on a region of relative size at least \(d-o(1)\). We first control how often a random large clique can repeatedly visit a given family of small cliques. We then use a dense approximation by functions of proper faces. The upper bound uses induced subinstances and a way of evaluating many queries to one truth table. We give all three arguments below.
+
+\section{2. Sizes and prefixes of random cliques}
+
+Write \(\mathcal K_j\) for the \(j\)-cliques, \(N_j=|\mathcal K_j|\) and \(\mu_j=\binom nj 2^{-\binom jk}\). All probabilities about cliques after the graph is fixed refer to uniform sampling and a random ordering of the sampled clique. Natural logs are used in exponential rates.
+
+For every fixed \(\gamma>0\), with high probability the uniform solution satisfies \[
+\Pr\big(\big||Z|-r\big|>\gamma r\mid H\big)\le 2^{-\Omega_{k,\gamma}(rL)}. \tag{2}
+\] Indeed for \(j\le 2r+1\) we have \(\log_2\mu_j=rL(f(j/r)+o(1))\) uniformly, where \(f(x)=x-x^k/k\) has a unique maximum at one. For \(j\ge\lceil 2r\rceil\) the ratio \(\mu_{j+1}/\mu_j\) is at most \(n^{-1/2}\). Use Markov's inequality on the sum outside the range and the concentration of \(N_{\lfloor r\rfloor}\) shown below. The same first moment argument, using the ratio past \(2r\) if needed, shows that for every fixed \(\gamma>0\) all cliques have size at most \((k^{1/(k-1)}+\gamma)r\) with high probability.
+
+\textbf{A direct upper-tail estimate.}
+For the dictionary upper bound, one can avoid concentration of the
+total number of solutions. Write $E(x)=\binom{x}{k}$ and $S_H$ for
+the solution family of a host $H$. Define
+\[
+ w(x)=\sum_{H\supseteq E(x)}\frac{1}{|S_H|}.
+\]
+This weight samples a host uniformly and then a solution uniformly,
+up to the common factor $2^V$. In particular $\sum_x w(x)=2^V$.
+
+For $y\subseteq x$ let $D=E(x)\setminus E(y)$. The map
+$(H,Q)\mapsto J=H\setminus Q$, with $H\supseteq E(x)$ and $Q\subseteq D$,
+lands in hosts containing $E(y)$. It is injective since
+$H=J\cup D$ and $Q=H\setminus J$. Since $S_J\subseteq S_H$, summing
+the reciprocal cardinalities proves $2^{|D|}w(x)\le w(y)$.
+On deleting a vertex from a set of size greater than $j$ the weight
+of the child is therefore at most $2^{-\binom j{k-1}}$ times that
+of its parent of size at least $j$. Each parent has at most $n$
+children. Iterating this inequality $t+1$ times and applying Markov
+gives the finite bound for all $j,t\ge0$ and $\delta>0$,
+\[
+ \Pr_H\!\left(\frac{|\{x\in S_H: |x|>j+t\}|}{|S_H|}>\delta\right)
+ \le \delta^{-1}\left(n\,2^{-\binom j{k-1}}\right)^{t+1}.
+ \tag{2a}
+\]
+Fix $1<\gamma<b<\beta$, take $j=\lfloor br\rfloor$ and
+$t=\lfloor\beta r\rfloor-j$. Eventually $\binom j{k-1}\ln 2\ge\gamma\ln n$
+and $t+1\ge(\beta-b)r$. Thus (2a) is at most $n^{-cr}/\delta$ for
+$c=(\gamma-1)(\beta-b)>0$. Set $\delta=n^{-cr/2}$. This proves the upper half of (2) directly.
+
+Fix \(0<\tau<1/4\) and a fixed positive integer \(p\ge k\). Put \(a=p\lfloor(1-\tau)r/p\rfloor\). For a sufficiently small fixed \(\gamma>0\) and any fixed integer \(b\ge2\), uniformly over \(j\) with \(|j-r|\le\gamma r\), the following holds with high probability. For \textbf{every} event \(E\) on the first \(a\) ordered vertices, \[
+\Pr_{j}(E)\le e^{o(r)}\Pr_{a}(E)^{1-1/b}. \tag{3}
+\] Here the subscripts indicate uniform ordered cliques of those sizes. The event may depend on the realized graph.
+
+To prove this, for \(i=0\) or \(a\) and a fixed \(i\)-set \(X\) conditioned to be a clique, let \(K_j(X)\) count its \(j\)-clique extensions. Its mean is \(A_{ij}=\binom{n-i}{j-i}2^{-\binom jk+\binom ik}\). We also use \(i=0,j=a\). The convexity bound \[
+\max_{1\le u\le j-i}\frac{\binom{i+u}k-\binom ik}{u}
+\le \frac{j^k-i^k}{k!(j-i)}
+\le(1-c)L \tag{4}
+\] holds for some \(c=c(k,\tau)>0\) by choosing \(\gamma\) small. For the first inequality bound distinct tuples by all tuples touching the new set, and maximize the secant at \(j\). At \(j=r,i=(1-\tau)r\) the ratio on the right divided by \(L\) is \(\sum_{\ell=0}^{k-1}(1-\tau)^\ell/k<1\).
+
+Expand the \(b\)th moment by drawing \(b\) independent uniform extension sets of size \(j-i\). When the next one overlaps the union of previous ones outside \(X\) in \(u\) vertices, at most \(\binom{i+u}k-\binom ik\) required new edges have been paid for before. Conditional on any preceding sets the probability of overlap at least \(u\) is at most \((C_b r^2/n)^u\) by a union bound. Thus \[
+\mathbb E[(K_j(X)/A_{ij})^b\mid X\in\mathcal K_i]
+\le\left(1+\sum_{u\ge1}(C_b r^2 n^{-c})^u\right)^b=1+O_b(r^2 n^{-c}).
+\] At \(i=0\) the second moment gives \(N_j/\mu_j=1+o(1)\) simultaneously in the stated range and at \(a\). This includes the central estimate used in (2). By Markov's inequality, simultaneously for those \(j\), the average over \(X\in\mathcal K_a\) of \((K_j(X)/A_{aj})^b\) is at most \(e^{o(r)}\), for example \(2e^{\sqrt r}\). Use first the sum divided by \(\mu_a\), then concentration of \(N_a\). The density of the prefix law relative to uniform ordered \(a\)-cliques is \((K_j(X)/A_{aj})(N_a/\mu_a)/(N_j/\mu_j)\). Hölder's inequality proves (3).
+
+\section{3. An estimate uniform over arbitrary families of small cliques}
+
+Fix \(p,\tau,a\) as in Section 2. Draw an ordered clique greedily by appending a uniform legal next vertex. Split its first \(a\) vertices into \(l=a/p\) consecutive groups of size \(p\). For any family \(\mathcal B\) of ordered \(p\)-cliques, let \(d_0\) be its density among ordered \(p\)-cliques of \(H\). For any fixed \(0<D<1\), with high probability over \(H\), simultaneously for every such family of density at most \(D\) and every set of \(g_0\) designated groups, \[
+\Pr_a(\text{all designated groups belong to }\mathcal B)
+\le e^{o(r)}D^{g_0}. \tag{5}
+\] The estimate covers families chosen with knowledge of the graph.
+
+\subsection{3.1. One more vertex}
+
+For a prefix \(X\) of size \(i\) let \(Y_X\) be the set of legal next vertices and \(m_i=n2^{-\binom{i}{k-1}}\). For all prefixes of length at most \(a+p+1\), simultaneously, \[
+|Y_X|=(1+O(n^{-c'}))m_i
+\] with high probability for some \(c'>0\). Indeed, conditional on a fixed \(X\) being a clique, the count is binomial on \(n-i\) trials. Here \(m_i\ge n^{c''}\) for some \(c''=c''(k,\tau)>0\). Chernoff and a union bound over \(n^{O(r)}\) choices suffice. Therefore the greedy law on length \(a\) is within a factor \(1+o(1)\) of the uniform ordered law pointwise. For any prefix \(X\), let \(T_X\) be the ordered \(p\)-tuples of distinct new vertices extending \(X\) to a clique. Repeatedly applying the count gives \[
+|T_X|=(1+O_p(n^{-c'}))\prod_{j=0}^{p-1}m_{i+j}.
+\] The conditional greedy law of the next group is likewise within a factor \(1+O_p(n^{-c'})\) of uniform on \(T_X\). Define \(d_X=|\mathcal B\cap T_X|/|T_X|\).
+
+We claim that uniformly over \(X\) with \(i<a\) and all \(\mathcal B\), \[
+\Pr_{v\in Y_X}\big(|d_{Xv}-d_X|>r^{-3}\big)
+\le m_i^{-1} n^{o(1)}. \tag{6}
+\] For \(k=2\) the \(n^{o(1)}\) factor can be taken polynomial in \(r\). A proof with uniformity in \(\mathcal B\) is important here.
+
+Condition on the edges within \(X\) and all edges with exactly one vertex outside \(X\). This fixes \(Y=Y_X\) of size \(m\). We only need \(m=(1+O(n^{-c'}))m_i\). For \(v\in Y\) and an ordered distinct tuple \(y\in Y^p\) disjoint from \(v\), let \(R_v(y)\) be the indicator that all edges containing \(v\) and at least one coordinate of \(y\), inside \(X\cup\{v\}\cup y\), are present. Its conditional mean is \[
+q_i=2^{-\binom{i+p}{k-1}+\binom{i}{k-1}}.
+\] Define \(A_v(y)=R_v(y)-q_i\) on these pairs and zero on all collisions. For a fixed distinct \(y\), the variables \(A_v(y)\) are independent over \(v\), since no tested edge contains any other outside vertex besides \(v\) and vertices of \(y\).
+
+For each real unit vector \(z\) indexed by \(Y\), put \[
+F(z)=\sum_y\left|\sum_{v\in Y}z_v A_v(y)\right|.
+\] Conditional expectation is at most \(m^p\) by the second moment for each \(y\). Changing a single unexposed edge with \(d'+1\) vertices in \(Y\), \(1\le d'\le k-1\), and all others in \(X\), changes \(F(z)\) by at most \[
+C_{p,k} m^{p-d'} \sum_{v\in e\cap Y}|z_v|.
+\] Other edges have no effect. Sum the squares of these bounds. By Cauchy--Schwarz and \(\sum_v z_v^2=1\), for each \(d'\) the sum is at most \[
+C_{p,k}(i+1)^{k-1-d'}m^{2p-d'} .
+\] Indeed for each fixed \(v\) there are at most \((i+1)^{k-1-d'}m^{d'}\) choices of the other vertices. The bounded differences inequality thus gives \[
+\Pr(F(z)>C'_{p,k}(i+1)^k m^p)\le e^{-5m}
+\] for a sufficiently large constant. Apply it on a Euclidean \(1/2\)-net of the unit sphere of size at most \(5^m\) (by packing balls). The triangle inequality and homogeneity bound the supremum by twice the net maximum. A union bound over all prefixes is valid since \(m\) is a positive power of \(n\). This proof conditions on the edges specified at the start of the one-step exposure only. It does not condition the unexposed edges on simultaneous concentration events.
+
+Consequently for \textbf{every} \(F'\subseteq T_X\), even chosen afterwards, \[
+\left\|\left(|F'\cap T_{Xv}|-q_i|F'|\right)_{v\in Y}\right\|_2
+\le C''_{p,k}(i+1)^k m^p.
+\] Take the dual unit vector and use \(F(z)\), adding at most \(pm^{p-1}\) collision terms per row. Apply this to \(\mathcal B\cap T_X\) and to \(T_X\). The denominator \(|T_{Xv}|\) is at least \(m^p\,2^{-O_{k,p}((i+1)^{k-2})}\) by the uniform counts. For \(F'=\mathcal B\cap T_X\) write \(u_v(F)=|F\cap T_{Xv}|-q_i|F|\). The identity \[
+(d_{Xv}-d_X)|T_{Xv}|=u_v(F')-d_X u_v(T_X)
+\] allows the norm bound without dividing by \(d_X\). Dividing the squared norm estimate by this squared lower bound, by \(r^{-6}\) and by \(m\) proves (6). At \(k=2\) the exponent in the last power of two is bounded.
+
+\subsection{3.2. Controlling the cost of exceptional steps}
+
+Call a step exceptional if the event in (6) occurs. For \(k\ge3\) the probability of any exception is \(n^{-\Omega(1)}\), negligible compared with \(D^{a/p}\) since \(r=o(\ln n)\). Without exceptions the conditional chance of a designated success at each group boundary is at most \((1+O_p(n^{-c'}))(D+r^{-2})\). Multiply these bounds along histories without previous exceptions, discarding paths as soon as an exception occurs. This gives (5).
+
+When \(k=2\), \(r=\log_2 n\). A rare exception could have probability larger than \(D^{a/p}\). Use the deterministic bound at every step \[
+d_{Xv}\le (1+O_p(n^{-c'}))\,2^p d_X
+\] from \(T_{Xv}\subseteq T_X\). For a prescribed set \(J\) of exceptional positions \(i\) (positions are prefix lengths before appending a vertex), at any group boundary with \(u\) preceding exceptions and the indicated history, the density is at most \((1+o(1))2^{pu}(D+r^{-2})\). For each group containing an exception ignore its designation and multiply the conditional upper bounds \(n^{o(1)}2^{i-r}\) for its prescribed exceptional positions by processing that group one vertex at a time. For other designated groups use the density estimate at their start, together with the next-group probability bound. This bounds the event of \textbf{exactly} \(J\) and all successes. Requiring no other exceptions can only reduce each step's bound on histories that have respected the prescription so far.
+
+Relative to \(e^{o(r)}D^{g_0}\), a prescribed exception at \(i\) costs at most \[
+D^{-1}n^{o(1)}2^{i-r}\,2^{a-i}
+\le D^{-1}n^{-\tau+o(1)}.
+\] Indeed it can increase the bound in each later group by a factor \(2^p\), and there are at most \((a-i)/p\) such whole groups. At most one designation is lost per affected group. Summing these products over all \(J\) adds a factor at most \((1+D^{-1}n^{-\tau+o(1)})^a=1+o(1)\). This proves (5) also at width two.
+
+\subsection{3.3. A consequence for a large subfamily of solutions}
+
+Let \(A>0\) and \(\varepsilon>0\) be fixed. For each fixed \(p\ge k\) there is a sufficiently small \(\zeta>0\) with the following property, with high probability over \(H\). Suppose a set of solutions of uniform mass at least \(e^{-Ar}\) has, in each of its zero sets \(Z\), at most a \(\zeta\) fraction of \(k\)-subsets outside a family \(D'\subseteq H\). Ignore sets of size less than \(k\) in this condition. Then the fraction of ordered \(p\)-cliques of \(H\) that are cliques of \(D'\) is at least \[
+e^{-(A+\varepsilon)p}. \tag{7}
+\] To prove this take \(\mathcal B\) to be those \(p\)-cliques. By (2), some typical size \(j\) has at least \(\tfrac12e^{-Ar}\) fraction from the specified subfamily. Conditional on each such clique and a uniform ordering, each group in the first \(a\) vertices fails to belong to \(\mathcal B\) with probability at most \(\binom pk\zeta\). Choose a small fixed \(0<\omega<1/2\) and then \(\zeta\) so that with probability at least \(1/2\) at most \(\omega l\) groups fail, by Markov's inequality. If the fraction in (7) were smaller, (5) and a union bound on the omitted groups would bound this event under \(\Pr_a\) by \[
+\exp\big(o(r)+l{\cal H}(\omega)-(A+\varepsilon)p(1-\omega)l\big),
+\quad
+{\cal H}(x)=-x\ln x-(1-x)\ln(1-x).
+\] Use (3) on this entire event. Choose \(\tau,\omega\) small enough and \(b\) large enough that \[
+(1-1/b)(1-\tau)\big((A+\varepsilon)(1-\omega)-{\cal H}(\omega)/p\big)>A.
+\] Then choose \(\gamma\) in (3). The resulting upper bound under \(\Pr_j\) contradicts \(\tfrac14e^{-Ar}\). All random graph properties used here are simultaneous in the subfamily and \(D'\).
+
+\section{4. Recovering a region of the random input}
+
+Here and below a density on \(k\)-sets is relative to all \(V\) such sets.
+
+\textbf{Lemma.} Given constants \(C>0\) and \(\xi>0\), one can choose a fixed \(p\) divisible by \(k\) such that, with high probability, the following holds for every \(D'\subseteq H\) having at least an \(e^{-Cp}\) fraction of the ordered \(p\)-cliques of \(H\). From \(D'\) alone one can compute a region \(\mathcal R\) of at least \((e^{-kC}-\xi)V\) unordered \(k\)-sets on which \(D'\) and \(H\) differ in at most \(\xi V\) positions. There is no computational efficiency requirement.
+
+\textbf{Proof.} On ordered \(k\)-tuples, with the uniform product measure, set all edge indicators to zero on repeated coordinates. For a function \(f\) write \[
+\|f\|_{\square}=\sup_{B_1,\ldots,B_k}
+\left|\mathbb E_x f(x)\prod_{i=1}^k {\bf1}_{B_i}(x_{-i})\right|,
+\] where \(x_{-i}\) deletes coordinate \(i\). With high probability \(\|{\bf1}_H-1/2\|_\square=o(1)\). For each product test the contributions of distinct unordered edges are independent with weights at most \(k!/n^k\). Use Hoeffding at tolerance \(n^{-1/4}\) and a union bound over \(2^{kn^{k-1}}\) products, allowing \(O_k(1/n)\) for repeated coordinates.
+
+Replacing a kernel \(f\) in \([0,1]\) by another such kernel \(g\) in the ordered \(p\)-clique density changes the density by at most \(\binom pk\|f-g\|_\square\). Replace one edge factor at a time and fix all other vertices. Each other edge misses at least one coordinate of that factor. Group by a missed coordinate and express bounded factors by integrating their level sets. Order the arguments of each kernel by their positions in the \(p\)-tuple.
+
+Construct a step function \(f\) approximating \(\mathbf{1}_{D'}\) to any fixed tolerance \(\theta>0\) in this norm. Start with the trivial partition of ordered tuples and use conditional means on its cells. Whenever the residual has norm greater than \(\theta\), refine by a witnessing product test and all permutations of the test. The squared \(L^2\) norm of the means increases by at least \(\theta^2\), by orthogonality and Cauchy--Schwarz with the witnessing indicator. At most \(\lceil\theta^{-2}\rceil\) rounds suffice. Use a fixed tie rule. The partition is invariant under permutations and \(f\) is symmetric. Each cell indicator is a bounded linear combination of product tests by inclusion-exclusion, with the bound depending only on \(k,\theta\). Thus the sum over cells of the absolute integrals of \(\mathbf{1}_H-1/2\) on them is \(o(1)\) uniformly over every such partition. In particular \[
+\mathbb E(f-1/2)_+=o(1),
+\] since \(D'\subseteq H\). Let \(g=\min(2f,1)\). By telescoping and the last bound, first fixing \(p\) and then choosing \(\theta\) sufficiently small, the ordered \(p\)-clique density of \(g\) is at least \(\tfrac12 e^{-Cp}\). Here the density for \(H\) is \(2^{-\binom pk}+o(1)\), and scaling the clipped kernel by two multiplies the density by \(2^{\binom pk}\).
+
+Choose a small fixed \(\nu>0\) and use as region the cells with \(g\ge1-\nu\), restricting to distinct tuples and forgetting order. Its difference count is at most \((\nu/2+o(1))V\), by the conditional mean identity for \(D'\) and uniform cell estimates for \(H\). In particular it is at most \(\xi V\) for small enough \(\nu\). The region is computable from \(D'\) alone.
+
+To lower bound its density, use the same cells also on tuples with repetitions, with product-measure density \(d'\). If more than a fixed fraction \(\sigma\) of the \(\binom pk\) edges of a random \(p\)-tuple are outside these cells, the product of the corresponding \(g\) factors is at most \((1-\nu)^{\sigma\binom pk}\). Choose \(p\) sufficiently large that this is at most \(\tfrac14 e^{-Cp}\). Hence with probability at least \(\tfrac14 e^{-Cp}\) at most a \(\sigma\) fraction lie outside. Randomly partition the positions into \(p/k\) disjoint groups of size \(k\). Conditional on such a tuple, with probability at least \(1/2\) at most a \(2\sigma\) fraction of the groups lie outside, by Markov. Unconditionally the groups are independent. Consequently \[
+\tfrac18 e^{-Cp}\le \exp((p/k){\cal H}(2\sigma))\,(d')^{(1-2\sigma)p/k}.
+\] Take \(\sigma\) small and then \(p\) a large enough multiple of \(k\). The lower bound on \(d'\) exceeds \(e^{-kC}-\xi/2\). Removing collisions loses \(o(1)\). All choices are fixed before \(n\) tends to infinity. This proves the lemma.
+
+\section{5. Turning a piece into probes}
+
+Fix a nonempty \(W\) in the dictionary. Use recall \(|W\cap S|/|S|\) and precision \(|W\cap S|/|W|\). Fix \(A>\alpha\) and a finite \(B>0\). Suppose both recall exceeds \(e^{-Ar}\) and precision exceeds \(e^{-Br}\).
+
+Pick \(A'>A\) and \(C>A'\). Use the lemma of Section 4 with \(C,\xi\), then (7) with \(A'\) and \(C-A'\). Obtain \(p,\zeta\). Fix a typical graph satisfying all required properties. Draw \(v=\lceil K V/r^k\rceil\) independent uniform probes from \(W\) with replacement. They all belong to \(S\) with probability at least \(e^{-Brv}=2^{-o(V)}\), since \(k\ge2\). Conditional on this event they are independent uniform elements of \(W\cap S\). Form \(D'\) as the union of all \(k\)-subsets of their zero sets. Then \(D'\subseteq H\).
+
+Let \(p_e\) be the probability that a fresh uniform member of \(W\cap S\) contains edge \(e\) in its zero set. The conditional expected number of its \(k\)-subsets missing from \(D'\), averaged also over successful probes, is \[
+\sum_e p_e(1-p_e)^v\le V/(ev)\le r^k/(eK).
+\] By (2) the fraction of members of \(W\cap S\) of size below \(r/2\) is \(o(1)\). Choose \(K\) a large fixed constant. On the size range in question \(\binom{|Z|}k\ge c_k r^k\). Thus the expected fraction failing the prescribed bound is at most \(o(1)+1/(eKc_k\zeta)<1/4\). By Markov's inequality, with conditional probability at least \(1/2\) at least half the mass of \(W\cap S\) consists of sets having at most a \(\zeta\) fraction of \(k\)-subsets missing from \(D'\). This is at least \(e^{-A'r}\) of the solution mass. Apply (7) and Section 4. The probes alone now specify a region of size at least \((e^{-kC}-\xi)V\) on which they reconstruct all but \(\xi V\) bits of \(H\).
+
+Reverse the order. Draw the probes from \(W\) \textbf{before} drawing \(H\). For fixed probes, \(D'\) and its proposed region are fixed. A uniformly random \(H\) agrees to this accuracy on a region of that size with probability at most \[
+2^{-(e^{-kC}-\xi)V}\sum_{i\le\xi V}\binom Vi
+\le 2^{-(e^{-kC}-\xi-H_2(\xi))V},
+\] where \(H_2\) is binary entropy in bits, \(\xi<1/2\). If the proposed region is too small count the event as a failure of reconstruction. This upper bound also holds after averaging over the probes. The preceding conditional lower bound shows that the probability of a typical graph with the two claimed ratios for \(W\) is at most \[
+2^{-(e^{-kC}-\xi-H_2(\xi)-o(1))V}. \tag{8}
+\]
+
+Take \(A,A',C\) close enough to \(\alpha\) from above, \(\xi\) sufficiently small and \(B>\alpha\). A union bound over a dictionary of size at most \(2^{(d-\epsilon)V}\) then shows that, with high probability, every member has recall at most \(e^{-Ar}\) or precision at most \(e^{-Br}\). The graph typicality event is imposed only once. For a union of at most \(M\) members we have \[
+|U\cap S|\le M e^{-Ar}|S|+M e^{-Br}|U|.
+\] Thus \(|U\triangle S|\ge(1-o(1))|S|\) for every such union. No algorithm is required to know which probes are correct.
+
+\section{6. Describing and covering the typical input}
+
+A fan-in-two circuit with \(q\) gates and existential inputs needs at most \[
+(q+1)\log_2(n+3q+3)+O(q+1)
+\] bits to specify. Remove unused gates and number the others by first visit from the output in a depth-first traversal. Record each gate's operation and flag which child occurrences introduce a fresh gate. Among \(2q\) child slots, \(q-1\) introduce gates. The other \(q+1\) can reference old gates or input bits, using at most \(2q+1\) witness names. Handle constants and an output that is an input separately. For \(q\) of order \(V/\log_2 V\) this bound is \((1+o(1))q\log_2 V\).
+
+A projected width-\(w\) CNF with \(q\) clauses uses at most \(wq\) relevant auxiliary bits. Rename them, normalize clauses and count sets from a universe of size \(O_w((n+wq)^w)\). For \(q\) of the same order the log count in bits is at most \[
+q\log_2\!\left(\frac{e C_w(n+wq)^w}{q}\right)
+=(w-1+o(1))q\log_2 V .
+\] These bounds apply to the dictionary of all pieces up to the respective budget. Equation (8) proves the lower halves of (1).
+
+For the upper bounds assume first \(\alpha>0\) and choose \(e^{-\alpha}<u<1\). Draw \(M\) independent uniform vertex subsets of size \(\lfloor un\rfloor\). Every prescribed subset of size \(j\le (1+\gamma)r\) is contained in one draw with probability \(u^j\exp(o(1))\), uniformly in these \(j\). Choose \(\gamma\) small enough that \(\alpha+(1+\gamma)\ln u>0\). Its probability of missing all draws is at most \(\exp(-\exp(\Omega(r)))\). There are only \(\exp(O(r\ln n))\) such subsets, so some fixed list covers all of them. On each vertex subset allow precisely the cliques of the induced hypergraph, forcing all outside variables to one. By (2) the union has no false positives and misses an \(o(1)\) fraction of all solutions. The log dictionary size is at most \(\binom{\lfloor un\rfloor}k+n\) bits even including all choices of vertex subset. Let \(u\) decrease to \(e^{-\alpha}\) by a diagonal choice. For \(\alpha=0\) use the full vertex set. This proves Theorem 1. To obtain the size upper bounds we must implement each induced piece without losing the leading constants.
+
+\section{7. Sharing a table over many simultaneous lookups}
+
+We prove a more general implementation fact. A fixed table of \(B\) bits can answer any prescribed number \(T=(\log B)^{O(1)}\) of simultaneous address queries with the following size bounds, where the addresses are inputs and all answers are required: \[
+(1+o(1))B/\log_2 B\ \text{binary gates},\qquad
+(1+o(1))B/((w-1)\log_2 B)\ \text{clauses}.
+\] In the second bound \(w\ge3\) is fixed, the relation specifies all the correct answers, and all internal variables have a unique completion given the addresses and correct answers. Only valid addresses will be needed. Unused ports can request a fixed valid address.
+
+\subsection{7.1. One query}
+
+Let \(b=\log_2 B\). For circuits split the table into rows of length \(h=\lfloor b-10\log_2 b\rfloor\), padding only the last row. Compute row number and within-row position by division, with \(\operatorname{poly}(b)\) ordinary gates. All functions specifying a row pattern on that position can be computed together with \(O(2^h b^2)\) gates by enumerating the bits of each pattern. To avoid building a selector gate per row, group the rows into consecutive bundles of \(l=\lceil b^2\rceil\) rows. Compute the bundle selector and the offset inside the bundle. Compute all pattern functions of the position \textbf{conjoined with an offset equality}, at cost \(O(l 2^h b^2)=o(B/b)\). For each bundle OR the appropriate \(l\) such signals in \(l-1\) gates. Gate this one answer by its bundle indicator, and OR the results over bundles. The bundle indicators are computed directly by comparisons in \(O((B/(hl)+1)b)=o(B/b)\) gates. In this implementation no individual row indicators are built. This is the usual grouping principle behind Shannon--Lupanov synthesis.
+
+For CNFs put \[
+u=\lfloor (1-1/w)b-12\log_2 b\rfloor,\qquad h=wu.
+\] Divide the addresses into rows of length \(h\) and divide each row into \(w\) slices of length \(u\). Split the binary row number into \(w\) strings of nearly equal lengths. Let \(y\) be the proposed answer. For each slice \(j\), possible value \(a'\) of string \(j\), and \(u\)-bit pattern \(P'\), compute the bit \[
+[\text{string }j\ne a']\ \vee\
+[\text{position in slice }j\ \text{and }y=P'[\text{local position}]] .
+\] A direct circuit of \(O(b^3)\) gates per signal suffices. The number of signals is at most \(O_w(2^{b/w}2^u)=O_w(B/b^{12})\). Use full gate equivalences in clauses of width at most three. For each row put a single clause on the \(w\) signals using its address strings and its true data patterns. Every wrong row has a mismatching string. In the addressed row exactly the slice of the queried bit can make the clause true. The answer must be correct and every helper has a unique value. Thus the leading cost is just \(\lceil B/h\rceil\). Splitting the address among the literals avoids a separately defined indicator for each row.
+
+\subsection{7.2. Many queries with negligible redundancy}
+
+We give the short batch-code argument explicitly. Related constructions use \href{https://citeseerx.ist.psu.edu/document?doi=6e9e233922d017b71e3fa2369279de3df647d521&repid=rep1&type=pdf}{graphs without short cycles} and \href{https://nikitapolyanskii.com/writings/2019-30-batch-codes-geometry/paper.pdf}{finite geometry}. Take a power of two \(q\) between \(2(T+1)^2\lceil b\rceil\) and twice this quantity. Divide the table into \(q^3\) equal-length buckets, padding with at most \(q^3\) extra bits. Index the buckets by points of \(\mathbb F_q^3\). Fix \(T\) directions \[
+(1,z,z^2),\quad z\in\mathbb F_q
+\] with distinct \(z\). Any three directions are independent by the Vandermonde determinant. Store one extra bucket for each affine line in these directions, equal to the bitwise XOR of the buckets on it. There are \(Tq^2\) extra buckets, a redundancy fraction \(T/q=o(1)\).
+
+To answer a request in bucket \(x\), choose one of these lines through \(x\). Query its parity bucket and every other point of the line at the same offset, then XOR. Process requests in order, choosing lines so that no physical bucket is queried twice. Each previously used line prevents at most one choice. If it contains \(x\), a different direction intersects it only at \(x\), which the new recovery omits. If it does not contain \(x\), any intersecting line through \(x\) must be in the plane generated by \(x\) and the old line. This plane contains at most two allowed directions, including the old direction, and its parallel through \(x\) does not intersect the old line. At most one choice is obstructed. Repeated requests for the same point pose no problem. The \(T\) choices therefore suffice.
+
+Routing uses only \(\operatorname{poly}(b)\) gates for fixed polylogarithmic growth of \(T\). For example, enumerate all lines, choose the first admissible one at each stage, and multiplex the offsets and returned bits. The choice may conservatively reject any line meeting an earlier line outside the current target, and always rejects a reused line. Since the entire geometry has polynomial size in \(b\), incidence can be hardwired. Each physical bucket now needs just one lookup. Each has log length \(b-O(\log b)\) in bits of address, and the total length is \((1+o(1))B\). Summing Section 7.1 proves the two bounds. In the CNF version routing is deterministic, unused inputs receive fixed addresses, all lookups have unique correct answers and all XOR gates are fully defined. Thus the joint representation remains unique.
+
+\subsection{7.3. Application to the CNF}
+
+Take an induced vertex set of size \(n'=\Theta(n)\) from Section 6 and its table of \(B=\binom{n'}k\) adjacency bits. With high probability all cliques have size at most \(R=\lceil (k^{1/(k-1)}+1)r\rceil\) by Section 2. Check the outside bits, count zeros up to \(R+1\), and list the positions of the first \(R\) zeros. This can be done in \(O(n\operatorname{polylog}n)\) binary gates by scanning the input and keeping a capped counter and a list of \(R\) addresses. Reject if there are too many zeros. Compute the addresses of all \(k\)-subsets of the listed positions using local vertex numbering and the usual subset ranking formula \(\sum_{i=1}^k\binom{x_i-1}{i}\) for \(1\le x_1<\cdots<x_k\le n'\). Each rank costs \(\operatorname{polylog}n\) operations at fixed \(k\) by ordinary binary arithmetic. For tuples involving a missing position use a default address and ignore the answer. Check all valid requests. These \(\binom Rk\) queries are simultaneous. Every cost outside the lookup construction is \(o(V/\log_2 V)\), including full gate definitions and enforcing acceptance. Since \(\log_2 B=\log_2 V+O(1)\), the size bounds in (1) follow by Section 6.
+
+\section{8. Exact unions and the largest cliques}
+
+The largest cliques matter for exact coverage. Set \(b_k=k^{1/(k-1)}\). The normalizations are bits divided by \(V\), gates multiplied by \(\log_2 V/V\), and projected clauses multiplied by \((w-1)\log_2 V/V\).
+
+\textbf{Theorem 3 (exact profile).} For exact unions, in the same typical sense as Theorems 1 and 2, the following leading coefficients apply to all three measures.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(k\ge3\) the coefficient is \(\exp(-k\alpha/b_k)\).
+\item
+  For \(k=2\), write \(c=\alpha/\ln 2\) so \(M=n^{c+o(1)}\). For noninteger \(c\) the coefficient is \[
+  2^{-2\lfloor c\rfloor-(c-\lfloor c\rfloor)}. \tag{9}
+  \] At integer \(c\) the same formula applies for \(M=\lceil n^c\rceil\). For arbitrary \(M=n^{c+o(1)}\) at an integer, (9) is a lower bound. At \(c=0\) it is always attained.
+\end{itemize}
+
+In each equality case any fixed dictionary below this coefficient by a fixed margin succeeds with probability \(o(1)\), and some fixed dictionary at the coefficient plus \(o(1)\) succeeds with high probability. The two size measures converge in probability after normalization. For example, with exactly \(\lceil n^{1/2}\rceil\) pieces at width two the coefficient is \(1/2\) under a fixed positive relative error, and \(1/\sqrt2\) for exact coverage. With \(n\) pieces both are \(1/4\). An input width of two in this example still requires an output width bound of at least three for the projected formula equivalence in (1).
+
+\subsection{8.1. Upper bounds}
+
+At \(k\ge3\) repeat the vertex-subset cover of Section 6 with the maximum clique size \((b_k+\gamma)r\) from Section 2, then let \(\gamma\) tend to zero. This gives the stated coefficient.
+
+For graphs, let \(a_0=\lfloor c\rfloor\). For each \(a_0\)-clique \(X\) use pieces requiring \(X\) to be in the zero set and restricting all other zeros to its common neighborhood. These neighborhoods have size \((2^{-a_0}+o(1))n\) uniformly, by elementary binomial concentration. Sets of size below \(a_0\) can be covered separately with one piece per set, or, when \(a_0=1\), include the empty set by allowing it in one vertex piece. The latter adds a negligible description cost and can be implemented with an \(O(n)\) empty-set test followed by an OR. In the CNF version compute the outside conditions as bits, combine all acceptance checks, and enforce only the final OR. All internal gates are fully defined even on the additional empty-set option. When \(a_0=0\) take the empty anchor only.
+
+For noninteger \(c\) there are enough pieces per anchor, \(n^{c-a_0+o(1)}\), to run the vertex-subset construction inside the neighborhood with any fixed fraction above \(2^{-(c-a_0)/2}\). Indeed at most \((2+\gamma)\log_2 n\) vertices have to be covered for a sufficiently small fixed \(\gamma\). For integer \(c=a_0\) and \(M=\lceil n^c\rceil\) use the entire neighborhood per anchor. For \(a_0\ge2\) the number of required pieces is at most \(\binom n{a_0}+O(n^{a_0-1})\le n^{a_0}\). In a dictionary include the vertex subset and the anchor by \(O(n)\) extra bits. In a circuit or projected CNF check their membership restrictions directly and use Section 7 on the remaining table. These constructions give (9).
+
+\subsection{8.2. Why a large sound piece nearly fills a structured region}
+
+Fix \(1<\beta<b_k\) and \(j=\lfloor\beta r\rfloor\). We will measure coverage just on \(j\)-cliques. With high probability \(N_j=(1+o(1))\mu_j\). The moment argument of Section 2 applies since \(\beta^{k-1}/k<1\). More generally (3) applies with this fixed \(j\) and \(a=p\lfloor\theta_0 r/p\rfloor\), for some sufficiently small \(\theta_0>0\) depending on \(\beta,k\). Indeed the secant in (4) divided by \(L\) tends to \(\beta^{k-1}/k\) as \(\theta_0\) decreases to zero. The proof of Section 3 applies at this shorter length. In (6) all pools are still polynomially large, and the exceptional-step factor in the graph case is now at most \(n^{-(1-\theta_0)+o(1)}\) up to a fixed multiplier. It follows that for any fixed \(A>0\), if an event on ordered \(j\)-cliques has probability at least \(e^{-Ar}\) and requires a fraction at least \(1/2\) of these short-prefix groups to belong to some family \(\mathcal B\), then \[
+|\mathcal B|/|\mathcal K_p^{\rm ord}|\ge e^{-C_0 p} \tag{10}
+\] for some \(C_0=C_0(k,\beta,A)\) independent of the fixed \(p\). Here \(\mathcal K_p^{\rm ord}\) denotes all ordered \(p\)-cliques. Bound the event by the corresponding event on the short prefix. Use (5) with \(D=e^{-C_0p}\), sum over at most \(2^{a/p}\) choices of groups, and apply (3) with moment two. This gives an upper bound \(\exp(o(r)+(a/p)\ln(2)/2-C_0 a/4)\) for families of that density or less. Take \(C_0>4(A+2)/\theta_0+4\). A sufficiently large \(C_0\) gives (10).
+
+For any proposed piece \(W\) let \(D'\) consist of the \(k\)-subsets of all zero sets in \(W\) of size \(j\). For a sound piece \(D'\subseteq H\). Fix small constants \(\xi,\sigma>0\). Apply the step approximation of Section 4 to \(D'\), defining a region \(\mathcal R\) by the same threshold \(1-\nu\) with \(\nu>0\) sufficiently small in terms of \(\xi\). As before, \[
+|(\mathcal R\cap H)\setminus D'|\le \xi V. \tag{11}
+\] In the analytic estimates use the full union of cells on ordered tuples, including the diagonal as specified by the cell rule. Forget collisions only when returning to unordered edges. The region is determined by \(W\) alone and belongs to a family of at most \(2^{O(n^{k-1})}\) possible regions. This count follows by listing the bounded number of product tests and the cells included. At \(k=2\) it is a union of pairs of classes in a partition of the vertices into a bounded number of types, since each product test uses two single-vertex predicates. All these bounds may depend on the fixed tolerances.
+
+We claim that, simultaneously for every sound piece, the fraction of all \(j\)-cliques in the piece having more than a \(\sigma\) fraction of their \(k\)-subsets outside \(\mathcal R\) is at most \(e^{-Ar}\) for any desired fixed \(A\), by appropriate choice of the approximation parameters. The denominator here is \(N_j\). To prove this choose a large fixed \(p\). For a uniform \(p\)-subset of any such exceptional \(j\)-clique the fraction outside has mean greater than \(\sigma\) and variance \(O_k(1/p)\). This follows by sampling with replacement first and counting intersecting pairs of index sets, then conditioning on distinct samples with error \(O(p^2/j)\) for fixed \(p\). Thus with probability at least \(7/8\) its fraction outside exceeds \(\sigma/2\). In a uniform ordering at least half the prefix groups have this property with probability at least \(3/4\). All these groups are \(p\)-cliques of \(D'\).
+
+In contrast, the family \(\mathcal B\) of \(p\)-cliques of \(D'\) with at least a \(\sigma/2\) fraction outside the region has relative density at most \[
+(1-\nu)^{(\sigma/2)\binom pk}+o(1)+\mathrm{err} \tag{12}
+\] among \(p\)-cliques of \(H\), where the error can be made arbitrarily small at fixed \(p,k,\nu\) by the two-part refinement below. To justify the error involving a region that itself depends on \(\theta\), use the following refinement of the approximation step.
+
+\textbf{Two partitions.} First choose \(p\) large enough that the first term of (12) is less than \(e^{-C_0p}/4\), with \(C_0\) in (10) for \(A+1\). Start at the trivial symmetric partition \(\mathcal P\). At each stage let \(f\) be its conditional mean of \(\mathbf{1}_{D'}\) and let \(\mathcal R\) be defined from \(f\). Refine to a partition \(\mathcal Q\) whose conditional mean \(f'\) approximates \(\mathbf{1}_{D'}\) in cut norm to a tolerance \(\theta(\mathcal P)\) chosen sufficiently small in terms of the number of product tests already used. Such a refinement exists by the energy increment in Section 4. If \(\|f'-f\|_2>\epsilon_0\), replace \(\mathcal P\) by \(\mathcal Q\) and repeat. This happens at most \(\epsilon_0^{-2}\) times. All complexities remain bounded independently of \(n\).
+
+At termination replace the \(p\)-clique factors by \(f'\) while retaining the test of having at least the specified fraction outside \(\mathcal R\). This extra test is a finite linear combination of products of predicates on proper faces of the edges, with total absolute coefficient bounded in terms of \(p,k\) and the number of coarse tests. This follows by expanding all coarse cell indicators, then the Boolean predicate on their membership. The telescoping proof of Section 4 applies to each term, since every extra factor misses at least one coordinate of the edge being replaced. Hence the error can be made arbitrarily small by the prescribed choice of \(\theta(\mathcal P)\). Next replace \(f'\) by \(f\) at absolute cost at most \(\binom pk\epsilon_0\) by the \(L^1\) bound. Clip \(f\) at \(1/2\) as in Section 4 at cost \(o(1)\). On the indicated tuples its product is now at most \(2^{-\binom pk}(1-\nu)^{(\sigma/2)\binom pk}\). Divide by the \(p\)-clique density of \(H\). Choose \(\epsilon_0\) and the cut tolerances so all errors together are below \(e^{-C_0p}/2\) for large \(n\). Writing \(K=\binom pk\), the error in (12) can be bounded by \(2^K(C(\mathcal P,p,k)\theta(\mathcal P)+K\epsilon_0)+o(1)\) with a bounded coefficient for each fixed coarse complexity. The tolerances above can make this smaller than any prescribed positive constant. The coarse partition gives (11). With fixed deterministic refinements it is determined by \(D'\) alone. Equation (10) now proves the claim.
+
+Thus it remains to count \(j\)-cliques of the random host having nearly all their edges in a specified structured region, uniformly over the possible regions.
+
+\subsection{8.3. A counting device for structured regions}
+
+Fix a deterministic region of density \(d'\le d_1\) for some fixed \(0<d_1<1\). A uniform \(j\)-set has at most a \(\sigma\) fraction of \(k\)-subsets outside the region with probability at most \[
+(2+o(1))\exp({\cal H}(2\sigma)\lfloor j/k\rfloor)
+(d_1+o(1))^{(1-2\sigma)\lfloor j/k\rfloor}. \tag{13}
+\] Use random disjoint groups as in Section 4, ignoring fewer than \(k\) leftover positions. Independent sampling with replacement conditioned on no collision changes this upper bound by a factor \(1+o(1)\). Multiplying by \(\mu_j\) bounds the expected number of such cliques in \(H\).
+
+Suppose a family of at least \(T\) such cliques has at most \(\Delta\) members containing any one \(k\)-set. The number of ordered lists of \(q\) members pairwise sharing no \(k\)-set is at least \((T/2)^q\) if \(q\binom jk\Delta\le T/2\). Indeed each new choice excludes at most \(\binom jk\Delta\) others. For a fixed region the expected number of such lists is at most the \(q\)th power of the expected count, since their edge requirements are disjoint. Consequently, if the expected count is at most \(T/4\), the probability of such a family is at most \(2^{-q}\). The same argument applies to a fractional or smaller threshold by rounding the family-size test upwards and retaining the displayed inequalities.
+
+\subsection{\texorpdfstring{8.4. Finishing the case \(k\ge3\)}{8.4. Finishing the case k\textbackslash ge3}}
+
+With high probability every \(k\)-set belongs to at most \(\mu_j n^{-k+1/8}\) host \(j\)-cliques. Apply the moment proof (4) starting with a fixed \(k\)-set conditioned to be a clique. The conditional mean is \(\mu_j\binom jk 2/\binom nk\). The normalized moment is bounded for every fixed order since \(\beta<b_k\). Choose the order larger than \(16k\) and use Markov's inequality and a union bound.
+
+Fix \(A_1>\alpha\), and choose \(d_1<\exp(-kA_1/\beta)\) arbitrarily close to it. For any region of density at most \(d_1\), choose \(\sigma\) sufficiently small that the bound in (13) is \(o(e^{-A_1 r})\). Apply Section 8.3 with \[
+T=\mu_j e^{-A_1r},\quad
+\Delta=\mu_j n^{-k+1/8},\quad q=\lfloor n^{k-1/2}\rfloor .
+\] The packing condition holds because \(r=o(\ln n)\). The estimate survives a union bound over \(2^{O(n^{k-1})}\) regions. Take \(A>A_1\) in Section 8.2. Thus a sound piece covering at least \(1/M\) of the \(j\)-cliques must have a region of density greater than \(d_1\).
+
+For any fixed proposed piece the region and \(D'\) are fixed, so (11) together with soundness implies agreement of \(D'\) with \(H\) on the region up to \(\xi V\) errors. The probability for a fixed piece is at most \(2^{-(d_1-H_2(\xi))V}\) on the typical event. One piece in every exact cover is sound and covers at least \(1/M\) of the \(j\)-cliques. Take \(\beta\) close to \(b_k\), \(A_1\) close to \(\alpha\), \(d_1\) close to its allowed endpoint and \(\xi\) small. A union bound proves the sharp dictionary lower bound. Section 6 gives the size lower bounds.
+
+\subsection{8.5. The exceptional neighborhoods in graphs}
+
+Now \(k=2\), \(1<\beta<2\), \(j=\lfloor\beta\log_2 n\rfloor\). Put \[
+F_\beta(h)=\min_{\ell\in\mathbb Z_{\ge0}}
+\big(\ell+\beta(h-\ell)_+\big),\qquad h\ge0 .
+\] It is nondecreasing, \(\beta\)-Lipschitz, and \[
+F_\beta(h)\le d_2+F_\beta((h-d_2)_+)\qquad(d_2=0,1,2).
+\tag{14}
+\] A region of density \(d'\) has parameter \(h=-\tfrac12\log_2 d'\), allowing infinity, with \(f_K(\infty)=K\) for the capped function below. Restricted partitions may have empty classes. For this subsection use ordered-pair density, including diagonal pairs if the class rule includes them. The difference from unordered density is \(O(1/n)\) on a linear-sized vertex set.
+
+\textbf{Graph estimate.} Given fixed \(K_0>0\) and \(\epsilon>0\), for sufficiently small \(\sigma>0\) the following holds with high probability for every region specified by a partition into at most a fixed \(C_*\) classes and a symmetric rule on pairs of classes. The fraction of host \(j\)-cliques having at most a \(\sigma\) fraction of pairs outside the region is bounded by \[
+n^{-\min(K_0,F_\beta(h))+\epsilon}. \tag{15}
+\] The choice of \(\sigma\) is independent of \(C_*\). This order is needed when applying Section 8.2.
+
+\textbf{Proof.} We give the induction including the uniform probability estimates. Fix a small step parameter \(\eta>0\) and a target level \(K\) from \(0,1/2,1,\ldots,K_{\max}\) where \(K_{\max}\) is a half-integer at least \(K_0\). Write \(f_K(h)=\min(K,F_\beta(h))\). Prove the count bound \[
+\mu_X\, n^{-f_K(h)+E_K},\qquad E_K=(2+12K)\eta, \tag{16}
+\] in the common neighborhood \(Y_X\) of every fixed clique \(X\) of size at most \(4(K_{\max}-K)\), counting cliques of size \(j_X=j-|X|\) in that neighborhood. Here \(\mu_X=\binom{|Y_X|}{j_X}2^{-\binom{j_X}2}\), and \(h\) is computed inside \(Y_X\). Require at most \(\sigma\binom j2\) outside pairs throughout the induction, using the original \(j\) each time. At large \(n\) this allows at most \(2\sigma\) as a fraction in each link. Choose \(\eta\) with \(E_{K_{\max}}<\epsilon/2\) and \(\eta<1/100\).
+
+We record three high-probability properties. All common neighborhoods of the bounded sizes involved have size \((1+O(n^{-1/4}))n2^{-|X|}\) by Chernoff, including after adjoining one or two more vertices. Thus for an extension by an adjacent pair \(X'=X\cup\{v,w\}\), \[
+\mu_{X'}/\mu_X=n^{-2+o(1)}. \tag{17}
+\] Indeed the factor \(4^{-(j_X-2)}\) from the new universe cancels \(2^{2j_X-3}\) from the change of clique size up to a constant. The polynomial factors in \(j_X\) are \(n^{o(1)}\). Conditional on the clique event for a fixed \(X\) and on the identity of its common neighborhood, the induced graph there is still an independent fair graph. The moment estimate of Section 2 at prefix zero applies with arbitrarily high fixed moments, since \(j_X/\log_2 |Y_X|\to\beta<2\). Markov and a union bound over all these \(X\) give the base case \(K=0\).
+
+Second, the adjacency matrix of the full graph minus the all-\(1/2\) matrix has operator norm \(O(\sqrt n)\) with high probability. For completeness, for a unit vector the centered off-diagonal quadratic form has tail \(2\exp(-\Omega(t^2))\) at deviation \(t\) by Hoeffding, as the sum of squared coefficients is bounded. Use a \(1/4\)-net with at most \(9^n\) points, take \(t\) a sufficiently large multiple of \(\sqrt n\), and absorb the diagonal. The operator norm is at most twice the net supremum by the triangle inequality.
+
+For any partition in \(Y_X\), all but \(O_{C_*,\eta,K_{\max}}(1)\) vertices \(v\) see every class in their neighborhood up to an arbitrarily small fixed additive tolerance times \(n\) around half its size. This follows by applying the operator norm to each class indicator and summing squared errors. Call the other choices exceptional. For every first choice apply the same property inside \(Y_{Xv}\) to the restricted partition for the second choice. At an ordinary step the density changes by at most an arbitrarily small additive constant, by the type proportions. At an exceptional step it increases by at most \(4+o(1)\) as a factor because the number of included pairs cannot increase and the universe is halved. Thus for an ordered pair with \(d_2\) exceptional steps and resulting parameter \(h'\) we can ensure \[
+f_{K-1/2}(h')\ge f_K(h)-\max(1/2,d_2)-\eta .\tag{18}
+\] To verify this, the final density is at most \(\min(1,4^{d_2}d'+o(1)+\text{tolerance})\). Use (14), uniform continuity of the capped functions in density even at zero, and \(\min(K-1/2,F_\beta((h-d_2)_+))\ge f_K(h)-d_2\) for \(d_2\ge1\). There are \(O(n^{2-d_2})\) ordered pairs with \(d_2\ge1\), for each such \(d_2\). The bounds hold for partitions chosen after seeing the graph.
+
+Third, inside each link and for every prescribed partition and rule, let \(T=\mu_X n^{-f_K(h)+E_K}\) and \(\Delta=T/n^{1+\eta}\). By (13) with the adjusted error fraction and \(\sigma\) sufficiently small, the expected count conditional on \(Y_X\) is at most \[
+\mu_X n^{-\min(K,\beta h)+\eta}\le T n^{-\eta}.
+\] For uniformity when \(h\) is unbounded, replace the density by its maximum with \(2^{-2K_{\max}}\) in (13), and use \(K\le K_{\max}\) and \(\beta>1\). For large \(n\) the error from the entropy term and \(j_X/r-\beta\) is uniformly at most \(\eta\). The estimate of Section 8.3 excludes a subfamily of at least \(T/2\) cliques with pair loads at most \(\Delta\), by taking \(q=\lfloor n^{1+\eta/2}\rfloor\). Here the expected count is eventually below \(T/8\) and \(q\binom{j_X}2\Delta\le T/4\). There are at most \(C_*^n 2^{C_*^2}\) choices of partition and rule in a link. The packing estimate survives their union bound, all levels and all bounded anchor sets. These assertions are for each fixed \(C_*\) with \(\sigma\) already chosen. For each prescribed \(X\) we use only the conditioning on its clique event and neighborhood when bounding the probability of failure. All other high-probability properties are intersected afterwards.
+
+Now suppose (16) fails and retain \(\lceil T\rceil\) qualifying cliques. Here \(T\) grows faster than any fixed power of \(n\) since \(\beta<2\). At most \(n^{1+\eta+o(1)}\) pairs occur in more than \(\Delta\) retained cliques by counting incidences. Call these pairs heavy. More than half the required mass up to rounding must touch heavy pairs, by the third property. Bound the contribution through a fixed heavy pair by applying the preceding induction level in its link. Its remaining clique has no more outside pairs than the original one. Orient each heavy pair by a fixed order and use (17) and (18).
+
+For \(d_2=0\) the total contribution is at most \[
+\mu_X n^{1+\eta+o(1)-2-f_K(h)+1/2+\eta+E_{K-1/2}}
+=o(T).
+\] For \(d_2=1,2\) use the bound on all pairs of that type. The contribution for each type is at most \[
+\mu_X n^{2-d_2+o(1)-2-f_K(h)+d_2+\eta+E_{K-1/2}}
+=o(T),
+\] since \(E_K-E_{K-1/2}=6\eta\). This is impossible and proves the induction. Taking \(X\) empty and using the concentration of \(N_j\) proves (15).
+
+\subsection{8.6. Inverting the graph estimate}
+
+Let \(c=a_0+z\) with integer \(a_0\) and \(0\le z<1\). For any \(h_0>a_0+z/2\) sufficiently close to it, take \(\beta<2\) sufficiently close to two that \[
+F_\beta(h_0)=\min(a_0+\beta(h_0-a_0),a_0+1)>c.
+\] Choose \(K_0>c+1\) and \(\epsilon\) small enough in (15). The exponent has a fixed margin over \(c\). Choose the corresponding \(\sigma\), then use Section 8.2 with \(A\) large enough that \(e^{-Ar}=o(1/M)\), giving the required fixed class bound \(C_*\). Every sound piece covering at least \(1/M\) of the \(j\)-cliques must have a region of ordered density at least \(2^{-2h_0}\). Otherwise (15) and the exceptional fraction of Section 8.2 contradict its coverage. By (11) the fixed-piece probability argument of Section 8.4 works with this density up to \(o(1)\). Let \(h_0\) tend down to \(a_0+z/2\) and \(\xi\) to zero. The resulting lower coefficient is \(2^{-2a_0-z}\) as claimed. This completes Theorem 3.
+
+\section{9. A genuine jump at a linear number of pieces}
+
+\textbf{Theorem 4.} For graphs, if \(M=n^{1+o(1)}\) and \(M=o(n)\), the exact leading coefficient is \(1/2\) in all three measures. For \(M=n\) it is \(1/4\). Thus \(\lfloor n/\ln n\rfloor\) and \(n\) pieces have different leading costs despite the same limiting logarithmic rate. Under fixed positive relative error both have coefficient \(1/4\).
+
+\textbf{Upper bound.} With \(M=n^{1+o(1)}\), the maximum-clique vertex-subset argument without anchors uses a fraction arbitrarily close to \(2^{-1/2}\) of the vertices per piece. For \(M=n\) use Theorem 3.
+
+\textbf{Exceptional vertices.} Fix \(0<d_1<1/2\). We show that each sound piece of region density at most \(d_1\) covers only \(O(n^{-1-\omega_0})\) of the \(j\)-cliques avoiding a bounded set of vertices assigned to that piece. Here the denominator is all host \(j\)-cliques, \(\beta<2\) is sufficiently close to two, and \(\omega_0>0\) is fixed. The size bound on the vertex set is independent of \(n\).
+
+For each vertex \(v\) let \(s_v(z)=2{\bf1}_{vz\in H}-1\), treating nonedges and loops alike. The vectors \(s_v\) and the coordinatewise products \(s_v s_w\) for unordered pairs of distinct vertices are pairwise almost orthogonal after division by \(\sqrt n\). Every off-diagonal inner product is \(o(1)\) uniformly with high probability. Outside at most four exceptional coordinates, the summands are independent fair signs, so Hoeffding and a union bound suffice. For every vertex subset \(P\), only \(O_\lambda(1)\) of these vectors before normalization can have inner product of absolute value at least \(\lambda n\) with \(\mathbf{1}_P\), for any fixed \(\lambda>0\). Indeed for any fixed \(b\) of the normalized vectors the Gram matrix has norm at most \(1+o(1)\) by the row sum bound. The sum of squared correlations with \(\mathbf{1}_P/\sqrt n\) is then at most \(1+o(1)\). Take \(b>2/\lambda^2\).
+
+For each vertex class of the region exclude all vertices appearing in any of its exceptional singleton or pair correlations. There are only a bounded number of exclusions. For two remaining vertices \(v,w\), their common neighborhood samples every class to within \(\lambda n\) of one fourth its size, by expanding \((1+s_v)(1+s_w)/4\). Thus the region density in this neighborhood is at most \(d_1+\epsilon_1\), for arbitrarily small fixed \(\epsilon_1>0\) by choosing \(\lambda\) small depending on the number of classes.
+
+\textbf{Counting the remainder.} Choose \(\beta\) and a small margin \(\omega_0>0\) so that \[
+-\tfrac{\beta}{2}\log_2 d_1 >1+4\omega_0 .
+\] Decrease \(\omega_0\) so that \(F_\beta(-\tfrac12\log_2(d_1+\epsilon_1))>4\omega_0\), choosing \(\epsilon_1\) sufficiently small. Use Section 8.3 with \(T=\mu_j n^{-1-\omega_0}\), \(\Delta=T/n^{1+\omega_0/2}\) and \(q=\lfloor n^{1+\omega_0/4}\rfloor\). By (13) the expected qualifying count is \(o(T)\) for sufficiently small \(\sigma\), so the same packing argument excludes a subfamily of size at least \(T/2\) with pair loads at most \(\Delta\), simultaneously for all these regions. If \(\lceil T\rceil\) qualifying cliques avoid the excluded vertices, at most \(n^{1+\omega_0/2+o(1)}\) pairs are heavy in them. In each heavy pair's common neighborhood the uniform link estimate (16), used at a sufficiently high level with room for two additional anchors, bounds the qualifying residual count by at most \(\mu_j n^{-2-3\omega_0+o(1)}\) by (17). Take \(\eta\) sufficiently small there. The product is \(o(T)\), a contradiction. Choose \(\sigma\) small for both estimates before fixing the class bound in Section 8.2, and \(A\) there large enough that the exceptional term is \(o(n^{-1-\omega_0})\).
+
+\textbf{The surviving cliques.} With high probability every set of at least \(n/2\) vertices contains at least half its expected number of \(j\)-cliques. For a fixed such set of size \(m'\) use \href{https://www.math.cmu.edu/users/math/af1p/Teaching/RandomGraphs/Undergraduate/BOOK.pdf\#page=511}{Janson's lower-tail inequality, Theorem 24.13}. Dividing the sum of overlapping joint expectations, including the diagonal, by the squared mean gives at most \[
+\sum_{i=2}^j(Cj^2/m')^i2^{\binom i2}=n^{-2+o(1)} .
+\] Use convexity of the logarithm of the summand as a function of \(i\). The endpoint \(i=j\) is \(2^{-\Omega((\log n)^2)}\) since \(\beta<2\), and \(i=2\) gives \(n^{-2+o(1)}\). The failure probability is \(\exp(-n^{2-o(1)})\), allowing every vertex set simultaneously.
+
+Delete the excluded vertices of all \(M=o(n)\) sound pieces. This removes \(o(n)\) vertices. Fix a small constant \(\lambda_0>0\). The remaining set eventually contains at least \((1-\lambda_0)n\) vertices. Choose \(\lambda_0\) so small that the surviving \(j\)-cliques number at least \(\mu_j n^{-\omega_0/2}\) by the last estimate and the binomial coefficient ratio. But all small-region pieces together cover at most \(O(\mu_j M n^{-1-\omega_0})\) of them. Some piece must therefore have region density above \(d_1\). Apply (11) and the fixed-piece dictionary count, then take \(d_1\) up to \(1/2\). This proves Theorem 4.
+
+\textbf{Boundaries.} Sections 10 and 11 return to vanishing errors and the first integer window. Section~13 treats the scale at the higher integers. The dictionary cannot receive free input-dependent advice. The size measures are per piece and exclude the final union. The fixed-width clause conclusion uses \(w\ge3\). Unbounded output width with auxiliary variables is a different problem, as illustrated by \href{https://arxiv.org/pdf/2611.05614\#page=5}{Krapivin, Przybocki and Subercaseaux, Theorem 4 and Corollary 9}. A correct estimate of the number of solutions alone need not describe any of its members.
+
+\section{10. Letting the relative error decrease with the dimension}
+
+The two rates in the preceding sections are endpoints of one curve. Suppose \(0\le\delta_n\le\delta_0<1\) and the limit \[
+\Gamma=\lim_{n\to\infty}\frac{\log_2(1/\delta_n)}{rL}
+\] exists in \([0,\infty]\), interpreting zero error as infinite log cost. Define \(b\in[1,b_k]\) uniquely by \[
+f(1)-f(b)=\min(\Gamma,f(1)),\qquad f(u)=u-u^k/k.
+\]
+
+\textbf{Theorem 5.} Use the three normalizations in Section 8. The sharp coefficient for \(k\ge3\) is \(\exp(-k\alpha/b)\). For graphs, with \(c=a_0+z\), \(a_0=\lfloor c\rfloor\) and \(0\le z<1\), it is \[
+2^{-2a_0-2z/b} \tag{19}
+\] when \(z>0\) or \(M=\lceil n^c\rceil\). At integer exponents (19) is always a lower bound. For \(M=o(n)\) with \(M=n^{1+o(1)}\) the coefficient is \(2^{-2/b}\). At \(\Gamma=0\) all these claims hold for every sequence at the specified logarithmic rate, with common expression \(e^{-k\alpha}\).
+
+\textbf{Proof.} If \(b<b_k\), for any fixed \(\beta'>b\) sufficiently close to it, the fraction of solutions above size \(\beta'r\) is below \(\delta_n\) with high probability. This follows by the first moment calculation for (2), since \(f(1)-f(\beta')>\Gamma\). For \(b=b_k\) use the maximum size bound. The subset and anchor covers in Sections 6, 8 and 9 can therefore use a size cutoff \(\beta'r\) with \(\beta'\) decreasing to \(b\). For graphs the fraction inside an anchor neighborhood can approach \(2^{-z/b}\) when \(z>0\). In the sublinear window use the unanchored fraction approaching \(2^{-1/b}\). This proves the upper bounds. When \(\Gamma=0\), use Section 5 for the lower bound.
+
+Suppose \(\Gamma>0\). Fix \(1<\beta<b\) and \(j=\lfloor\beta r\rfloor\). With high probability the total number of mistakes permitted on this layer is at most \[
+\delta_n |S|\le 2^{-\Omega(rL)}N_j .
+\] Indeed \(\log_2 |S|=(f(1)+o(1))rL\) by the first moment and the central layer, and \(\log_2 N_j=(f(\beta)+o(1))rL\) by the extension estimate. The displayed ratio is smaller than every fixed inverse polynomial.
+
+Here is a deterministic reduction to the sound-piece calculation on this layer. Choose a fixed \(J\) so large that \(M\le n^{J-4}\), which is possible in every regime under consideration. For each dictionary member \(W\) take its size-\(j\) layer \(W_j\). Ignore members with \(|W_j|<\mu_j n^{-J}\). For each remaining one define \(D'\) by retaining the \(k\)-sets occurring in at least \(n^{-k-J}|W_j|\) of its members. Replace \(W_j\) by the subfamily consisting of its cliques of \(D'\). There are at most \(n^k\) discarded edge labels, so at most \(n^{-J}|W_j|\) members are removed by this rule. These transformations precede the random input.
+
+If the original union meets the error guarantee, every used, nonignored member has all its retained edges in \(H\). Otherwise one absent edge accounts for at least \(\mu_j n^{-2J-k}\) incorrect assignments, too many. Thus all the transformed members used are sound on the layer. Each original used member has \(|W_j|\le2N_j\) for large \(n\). Ignoring small members and trimming the others therefore still leaves a cover of all but \(O(n^{-4})\) of the \(j\)-cliques. Its dictionary is no larger than the original. In applying (11) one may simply recompute the shadow of each transformed member.
+
+Section 8.4 now gives the lower coefficient with \(\beta\) in place of \(b_k\), since a fraction \((1-o(1))/M\) suffices there. For graphs the inversion in Section 8.6 uses \(h_0>a_0+z/\beta\) sufficiently close to that endpoint. The same margin argument applies. For the sublinear window use Section 9 with \(d_1<2^{-2/\beta}\), choosing \(\omega_0<1\). The uncovered fraction \(O(n^{-4})\) is negligible compared with the surviving fraction \(n^{-\omega_0/2}\). Let \(\beta\) increase to \(b\). This proves the result.
+
+\section{11. The entire first integer window for graphs}
+
+There is a sharper transition behind the jump in Section 9. Use the error parameter \(b\in[1,2]\) of Section 10, including \(b=2\) for exact coverage. Assume \(M=n^{1+o(1)}\) and \(M/n\to \rho\in[0,\infty]\). For \(1/4\le d\le 2^{-2/b}\) define \[
+s_d=2^{1/b}\sqrt d,\qquad
+y_d=\min\{1,\sqrt{4d-3s_d^2/4}\},\qquad
+P_b(d)=1-s_d-\tfrac12(y_d-s_d)_+ .
+\tag{20}
+\]
+
+\textbf{Theorem 6.} The common normalized leading cost in the models of Theorems 1 and 2 is the least \(d\) in this interval for which \(P_b(d)\le\rho\). For \(b=1\) this is always \(1/4\). For \(b>1\) the function in (20) is continuous and strictly decreasing up to the right endpoint, where it vanishes.
+
+For exact coverage \(s_d=\sqrt{2d}\) and \(y_d=\min(1,\sqrt{5d/2})\). The single-anchor coefficient \(1/4\) is already attainable at \[
+\rho\ \ge\ 1-\tfrac12(1/\sqrt2+\sqrt{5/8})\ \simeq\ 0.25116.
+\] For an explicit inverse of (20), set
+\[
+ C=2^{-2/b},\qquad p=\max(1,\sqrt{4C-3/4}),\qquad
+ s_*=\max\left\{\frac1{2\sqrt C},\,\frac{2(1-\rho)}{1+p},\,1-2\rho\right\}.
+\]
+The coefficient is $Cs_*^2$, with $s_*=1/(2\sqrt C)$ at $\rho=\infty$.
+Indeed for $s=\sqrt{d/C}$ the effective endpoint is
+$\max\{s,y_d\}=\min(1,ps)$. The inequality
+$s+\min(1,ps)\ge2(1-\rho)$ is exactly the pair of linear bounds
+on $s$ in the maximum. The two terms in the threshold reflect the possibility of serving two successive anchors with one table. We prove the formula including that saving.
+
+\subsection{11.1. Using a table for two anchors}
+
+Assume \(b>1\) and an interior value \(d\) with \(P_b(d)<\rho\). The endpoint cases follow by continuity or Section 10. Process vertices in a fixed order, using the first vertex of a clique in that order as its anchor. At the time of a vertex let \(x\) be the fraction of vertices still present, including the anchor. Continue until a fraction \(s_d+o(1)\) is left, rounding to whole vertices. The piece for this anchor tests that the vertex occurs in the zero set and that all other zeros form a clique among its later neighbors. Its table occupies a fraction \(x^2/4+o(1)\) of the full table, uniformly by binomial concentration.
+
+Two anchors at fractions \(x\ge y\) can share a table at cost \[
+x^2/4+3y^2/16+o(1). \tag{21}
+\] Indeed the two eligible neighbor sets have intersection \((y/4+o(1))n\) by simultaneous concentration of common neighbors in fixed suffixes. Store the union of their two induced tables. Each input can use the first applicable anchor, since a later anchor excludes all earlier vertices. For a pair, test that at least one of the two anchor conditions holds. Each condition requires its anchor and forbids any earlier zero, which makes the two conditions disjoint. The rule, anchor names and two vertex sets cost \(O(n)\) bits. In the computational models, divide the vertices into the four membership types in these sets. The pair table is a concatenation of a bounded number of rectangles and triangles. A scan can keep local indices within these types. Pair ranks use ordinary arithmetic, so the routing outside Section 7 still costs \(O(n\operatorname{polylog}n)\). No duplicate copy of the common data is required. Force acceptance by a deterministic final test after the table lookups, allowing the unique CNF completion.
+
+If \(y_d>s_d\), pair anchors in the interval \([s_d,y_d]\) in reverse order, largest with smallest. For a pair \(x+y=s_d+y_d+o(1)\) with \(x\ge y\), the cost in (21) increases with \(x\) and is maximized at the extreme pair, where it is at most \(d+o(1)\). Use remaining anchors singly, at cost at most \(1/4+o(1)\). The count is \(n P_b(d)+o(n)\).
+
+The residual vertex set has size \((s_d+o(1))n\). With \(o(n)\) additional pieces, say \(\lfloor n/\ln n\rfloor\), cover all its subsets up to the size cutoff of Section 10 by induced tables on a proportion approaching \(2^{-1/b}\) from above. Choose the cutoff slightly above \(br\), and take the limits as in Section 6. Taking a diagonal choice of the covering fraction and cutoff, the resulting normalized cost approaches \(s_d^2\,2^{-2/b}=d\). This proves the upper bound by taking the infimum. At \(\rho=0\) use the sublinear coefficient of Section 10. When the proposed value is \(1/4\) and \(b>1\), one can take interior values arbitrarily close to it. All constructions in the exact case cover every solution on the high-probability event bounding the maximum size.
+
+\subsection{11.2. An anchor forced by a surviving vertex set}
+
+Suppose \(b>1\). Fix \(1/4<d<2^{-2/b}\). We show that if all the relevant regions have density at most \(d\) and \(M=O(n)\), one must have \(\rho\ge P_b(d)\). For a dictionary with log size below \((d-\epsilon)V\) all the regions of the sound layer pieces do have this density bound with high probability, by (11) and the union bound for sufficiently small \(\xi\). The transformation in Section 10 is used when errors are allowed. In the exact case one may just restrict each piece to the layer. In either case we can assume all but \(O(n^{-4})\) of the host \(j\)-cliques are covered by these sound layer pieces.
+
+Take a small fixed \(\kappa>0\) with \(s_d+\kappa<1\). Choose \(1<\beta<b\) sufficiently close to \(b\) and use \(j=\lfloor\beta\log_2 n\rfloor\). For any vertex set \(U_0\) of size \(xn\) with \(s_d+\kappa\le x\le1\), put \[
+h_d=-\tfrac12\log_2 d,\qquad a_x=\beta\log_2(1/x).
+\] There is a fixed positive margin in both inequalities \[
+\beta h_d>1+a_x,\qquad a_x<1 . \tag{22}
+\] The first uses \(\beta\log_2(x/\sqrt d)>1\) and the second uses \(x>1/\sqrt2\). Allowing errors of order \(o(1)\) for diagonal terms will preserve the margins.
+
+A vertex \(v\in U_0\) is called effective for a region \(\mathcal R\) at this stage if at least a \(1-\lambda\) fraction of the pairs in \(U_0\cap N(v)\) lie in \(\mathcal R\), using ordered-pair density. Here \(\lambda>0\) is arbitrarily small and fixed. We may ignore a common bounded set of globally exceptional vertices for which \(|U_0\cap N(v)|\) differs from \(xn/2\) by more than \(\lambda' n\), with \(\lambda'>0\) as small as necessary. This bound is simultaneous in \(U_0\) by Section 9. In all density tests only vertices outside this common exception are needed. Select a single deterministic region \(\mathcal R_W\) from each transformed piece using Section 8.2. Keep it unchanged at every stage. Only its intersection with \(U_0^2\) varies. Passing from unordered to ordered densities using the diagonal class rule costs \(O(1/n)\), absorbed in the fixed margins.
+
+\textbf{Claim.} For some \(\omega>0\) uniform over \(x\), each sound piece with region of density at most \(d\) accounts for at most \[
+O(\mu_j n^{-1-a_x-\omega}) \tag{23}
+\] cliques inside \(U_0\) that avoid both the globally exceptional vertices and its own effective vertices. The choices of the accuracy \(\sigma\) and of the parameters in Section 8.2 can be made for all stages at once.
+
+For clarity choose parameters in the following order. Fix the margins in (22), then \(\lambda,\lambda'\) and then \(\omega\) small relative to all the strict exponent gaps below. In (16) take level \(K=1\), \(K_{\max}\ge3/2\) and \(14\eta<\omega\). Choose \(\sigma\) sufficiently small for (13) and (16), and \(A/\ln 2>1+\max_x a_x+\omega\) in Section 8.2. Only now is the class bound needed. Sampling tolerances for those classes may depend on the class bound. All parameters are fixed as \(n\) tends to infinity.
+
+Use Section 8.2 with this \(A\). It suffices to count cliques having at most \(\sigma\binom j2\) pairs outside \(\mathcal R\). Inside \(U_0\) these are also nearly contained in the region \(\mathcal R'=\mathcal R\cap U_0^2\) of density at most \(d+o(1)\) on the full vertex set. This region still has bounded class complexity. Apply the exceptional-vertex construction of Section 9 to its refined classes with a sufficiently small sampling tolerance. Outside those boundedly many exceptional vertices every pair sees relative region density at most \(d+o(1)+\epsilon_1\) in its link, with \(\epsilon_1\) arbitrarily small. By (22) and the definition of \(F_\beta\) the exponent there is at least \(1\) if \(\epsilon_1\) is sufficiently small.
+
+Use the packing bound directly for the full region \(\mathcal R'\) at threshold \(T=\mu_j n^{-1-a_x-\omega}\). Its expected count is \(o(T)\) by (13) and (22). Use \(\Delta=T/n^{1+\omega}\) and \(q=\lfloor n^{1+\omega/2}\rfloor\). All pair loads of the family avoiding those exceptional vertices are at most \(\mu_j n^{-3+\omega+o(1)}\) by (16) and (17) on pair links. This is less than \(\Delta\) if \(3\omega<1-a_x\). Thus that family has size less than \(T\) by the packing estimate, simultaneously over partitions and the at most \(n\) sizes of \(U_0\).
+
+It remains to count cliques through one of the boundedly many exceptional vertices of the refined partition, say \(v\), that is neither globally exceptional nor effective. In its link \(N(v)\) the region \(\mathcal R'\) has density at most \[
+(1-\lambda)(x+O(\lambda')+o(1))^2\le (1-\lambda/2)x^2
+\] for small enough \(\lambda'\). Hence its link exponent is at least \[
+\min\{1,\,a_x-(\beta/2)\log_2(1-\lambda/2)\}>a_x
+\] with a uniform margin. The one-vertex version of (17) is \(\mu_{\{v\}}/\mu_j=n^{-1+o(1)}\). Apply (16) with this anchor and sufficiently small error. Decrease \(\omega\) within the margins above. The contribution of these vertices is also bounded by (23). The proof uses \(\sigma\) small in terms of the exponent margins before the class bound is known. The tolerances for sampling every class may then depend on that bound. All estimates are simultaneous, so the sets and partitions may be adaptive. This proves the claim.
+
+By the Janson estimate of Section 9 every subset of size at least \(n/2\) contains at least half its expected clique count. For a sufficiently small constant \(\Delta_0>0\), removing at most \(\Delta_0 n\) vertices from \(U_0\) leaves at least \(\mu_j n^{-a_x-\omega/2}\) cliques, by the binomial ratio and uniform continuity of \(\beta\log_2(1/x)\) in this range. But (23) summed over \(O(n)\) pieces, even with the additional uncovered fraction \(O(n^{-4})\), cannot account for this many cliques. Thus at least \(\Delta_0 n-O(1)\) distinct globally ordinary vertices of \(U_0\) are effective for some piece.
+
+\subsection{11.3. Charging a piece through several stages}
+
+Starting at the full vertex set, repeatedly remove a batch of distinct effective, globally ordinary vertices, assigning each to one piece for which it is effective. Take batches of size \(\lfloor\Delta_0 n/2\rfloor\) or the smaller number needed to reach \((s_d+\kappa)n\) up to rounding. There are boundedly many stages. Retain the vertex set at the beginning of each stage for its assigned vertices.
+
+For any one of these sets \(U_0\), all but a bounded number of vertices can be retained so that \textbf{every} tuple of one, two or three distinct retained vertices has common neighborhood in \(U_0\) of size \[
+2^{-i}|U_0|+O(\lambda'' n)
+\] for tuple size \(i\), with arbitrarily small fixed \(\lambda''\). Indeed Section 9's almost-orthogonality proof applies to products of up to three sign vectors as well, using at most six exceptional coordinates in pairwise inner products. Remove every vertex appearing in a large correlation for any of the boundedly many sets. Ignore the resulting \(O(1)\) assigned vertices in the following count. No later vertex set has to be changed.
+
+If a piece has distinct assigned vertices at stages with fractions \(x_1\ge x_2\ge x_3\), its region contains all but a \(\lambda\) fraction of each of the three corresponding neighborhood squares. The intersection of any subcollection of the neighborhoods uses the latest stage in that subcollection, by nesting. Inclusion-exclusion with the preceding common-neighbor estimates gives a lower bound on the density of the region of \[
+\frac{x_1^2}{4}+\frac{3x_2^2}{16}+\frac{9x_3^2}{64}
+-O(\lambda+\lambda'')-o(1).
+\] For two vertices the first two terms apply. Three are impossible when the tolerances are sufficiently small, since \((1/4+3/16+9/64)s_d^2\ge(37/32)d>d\). For a pair, \(x_2\ge s_d\) implies \(x_1\le y_d+O(\lambda+\lambda'')+o(1)\). Thus at most \(n(y_d-s_d)_++O((\lambda+\lambda'')n)+o(n)\) assigned vertices can belong to pairs. Indeed all of them were removed in the suffix of stages starting at or below that bound on \(x_1\). The number of distinct pieces is at least the number of assignments minus half the number in pairs. Dividing by \(n\) yields \[
+\rho\ge 1-s_d-\kappa-\tfrac12(y_d-s_d)_+-O(\lambda+\lambda'').
+\] Take the limits in the tolerances and then \(\kappa\). This proves the claimed necessity. The baseline \(1/4\) follows from Section 10. Taking \(d\) up to the inverse in (20), and applying the description counts of Section 6, proves Theorem 6.
+
+\input{resilience}
+\input{integers}
+
+\section{14. What has been machine checked}
+
+The companion Lean project works over uniform positive inputs.
+All statements below are unconditional apart from the stated
+numerical hypotheses. Declaration names in this section have
+prefix \texttt{Typical}.
+
+\textbf{Dictionary thresholds.}
+\texttt{dictionary\_threshold} establishes Theorem~1.
+The results named \texttt{Profile.sharp\_profile}, \texttt{Profile.error\_threshold}
+and \texttt{Profile.exact\_threshold} cover the error regimes of
+Sections~8 and 10 for $k\ge3$, as well as the initial graph range.
+\texttt{Tables.law} proves the piecewise graph formula when the
+exponent is nonintegral or there are at least $\binom n{a_0}$
+pieces at the integer. \texttt{FirstWindow.law},
+\texttt{exact\_law}, \texttt{error\_law} and \texttt{above}
+in the same window namespace give the linear transition.
+\texttt{threshold\_iff} and \texttt{critical\_bounds} identify its
+exact threshold. The proof in Lean uses two prescribed sizes of
+surviving vertex sets for the lower bound. This avoids choosing
+a sequence of many successive stages. The two proofs give the
+same inverse of (20).
+
+\textbf{Higher integers.} \texttt{Survival.resilience}
+is simultaneous over the allowed layers and all forbidden families.
+\texttt{Links.bounded\_anchors} gives the exceptional lists,
+and \texttt{Links.left\_law} and \texttt{Links.necessary}
+give the lower edge and the positive-order obstruction.
+\texttt{Buckets.priority\_upper} proves (25) including the budget
+endpoint. \texttt{Buckets.prioritized} gives the matching
+coefficient under (24) and the additional assumption $M\le n^h$
+eventually. For larger budgets use the smaller upper construction
+and Theorem~1 for the lower bound under the logarithmic rate
+assumption. \texttt{Buckets.second\_critical\_upper} and
+\texttt{third\_critical\_upper} in that namespace certify the two
+numerical examples.
+
+\textbf{An exact result for one piece.}
+Let $\mathcal C$ consist of all solution sets of positive inputs on $n$
+variables. A zero set of size $k$ tests its own host edge, so different
+hosts give different members of $\mathcal C$. Each member contains the
+empty zero set. With one piece, success at zero error is exactly
+membership in the dictionary. Thus
+\[
+ \Pr_H(\text{exact success})=\frac{|\mathcal D\cap\mathcal C|}{2^V}.
+\]
+For every integer $0\le b\le 2^V$ the best success probability at
+dictionary size $b$ is $b/2^V$, attained by taking any $b$ members of
+$\mathcal C$. For general $M$ the number of successful hosts is at most
+$\sum_{i=1}^{M}\binom{|\mathcal D|}{i}$. These finite statements and
+the resulting single-piece limit are proved in \texttt{ExactDictionary}.
+
+\textbf{Projected clauses.}
+In the same one-piece exact setting, for fixed $w\ge2$ and $\xi>0$,
+the success probability tends to zero if the clause budget $p$ satisfies
+$p(w-1)\log_2 V\le(1-\xi)V$ eventually, with no bound on the number
+of auxiliary bits. This is \texttt{exact\_one} in the namespace
+\texttt{Typical.ProjectedDictionary}. Here are the steps of its proof.
+The witness reduction in the companion paper leaves at most
+$(p-1)_+=\max\{p-1,0\}$ active auxiliary bits. Set
+$N=2(n+(p-1)_+)$, $B(a,b)=\sum_{j=0}^b\binom aj$ and $L=B(N,w)$.
+The dictionary of projected pieces has size at most $B(L,p)$. For
+$1\le N\le V$, tilting the binomial sum at $t=V^{1-w}$ gives
+\[
+ B(L,p)\le t^{-p}(1+t)^L
+ \le \exp\big((w+1)N+p(w-1)\ln V\big).
+\]
+Indeed $L\le(w+1)N^w$. Since $N=o(V)$, this is eventually at most
+$2^{(1-\xi/2)V}$. Apply the exact formula above. This proves the lower
+bound alone. It gives no matching construction for $w=2$.
+
+\textbf{Many pieces and nonzero error.}
+\texttt{Profile.Lower.projected} transfers each of the dictionary
+lower bounds to bounded-width projected clauses. The family of all
+dictionaries of a given cardinality is never charged to the input.
+Each dictionary is fixed before drawing the host. The estimates
+on the host and all regions needed in a single proof are simultaneous.
+
+\textbf{Scope limits.}
+The transfer to uniform functions uses the external enumeration
+theorem in Section~1. The gate counts, the lookup compiler and
+its use to obtain projected upper constants are separate arguments.
+The verifier outputs the typed statements and their dependencies
+on axioms. The proof index gives the rebuilding procedure.
+AI tools assisted in developing the mathematics, drafting the
+exposition and constructing the formal proofs. This manuscript is
+a research draft for independent mathematical review.
+\end{document}

@@ -1,0 +1,82 @@
+\subsection{Can the base be independent of the width?}
+The first question in Calabro's Section~5.5~\cite{calabro} asks about
+a sparsification constant of the form $(O(1/\eps))^k$. We take the
+constant inside the power to be absolute, and allow any common interval
+$0<\eps\le\eta$ with $\eta>0$. All logarithms below are base two.
+
+\begin{theorem}[The uniform obstruction]\label{thm:uniform}
+Put $a=1/512000$. For every integer $k\ge2000$ there is a positive input
+block $H$ of exact width $k$ on $h=k2^{5k}$ occurring variables.
+For every $m\ge1$, write $F$ for the conjunction of $m$ disjoint copies
+of $H$, with $n=mh$. There is a probability law $\mu$ supported on
+$\Sol(F)$ with the following property. For every sound signed $k$-CNF
+$G$ on these variables, if the number of its positive clauses of size
+$k$ internal to individual blocks is at most
+\begin{equation}\label{eq:budget}
+    m\,2^{-100k}(h/k)^k ,
+\end{equation}
+then $\mu(\Sol(G))\le 2^{-amk^2}$.
+\end{theorem}
+Here and throughout the uniform argument, a positive clause contains
+only positive literals. There is no budget in \eqref{eq:budget} for
+shorter clauses, mixed signs or clauses spanning several copies.
+The law is fixed before examining any of the pieces.
+
+\begin{corollary}[No absolute base]\label{cor:base}
+Set $\eps_k=ak^2/(2h)$ and $c=a/(128\cdot 2^{100})$.
+Fix $k\ge2000$, $\delta>0$ and a polynomially bounded prefactor $P$.
+For all sufficiently large $m$, any family of at most
+$P(n)2^{\eps_k n}$ sound pieces of width at most $k$ covering
+$\mu$-mass at least $\delta$ has a member $G$ satisfying
+\[
+   |G|> n(ck/\eps_k)^k,\qquad
+   \max_{x}\#\{C\in G:x\in C\}> k(ck/\eps_k)^k ,
+\]
+where $x$ ranges over positive literals. This member also exceeds
+\eqref{eq:budget} in the counted clauses alone.
+\end{corollary}
+
+\begin{proof}
+If all pieces met the budget, their covered mass would be at most
+$P(mh)2^{-amk^2/2}$, which tends to zero. For the piece exceeding
+the budget, the $k$th root of \eqref{eq:budget} divided by $n^{1/k}$ is
+\[
+  2^{-100}\frac{h}{kh^{1/k}}
+  =\frac{2^{-100}a}{2h^{1/k}}\frac{k}{\eps_k}
+  \ \ge\ c\frac{k}{\eps_k}
+\]
+since $h^{1/k}=32k^{1/k}\le64$. Count $k$ incidences per charged
+clause and average over the $n$ positive literals.
+\end{proof}
+
+Every exact cover has sound members and covers mass one. Given $C$
+and $\eta>0$, choose $k$ so large that $ck>C$ and $\eps_k\le\eta$.
+The polynomial and the lower cutoff on $n$ may be chosen \emph{after}
+$k,\eps_k$. Increasing $m$ then contradicts a bound
+$n(C/\eps_k)^k$ for all pieces. Even allowing each piece to satisfy
+either this size bound or the occurrence bound $(C/\eps_k)^k$
+cannot help. The conclusion uses a common rate interval.
+For a rate cutoff allowed to shrink arbitrarily with $k$ the quantifiers
+would be different.
+
+The wider target $(1/\eps)^{O(k)}$ of~\cite[Section~7]{cip} allows an
+unspecified coefficient in the exponent. Along our sequence,
+$\log_2(1/\eps_k)=\Theta(k)$, so
+$(ck/\eps_k)^k=(1/\eps_k)^{(1+o(1))k}$. That question remains distinct.
+
+\paragraph{A projection consequence.}
+Allow a separate set of up to $b$ existential Boolean variables in
+each piece. For fixed $P$ and all sufficiently large $m$, assume an
+exact projected cover of $\Sol(F)$ by at most $P(n)2^{\eps n}$ width-$k$ pieces
+with $\eps+b/n\le\eps_k$. Some piece already exceeds
+\eqref{eq:budget} in its internal positive clauses of length $k$
+containing only original variables. Indeed, fix every auxiliary
+assignment separately, discarding satisfied clauses and false
+literals. This expands the cover by at most $2^b$. A surviving clause
+of length $k$ had no auxiliary literals to begin with. Apply
+Corollary~\ref{cor:base} at rate $\eps_k$ to the expanded union.
+The lower bounds on size and occurrence thus hold even in the
+subformula consisting only of clauses on original variables.
+Taking $\eps=\eps_k/2$ also rules out an absolute base when each
+piece gets up to $\lfloor\eps n\rfloor$ auxiliary bits. The constant inside
+the lower bound in terms of this new rate becomes $c/2$.

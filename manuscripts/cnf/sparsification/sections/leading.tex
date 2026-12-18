@@ -1,0 +1,106 @@
+\subsection{Sharp constants at width two}\label{sec:leading}
+
+Put $S=S(\eps)=\eps^{-1}\log_2(1/\eps)$. In addition to
+$\dens_2(\eps)$, consider three infima with the same allowance for the
+number of pieces. Write $\mathcal T_2(\eps)$ for the infimum of feasible
+bounds on the total number of literal occurrences divided by $n$. Thus a clause of size two costs two and a unit costs one.
+Write $D_2(\eps)$ for the optimal maximum number of occurrences of
+a single signed literal, and $V_2(\eps)$ for the analogous maximum
+when both signs of the same variable are counted together. Each bound
+must hold in every piece.
+
+\begin{theorem}[Sharp constants]\label{thm:two}
+As $\eps\downarrow0$,
+\[
+ \frac1{S(\eps)}\big(\dens_2(\eps),\mathcal T_2(\eps),D_2(\eps),V_2(\eps)\big)
+ \ \longrightarrow\ \left(\frac18,\frac14,1,1\right).
+\]
+For every $\alpha>0$, all sufficiently small positive $\eps$ and all
+sufficiently large $n$, every signed $2$-CNF has a partition of its
+solutions into at most $2^{\eps n}$ signed $2$-CNFs attaining all four
+upper bounds with factor $1+\alpha$. The lower bounds hold separately
+with factor $1-\alpha$ on positive inputs of exact width two.
+\end{theorem}
+
+The factor of eight between density and maximum occurrence has a
+geometric source. Consider a block of $h$ variables containing almost
+all positive pairs. A block kept almost intact costs about $h/2$
+clauses per variable and forces some positive literal to occur nearly
+$h$ times. The difficulty is making a near-complete block expensive
+to discard, even if an output can introduce arbitrary signed clauses.
+Section~\ref{sec:binary} proves a lower bound of
+$(1-\eta)\log_2 h$ bits per discarded block for arbitrarily small $\eta>0$. At $h$ just below $xS$, some member of a short
+cover must keep more than a fraction $1-x$ of the blocks almost intact.
+
+Write $d_G(v)$ for the sum of the degrees of the two signs of $v$.
+The next result gives matching upper and lower comparisons to
+a distribution having mass $x$ at zero and mass $1-x$ at $xS$.
+
+\begin{theorem}[A sharp profile of occurrences]\label{thm:profile}
+Fix $0<\alpha<1$.
+
+\emph{Upper bound.} For each sufficiently small $\eps>0$ and all
+sufficiently large $n$, every signed $2$-CNF on $n$ variables has a
+disjoint exact cover by at most $2^{\eps n}$ signed $2$-CNFs.
+For every member $G$ there is some $x\in[0,1]$, which may depend on
+$G$, such that
+\begin{equation}\label{eq:upper-profile}
+ \frac{|G|}{nS}\le\frac{x(1-x)}2+\alpha,\quad
+ \frac{\max_v d_G(v)}S\le x+\alpha,\quad
+ \frac{\#\{v:d_G(v)>\alpha S\}}n\le 1-x .
+\end{equation}
+
+\emph{Lower bound.} Fix $0<x\le1$. For each sufficiently small positive
+$\eps$ one can explicitly construct a positive binary block $H$ on $h$ occurring variables.
+For every $m\ge1$ let $F$ be the product of $m$ copies and $n=mh$.
+There is a law $\mu_m$ supported on $\Sol(F)$ with the following
+property. For every polynomially bounded $P$ and every fixed $\gamma>0$,
+for all sufficiently large $m$, any sound family of at most
+$P(n)2^{\eps n}$ signed $2$-CNFs covering $\mu_m$-mass at least $\gamma$
+has a member $G$ with
+\begin{equation}\label{eq:profile}
+ \frac{|G\cap F|}{nS}>(1-\alpha)\frac{x(1-x)}2,\quad
+ \frac{\#\{v:\deg_{G\cap F}(v^+)>(1-\alpha)xS\}}n>(1-\alpha)(1-x).
+\end{equation}
+Here $v^+$ denotes the positive literal of $v$. The two lower bounds still
+hold for a family of existential projections with $b_i$ Boolean
+auxiliaries in member $i$, provided $\sum_i 2^{b_i}\le P(n)2^{\eps n}$.
+In that case the intersection counts original clauses present on
+observed variables in the parent formula.
+\end{theorem}
+
+Taking $x=1/2$ optimizes the first coefficient and taking $x=1$
+forces an occurrence of size $(1-o(1))S$ by strictness. These choices allow different hard inputs.
+The matching upper bounds use one decision tree. Its analysis turns
+on the product of the numbers of fixed and unfixed variables, whose
+maximum is $n^2/4$.
+
+
+\newpage
+\begin{corollary}[Exceptions and aggregate costs]\label{cor:curvecost}
+Let $a_G(v)$ be either $d_G(v)$ or the larger of the two signed degrees.
+Use the same feasible piece count as for $\dens_2$.
+\begin{enumerate}
+\item For fixed $0\le\beta<1$ let $R_\beta(\eps)$ be the infimum
+of feasible caps on $a_G(v)$ outside a set of at most $\beta n$
+variables chosen separately for each piece. Then
+\[
+      R_\beta(\eps)/S\longrightarrow 1-\beta.
+\]
+\item For continuous nondecreasing $\varphi:[0,\infty)\to[0,\infty)$
+with $\varphi(0)=0$, let $A_\varphi(\eps)$ be the infimum of feasible
+bounds on $n^{-1}\sum_v\varphi(a_G(v)/S)$ in every piece. Then
+\[
+      A_\varphi(\eps)\longrightarrow
+          \max_{0\le x\le1} (1-x)\varphi(x).
+\]
+For $\varphi(z)=z^p$ with fixed real $p>0$ this limit is
+$p^p/(1+p)^{1+p}$.
+\end{enumerate}
+\end{corollary}
+
+For example, when $\beta=1/4$, a piece may exceed the cap at one
+quarter of its variables. The best remaining cap is $(3/4+o(1))S$.
+The average squared occurrence divided by $S^2$ has optimum $4/27+o(1)$.
+The powers are taken after summing both signs or taking the larger sign at
+each variable. The worst input may depend on the chosen cost.

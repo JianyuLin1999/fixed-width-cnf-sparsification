@@ -1,0 +1,95 @@
+
+\section{6. From product grids to uniform clauses}
+
+\subsection{6.1. Paying for the boundary}
+
+Fix $\epsilon,\gamma>0$, take $\xi=\epsilon/2$ in Lemma 6 and
+write $P=H(p)+\epsilon/2$, $\eta_*=\epsilon/4$. Choose
+$\delta>0$ satisfying
+\[
+    \beta_0+\delta<1,\qquad \delta<1/k,\qquad k\delta<\gamma .
+\]
+Let $D_*=|U|$, $q=\lfloor n/D_*\rfloor$, and partition $qD_*$
+vertices into $q$ groups of size $D_*$. Each choice of $k$ distinct
+groups in increasing order defines a tile $U^k$. A crossing $k$-set
+is represented by a cell of exactly one tile. These tiles have
+independent inputs, since their sets of potential edges are disjoint,
+even if their vertex sets intersect.
+
+Use the same local book on every group. Add every singleton in $[n]$.
+An edge outside the tiles can be written using just singleton sides.
+For the resulting book, writing $B_*$ for the local book size, a
+common upper bound for the incidence count and for the number of
+auxiliary wires in Section 1.3 is
+\[
+ W=(n+qB_*)D_*\le n(1+e^{\beta_0 L})D_*
+       \le 2ne^{(\beta_0+\delta)L}.
+\]
+For any $\alpha$ with $\beta_0+\delta<\alpha<1$ this is eventually
+at most $n e^{\alpha L}$, uniformly whenever $e^L\le n^{k-1}$.
+It is also $o(V/L)$ since $n^k\le 2^kk!V$ for $n\ge2k$.
+
+The exact number of potential edges outside the tiles is
+$S=V-\binom qk D_*^k$. Since $n\ge e^{L/k}$ and $D_*\le e^{\delta L}$,
+eventually $kD_*\le n$. By the product formula for binomial coefficients,
+\[
+ \binom qk D_*^k
+   \ge \frac{(n-kD_*)^k}{k!}
+   \ge \left(1-\frac{k^2D_*}{n}\right)V .
+\]
+Consequently $(S+4W)kL\le\eta_* V$ eventually.
+These estimates hold uniformly for all $n$ and budgets at the indicated
+scale, even when $L$ grows arbitrarily slowly.
+
+\subsection{6.2. Concentration and the three theorems}
+
+Write $N_*=\binom qk$. For each tile normalize its number of selected
+boxes by $D_*^k$ to get $X_i\in[0,1]$. These variables are independent,
+and $\EE X_i\le P/(kL)$. For $0<t\le1$ use
+$e^{tx}\le1+(t+t^2)x$ on $[0,1]$. Take $t$ fixed with
+$tP\le\eta_*/2$. Exponential Markov yields
+\[
+ \PP\left(\sum_i X_i>N_*\,\frac{P+\eta_*}{kL}\right)
+ \le \exp\left(-\frac{N_*t\eta_*}{2kL}\right)
+ \le \exp(-V/e^{\gamma L}).
+\]
+For the last inequality use $N_*D_*^k\ge V/2$ and $k\delta<\gamma$.
+Outside this event the total charge for either the box description or
+the unique-gate implementation when available is at most
+\[
+ S+4W+(P+\eta_*)V/(kL)\le(H(p)+\epsilon)V/(kL).
+\]
+This proves Theorem 3, including input-independent choice of the book.
+With $L=L(n,k,A)$ one has $ne^L\le A$. Adding the failure probability
+from Section 2 proves Theorem 1 after enlarging $L_0$.
+
+\head{Adaptive budgets}
+For the simultaneous statement, take $\gamma=\delta/k$ in Theorem 1,
+using $\delta$ from (2). With $m$ vertices, $e^{\gamma L}\le m^\delta$.
+We may take $L_0\ge H(p)$. If a lower-bound violation occurs, the
+encoding has at most $m^k$ clauses and thus at most $km^k$ active
+witnesses. Replacing $A$ by $\min(A,km^k)$ preserves $L$ and suffices
+for both bounds. A union bound over integer budgets shows that for
+one labeled $m$-vertex restriction the failure probability is at most
+\[
+       3(km^k+1)\exp\big(-\tbinom mk/m^\delta\big).
+\]
+For each injection of $[m]$ into $[n]$ the induced input still has the
+same independent law. There are at most $n^m$ injections. If (2) holds
+then $\binom mk/m^\delta\ge4m\log n$. For $n\ge3$, $2k\le m\le n$,
+one has $3(km^k+1)\le n^{k+3}$, so the union bound at this size is
+at most $n^{-2}$. Summing over sizes proves Theorem 2.
+
+\subsection{6.3. What the quantifiers allow}
+
+Theorem 2 permits a list of induced pieces to be chosen by inspecting
+the host. For example, with $p=1/2$, an induced piece on $m=\Theta(n)$
+variables can be forced to have all outside variables true at a cost
+of at most $n$ extra unit clauses. For any common budget $A$ with
+$\min(A,n^k)/n\to\infty$, changing the ambient size from $n$ to $m$
+shifts $L$ by $O(1)$. The unit clauses have lower order cost.
+If a model asks for a disjunction of many pieces, the present theorem
+implements the induced pieces individually. It leaves open which
+combinations of pieces are best for an arbitrary union. Likewise,
+(3) gives a converse for larger output widths without asserting a
+matching construction in that regime.

@@ -1,0 +1,204 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.01in,headheight=14pt,headsep=16pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm}
+% Use the scalable Computer Modern extension font at every math size.
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareFontFamily{OT1}{cmr}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-7.5>cmr7 <7.5-9>cmr8 <9->cmr10}{}
+\DeclareFontFamily{OMS}{cmsy}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-7.5>cmsy7 <7.5-9>cmsy8 <9->cmsy10}{}
+\usepackage{graphicx}
+\usepackage{xcolor}
+% Palette derived from the Isoplex Labs wordmark.
+\definecolor{isoplexdark}{HTML}{172421}
+\definecolor{isoplexblue}{HTML}{65ACCF}
+\definecolor{isoplexlink}{HTML}{235D7C}
+\definecolor{isoplextint}{HTML}{F5F9FB}
+\definecolor{isoplexrule}{HTML}{D5E2E9}
+\definecolor{isoplexmute}{HTML}{556367}
+\newcommand{\examplefigure}{\includegraphics[width=.96\linewidth]{figures/witness.pdf}}
+\newcommand{\lablogo}{\includegraphics[height=14.5pt]{figures/isoplex-labs-logo.png}}
+\usepackage[colorlinks=true,linkcolor=isoplexlink,citecolor=isoplexlink,urlcolor=isoplexlink]{hyperref}
+\hypersetup{pdftitle={Exact CNF Sparsification at Fixed and Growing Width},pdfauthor={Jianyu Lin},pdfsubject={Same-variable, solution-preserving covers},pdfkeywords={CNF sparsification, clause density, Boolean functions}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\dens}{\mathcal C}
+\newcommand{\bbE}{\mathbb E}
+% Minimalist lab preprint styling (zero extra LaTeX package dependencies).
+\makeatletter
+\def\ps@isoplex{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{%
+    {\footnotesize\color{isoplexmute}Exact CNF Sparsification at Fixed and Growing Width}%
+    \hfil{\footnotesize\color{isoplexmute}\textbf{Isoplex Labs}}}%
+    \vspace{3.5pt}{\color{isoplexrule}\hrule height 0.45pt}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil{\small\color{isoplexmute}\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot}
+\def\ps@isoplexplain{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil{\small\color{isoplexmute}\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot}
+\renewcommand{\@seccntformat}[1]{{\color{isoplexlink}\csname the#1\endcsname}\quad}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.6ex \@plus -.6ex \@minus -.2ex}%
+  {1.3ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{isoplexdark}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.8ex \@plus .5ex \@minus .2ex}%
+  {-0.8em}%
+  {\normalfont\normalsize\bfseries\color{isoplexdark}}}
+\makeatother
+\pagestyle{isoplex}
+\newtheoremstyle{isoplexthm}{7pt}{7pt}{\itshape}{}{\bfseries\color{isoplexdark}}{.}{0.5em}{}
+\theoremstyle{isoplexthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newsavebox{\isoplexabsbox}
+\newenvironment{lababstract}{%
+  \par\vspace{1.1em}%
+  \begin{lrbox}{\isoplexabsbox}%
+  \begin{minipage}{\dimexpr\textwidth-2.4pt-22pt\relax}%
+  \small\setlength{\parskip}{0.55em}\setlength{\parindent}{0pt}%
+  {\normalsize\bfseries\color{isoplexdark}Abstract}\par\vspace{0.35em}%
+}{%
+  \end{minipage}\end{lrbox}%
+  \noindent{\color{isoplexblue}\vrule width 2.4pt}%
+  \setlength{\fboxsep}{11pt}%
+  \colorbox{isoplextint}{\usebox{\isoplexabsbox}}%
+  \par\vspace{0.9em}%
+}
+\raggedbottom
+\setlength{\emergencystretch}{1.3em}
+\input{authors}
+\title{Exact CNF Sparsification at Fixed and Growing Width}
+\author{\manuscriptauthors}
+\date{15 December 2026}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\thispagestyle{isoplexplain}
+\noindent\begin{minipage}[b]{.62\textwidth}\lablogo\end{minipage}\hfill%
+\begin{minipage}[b]{.36\textwidth}\raggedleft{\small\color{isoplexmute}Research draft $\cdot$ 15 December 2026}\end{minipage}
+\par\vspace{6pt}
+\noindent{\color{isoplexrule}\hrule height 0.6pt}
+\vspace{14pt}
+\noindent{\raggedright\LARGE\bfseries\color{isoplexdark}\linespread{1.16}\selectfont Exact CNF Sparsification at Fixed and Growing Width\par}
+\vspace{10pt}
+\noindent{\normalsize\bfseries\color{isoplexdark}\manuscriptauthorname}\quad
+{\small\color{isoplexmute}\manuscriptaffiliation}\par
+\vspace{4pt}
+\noindent{\footnotesize\color{isoplexmute}Working manuscript. The fixed-width text is adapted from the CC BY 4.0 release.\par}
+\begin{lababstract}
+How few clauses per variable suffice to express the solutions of a
+signed $k$-CNF as the union of $\mathrm{poly}(n)2^{\eps n}$ signed
+$k$-CNFs on the same variables? Write $S=\eps^{-1}\log_2(1/\eps)$.
+At width two the optimal clause density is $(1/8+o(1))S$ and the
+optimal maximum occurrence of a literal is $(1+o(1))S$ as $\eps$
+tends to zero. One disjoint partition attains both bounds, even when
+both signs of a variable count together. Explicit positive inputs give matching lower
+bounds that allow arbitrary overlap and count only original pairs retained
+by a piece. More generally, if each piece may exempt any fixed fraction
+$\beta<1$ of its variables, the remaining occurrence cap has leading
+coefficient $1-\beta$. A common degree profile gives sharp bounds for
+all positive moments.
+
+At each fixed width $k\ge2$ an explicit prime-field construction gives
+the optimal order $\Theta_k(S^{k-1})$. With $L=\ln(2/\eps)$, a separate
+construction forces density at least
+$(cL\min\{1,L/k\}/\eps)^{k-1}$ when $0<\eps\le2^{-10020}k^{-21}$,
+for an absolute $c>0$. No absolute $C$ gives density $(C/\eps)^k$
+even along $\eps=k^{-k}$. The proofs include partial coverage under
+a specified law and existential projections with a witness budget.
+Lean~4 proofs accompany the results.
+\end{lababstract}
+\section{Exact covers, occurrence bounds and width}
+A short union can leave a few variables in many clauses, or spread
+the clauses over all variables. At width two the optimal density and maximum
+occurrence have different sharp constants. The distribution of
+occurrences within each piece explains the difference. At growing width a different question arises.
+How strongly must a sparsification bound depend on the width itself?
+
+\paragraph{Model.}
+A literal is a Boolean variable or its negation. A clause is a disjunction of literals, and a $k$-CNF is a conjunction of distinct clauses of at most $k$ distinct literals each. Discard tautological input clauses and let $n$ count the variables that occur. Outputs use those variables, with either sign and no auxiliary variables. Variables omitted from an output remain free. An output $G$ is \emph{sound} for $F$ if $\Sol(G)\subseteq\Sol(F)$. An \emph{exact cover} satisfies $\Sol(F)=\bigcup_j\Sol(G_j)$ and may overlap. An unsatisfiable input may have zero outputs.
+
+A density $C\ge0$ is \emph{feasible} at $k,\eps$ if there are $A>0$ and nonnegative integers $d,n_0$ such that every $k$-CNF on $n\ge n_0$ occurring variables has an exact cover by at most $A(1+n)^d2^{\eps n}$ signed $k$-CNFs with at most $Cn$ clauses each. These constants can depend on $k,\eps,C$. Let $\dens_k(\eps)$ be the infimum of feasible densities and put $L_k(\eps)=(\eps^{-1}\log_2(1/\eps))^{k-1}$.
+
+\input{sections/leading}
+\input{sections/uniform}
+\input{sections/range}
+\subsection{Fixed width and vanishing rate}
+The sparsification lemma of Impagliazzo, Paturi and Zane~\cite{ipz} gives exact covers of linear density. The upper bound in the following theorem uses Calabro's occurrence estimate~\cite{calabro}. At fixed $k$ the lower bound uses a prime field and a single graph per block. One can decide membership of any proposed input clause directly.
+
+\begin{theorem}[Explicit hard inputs and optimal density]\label{thm:main}
+Fix an integer $k\ge2$ and put $c_k=(3072\,k^2(k+1)(k-1))^{-1}$ and
+$a_k=(3072\,k^2(k+1))^{-(k-1)}$. For each sufficiently large real $C$
+one can choose a block $H$ on $h$ occurring variables from the
+polynomial family of Section~\ref{sec:sample} with prime $p>s^k$, and a
+nonempty set $R\subseteq\Sol(H)$, with the following property. Let
+$F_{H,t}$ be the conjunction of any $t\ge1$ disjoint copies of $H$ and
+put $n=ht$. For every sound signed $k$-CNF $G$ on the original variables
+with at most $Cn$ clauses,
+\[
+  \frac{|R^t\cap\Sol(G)|}{|R|^t}\le
+         2^{-c_k n\,\log_2 C/C^{1/(k-1)}} .
+\]
+Thus any exact cover by such outputs has at least $2^{c_k n\,\log_2 C/C^{1/(k-1)}}$ members. Every clause of $H$ has exactly $k$ positive literals.
+
+There exist $b_k,\delta_k>0$ such that, for $0<\eps\le\delta_k$,
+\[
+       a_k L_k(\eps)\le\dens_k(\eps)\le b_k L_k(\eps).
+\]
+The lower bound is already necessary for covers of products of the polynomial blocks alone. The upper bound holds for every signed input of width at most $k$.
+\end{theorem}
+
+The same-variable restriction can be relaxed to a linear budget of existential auxiliary variables per piece without losing the optimal order. Say that a signed $k$-CNF $G$ on original variables $V$ plus $a$ auxiliary variables \emph{projects} to the set of $v\in\{0,1\}^V$ for which $\exists y\in\{0,1\}^a$ with $(v,y)\in\Sol(G)$.
+
+\begin{corollary}[Existential auxiliary variables]\label{cor:aux}
+Fix $k\ge2$, let $\delta_k$ be as in Theorem~\ref{thm:main}, and suppose
+every sufficiently large power $F_{H,t}$ of each canonical polynomial
+block admits an exact cover by at most $A(1+n)^d 2^{\eps n}$ signed
+$k$-CNFs with at most $Cn$ clauses and at most $\lfloor\gamma n\rfloor$
+existential auxiliary variables each, where $A,d$ may depend on $H$.
+If $0<\eps+\gamma\le\delta_k$, then
+\[
+  C\ge \left(\frac{\log_2(1/(\eps+\gamma))}{3072\,k^2(k+1)\,(\eps+\gamma)}\right)^{k-1}.
+\]
+In particular, allowing up to $\lfloor\eps n\rfloor$ existential
+auxiliary variables per piece preserves the optimal order for small rates. For
+$0<\eps\le\delta_k/2$,
+$C\ge (\log_2(1/(2\eps))/(6144\,k^2(k+1)\,\eps))^{k-1}$.
+\end{corollary}
+
+\paragraph{Model boundaries.}
+The auxiliary budget is charged per piece. A standard conversion using auxiliary variables can have size linear in the input description, which may be superlinear in the number $n$ of original variables. It gives no automatic linear-in-$n$ upper bound in this model. For decision alone, all positive inputs here have the all-true assignment. The stronger demand to represent the full solution set is essential~\cite{ss}.
+
+\paragraph{How the fixed-width block works.}
+Think of the variables as points in a finite array. A chosen assignment sets precisely the points on a polynomial graph to zero. We retain graphs with a prescribed range of highest coefficients. At width two this coefficient is the slope of a line. At width three it is the coefficient of the squared term of a quadratic interpolant. A set of $k$ points gives an input clause if no retained graph contains them all. At least half the possible clauses remain. Section~\ref{sec:sample} gives worked examples and a rule for computing the clauses without enumerating the graphs.
+
+\paragraph{Why the fixed-width bound has a logarithm.}
+An output can enforce an absent clause indirectly. For example, $(x_a\vee\neg x_d)\wedge(x_d\vee x_b)$ implies $x_a\vee x_b$. On a repeated block the intermediary variables may even lie in another copy. Fix a selected solution accepted by a sound output. Changing one block to violate an omitted input clause forces some output clause to reject that change. If the external variables of this witness have already been read, it restricts the possible choices in the current block. We show that, at a positive fraction of positions in expectation, the remaining fraction of choices is at most a constant depending on $k$ divided by the number of columns. This costs order $\log_2 h$ bits per such position. Randomness enters in the counting proof. The variables and clauses of the input have already been fixed.
+
+In particular the polynomial blocks force density of order $\eps^{-1}\log_2(1/\eps)$ at width two and $\eps^{-2}\log_2^2(1/\eps)$ at width three. These are lower bounds for representing all solutions. The all-true assignment satisfies every constructed input.
+
+\begin{theorem}[Density of the grid family]\label{thm:gridpower}
+Restrict feasibility to products of the following blocks. For integers $h,t\ge1$, take $t$ copies of a block on $k$ rows of $h$ variables, with a clause for every choice of one variable from each row. For fixed $k\ge2$ the optimal density of this family is $\Theta_k(\eps^{-(k-1)})$ as $\eps\downarrow0$.
+\end{theorem}
+A grid is satisfied whenever one row is entirely true. Exploiting that choice gives a cover of the same order as its lower bound (Section~\ref{sec:grid}). Appendix~\ref{sec:constants} records finite constants for the grid and a separate bound when only a designated literal per block has limited occurrence.
+
+\input{sections/related}
+\input{sections/binary}
+\input{explicit-proof}
+\input{sections/multislot}
+\input{sections/dual}
+\input{sections/conditioning}
+\input{sections/tuning}
+\input{sections/grid}
+\input{sections/audit}
+\appendix
+\input{sections/constants}
+\input{sections/folded}
+\input{sections/bibliography}
+\end{document}

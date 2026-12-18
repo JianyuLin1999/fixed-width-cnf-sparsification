@@ -1,0 +1,335 @@
+\section{The occurrence profile at width two}\label{sec:binary}
+
+We prove Theorems~\ref{thm:two} and~\ref{thm:profile} and Corollary~\ref{cor:curvecost} in the common
+signed model. We use $\ln$ for natural logarithms throughout this
+section. All degrees count clauses, so the two signs of a variable
+can have different degrees. This section gives a short probabilistic
+construction for the lower bound. Appendix~\ref{sec:folded} gives
+the explicit construction asserted in Theorem~\ref{thm:profile}.
+
+\subsection{Counting decisions along a signed partition}
+
+\begin{lemma}[A finite partition]\label{lem:binary-upper}
+Let $n\ge1$, $D>0$ and $u\ge2$. Every $2$-CNF on $n$ variables has
+a disjoint exact cover with at most
+\begin{equation}\label{eq:tree-cost}
+ \exp\left(\frac{2n}{u}+\ln u\left(\frac{n}{8D}+1\right)\right)
+\end{equation}
+members, each of width at most two. For each member $G$ there is an
+$x\in[0,1]$ and a set $U$ of $(1-x)n$ live variables with
+\[
+ \frac{|G|}{n}\le 4D x(1-x)+u+2,\qquad
+ d_G(v)\le
+ \begin{cases}
+   8Dx+u+2 & v\in U,\\
+   2 & v\notin U .
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Start from the solution set of the input $F$, returning an empty
+family if it is empty. Each node is a nonempty set of solutions
+obtained by fixing coordinates. A variable is \emph{live} if both
+values occur at the node. Put $m$ equal to the number of live
+variables. Retain the set $E$ of original clauses on two distinct
+live variables. The node is described exactly by $E$ and one unit per
+fixed variable. Indeed, after substitution, an unsatisfied empty clause
+would contradict nonemptiness, and a unit on a live variable would fix
+its value. Tautologies impose no constraint.
+
+Let $d_\ell$ be the degree of literal $\ell$ in $E$ and $d$ their
+maximum. If a live literal is set false, all $d_\ell$ of its
+neighbours are forced true. They belong to distinct live variables.
+Two neighbours on opposite signs of the same variable would preclude
+that branch, contrary to liveness. Thus the number of live variables
+drops by at least $d_\ell$ and also by at least one. Moving to a
+child only deletes pairs, so $d$ never increases.
+
+Use the following rules in order.
+\begin{enumerate}
+\item If some variable has both degrees at least $u$, branch on it.
+In each child $m$ falls by at least $u$.
+\item If $d\le 8D(1-m/n)$, return the node formula.
+\item Otherwise branch on a literal of degree $d$. Count the child
+where that literal is false as a \emph{costly decision}.
+\end{enumerate}
+
+At a leaf put $x=1-m/n$ and let $U$ consist of the live variables.
+The lighter sign of each live variable has degree below $u$ by rule 1.
+Thus $2|E|\le m(8Dx+u)$. The fixed variables cost at most $n$ units
+and each appears only once. This gives the asserted bounds.
+The dependence of the stopping threshold on $m$ is important. A
+separate test for total clause count would suffice for the two
+extrema but would lose the curve between them.
+
+Let $t$ be the number of costly decisions on the path to the current
+node. Every one of those decisions discarded at least $d$ variables,
+because the maximum degree never increased. Consequently
+\begin{equation}\label{eq:binary-history}
+       td+m\le n .
+\end{equation}
+In rule 3 we have $d>8D(1-m/n)\ge0$. Comparing with
+\eqref{eq:binary-history} yields $t<n/(8D)$. Consequently every node
+has $t\le n/(8D)+1$, including the child of the last costly decision.
+
+Assign to a node the quantity
+\[
+       \Phi(m,t)=\exp(2m/u)\,u^{\,n/(8D)+1-t}.
+\]
+It is at least one. The sum of the child quantities divided by the
+parent quantity is at most $2e^{-2}$ in rule 1 and at most
+$e^{-2/u}+u^{-1}$ in rule 3. The latter is at most one because
+$e^{2/u}\ge1+2/u$ and $u\ge2$. Since $m$ strictly decreases, induction
+bounds the number of leaves by $\Phi(n,0)$. The two children split the
+solution set according to a Boolean coordinate, giving disjointness.
+\end{proof}
+
+To obtain the upper bounds, fix $\alpha>0$, choose
+$0<\delta\le\min\{1/2,\alpha/4\}$, and take
+\[
+       L=\ln(1/\eps),\qquad q=\eps\ln2,\qquad
+       D=\frac{(1+2\delta)L}{8q},\qquad u=\frac4{\delta q}.
+\]
+Then $S=L/q$ and
+\[
+ \frac1q\left(\frac2u+\frac{\ln u}{8D}\right)
+   \ \longrightarrow\ \frac\delta2+\frac1{1+2\delta}<1.
+\]
+Thus \eqref{eq:tree-cost} is at most $2^{\eps n}$ for all sufficiently
+large $n$, once $\eps$ is small enough. Since $8D=(1+2\delta)S$ and $u+2=o(S)$,
+the leaf estimates give \eqref{eq:upper-profile}. The maximum of
+$x(1-x)$ is $1/4$. Taking the slack smaller if necessary yields the
+density $S(1+\alpha)/8$ and the variable cap $S(1+\alpha)$ together.
+A binary clause uses at most two literal slots.
+
+\subsection{A block and its test distribution}
+
+Fix $0<\delta<1$ and an integer $K>5$. The integer $N$ tends to infinity
+with $\delta,K$ fixed. Use the parameters
+\begin{equation}\label{eq:letter-parameters}
+ h=N^{K+2},\quad a=N^K,\quad M=a^2,\quad B=N^{K-5},\quad
+ q=B/M,\quad \rho=\frac{\delta}{4(2K+1)} .
+\end{equation}
+Here $q$ is a bound on the relative size of a section after prescribing
+one letter. A letter is a subset $Y_b$ of $[h]$ indexed by $b\in[M]$.
+Different indices may give the same subset.
+
+\begin{lemma}[Alphabet]\label{lem:two-design}
+For all sufficiently large $N$ there are $M$ letters of size at most $N$
+such that
+\begin{enumerate}
+\item each point occurs in at most $a$ letters,
+\item each pair of distinct points occurs in at most $N$ letters,
+\item each subset of $[h]$ of size at least $\rho h$ is missed by
+at most $4h$ letters.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each letter take the set of $N$ independent uniform draws with
+replacement. For a specified point, a specified pair and a specified
+large subset, the respective event probabilities for a letter are
+at most $N/h$, $(N/h)^2$ and $e^{-\rho N}$. For the pair use a union
+bound over the two draw positions. If $Z$ counts an event of probability
+$p$ in $M$ independent trials and $4Mp\le t$, then
+$\Pr(Z>t)\le e^{-t}\bbE e^Z\le e^{-t+2Mp}\le e^{-t/2}$.
+For our three tests $t=a,N,4h$ meets this condition for large $N$.
+The total probability of any failure is at most
+\[
+       he^{-a/2}+h^2e^{-N/2}+2^he^{-2h}=o(1).
+\]
+\end{proof}
+
+Call $v,u$ \emph{separated} if they are distinct and no letter contains
+both. The block $H$ consists of the positive pair clause for every
+separated pair. For each $v$, at most $aN+1=o(h)$ points fail to be
+separated from it, counting $v$ itself. Every variable therefore
+occurs. In the product $F$ of $m$ blocks, a word $w\in[M]^m$ describes
+the assignment whose zeros in block $i$ are exactly $Y_{w_i}$.
+This satisfies $F$. Push the uniform distribution on words forward to
+a law $\mu_m$ on assignments, retaining all multiplicities.
+
+For a signed sound $2$-CNF $G$, let $e_i$ count the original pairs
+of block $i$ that actually occur in $G$. Define
+\[
+      J(G)=\{i:2e_i<(1-\delta)h^2\}.
+\]
+We will prove the following estimate for every repetition count, with
+no condition on the total number of clauses.
+\begin{lemma}[Retention of original pairs]\label{lem:two-retain}
+For the parameters in \eqref{eq:letter-parameters}, once $N$ is
+sufficiently large, every sound signed $G$ of width at most two satisfies
+\begin{equation}\label{eq:two-retain}
+          \mu_m(\Sol(G))\le B^{-|J(G)|}.
+\end{equation}
+\end{lemma}
+
+
+\subsection{Why signed implications cannot replace many pairs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:two-retain}]
+Write $W$ for the accepted words and $J=J(G)$. Assume
+$|W|B^{|J|}>M^m$. We first pass to a subset on which several prescribed
+letters have low joint probability, even when $G$ couples the blocks.
+
+\paragraph{Choose a section.}
+Among $I\subseteq[m]$ and nonempty $Z\subseteq W$ on which all
+coordinates outside $I$ are constant, maximize
+\[
+          \frac{|Z|}{M^{|I|}}B^{|I\cap J|}.
+\]
+The initial choice $I=[m]$, $Z=W$ shows that the maximum exceeds one.
+Hence $I\cap J$ is nonempty, since $|Z|\le M^{|I|}$. Under the uniform
+law on $Z$, any prescription of letters on $s$ distinct coordinates
+of $I$ has probability at most $q^s$. Indeed, compare with the section
+obtained by fixing these coordinates and removing them from $I$. The
+decrease in the exponent of $B$ is at most $s$. This argument uses
+no independence within $Z$.
+
+Keep the assignments outside $I$ fixed at their common values. We call
+points in blocks indexed by $I$ free. Setting every free point to one
+satisfies $G$. Otherwise some failed clause would require a zero at
+one of at most two specified free points in every word of $Z$. Each
+specified point is zero with probability at most $aq$, and $2aq<1$.
+
+\paragraph{Test one zero.}
+Fix $i\in I\cap J$. Call $v\in[h]$ exceptional if setting just the
+free point $(i,v)$ to zero, with all other free points one, fails $G$.
+A clause witnessing failure must contain the positive literal of $(i,v)$
+since the all-one test succeeded. There is room for at most one other
+literal. Thus we may associate to each exceptional $v$ a fixed free
+point $f(v)\ne(i,v)$ such that, for every word of $Z$,
+\begin{equation}\label{eq:binary-query}
+         v\in Y_{w_i}\quad\Longrightarrow\quad f(v)
+         \text{ is zero}.
+\end{equation}
+The second literal, when it can rescue the clause, is the negation of
+the indicated point. If no word of $Z$ makes the source zero, any
+different free point suffices.
+
+We claim that the number $d$ of exceptional points is below
+$(2K+1)\rho h$. First, fewer than $\rho h$ of the targets, counted
+with source multiplicity, can lie in block $i$. Otherwise, apart from
+at most $4h$ choices of $w_i$ missing these sources, the letter must
+contain some source together with its distinct target. There are at
+most $hN$ such indices. This would give $1\le q(4h+hN)=o(1)$.
+Second, each target has fewer than $\rho h$ sources. If it had more
+or exactly that many, the source letter would miss the entire set or
+the target would be zero, of total probability at most
+$q(4h+a)=o(1)$.
+
+Suppose now that at least $2K\rho h$ sources have targets outside
+block $i$. Group these sources by equal target and accumulate whole
+groups until their combined size first reaches $\rho h$. The resulting
+class has size below $2\rho h$. Repeat to obtain $K$ disjoint classes
+with pairwise disjoint target sets. At most $4Kh$ letter indices miss
+one or more classes. Each other choice of $w_i$ forces at least $K$
+distinct external points to zero by \eqref{eq:binary-query}. For a
+fixed such choice there are two possibilities.
+\begin{itemize}
+\item Two forced points belong to a common block. There are at most $N$
+letters containing the pair. Including the prescribed letter in block
+$i$, the probability is at most $Nq^2$.
+\item The forced points are in distinct blocks. Select $K$ of them.
+There are at most $a$ choices in each selected block. Including block
+$i$ gives probability at most $q(aq)^K$.
+\end{itemize}
+Summing over the possible source letters would give
+\[
+        1\le 4Khq + M\big(Nq^2+q(aq)^K\big)
+          =4KN^{-3}+N^{-9}+N^{-4K-5}.
+\]
+This is impossible for large $N$, proving the claim on $d$.
+
+\paragraph{Test two zeros.}
+If $v,u$ are nonexceptional and separated, setting exactly these two
+free points to zero violates $F$, hence fails $G$. Take a failed
+clause. Restoring either one of the points makes that same clause true,
+since both single-zero tests succeeded. It therefore contains both
+positive literals. Width two forces the original pair itself to occur
+in $G$.
+
+Each of the $h-d$ nonexceptional points has at least $h-d-aN-1$
+such neighbours. Consequently
+\[
+  2e_i\ge (h-d)(h-d-aN-1)
+       \ge h^2-h(2d+aN+1)
+       \ge(1-\delta)h^2
+\]
+for large $N$, by the choice of $\rho$. This contradicts $i\in J$.
+\end{proof}
+
+\subsection{Selecting the block size for every small rate}
+
+\begin{proof}[Probabilistic lower bound in Theorem~\ref{thm:profile}]
+Put $\eta=\alpha/4$ and $\delta=\eta^2$, so $(1-\eta)(1-\delta)>1-\alpha$.
+Fix $K>5$ so large that $\delta(K+2)\ge14$. For every sufficiently
+small $\eps>0$ there is an integer $N$ large enough for the preceding
+lemmas with
+\begin{equation}\label{eq:binary-mesh}
+       x(1-\delta)S\le h=N^{K+2}<x(1-\delta/2)S .
+\end{equation}
+Indeed, take the first power of this form reaching the left endpoint.
+The ratio of consecutive powers tends to one. Since $x$ is fixed,
+$h\ge\eps^{-1}$ eventually. It follows that
+\[
+   \ln B=\frac{K-5}{K+2}\ln h
+        \ge(1-\delta/2)\ln(1/\eps),\qquad
+   \eps h\ln 2<x\ln B .
+\]
+Fix this block and its law. If every piece had at least $xm$ deficient
+blocks, the union of the pieces would have mass at most
+\[
+   P(mh)\exp\big(-m(x\ln B-\eps h\ln2)\big)=o(1)
+   \qquad(m\longrightarrow\infty)
+\]
+by Lemma~\ref{lem:two-retain}. Some piece therefore has more than
+$(1-x)m$ blocks with $2e_i\ge(1-\delta)h^2$. In particular there is
+at least one such block, even at $x=1$. The retained clause count therefore exceeds
+$n(1-x)(1-\delta)h/2$. In each such block the sum of the retained
+degrees is at least $(1-\eta^2)h^2$, and each degree is at most $h$.
+At most $\eta h$ vertices can have degree at most $(1-\eta)h$,
+since each such vertex contributes a deficit of at least $\eta h$.
+Thus more than $(1-\eta)(1-x)n$ variables have retained positive
+degree greater than $(1-\eta)h$. The choice of $\eta,\delta$ and
+\eqref{eq:binary-mesh} give both inequalities in \eqref{eq:profile}.
+
+For a projection, fix all auxiliary values in turn and simplify each
+clause by that substitution. This gives at most $2^{b_i}$ ordinary
+sound pieces per parent. A surviving pair of observed literals must
+already have been present verbatim in the parent, since the original
+width was at most two. The two lower bounds for the selected slice
+pass to the same parent.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:two}]
+Apply Theorem~\ref{thm:profile} with covered mass one. At $x=1/2$ each
+counted pair contributes two literal occurrences, forcing the first
+two lower bounds. At $x=1$ the positive occurrence cap forces both
+maximum-degree lower bounds. An exact union makes each piece sound.
+Together with Lemma~\ref{lem:binary-upper} and its calibration this
+squeezes all four normalized infima to the claimed limits.
+\end{proof}
+
+
+\subsection{Reading the costs from the curve}
+\begin{proof}[Proof of Corollary~\ref{cor:curvecost}]
+For the first part use the upper profile with error $\alpha$.
+If $x\le 1-\beta$, all variables obey the cap $(1-\beta+\alpha)S$.
+Otherwise the set of variables above $\alpha S$ has size below
+$\beta n$ and can be exempted. Conversely, take any $0<x<1-\beta$
+and then choose $\alpha>0$ so small that $(1-\alpha)(1-x)>\beta$.
+The second bound of \eqref{eq:profile} leaves a variable of degree
+above $(1-\alpha)xS$ even after the exceptions have been chosen.
+Let $\alpha\downarrow0$ and then $x\uparrow1-\beta$.
+
+For the second part the same partition gives, in each piece, a cost
+at most $(1-x)\varphi(x+\alpha)+\varphi(\alpha)$. Uniform continuity
+on $[0,2]$ gives the claimed upper limit. At any fixed $0<x\le1$ the
+opposite estimate in one piece is at least
+$(1-\alpha)(1-x)\varphi((1-\alpha)x)$. First send the rate to zero
+and then $\alpha$ to zero. The case $x=0$ contributes zero.
+For powers $p>0$, the maximum is at $x=p/(1+p)$ by differentiation
+in the open interval. The endpoints contribute zero.
+\end{proof}

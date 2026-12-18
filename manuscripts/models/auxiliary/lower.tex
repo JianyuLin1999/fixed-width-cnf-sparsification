@@ -1,0 +1,92 @@
+
+\section{2. Information lower bounds}
+
+\head{Recovering the input}
+Testing the assignment whose zeros are exactly $e$, where $|e|=k$,
+tells whether $e\in E$. In particular the map from inputs to functions
+is injective. This is true regardless of signs and witnesses on the
+encoding side.
+
+\head{Removing excess witnesses}
+Suppose an encoding has at most $m$ clauses. One may retain at most
+$\max\{m-1,0\}$ active witnesses without increasing its width or size.
+For completeness, if some nonempty witness set $Y$ touches at most
+$|Y|$ clauses, choose it minimal. For any subset $C'$ of the incident
+clauses, if fewer than $|C'|$ of the witnesses in $Y$ touch $C'$,
+deleting those neighbors from $Y$ would leave a smaller nonempty set
+with at most its own number of incident clauses. Indeed, if all of
+$Y$ were deleted, $|Y|<|C'|$ would contradict the original inequality.
+Hall's theorem matches each incident clause to a different witness
+in $Y$. Set these witnesses to satisfy their matched clauses and
+discard those clauses. No other clause uses a removed witness.
+Repeat. This argument only needs to preserve the projection.
+
+\head{Counting a catalogue}
+Let $w\ge k$ be fixed. Set $b=\min\{A,n^k\}$, suppose $m\le n^k$ and
+let $D_w$ be the number of available clauses after renaming. An upper
+bound is
+\[
+ D_w\le(w+1)(2(n+b))^w.
+\]
+For $0<\rho\le1$, set
+\[
+ T=\log((w+1)2^w/\rho)+(w-k)\log n+w\log(1+b/n).
+\]
+Weight each distinct clause by $e^{-T}$. A set of at most $m$ clauses
+has weight at least $e^{-mT}$ and the sum of weights over all sets is
+$(1+e^{-T})^{D_w}$. Hence the log cardinality of the catalogue of
+projections is at most $\rho n^k+mT$. This counts sets of clauses.
+Ordering the clauses would lose the leading constant.
+
+In particular, for every fixed $P,\eta>0$, if $n\ge2k$, $L$ is
+sufficiently large, $b\le ne^L$, and
+\[
+     m((w-k)\log n+wL)\le P V,
+\]
+the log cardinality is at most $(P+\eta)V$. Indeed
+$n^k\le 2^k k! V$, so first take $\rho$ sufficiently small.
+Then use $\log(1+b/n)\le L+\log 2$ and $m/V\le P/(wL)$.
+The latter inequality guarantees $m\le n^k$ once $L$ is large.
+
+\head{Biased inputs}
+For one bit with law $\mu$ let $Y=\log\mu(X)+H(p)$. Then
+$\EE Y=0$ and $|Y|\le C_p$ for a finite constant $C_p$.
+For $0<t\le1/C_p$ one has $\EE e^{tY}\le e^{t^2 C_p^2}$,
+by $e^u\le1+u+u^2$ on $[-1,1]$.
+For any $\eta>0$ the chance that the mass of a sampled word exceeds
+$e^{-(H(p)-\eta)V}$ is at most $e^{-cV}$ for some $c>0$, by exponential
+Markov with $tC_p^2\le\eta/2$. Taking
+$0<3\eta<\min\{\epsilon,H(p)\}$ and $P=H(p)-3\eta$, the set of inputs
+admitting a projected representation with
+\begin{equation}
+ \#\mathrm{clauses}\,((w-k)\log n+wL)\le (H(p)-\epsilon)V
+ \tag{3}
+\end{equation}
+has probability at most $2e^{-c'V}$, with $c'>0$. To apply the count,
+use the integer part of $PV/((w-k)\log n+wL)$. The ordinary mass
+contribution is at most $e^{(P+\eta)V-(H(p)-\eta)V}$.
+For $w=k$ this proves the required strong converse.
+
+\head{Unique projections of width two}
+We include the elimination argument for clarity. For a unique
+binary encoding, the value of any witness on the nonempty domain
+of accepted inputs is either constant or a signed input coordinate.
+To see this, full satisfying assignments are closed under coordinatewise
+majority of three assignments, since a violated binary clause would
+already be violated by at least one of them. The projection inherits
+the closure. Uniqueness forces the witness map to preserve majority.
+For a nonconstant witness take an opposite-valued pair $a,b$ of
+accepted inputs at minimum Hamming distance. For any accepted $x$,
+the majority of $a,b,x$ agrees with $x$ on the coordinates where
+$a,b$ differ and has the witness of $x$. It lies in the interval
+between $a,b$, so minimality forces it to be $a$ or $b$. Any one
+differing coordinate therefore determines the witness, up to sign.
+After substitution and simplification there are no more clauses
+than before.
+
+Finally, for any equivalent unprojected CNF, take a clause it falsifies
+on the assignment with zeros $e\in E$. All positive variables of that
+clause belong to $e$. The assignment whose zeros are just those positive
+variables still falsifies the clause. Its zero set must contain a
+member of $E$, so the positive variables are exactly $e$.
+Distinct $e$ require distinct clauses. This proves the binary claim.

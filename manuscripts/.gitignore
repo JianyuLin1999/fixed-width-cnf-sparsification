@@ -1,0 +1,11 @@
+# Build products in a manuscript source directory.
+*/**/main.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.xdv

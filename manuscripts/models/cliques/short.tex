@@ -1,0 +1,138 @@
+
+\section{2. What short samples see}
+
+Let $B$ be a uniform $j$-clique and expose a uniform ordering of it.
+Write $X_i$ for the unordered first $i$ vertices and $v$ for the next
+one. All expectations below are conditional on the fixed host unless
+we explicitly average over graphs. Write
+\[
+ I_i=\frac{n^i}{i!L_i},\qquad
+ I_{s,t}=\frac{n^t}{t!}\,2^{-\binom{s+t}2+\binom s2}.
+\]
+In particular $I_s I_{s,t}=\binom{s+t}{s}I_{s+t}$.
+Let $N(Y)$ be the common neighborhood of $Y$, with
+$N(\varnothing)=[n]$. For a set system $\G$, define the row
+$U_Y=\{v\notin Y:Y\cup\{v\}\in\G\}$ and its cost
+\[
+ q_Y=\frac{2^{|Y|}}{n}\,\abs{U_Y\cap N(Y)},\qquad
+ M_Y(v)=\ind_{\{v\in U_Y\}}-q_Y .
+\]
+The normalization uses the deterministic mean neighborhood size.
+
+\head{Lemma 3 (uniform short tests)}
+There are $\lambda_0,c_0>0$ such that with high probability
+$|\K_j|=(1\pm e^{-c_0 r})I_j$, and for every $0\le i\le\lambda_0 r$,
+every $\G$ and all real coefficients $|g(X,Y)|\le1$,
+\begin{equation}
+ \left|\EE\sum_{Y\subseteq X_i}g(X_i,Y)M_Y(v)\right|\le e^{-c_0 r}.
+ \label{eq:short}
+\end{equation}
+The test may involve all $2^i$ marks. For each fixed $h$ we may
+also require, for $s\le h$ and every $s$-set $Y$, that
+\begin{equation}
+ |\K_s|\le(1+e^{-c_0 r})I_s,\qquad
+ \PP(Y\subseteq B)\le(1+e^{-c_0 r})\binom js/I_s .
+ \label{eq:pin}
+\end{equation}
+Here and below constants in exponential estimates may be decreased.
+
+\begin{proof}
+\textit{The prefix law.}
+Given an $s$-clique $Y$, let $T_Y$ count its extensions to size
+$j$. Put $t=j-s$. Its conditional expectation differs from $I_{s,t}$
+by $O(j^2/n)I_{s,t}$. For a positive integer $b$,
+\[
+ \EE_H[T_Y^b\mid Y\in\K_s]
+ \le I_{s,t}^b
+ \left(1+\sum_{\ell=1}^t
+       (bt^2/n)^\ell 2^{s\ell+\binom\ell2}\right)^b .
+\]
+Indeed, in counting an ordered tuple of extensions, the next one
+meets the union of the earlier new vertices in some $\ell$ vertices.
+There are at most $(bt)^\ell n^{t-\ell}/(t-\ell)!$ choices.
+At most $s\ell+\binom\ell2$ required edges outside $Y$ were exposed
+earlier. The estimate follows by multiplying conditional upper bounds.
+
+For $s\le\lambda_0 r+1$ we have $s+(\ell-1)/2\le(j+s)/2$.
+Choose $\lambda_0$ sufficiently small given $2-\gamma$. The sum is
+$n^{-\Omega(1)}$ even for $b\le n^\rho$ for a sufficiently small
+fixed $\rho>0$. At $b=2$, Cauchy--Schwarz gives
+\[
+ \EE_H\sum_{Y\in\K_s}|T_Y-I_{s,t}|
+    \le n^{-\Omega(1)} I_s I_{s,t}.
+\]
+Markov's inequality and a union bound over $O(r^2)$ choices
+give this bound with a smaller exponent simultaneously. The case
+$s=0$ controls $|\K_j|$. Since the probability of a prefix $Y$ is
+$T_Y/(\binom js|\K_j|)$, its law differs in $\ell_1$ by
+$n^{-\Omega(1)}$ from counting measure on $\K_s$ divided by $I_s$.
+This also gives $|\K_s|=(1\pm n^{-\Omega(1)})I_s$. For bounded
+$s$, first reduce $\rho$ so that the sum over positive $\ell$ is
+$o(n^{-2\rho})$ even for $b=\lfloor n^{2\rho}\rfloor$.
+Use this $b$ in Markov's inequality at $(1+n^{-\rho})I_{s,t}$.
+The failure probability per anchor is $\exp(-\Omega(n^\rho))$.
+Union over $s\le h$, $Y$ and $j$ gives \eqref{eq:pin}. This growing
+moment is needed to price a single adversarial deletion.
+
+\textit{All marked rows.}
+For every set of at most $2\lambda_0r+2$ vertices the common
+neighborhood size is $(1\pm n^{-\rho_1})n2^{-|Y|}$ for some
+$\rho_1>0$, by a binomial tail estimate and a union bound.
+Fix $0<\rho_2<\rho_1/3$. Given any $W\subseteq[n]$ and
+$1\le l\le i$, there is a set $D$ of size $O(l2^l n^{2\rho_2})$
+meeting each $l$-set $T$ with
+\[
+ \abs{|N(T)\cap W|-2^{-l}|W|}>2n^{-\rho_2}2^{-l}n .
+\]
+To see this, for $m$ pairwise disjoint $T$'s put $d_w=\sum_T
+\ind_{\{w\in N(T)\}}$. Expanding the square and using the common
+neighborhood bounds gives
+\[
+ \sum_{w=1}^n(d_w-m2^{-l})^2
+ \le n(2m2^{-l}+4n^{-\rho_1}m^2 2^{-2l}).
+\]
+If every row has deviation of the same sign exceeding the tolerance
+in absolute value, Cauchy--Schwarz applied on $W$ gives
+$m=O(2^l n^{2\rho_2})$. Take the vertices in maximal disjoint
+collections separately for each sign. This is deterministic on
+the neighborhood event, so the choice of $W$ is unrestricted.
+
+Apply the assertion to $W=U_Y\cap N(Y)$ and $l=i-|Y|$. For $l=0$
+no exceptional set is needed. For $Y\subseteq X\in\K_i$ outside
+the exceptions, the identity $N(X)=N(Y)\cap N(X\setminus Y)$
+and the size estimate at $X$ imply
+\[
+ \left|\sum_{v\in N(X)}M_Y(v)\right|
+   \le 3n^{-\rho_2}2^i(2^{-i}n).
+\]
+Every exceptional $X$ contains a vertex of $D_Y$ outside the
+corresponding $Y$. Delete that vertex \emph{before} specifying $Y$.
+For $i\ge1$ the number of exceptional cliques is therefore at most
+\[
+ |\K_{i-1}|\,2^{i-1}\max_Y |D_Y|
+    \le 2I_{i-1}\,2^{i-1} O(i2^i n^{2\rho_2}).
+\]
+The remaining clique determines at most $2^{i-1}$ possibilities
+for $Y$. This order of counting permits marks of growing rank.
+We have $I_{i-1}/I_i=i2^{i-1}/n$. On exceptions bound the absolute
+sum by $O(2^i)2^{-i}n$ per mark. Off them use the preceding estimate.
+
+Finally average over $(i+1)$-cliques with a distinguished last vertex.
+The normalization is $(i+1)I_{i+1}=2^{-i}nI_i$. The change from
+counting measure to the prefix law costs at most $O(4^i)$ times
+the $\ell_1$ error already proved. All losses are absorbed by taking
+$\lambda_0$ small enough after fixing the positive exponents above.
+This proves \eqref{eq:short}.
+\end{proof}
+
+The short test has a useful signed version. For a real set function
+$w$, let
+\[
+ Q_Y(w)=\frac{2^{|Y|}}n\sum_{v\in N(Y)}w(Y\cup\{v\}),\qquad
+ M_Y(w,v)=\ind_{\{v\notin Y\}} w(Y\cup\{v\})-Q_Y(w).
+\]
+For $|w|\le L$, replacing $M_Y(v)$ in \eqref{eq:short} with
+$M_Y(w,v)$ costs a factor $2L$. For fixed $g$ the expectation
+is a linear form in the values of $w$. Testing indicators of the
+positive and negative coefficients separately bounds the sum of their
+absolute values by twice the original tolerance.

@@ -1,0 +1,172 @@
+
+\section{3. Localizing a two-extension inequality}
+
+When $i$ approaches $j$, conditioning on $X_i$ may leave very few
+continuations. We transfer an averaged inequality to this regime.
+The key is to test the continuation against a polynomial supported
+on small subsets of $X_i$.
+
+For a set function $\psi$ write
+\[
+ U_\psi(X)=\sum_{\substack{Y\subseteq X\\ |Y|\le d}}\psi(Y),
+ \qquad {\cal B}_t=\sum_{s=0}^t\binom js4^s .
+\]
+Here $d$ is the degree. For $t=\lfloor\theta r\rfloor$ we have
+$\log {\cal B}_t=O(\theta\log(1/\theta)r)$ as $\theta\downarrow0$,
+uniformly for our $j$. This follows by bounding the sum by
+$x^{-t}(1+4x)^j$ with $x=\theta$. We take $\theta$ sufficiently
+small that $t\le\lambda_0 r$ and $\mathcal B_t\le e^{c_0 r/16}$.
+
+\head{Lemma 4 (polynomial test)}
+Let $U_\phi$ have degree $d$ and coefficients bounded by $K$ in
+absolute value. Let $|w|\le L$ and $|a_Y|\le1$. If $d+1+s\le t$,
+then for every $0\le i<j$,
+\[
+ \abs{\EE U_\phi(X_i)
+   \sum_{\substack{Y\subseteq X_i\\|Y|<s}}a_Y M_Y(w,v)}
+ \le 2LK\,{\cal B}_t e^{-c_0 r}.
+\]
+\begin{proof}
+Group the product by $W=D'\cup Y$, where $D'$ indexes a term of
+the polynomial. At fixed $W,Y$, the coefficient multiplying
+$M_Y(w,v)$ is $a_Y\sum_{D'\cup Y=W,\,|D'|\le d}\phi(D')$, of
+absolute value at most $K2^{|W|}$. Averaging over $\ell$-subsets
+of $X_i$ together with $v$ has the short-sample law at $\ell$.
+Apply the signed version of Lemma 3 and sum with weights $\binom i\ell$.
+\end{proof}
+
+\subsection{3.1. Which families admit a low-degree approximation?}
+
+For the rest of this section $D\ge1$ is a fixed rank bound. For
+$\F$ of rank at most $D$, abbreviate $f=f_{\F}$ and call $f=1$
+good. Define $Q(C)=\sum_{Y\subseteq C,\,|Y|<D}q_Y$ using
+$\G=\F$ in Section 2. We use the following condition on the full
+sample $B$,
+\begin{equation}
+ \PP\big(\exists C\subseteq B,\ f(C)=1,\ Q(C)>a\big)\le e^{-\sigma r}.
+ \label{eq:light}
+\end{equation}
+We take $\sigma\ge c_0/2$ after decreasing $c_0$ if necessary.
+Choose $u$ a small fixed positive fraction of $r$ rounded down
+so that $2Du+D\le t$. Fix $0<a\le1/2$ small enough that
+$a^u\le e^{-c_0r}$ for all sufficiently large $n$.
+
+\head{Lemma 5 (uniform polynomial approximation)}
+Subject to \eqref{eq:light}, the polynomial
+\[
+ P(X)=\sum_{\substack{S\subseteq X\\|S|<Du}}\Delta f(S),
+ \qquad \Delta f(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|} f(T)
+\]
+agrees with $f$ on \emph{every} subset of the sampled clique $B$
+except on a set of samples of probability at most
+$4{\cal B}_t e^{-\sigma' r}$, where $\sigma'=\min(\sigma,c_0)$.
+On all samples $|P|\le{\cal B}_t$.
+\begin{proof}
+Say that $C$ blocks $v$ if $f(C)=1$ and $f(C\cup\{v\})=0$.
+A nonzero difference on $S$ implies that some good subset of $S$
+blocks at least $|S|/D$ vertices of $S$. More generally start at
+a base $A$ and take the difference of $f(A\cup\cdot)$ over $S$.
+The base is good and the assertion is trivial for empty $S$.
+Otherwise $A\cup S$ is bad, since a constant has zero difference.
+Choose an edge $E$ there and put $R=E\setminus A$, so
+$1\le |R|\le D$. On expanding over $R$, some $T\subseteq R$
+leaves a nonzero difference over $S\setminus R$ with base
+$A\cup T$. Apply induction and extend the resulting good set
+maximally in $A\cup S$. Previously blocked vertices remain blocked
+and the maximal set misses, hence blocks, at least one vertex of
+$R$. This proves the assertion, with the good set between the base
+and $A\cup S$ in the general version.
+
+If $|S|\ge Du$, retain $u$ blocked vertices. From the good set
+retain just the vertices of one witnessing edge per blocked vertex,
+omitting the blocked vertex itself. The resulting good center $C$
+has size at most $(D-1)u$. Outside the exception in
+\eqref{eq:light} its cost is at most $a$.
+
+For each $l\le(D-1)u$ expose $l$ center vertices followed by $k$
+further vertices. Let $p_k$ be the probability that the center is
+good of cost at most $a$ and blocks all $k$. Then
+$p_{k+1}\le a p_k+e^{-c_0 r}$ for $k<u$. Indeed the blocking
+indicator is at most the sum of the marks $\ind_{\{v\in U_Y\}}$
+for $Y\subseteq C$, $|Y|<D$. Given the unordered prefix, the
+center is a uniform $l$-subset, independent of the next vertex
+conditional on the prefix. In \eqref{eq:short} take $g$ to be the
+conditional fraction of centers meeting the previous requirements
+and containing $Y$, and zero when $|Y|\ge D$. The contributions
+of the means sum to at most $ap_k$. Thus $p_u\le a^u+2e^{-c_0r}$.
+A union bound over choices of positions costs at most
+$\sum_{s\le t}\binom js 2^s\le{\cal B}_t$.
+Möbius inversion and $|\Delta f(S)|\le2^{|S|}$ finish the proof.
+\end{proof}
+
+\subsection{3.2. Two candidates from one clique}
+
+For $i+1<j$, write $C=X_i$ and let $u_1,u_2$ be the next two vertices.
+Set $z_i=\EE f(X_i)$ and
+\[
+ T_i=\EE f(C\cup\{u_1\})f(C\cup\{u_2\}).
+\]
+We need a lower bound on $T_i$ on a scale much smaller than
+$1/j$. Simply invoking conditional independence here would be invalid.
+
+\head{Lemma 6 (localized positivity)}
+Under \eqref{eq:light}, for some $c_1>0$, uniformly in $i$ and
+$0\le x\le1$,
+\begin{equation}
+ 2xz_{i+1}\le T_i+x^2 z_i+e^{-c_1 r}.
+ \label{eq:psd}
+\end{equation}
+\begin{proof}
+Let $d=Du-1$ and set $w(S)=\Delta f(S)$ for $|S|\le d$, zero
+elsewhere. With $P=U_w$ put
+\[
+ g(C)=P(C)+\sum_{\substack{Y\subseteq C\\ |Y|<d}}Q_Y(w).
+\]
+Then for $v\notin C$,
+\[
+ P(C\cup\{v\})-g(C)=
+    \sum_{\substack{Y\subseteq C\\ |Y|<d}} M_Y(w,v).
+\]
+The coefficients of $P$ are bounded by $\mathcal B_t$ and those of
+$g$ by $2{\cal B}_t^2$, since $|Q_Y(w)|\le 2^{|Y|}\|w\|_\infty$.
+Lemma 4 permits replacement of $P(C\cup\{v\})$ by $g(C)$ in
+expectation against either $P(C)$ or $g(C)$ with error at most
+$4{\cal B}_t^4e^{-c_0r}$.
+
+The first replacement in the twin product is more delicate.
+Write $X=C\cup\{u_1\}$ and $v=u_2$. Conditional on $X,v$,
+the vertex $u_1$ is uniform on $X$. Averaging the preceding identity
+at $C=X\setminus\{u_1\}$ gives
+\[
+ \EE_{u_1\in X}\big[P((X\setminus\{u_1\})\cup\{v\})
+                -g(X\setminus\{u_1\})\big]
+  =\sum_{\substack{Y\subseteq X\\ |Y|<d}}
+          \left(1-\frac{|Y|}{i+1}\right) M_Y(w,v).
+\]
+Multiply by $P(X)$ and apply Lemma 4 at $i+1$. This replaces
+the second factor of the twin product by $g(C)$. Now apply the
+ordinary replacement at $i$. Up to the indicated small errors,
+the three polynomial averages corresponding to $T_i,z_{i+1},z_i$
+are respectively
+\[
+ \EE g(C)^2,\qquad \EE P(C)g(C),\qquad \EE P(C)^2 .
+\]
+For the middle average use $f(C)f(C\cup\{u_1\})=f(C\cup\{u_1\})$.
+Each error of replacing an actual product by its polynomial version
+is bounded by $8{\cal B}_t^3 e^{-\sigma' r}$ using Lemma 5.
+The inequality follows from $\EE (g(C)-xP(C))^2\ge0$. For example,
+the combined error is bounded by $64{\cal B}_t^4 e^{-\sigma' r}$.
+\end{proof}
+
+The same estimates give a one-step rule for later use. For any
+system $\G$ of rank at most $D$ write
+$H_{\G}(X,v)=\sum_{Y\subseteq X,\,|Y|<D}\ind_{\{v\in U_Y\}}$
+and $Q_{\G}(X)=\sum_{Y\subseteq X,\,|Y|<D}q_Y$, now using $\G$
+for the marks. By Lemma 4 with indicator weights and Lemma 5,
+\begin{equation}
+ \abs{\EE f(X_i)\big[H_{\G}(X_i,v)-Q_{\G}(X_i)\big]}
+       \le e^{-c_1 r}, \qquad 0\le i<j .
+ \label{eq:one}
+\end{equation}
+Indeed the sum of absolute marks is polynomial in $j$ for fixed $D$.
+Neither $f$ nor $\G$ needs to be fixed before sampling the host.

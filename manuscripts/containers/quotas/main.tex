@@ -1,0 +1,401 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Integral covers for count patterns}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Integral covers for count patterns\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.19}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tauq}{\tau_q}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\C}{\mathcal C}
+
+\newcommand{\wt}{\mathsf{wt}}
+\newcommand{\proj}{\varphi}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\Leg}{\mathcal I}
+\newcommand{\steps}{L_{\ell,h}}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\bd}{\partial}
+\newcommand{\pay}{\operatorname{pay}}
+
+\newcommand{\score}{R}
+\newcommand{\debt}{d}
+\newcommand{\low}{\mathcal L}
+\newcommand{\labelset}{J}
+
+\newcommand{\wtau}{\tau_w}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Rlaw}{R}
+\newcommand{\gm}{\gamma}
+\newcommand{\eclass}{\mathcal E}
+\newcommand{\cnt}[2]{n_{#1}(#2)}
+\newcommand{\kappaL}{1-\frac{3}{4L}}
+
+{\small\color{accent}\textsf{\textbf{INTEGRAL COVERS}\quad/\quad COUNT PATTERNS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Avoidance and containers for\\interchangeable vertices\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+Let $H$ be a family of nonempty subsets of a finite set $W$, with $|W|=N$. Write $\Ind(H)$ for the sets containing no edge. A cover consists of nonempty tests $F$ such that every edge contains a test. Define
+\[
+ \tau_q(H)=\min_{\G\ \text{cover of }H}\sum_{F\in\G}q^{|F|}.
+\]
+The minimum is integral and uncapped. In particular it may grow with $N$.
+
+Partition $W$ into classes $W_i$. Put $\cnt iX=|X\cap W_i|$. We assume that every edge meets at most $d$ classes, $d\ge1$, and that
+\[
+ E\in H,\quad X\subseteq W,\quad
+ \cnt iX\ge\cnt iE\text{ for all }i
+ \quad\Longrightarrow\quad X\notin\Ind(H).                 \tag{1}
+\]
+For the family of minimal edges, this means invariance under permutations within each class. We allow any number of patterns and arbitrary overlaps between their sets of classes.
+
+\parhead{Theorem 1.} Let $q>0$, $L\ge1$ and $1024d L^3q\le p\le1$. Let $R_p$ include each vertex independently with probability $1-\e^{-p}$ and $W_p$ with probability $p$. Then
+\[
+ \boxed{\displaystyle
+ \Prob(W_p\in\Ind(H))\le \Prob(R_p\in\Ind(H))
+ \le\exp\!\left[-\left(\kappaL\right)\frac{p}{q}\,\tau_q(H)\right].} \tag{2}
+\]
+For $L=1$ the multiplier of $p/q$ is $1/4$. When $p/(dq)\to\infty$ the multiplier tends to one. The family of singletons forces this limit for $R_p$ and also for $W_p$ along sequences with $p\to0$.
+
+The rank $r=\max |E|$ may be much larger than $d$. At the other extreme, taking singleton classes gives $d=r$ and only a linear dependence on the rank.
+\newpage
+\section{1. What the result covers}
+
+\parhead{Theorem 2.}
+Under (1), with at most $d$ classes per edge, let $0<\delta\le1$ and $q>0$. There are maps $f,g$ such that every $I\in\Ind(H)$ satisfies, with $S=f(I)$ and $C=g(S)$,
+\[
+ S\subseteq I\subseteq C\subseteq W,\qquad
+ |S|\le4096d\, qN/\delta,\qquad
+ \tau_q(H[C])\le\delta q|C|.                                  \tag{3}
+\]
+Here $H[C]$ consists of the edges entirely contained in $C$. The decoder uses only the subset $S$ of the original vertices.
+
+\subsection{Relation to the questions of Campos and Cheng}
+Take $r\ge2$ to be an upper bound on edge size. For $d\le A\ln r$ the two theorems give the scales in \cc, Conjectures 1.3 and 5.2, with constants depending on $A$. Indeed $\tau_q(H)\ge4\delta qN$ in (2) with $L=1$ gives $\exp(-\delta pN)$. In (3) there is no lower bound on $\tau_q(H)$. The hypothesis permits arbitrarily large $qN$. Both general conjectures remain open in this argument.
+
+A typical example has classes representing resource types. Meeting or exceeding any one of a list of count vectors is forbidden, where each vector has at most $d$ positive coordinates. The list can use the same class at different levels. For instance, take all $k$-sets in $A$, together with all sets comprising $s+1$ vertices of $A$ and one of $B$, where $0\le s\le k-2$. Here $d=2$ even for disjoint copies with varying class sizes. In the companion analysis of relative survival, this family obstructs a proposed uniform bound on the average of separately charged differences.
+
+\subsection{Where the work is}
+Replacing a class by independent indicators for its levels generally changes the law. A comparison for individual indicators is insufficient. We prove a simultaneous bound for missing any selected list of levels, while keeping enough money on each level to expand a cover into actual tests. A weighted estimate then uses only the rank on the level set.
+\newpage
+\section{2. The weighted estimate}
+
+Let $A$ be a family of nonempty edges of size at most $d$ on a finite set $J$. Give $v\in J$ a price $w_v>0$. Write $w(F)=\prod_{v\in F}w_v$ and use $\tau_w(A)$ for the minimum sum of these prices over all covers. At time $t$, select vertices independently with probabilities $1-\exp(-tw_v)$ to form $Y_t$. Set
+\[
+ Z(t)=\Prob(Y_t\in\Ind(A)),\qquad D(t)=-\ln Z(t).
+\]
+Since the empty set is independent, $D(t)$ is finite at every finite time.
+
+\parhead{Lemma 3.} For $t>0$ we have
+\[
+ D'(t)\ge \e^{-d/t}\tau_w(A).
+                                                               \tag{4}
+\]
+Consequently $T\ge64d L^2$, $L\ge1$, implies
+$D(T)\ge (1-1/(4L))T\tau_w(A)$.
+
+\subsection{One change of variables for all degrees}
+
+For $X\in\Ind(A)$ take the inclusion-minimal differences
+\[
+ \M(X)=\min_{\subseteq}\{E\setminus X:E\in A\}.
+\]
+They form a cover consisting of nonempty sets. If $Y$ contains an edge, let $K(Y)$ be the intersection of all edges contained in $Y$. Set $K(Y)=\varnothing$ when $Y$ is independent. There is a bijection
+\[
+ (X,F),\ X\in\Ind(A),\ F\in\M(X)
+ \quad\longleftrightarrow\quad
+ (Y,F),\quad\varnothing\ne F\subseteq K(Y),                    \tag{5}
+\]
+given by $Y=X\cup F$, with inverse $X=Y\setminus F$.
+
+Indeed some edge lies in $Y$. Any edge in $Y$ missing a point of $F$ would have a difference strictly contained in $F$. Conversely, deleting a nonempty part of the intersection destroys every contained edge. Every edge inside $Y$ now has difference $F$, and a strictly smaller difference would have to come from another edge inside $Y$. This proves both directions, including cases with repeated differences.
+\newpage
+\section{3. Comparing the price with the derivative}
+
+Write $\omega_v=\e^{tw_v}-1$, $b_v=w_v/\omega_v$, and $B(Y)=\sum_{v\in K(Y)}b_v$. The mass of $Y$ under the product law is the mass of $\varnothing$ times $\prod_{v\in Y}\omega_v$. Thus (5) yields
+\[
+\begin{aligned}
+ Z(t)\tau_w(A)
+ &\le\Exp\left[\1_{\{Y_t\in\Ind(A)\}}\sum_{F\in\M(Y_t)}w(F)\right]\\
+ &=\Exp\left[\prod_{v\in K(Y_t)}(1+b_v)-1\right].
+\end{aligned}                                                     \tag{6}
+\]
+The sum in the expectation is taken as zero off the independent sets. The singleton terms on the right give exactly
+\[
+                         -Z'(t)=\Exp B(Y_t).                     \tag{7}
+\]
+Indeed, in continuous time, each absent vertex $v$ arrives at rate $w_v$. Only arrivals destroying independence count. These are the singleton differences on the left of (5). Equivalently one differentiates a finite product in each coordinate and applies (5) at $|F|=1$.
+
+By $\omega_v\ge tw_v$ and $|K(Y)|\le d$, we have $B(Y)\le d/t$. Pointwise,
+\[
+ \prod_{v\in K(Y)}(1+b_v)-1\le \e^{B(Y)}-1
+ \le \e^{d/t} B(Y).
+\]
+Substituting into (6) and dividing by $Z(t)>0$ proves (4). For $a=T/(8L)$, the mean value theorem on $[a,T]$ gives
+\[
+ D(T)\ge (T-a)\e^{-d/a}\tau_w(A)
+       \ge T\left(1-\frac{1}{8L}\right)^2\tau_w(A).
+\]
+This proves Lemma 3. In particular the estimate accommodates very unequal prices. Some may exceed one.
+
+\parhead{Limitation.} The maximum possible value of $|K(Y)|$ equals $d$ for a single edge of size $d$. The pointwise bound by $\exp(d/t)$ explains the linear rank scale of this proof. The next step changes which family is used in (4).
+\newpage
+\section{4. Comparing dependent and independent labels}
+
+For each class $W_i$ let $J_i$ be a finite set of labels. These sets are disjoint, with union $J$. Reading the sample on $W_i$ outputs a set of labels $U_i\subseteq J_i$. The outputs of distinct classes are independent. Within a class the labels may have arbitrary dependence.
+
+Let $A$ on $J$ have rank at most $d$ and each of its edges use at most one label in each $J_i$. Assume the following conditions.
+\begin{itemize}
+\item Whenever the original sample is independent in $H$, $\bigcup_i U_i$ is independent in $A$.
+\item At a common time $T$, with prices $w_v>0$, for every $i$ and $D\subseteq J_i$,
+\[
+ \Prob(U_i\cap D=\varnothing)\le
+                  \exp\!\left(-T\sum_{v\in D}w_v\right).        \tag{8}
+\]
+\end{itemize}
+
+\parhead{Lemma 4.} The original avoidance probability is at most $Z(T)$ of Section 2 for $A$ and these prices.
+
+\parhead{Proof.} Replace $U_i$ successively by the product sample on $J_i$ at time $T$, independent of the other classes. Condition on every other output. If these outputs already contain an edge, the conditional probability of avoidance is zero under either choice. Otherwise the only way to complete an edge in this class is to output one label in a fixed danger set $D$. The conditional avoidance probability is the left side of (8). Its value after replacement is the right side. The assumed implication and iteration prove the claim.
+
+\subsection{Why single-label bounds would fail}
+Suppose that a class outputs two labels together with probability $1/2$ and otherwise outputs nothing. Two singleton edges, one for each label, give avoidance probability $1/2$. Independent labels of the same marginal give $1/4$. The assumptions on $A$ still hold in this example. Testing (8) on all subsets excludes the loss illustrated here.
+\newpage
+\section{5. Paying for original tests}
+
+For each label $v\in J_i$ give a family $\R_v$ of nonempty tests inside $W_i$ of total price at most $w_v$ at parameter $q$. Assume that every original edge $E$ has an associated edge $a(E)\in A$ such that for each $v\in a(E)$ some $F\in\R_v$ lies inside $E$.
+
+\parhead{Lemma 5.} Under these assumptions, $\tau_q(H)\le\tau_w(A)$.
+
+\parhead{Proof.} Discard any unused tests in a cover of $A$. For a test $D$ in this cover, take all unions
+\[
+                   \bigcup_{v\in D} F_v,\qquad F_v\in\R_v .
+\]
+The sets in each union come from distinct classes. Their sizes add, so the sum of the prices of these unions is at most
+\[
+         \prod_{v\in D}\left(\sum_{F\in\R_v}q^{|F|}\right)
+            \le w(D).
+\]
+Any coincidences reduce cost. Each $E$ is covered by taking a test $D\subseteq a(E)$ and using the associated choices inside $E$.
+
+\subsection{The two different comparisons}
+The condition for Lemma 4 is a statement about the sampled set $X$. To infer dependence in $H$ we may require the output of many vertices in a single class. The condition for Lemma 5 concerns every original edge, including edges with just one vertex in that class. In particular, the tests attached to a label need not themselves force the label to be output.
+
+Combining Lemmas 3--5 gives the following reusable conclusion whenever (8) and the two deterministic implications hold. If $T\ge64d L^2$,
+\[
+ \Prob(\text{original sample is independent in }H)
+ \le \exp\!\left[-\left(1-\frac1{4L}\right)T\tau_q(H)\right].
+                                                               \tag{9}
+\]
+All tests in the argument are integral. The proof needs no duality or rounding of a fractional cover.
+\newpage
+\section{6. One list of levels per class}
+
+Assume the hypotheses of Theorem 1. For a nonempty class of size $n$ set
+\[
+ h=\lfloor64 L qn\rfloor+1,\qquad
+ T=\left(1-\frac1{2L}\right)\frac p q .
+\]
+Then $1\le h\le n$, since $64 L q<1$. Use one label for each integer $j$ from $h$ through $n$, with the class index understood. Output label $j$ precisely when the class receives at least $j$ selected vertices.
+
+\begingroup\renewcommand{\arraystretch}{1.43}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\textbf{Label}&\textbf{Price $w_j$}&\textbf{Tests in this class}\\\hline
+$h$ & $qn$ & all singletons\\
+$j>h$ & $\binom nj q^j$ & all $j$-subsets
+\end{tabular}
+\end{center}
+\endgroup
+
+For each $E\in H$ use the edge $a(E)$ with exactly one label
+\[
+                         j_i=\max\{h_i,\cnt iE\}
+\]
+in each class that $E$ meets. Let $A$ consist of these edges. Its rank is at most $d$. The appearance of all the labels of $a(E)$ implies all the inequalities in (1), as required by Lemma 4. In each used class the nonempty trace of $E$ contains a singleton for the first level or a $j_i$-set for a later level. Hence Lemma 5 applies.
+
+\parhead{Remaining numerical assertion.} If $B\sim\mathrm{Bin}(n,1-\e^{-p})$, then
+\[
+ \Prob(B<j)\le \exp\!\left(-T\sum_{l=j}^n w_l\right),
+                         \qquad h\le j\le n.                  \tag{10}
+\]
+Indeed the event of missing any nonempty list depends only on its lowest label $j$. The largest possible sum of prices of such a list is the suffix sum in (10). This gives (8) for all lists at once.
+\newpage
+\section{7. The first level}
+
+Put $b_j(x)=\binom nj x^j$ and $U_j(x)=\sum_{l=j}^n b_l(x)$. The binomial theorem and $b_{j+a}(x)\le b_j(x)b_a(x)$ yield
+\[
+       U_j(x)\le b_j(x)\e^{xn}\qquad (x\ge0).
+                                                               \tag{11}
+\]
+We need a small bound for the extra prices above $h$. For $v=64 L$,
+\[
+ v^{h+1}U_{h+1}(q)\le U_1(vq)\le vqn\,\e^{vqn}.
+\]
+Since $vqn<h$, $\e<4$ and $h\ge1$, this gives
+\[
+                         U_{h+1}(q)\le qn/(16L).              \tag{12}
+\]
+The total price starting at $h$ is at most $qn(1+1/(16L))$. Multiplication by $T$ gives at most $(1-1/(3L))pn$.
+
+For $y\ge1$, bounding the binomial sum by its generating function gives
+\[
+ \Prob(B\le a)\le
+ \exp\!\left(a\ln y+\frac{n(\e^p-1)}y-pn\right).              \tag{13}
+\]
+Here the term $y^a$ compensates for dividing the term of degree $j\le a$ by $y^j$. We use $\e^p-1\le7p/4$, by convexity on $[0,1]$.
+
+Take $a=h-1$ and $y=16L$. Since $\ln(16L)\le3L$ and $1024L^3q\le p$,
+\[
+ a\ln(16L)\le 192 L^2 qn\le\frac{3pn}{16L},\qquad
+ \frac{n(\e^p-1)}{16L}\le\frac{7pn}{64L}.
+\]
+The two terms sum to less than $pn/(3L)$. In view of (12), this proves (10) at the lowest level. Charging all singletons once is important here. The sum of $\binom nj q^j$ over \emph{all} positive levels can be exponential in $qn$.
+\newpage
+\section{8. Later levels and proof of Theorem 1}
+
+Let $j=a+1>h$. We have $\sum_{l=j}^n w_l=U_j(q)$.
+
+\subsection{The level is well below the mean}
+Suppose $3a\le pn$. By (12), $T U_j(q)\le pn/(16L)$. Taking $y=4$ in (13), the logarithm of the probability is at most
+\[
+ \left(\frac{7}{15}+\frac{7}{16}-1\right)pn\le-\frac{pn}{16}.
+\]
+Here we used $\ln 4\le7/5$. This proves (10) in the first case.
+
+\subsection{A bound using a single layer}
+Now suppose $3a\ge pn$. The previous estimate need not hold for a high level. Instead, use the probability of one specified count. We have
+\[
+                   \Prob(B=j)
+       = \e^{-pn} b_j(\e^p-1)\ge\e^{-pn} b_j(p).
+\]
+Since $p/q\ge1024\ge\e^4$, we get $(p+q)n\le4a$ and
+\[
+ T U_j(q)\le\frac p q b_j(q)\e^{qn}
+      = b_j(p)(q/p)^a \e^{qn}
+      \le b_j(p)\e^{-pn}\le\Prob(B=j).
+\]
+Using $1-x\le\e^{-x}$ now gives (10), including the case $j=n$.
+
+\subsection{Conclusion}
+At $p/q\ge1024dL^3$ we have $T\ge64dL^2$. Apply (9) to $R_p$ and use
+\[
+ \left(1-\frac1{4L}\right)\!\left(1-\frac1{2L}\right)
+ \ge 1-\frac3{4L}.
+\]
+Finally $1-\e^{-p}\le p$, and independence in $H$ is decreasing. This proves (2).
+
+Only $p/q\ge1024L^3$ was used locally. The additional factor $d$ in the displayed sufficient hypothesis is a convenient way to ensure the separate condition $T\ge64dL^2$. No optimality is claimed for these constants.
+\newpage
+\section{9. Sections and deterministic decoding}
+
+For disjoint $S,W'\subseteq W$ with $S$ independent let
+\[
+ H'=\{E\setminus S:E\in H,\ E\subseteq S\cup W'\}.
+\]
+No edge is empty. The restricted classes again satisfy (1). Indeed if $X\subseteq W'$ dominates the counts of $E\setminus S$, then $X\cup S$ dominates those of $E$. An edge in $X\cup S$ produces an edge of $H'$ inside $X$. The number of classes met by an edge can only decrease.
+
+If $4096dq\ge\delta$, take $S=C=I$. Otherwise put $u=1024dq$, $z=\e^u-1$, $\beta=\delta/4$. For the residual family write
+\[
+ M=\sum_{Y\in\Ind(H')} z^{|Y|},\qquad D=u|W'|-\ln M .
+\]
+Here $\Ind(H')$ uses ground set $W'$, and $D$ is minus the log avoidance probability at time $u$. By (2) at $L=1$, applied to the time law,
+\[
+             u\,\tau_q(H')\le4qD .                              \tag{14}
+\]
+If $D\le\beta u|W'|$, stop and output $C=S\cup W'$. A cover of $H'$ covers $H[C]$. Its price is at most $\delta q |W'|$.
+
+\subsection{A query when the process has not stopped}
+For $v\in W'$ let $M_v$ be the weight on the remaining vertices conditional on forcing $v$ in, with the factor $z$ for $v$ omitted. Then
+\[
+                        M\ln M\ \ge\ (1+z)\ln(1+z)\sum_v M_v.   \tag{15}
+\]
+For completeness, induct on the number of vertices. A split gives $M=A+zB$ where $0\le B\le A$ by downward closure. With $0\ln0=0$ the required extra term is
+\[
+ (A+zB)\ln(A+zB)-A\ln A-zB\ln B\ge (1+z)B\ln(1+z).
+\]
+For fixed $B$ the left side is increasing in $A$ and equality holds at $A=B$. This proves (15), starting with the two possible families on zero vertices.
+\newpage
+\section{10. Completing the maps and checking scope}
+
+If the stopping test fails, $\ln M<(1-\beta)u|W'|$. By (15) there is a vertex with $M_v\le(1-\beta)M$. Use a deterministic choice and ask whether $v\in I$. Delete $v$ from $W'$ in either case and add it to $S$ on a positive answer. The weight decreases by a factor of at most $\e^{-\beta}$ on positive answers and does not increase on negative answers. It starts at most $\e^{uN}$ and remains at least one. Thus
+\[
+                       |S|\le uN/\beta=4096dqN/\delta .
+\]
+The decoder replays the same queries, using membership in the final $S$ to answer each. Each vertex is queried at most once. Every positive answer belongs to $I$, which stays inside $S\cup W'$. This proves (3).
+
+\subsection{What this adds to other structural cases}
+Take all $k$-sets of an $n$-set, $k\ge3$, $n\ge k+1$. One class suffices. A criterion using sparse intersections can do badly here. Inside any edge, each trace obtained by dropping one vertex occurs, and two different such traces are incomparable. Marking all pairs inside each of two incomparable traces of size at least two gives the complete graph on the edge. Its degeneracy is $k-1$.
+
+A bounded number of occurrences per variable in a monotone formula also cannot represent this example uniformly. Fixing $k-2$ inputs to true gives threshold two on $m=n-k+2$ variables. The classical Hansel and Krichevskii lower bound is $\Omega(m\log m)$ leaves. Thus some variable must occur $\Omega(\log m)$ times. This comparison uses a known result, independently of the proofs of Theorems 1 and 2.
+
+The binomial tail for one class is elementary. The useful generality here is that many count patterns of different shapes may share the same classes, and the price comparison holds on every restriction. The construction uses the freedom to exchange vertices inside these classes. For arbitrary edge families a count comparison alone may declare an independent sample dependent.
+\newpage
+\section{11. Verification and references}
+
+The Lean statements below are in \lean{Flagship.Containers.Routing.Profile}. The final theorems quantify over finite sets of arbitrary types. Probability bounds return a witness cover and an exponent using its actual price. Minimizing can only weaken the resulting bound.
+
+\begingroup\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}p{.32\linewidth}>{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\textbf{Argument} & \textbf{Lean declarations}\\\hline
+Product law and mass & \lean{mean}, \lean{rate}, \lean{move}, \lean{weighted}\\
+Derivative and Lemma 3 & \lean{velocity}, \lean{polynomial}, \lean{derivative\_cover}, \lean{interval}, \lean{estimate}\\
+Lemma 4 & \lean{Once}, \lean{Coupled}, \lean{local\_compare}, \lean{replace\_all}\\
+Lemma 5 and (9) & \lean{Recipe}, \lean{Rewrite}, \lean{bundle}, \lean{pull}, \lean{Representation.apply}\\
+Levels and (10) & \lean{large\_price}, \lean{markov}, \lean{first}, \lean{common}, \lean{rare\_level}, \lean{signal}\\
+Count patterns & \lean{Model}, \lean{pattern\_rank}, \lean{pattern\_valid}, \lean{back}, \lean{represent}\\
+Theorems 1 and 2 & \lean{intensity}, \lean{probability}, \lean{Model.sectional}, \lean{sections}, \lean{maps}
+\end{tabular}
+\endgroup
+
+The decoding argument reuses \lean{Routing.section\_maps}, included with all of its dependencies. It uses finite sums. No algorithmic efficiency of the decoder or claim of priority is implicit in the statements.
+
+An independent rational calculation tests the exchange on all 32,768 families of nonempty subsets of four vertices. It checks 50,302 suffix inequalities at time one using conservative rational bounds, and all seven partitions of five into class sizes. The latter test checks 10,674 pairs of count antichains and lists of cuts. These are checks on the model, separate from the general proofs.
+
+\parhead{\cc} M. Campos and X. Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1. See \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Conjecture 1.3} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Conjecture 5.2}.
+
+\parhead{Threshold formulas.} See the historical account in J. Radhakrishnan, \href{https://www.tcs.tifr.res.in/~jaikumar/Publications/RadhakrishnanJCSS97.pdf\#page=2}{\emph{Better lower bounds for monotone threshold formulas}}, p.~2 of the manuscript. This comparison plays no role in the formal deductions.
+\end{document}

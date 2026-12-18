@@ -1,0 +1,78 @@
+\subsection{A lower bound uniform in the width and rate}
+\label{sec:range}
+
+The special choice of $\eps_k$ gives a short route to the obstruction.
+A second use of the construction gives information at every sufficiently
+small rate. The distinction is important when the permitted interval
+of rates itself depends on $k$.
+
+Use the natural logarithm in the following definitions. Set
+\[
+  L=\ln(2/\eps),\qquad
+  R(k)=2^{-10020}k^{-21},\qquad
+  c_0=2^{-214}/512000 .
+\]
+The constants are chosen to keep the estimates uniform, including at
+width two.
+
+\begin{theorem}[Continuous range]\label{thm:range}
+For $k\ge2$ and $0<\eps\le R(k)$, put
+\[
+ D(k,\eps)=
+ \left(\frac{c_0 L}{\eps}\min\left\{1,\frac{L}{k}\right\}\right)^{k-1}.
+\]
+Then $D(k,\eps)$ is infeasible. In particular
+\begin{equation}\label{eq:range}
+  D(k,\eps)\ \le\ \dens_k(\eps)\
+  \le\ \frac{1}{k}\left(\frac{65536 k L}{\eps}\right)^{k-1}.
+\end{equation}
+The upper bound holds throughout $0<\eps\le1$.
+
+For the lower bound there exists a positive block $H$ of exact width
+$k$ in which every variable occurs. On $m$ disjoint copies there is a
+law supported on the solutions. For every polynomially bounded $P$ and
+fixed $\delta>0$, the following holds for all sufficiently large $m$.
+Let $n$ denote the number of variables. Consider sound projected pieces
+of width at most $k$ whose union has mass at least $\delta$.
+Writing $b_i$ for the number of auxiliary bits of piece $i$, assume
+\[
+                \sum_i 2^{b_i}\le P(n)2^{\eps n}.
+\]
+Some piece contains more than $nD(k,\eps)$ positive clauses of size $k$
+internal to the copies and using only original variables. In the part
+of that piece using only original variables, some positive literal
+occurs more than $kD(k,\eps)$ times.
+\end{theorem}
+
+When $L\ge k$, the factor inside the lower power is $c_0 L/\eps$
+with an absolute constant. When $L<k$, it is $c_0L^2/(k\eps)$.
+This is a bound on a continuous range of real rates. The proof in
+Section~\ref{sec:tuning} separates the label dimension from the width
+and then chooses the block before the cover budget and the repetition
+count. The upper bound uses the companion container theorem, in the
+same signed model.
+
+\paragraph{Shrinking rate intervals.}
+Given $\eta(k)>0$, say the interval admits a common base if some
+$C\ge0$ works for every sufficiently large $k$ and every
+$0<\eps\le\eta(k)$. Require this only on positive inputs of exact
+width $k$. In each member of the exact cover, allow a choice between
+at most $n(C/\eps)^k$ clauses and at most $(C/\eps)^k$ occurrences
+of every positive literal. Keep the polynomial prefactor and the
+input-size cutoff of the feasibility definition.
+
+\begin{theorem}[Width-dependent cutoffs]\label{thm:cutoff}
+If the interval admits a common base, there is $c>0$ such that
+$\eta(k)<(c k\ln k)^{-k}$ eventually. Conversely, if
+$\eta(k)\le(b k^2\ln k)^{-k}$ eventually for some $b>0$, a common
+base exists. The latter conclusion holds for all signed inputs with
+a disjoint partition and the clause bound.
+
+Already at the single rate $\eps=k^{-k}$, any admissible base $C$ for
+that width satisfies $C>(c_0/4)\ln k$ for all sufficiently large $k$.
+\end{theorem}
+
+Thus the negative answer persists for intervals ending at $k^{-k}$.
+The estimates leave a factor of order $k$ between the two scales for
+$\eta(k)^{-1/k}$. They do not decide the wider question with an
+unspecified constant multiplying $k$ in the exponent.

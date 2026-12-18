@@ -1,0 +1,141 @@
+
+\section{4. Orthogonal composition}
+
+A stage on $U^k$ consists of a fixed book on $U$ and a randomized
+rule defined on every coloring. It always avoids white. It is
+characterized by two statements under an independent input law
+of red mass $u$ and white mass $a$.
+\begin{itemize}
+\item Each output cell has prescribed red mass $u'$ and the same
+white mass $a$.
+\item The expected number of boxes per cell is at most $C$.
+\end{itemize}
+No joint law is prescribed for different output cells.
+
+\head{Lemma 5 (two stages)}
+Stages on $U^k$ and $V_0^k$ with consecutive masses
+$u\to u'\to u''$ and prices $C_1,C_2$ compose to a stage on
+$(U\times V_0)^k$ of price at most $C_1+C_2$. The book size per
+vertex is at most the sum of the two original book sizes per vertex.
+If the second stage always covers all remaining red cells, the
+composition always does so as well.
+
+\emph{Proof.}
+Reindex the grid as $U^k\times V_0^k$. For each $v\in V_0^k$ run
+the first stage independently on the row $U^k\times\{v\}$.
+Now fix $z\in U^k$. The inputs to the column $\{z\}\times V_0^k$
+are independent. Indeed its cell indexed by $v$ is a function only
+of the original row $v$ and that row's private seed. Different rows
+used independent input cells and independent seeds. The one-cell
+statement gives the same law for each of these inputs. Run the
+second stage on each column, using fresh seeds. Expectations add,
+even if distinct columns are dependent.
+
+Lift each side $S$ from the first book to $S\times\{b\}$ for each
+$b\in V_0$. Lift each side $T$ from the second to $\{a'\}\times T$
+for each $a'\in U$. Dividing the resulting count by $|U||V_0|$
+gives the claimed price of the book. The union of the lifted boxes
+implements the two paints. A white cell is never painted and a red
+cell left after the first step is covered by a finishing second
+step.\hfill$\square$
+
+\subsection{4.1. Choosing the parameters}
+
+Fix a small additive tolerance $\zeta>0$. We first cover down to
+a fixed positive red mass $u_0<p$. The choice of $u_0$ will be made
+in Section 5. For all $u\in[u_0,p]$ choose common $\eta,c>0$ so that
+\begin{equation}
+  2\eta<\theta,\qquad c\le1,\qquad cK\le\eta/2,\qquad
+  \lambda(\theta+\eta)<(\theta-2\eta)(\lambda+\zeta).
+  \tag{10}
+\end{equation}
+For example $\theta\ge a>0$ and $\lambda\le\log(1/u_0)$. It suffices
+to make $2\eta<a$ and $\eta(3\log(1/u_0)+2\zeta)<a\zeta$ before
+choosing $c$. Partition $[u_0,p]$ into a fixed finite number of
+intervals of lengths $\Delta\le\eta c/2$, traversed in decreasing
+order. Use the upper endpoint for $u$ on each interval.
+
+For each interval choose a constant $D$ strictly between
+\[
+ \frac{k}{(\theta-2\eta)(\lambda+\zeta)}
+       \quad\text{and}\quad
+ \frac{k}{\lambda(\theta+\eta)} .
+\]
+Choose $\beta<1$ with $\lambda(\theta+\eta)D<k\beta$.
+Use $s=\lfloor(DL)^{1/k}\rfloor$, $B=\lceil e^{\beta L}\rceil$,
+$m=\lceil e^{\nu L}\rceil$, where $\nu>0$ can be arbitrarily small.
+We take $k\nu<\beta$ and $k\nu+\lambda(\theta+\eta)D<k\beta$.
+Then $s^k/L\to D$, $s^{k-1}=o(L)$ and $d\eta^3\ge1$ for all
+sufficiently large $L$. These estimates give (6) and (8). Each
+round's expected price per cell is at most
+$\Delta(\lambda+\zeta)/(kL)$. Its book size per vertex is at most
+$kB$, with an exponent bounded strictly below one independently of
+how small $\nu$ is chosen.
+
+\subsection{4.2. Summing the prices}
+
+Let
+\[
+     \Phi(u)=(a+u)\log(a+u)-a\log a-u\log u.
+\]
+Then $\Phi(p)=H(p)$ and $\Phi(u_0)>0$. Since
+$\Phi'(u)=\log((a+u)/u)$ is decreasing,
+\[
+       \Delta\lambda\le\Phi(u)-\Phi(u-\Delta).
+\]
+This bound also follows from $\log z\le z-1$ applied to the two
+summands of the relative entropy. The main stages therefore cost
+at most $(H(p)+\zeta)/(kL)$ per cell, because the sum of the drops
+is at most one. Lemma 5 allows a separate product coordinate for
+each of the finitely many intervals.
+
+\section{5. Finishing the sparse residue}
+
+Choose $D_0\ge2k/\zeta$, and then $0<r\le1$ so small that
+$2r(D_0+1)\le1/4$. Fix $u_0\in(0,p)$ satisfying
+$u_0 e\le r^2/2$. These choices are independent of $L$.
+Use a final coordinate of size $D'=\lceil D_0 L\rceil$. Its book
+includes every singleton and all sets of size at most $r^2 D'$.
+The latter family has size at most $e^{2rD'}$. Indeed
+\[
+ \sum_{S\subseteq[D']} r^{|S|}=(1+r)^{D'}\le e^{rD'},\qquad
+       r^{r^2D'}\ge e^{-rD'},
+\]
+using $\log(1/r)\le1/r$. The book has size at most $e^{L/2}$
+eventually.
+
+Along a fixed axis, process each line of $D'$ cells. If the red set
+belongs to the book, cover the line's red entries by one box with the
+other coordinates singleton. Otherwise cover them individually.
+There are no false hits. For a red count $Z$ on the line,
+\[
+ \PP(Z> r^2 D')\le e^{-r^2 D'}\EE e^Z
+     \le \exp((u_0 e-r^2)D')\le e^{-r^2D'/2}.
+\]
+Here the line has independent entries by Lemma 5. Thus the expected
+price per line is at most $1+D'e^{-r^2D'/2}\le2$ eventually,
+giving at most $\zeta/(kL)$ per cell. The rule finishes every coloring.
+
+\head{Lemma 6 (local deterministic rule)}
+For any $\xi>0$ there exists $\beta_0<1$ such that for every
+$\delta>0$ and all sufficiently large $L$ there exist a set $U$
+of size $D_*\le e^{\delta L}$, a book of size at most
+$D_* e^{\beta_0 L}$, and a deterministic rule on $U^k$ with the
+following properties.
+\begin{itemize}
+\item For every binary input, the union of the selected boxes is
+exactly the set of ones and the number selected is at most $D_*^k$.
+\item For independent Bernoulli-$p$ input, the expected number is
+at most $(H(p)+\xi)D_*^k/(kL)$.
+\end{itemize}
+
+\emph{Proof.}
+Take $\zeta=\xi/2$ above. Choose the finitely many site exponents
+$\nu$ so small that the product of site sizes, including $D'$,
+is eventually at most $e^{\delta L}$. Choose $\beta_0<1$ strictly larger than
+$1/2$ and every table exponent. The sum of the per-vertex
+book sizes fits $e^{\beta_0 L}$ eventually. For each binary input
+start with red ones and white zeros. Fix a seed of cost at most
+the conditional mean. For every required cell retain just one
+covering box from this output, deleting all unneeded boxes. This
+cannot raise the cost. It gives the asserted cap.\hfill$\square$

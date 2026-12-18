@@ -1,0 +1,31 @@
+\subsection{7.6. Increasing the width by one}
+
+There is an exact boundary for the literal conclusion. Here use just one piece on the original variables and require equality of solution sets.
+
+\textbf{Theorem 6.} For the input $F_0$ above and $0\le b\le t$ an integer,
+\[
+ \boxed{\displaystyle\min_{\substack{G\equiv F_0\\ |G|\le p+b}} |G\cap F_0|=t-b.}       \tag{12}
+\]
+The minimum ranges over signed CNFs of arbitrary width. It is attained with width at most $k+1$ and exactly $p+b$ clauses. With zero literal copies the exact minimum cost is $p+t$, attainable with every clause of length $k+1$. Thus with $p$ clauses at width $k+1$ one can retain just one original clause per block. At width $k$ every equivalent single piece must retain all $p$.
+
+\textbf{A normal form.}
+For a positive $k$-uniform hypergraph $\mathcal H$ on a finite nonempty set $V$, let each edge $E$ choose $f(E)\in V\setminus E$. A set $Z$ is closed if $E\subseteq Z$ forces $f(E)\in Z$ for all edges. Choose a set of terminal edges $\mathcal A\subseteq\mathcal H$ so that every closed set containing an edge contains a terminal edge. The least number of clauses in an equivalent signed CNF containing no original clause is
+\[
+                  |\mathcal H|+\min_{f,\mathcal A}|\mathcal A|. \tag{13}
+\]
+An empty minimum is interpreted as infinity. This closure condition is related to the directed hypergraphs of \href{https://arxiv.org/abs/1504.07753}{\emph{Hydras}}. In that problem an edge must generate the whole vertex set. Here it suffices for its closure to contain a terminal edge.
+
+Indeed write $C_E=\bigvee_{v\in E}x_v$. Use $C_E\vee\neg x_{f(E)}$ once for every edge, and add $C_E\vee x_{f(E)}$ at each terminal edge. A satisfying zero set is closed and contains no terminal edge, hence is independent. Independent sets satisfy every clause.
+
+For the reverse direction every falsifiable clause in an equivalent formula has an edge contained in its positive support. Otherwise that support itself would be a legal falsifying zero set. The zero set $E$ falsifies some clause, necessarily with support exactly $E$. This proves the assertion about width $k$. In the absence of copies take one such clause per edge and choose $f(E)$ from its negative literals. These chosen clauses are distinct. From each remaining falsifiable clause mark one edge contained in its support as terminal. If a closed zero set avoids all marked edges, it satisfies each chosen clause by closure and every remaining clause by construction. This proves (13).
+
+\textbf{Terminal edges in disjoint blocks.}
+Each nonempty block requires a terminal edge. Otherwise taking the entire block as a zero set shows that some edge $E$ in it must have $f(E)$ outside. Then $E\cup\{f(E)\}$ contains just the edge $E$, since $k\ge2$ and all other blocks are disjoint. This set is closed and has no terminal edge, a contradiction.
+
+Conversely it suffices that the graph on edges of a block, joining two that differ by one exchanged vertex, be connected. Choose one root as terminal. Orient a spanning tree toward it, giving each nonroot edge the new vertex in its parent as its value of $f$. Give the root any vertex outside that edge. A closed set containing an edge contains the entire path to the root in the sense that it contains each successive edge.
+
+Here is why the required connectivity holds. Join two block variables when putting both to zero violates a pair test of Section 3. Fix a representative of any slot tag. For each pool, if the tag uses the pool, this representative conflicts with each representative of the pool's zero state. Otherwise it conflicts with the state naming that slot, which conflicts with the zero state. Each further pool state and each point connects to a zero state in its pool. Every slot representative conflicts with a zero state in one of its used pools. Thus the graph of conflicting pairs is connected.
+
+Every $k$-set containing a conflicting pair is forbidden. Start in one component of the graph on forbidden $k$-sets. If a vertex $x$ occurs in it and conflicts with $y$, all $k$-sets containing $x,y$ are in this component. First insert $y$ if necessary, retaining $x$, then exchange other vertices one by one. This propagates to every vertex. Any remaining forbidden $k$-set contains a vertex $x$ with a conflicting neighbor $y$. It either contains that pair or is one exchange from a set containing the pair. This proves connectivity, including for the core clauses.
+
+We now have the no-copy minimum $p+t$. If $G$ copies $a$ clauses, replace each copied clause by the pair obtained by adjoining opposite literals on any external variable to that clause. This operation adds at most $a$ clauses and removes all copies. Consequently $|G|+a\ge p+t$. Conversely replace the two clauses at each of $t-b$ roots by its single original clause. This achieves both equalities in (12). \hfill$\square$

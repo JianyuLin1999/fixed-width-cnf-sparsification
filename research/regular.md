@@ -1,6 +1,6 @@
 # Selection of an inner downset and a conditional reduction
 
-[General bounds](avoidance.md) · [Formal index](index.md) · [Finite calculation](finite/core_cases.py)
+[General bounds](avoidance.md) · [Formal index](index.md) · [Finite calculation](finite/core_cases.py) · [PDF](../manuscripts/containers/selection.pdf) · [TeX](../manuscripts/containers/selection/main.tex)
 
 **Status.** The selection lemma is unconditional. The reduction uses an additional hypothesis on each link. The proof below verifies the hypothesis at rank two. It gives no improvement to the general range of [the existing estimates](avoidance.md#open-range).
 

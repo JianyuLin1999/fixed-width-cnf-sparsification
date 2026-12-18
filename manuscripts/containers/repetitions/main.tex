@@ -1,0 +1,355 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Repeated variables and integral covers}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Repeated variables and integral covers\hfil\textsf{SUPPLEMENT TO SECTION 15}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.14}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ch}{\pi}
+\newcommand{\N}{\mathcal N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tauq}{\tau_q}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\C}{\mathcal C}
+
+\newcommand{\wt}{\mathsf{wt}}
+\newcommand{\proj}{\varphi}
+{\small\color{accent}\textsf{\textbf{INTEGRAL COVERS}\quad/\quad MONOTONE FORMULAS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Exponential avoidance for formulas\\with repeated variables\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+Let $H$ be a family of nonempty subsets of a set $W$ of $N$ points. Let $\Ind(H)$ consist of the sets containing no edge. A cover $G$ is a family of nonempty sets such that each edge contains some member of $G$. For $q>0$ write
+\[
+    w_q(G)=\sum_{A\in G}q^{|A|},\qquad
+    \tau_q(H)=\min_{G\text{ covers }H} w_q(G).
+\]
+The minimum is integral and uncapped. Use natural logarithms. Write $W_p$ for a sample retaining each point independently with probability $p$.
+
+\parhead{Formulas.}
+Suppose that containing an edge is computed by a monotone AND/OR formula in which each variable occurs at most $b$ times. A parse keeps one input of each OR and both inputs of each AND it encounters. Assume
+\begin{itemize}
+\item every parse uses at most $r$ leaves, counted with multiplicity,
+\item every minimal edge has a parse with those labels, each used once.
+\end{itemize}
+Other parses may repeat a label. Section 1 gives examples of the condition.
+
+\parhead{Theorem 1.}
+Let $b,r\ge1$ be integers. With $B=1024b^2\ln(2br)$,
+\[
+  Bq\le p\le1\quad\Longrightarrow\quad
+  \boxed{\displaystyle \Prob(W_p\in\Ind(H))
+                 \le \exp\!\left(-\frac p{4q}\tau_q(H)\right).} \tag{1}
+\]
+For $r\ge2$ and $0<\delta\le 2$ there are maps $f,g$ satisfying, for every $I\in\Ind(H)$ and $S=f(I),\,C=g(S)$,
+\[
+ S\subseteq I\subseteq C\subseteq W,\qquad
+ |S|\le 4b^2(\ln r)qN/\delta,\qquad
+ \tau_q(H[C])\le\delta q |C|. \tag{2}
+\]
+
+For fixed $b$ these are the orders requested in Campos and Cheng \cc, Conjectures 1.3 and 5.2. For the first, impose $\tau_q(H)\ge4\delta qN$. The two general conjectures remain open here.
+\newpage
+\section{1. Where the repetition matters}
+
+Write $U=W\times[b]$, assign distinct copies to the occurrences of each label and let $\proj$ be the projection onto $W$. The resulting formula $F$ has disjoint leaf sets at every split. Unused copies do nothing. Write $\widehat X=X\times[b]$. A subset of $U$ fires $F$ if it contains a parse. The two requirements we need are
+\begin{align*}
+ X\in\Ind(H)&\ \Longrightarrow\ F(\widehat X)=0,\\
+ E\in H&\ \Longrightarrow\ \exists D\subseteq\widehat E:
+       F(D)=1,\quad\proj|_D\text{ injective}.
+\end{align*}
+The second follows for all edges by taking a minimal subedge. Together these requirements imply exact computation on equal copies.
+
+The parse condition holds if each AND has children with disjoint sets of labels. This includes the OR of $b$ read-once formulas on possibly overlapping supports. It also allows an OR deep within an AND to reuse labels. Without the parse condition even $z\wedge z$ gives a problem. The pair of leaves costs $q^2$ on $U$ while the actual singleton costs $q$.
+
+\parhead{A direct estimate.}
+Let $R_a$ retain points independently at probability $\ch(a)=1-\e^{-a}$ and put $D_H(a)=-\ln\Prob(R_a\in\Ind(H))$. Direct projection from the tree on $U$ gives
+\[
+         D_H(a)\ge \left(\frac{a}{bq}-\ln r\right)\tau_q(H).
+         \tag{3}
+\]
+This is enough for (2), and even for (1) if $b\le3$ with $p/q$ sufficiently large. For $b\ge4$ the coefficient in (3) cannot give $p/(4q)$ when $r>1$. Repeating the same comparison with independent layers does not repair that coefficient.
+
+\parhead{The extra step.}
+First sample occurrences. Depending on this sample, list ways in which independence can still be achieved. Each option carries a cover and specifies certain leaves that must remain absent. Draw a second sample on the original variables. The price of an absent variable now enters only once, even when several branches request its absence. Sections 3--5 control the expected sum over all options. Section 6 proves the map statement separately.
+\newpage
+\section{2. A scalar estimate and its direct consequence}
+
+We recall the read-once argument of Section 15 of the container report. Give each node rank equal to the maximum size of one of its parses. At an OR the ranks combine by maximum and at an AND by addition. Choose a price $s>0$. Assign to each leaf the number $s$, to an OR the sum of its children's numbers, and to an AND the minimum of $x,y,xy$ for its children $x,y$.
+
+At a node of rank $i$ with number $x$, one can cover all its parses at cost at most $x$ at price $s$. At an OR take both covers. At an AND use either one, or take all pairwise unions, which cost at most the product since the leaf sets are disjoint. For an independent sample at intensity $st$ on the leaves, the probability of failure to fire is at most
+\[
+  \exp(-C_i(t)x),\qquad
+  C_i(t)=-\ln(1-\ch(t)^i)\ge t-\ln i. \tag{4}
+\]
+The last inequality is a union bound. Induction gives the assertion for leaves and OR gates since $C_i$ decreases in $i$. At an AND use
+\[
+ \ch(C\min(x,y,xy))\le\ch(Ax)\ch(By)
+       \quad\text{if}\quad \ch(C)=\ch(A)\ch(B)
+\]
+for nonnegative parameters, with $A=C_i(t),B=C_j(t),C=C_{i+j}(t)$.
+
+Indeed if $0\le z,v\le1$ and $\ch(C)\le v\ch(A)$, concavity of the $z$-th power gives $\ch(Cz)\le v\ch(Az)$. Apply twice when $x,y\le1$. If just one is larger, reduce it to one. If both are larger, reduce both to $z=\min(x,y)$. Write $u=\e^{-A},v=\e^{-B}$. Convexity gives $u^z+v^z\le (uv)^z+(u+v-uv)^z$, since the two endpoints have the same sum and enclose $u,v$. This proves (4).
+
+For (3), take $s=q$, $t=a/(bq)$. Projecting the sample gives intensity $a$. Avoidance downstairs forces failure on the sampled occurrences. In the cover discard tests on which $\proj$ is not injective and project the others. Each simple parse still contains a projected test in its label set and costs do not increase. Thus (4) gives (3), even with the larger nonnegative coefficient $C_r(a/(bq))$.
+\newpage
+\section{3. Two samples and a list of certificates}
+
+Take $p\ge Bq$ and put
+\[
+ t=\frac{p}{8b^2q}\ge128\ln(2br),\qquad
+ s=4bq,\qquad h=4b^2qt,\qquad
+ \lambda=2b^2t,\qquad\eta=2bqt.
+\]
+On $U$ take $X$ at intensity $st$. Independently, on $W$ take $Y$ at intensity $h$. Since $bst=h$, the set $\proj X\cup Y$ has intensity $2h=p$ on $W$.
+
+A certificate consists of $S\subseteq U$ and a family $G$ of nonempty subsets of $U$. Require that $G$ together with the singletons in $S$ cover every parse of $F$. Give it weight
+\[
+          \wt(S,G)=\exp\{\lambda w_q(G)-\eta |S|\}.
+\]
+A list $\Lset_X$ of such certificates is valid if for every $Z\subseteq U$,
+\[
+ F(X\cup Z)=0\quad\Longrightarrow\quad
+    Z\cap S=\varnothing\quad\text{for some }(S,G)\in\Lset_X .
+\]
+Validity imposes no condition on $G$ beyond coverage. If $F(X)=1$, the empty list works. Repetitions in a list count with multiplicity.
+
+\parhead{List lemma.}
+The lists can be chosen such that
+\[
+             \Exp_X\sum_{(S,G)\in\Lset_X}\wt(S,G)\le1 . \tag{5}
+\]
+This is a bound on an average. A particular list can have weight greater than one.
+
+\parhead{How the lemma gives (1).}
+Project each certificate as on page 3. It follows that $\tau_q(H)\le q|\proj S|+w_q(G)$. Since $|S|\le b|\proj S|$ and $\lambda q+b\eta=h$,
+\[
+        \Prob(Y\cap\proj S=\varnothing)
+          =\e^{-h|\proj S|}\le\e^{-\lambda\tau_q(H)}\,\wt(S,G).
+\]
+Conditional on $X$, independence of $\proj X\cup Y$ forces $F(X\cup\widehat Y)=0$. Apply validity with $Z=\widehat Y$, then the union bound and (5). This gives $D_H(p)\ge\lambda\tau_q(H)$. Since $\lambda=p/(4q)$ and $\ch(p)\le p$, monotonicity proves (1).
+\newpage
+\section{4. Induction for the list lemma}
+
+At each node restrict both parts of a certificate to the leaves below it. Define validity using that node's formula. Make the list depend only on $X$ below the node. For node rank $i$ put
+\[
+ u_i=t/2-4\ln i,\qquad 3t/8\le u_i\le t/2.
+\]
+We prove the following strengthening of (5). At a node with number $x$ in the recursion of Section 2 at price $s$, the expected sum of weights is at most $\exp(-u_i x)$. At the root this suffices.
+
+\parhead{Leaves.}
+At a leaf use just that occurrence in $S$ and take $G=\varnothing$. Validity holds even if the leaf has already fired. Its weight is $\exp(-\eta)=\exp(-u_1s)$.
+
+\parhead{OR.}
+For each pair of certificates, one from each child, unite their two $S$ sets and unite their families $G$. The new certificate covers all parses and the resulting list is valid since both children must fail. Its sum of weights is at most the product of the child sums. The sums are independent and $u_{\max(i,j)}\le \min(u_i,u_j)$. The assertion follows with number $x+y$.
+
+\parhead{AND with both numbers at most one.}
+Use child ranks $i,j$ and numbers $x,y$. Put $n=i+j$. The parent number is $xy$. When the parent has already fired use the empty list. Otherwise use just the ordinary product cover of Section 2, with $S=\varnothing$. This is always a valid choice. Each nonempty test at price $q$ costs at most $1/(4b)$ times its cost at price $s$. Thus the product cover costs at most $xy/(4b)^2$ at $q$. By (4) the expected weight is at most
+\[
+   \exp\{(\lambda/(4b)^2-C_n(t))xy\}
+   \le \exp\{(t/8-3t/4)xy\}
+   \le \e^{-u_n xy}.
+\]
+
+This is where a product of two covers helps. The probability pays for their cost after both prices have been reduced. With one cover the corresponding factor in the exponent could be $bt/2$.
+\newpage
+\section{5. AND with a large child}
+
+Interchange the children if necessary so that $x\le y$ and $y\ge1$. The parent number is $x$. Put $n=i+j$ and $\Delta=u_i-u_n$. The parameter choice ensures
+\[
+  \Delta=4\ln(n/i)\ge 4/n,\qquad
+  4bn\le \e^{t/8},\qquad bt\,\e^{-t/2}\le 1/n. \tag{6}
+\]
+For the last inequality multiply $4bn\le\e^{t/4}$ by $t/4\le\e^{t/4}$.
+
+\parhead{If $x\ge 1/(4b)$.}
+Concatenate the two lists. Either child's cover works, and if the parent fails at least one of the children fails. The desired estimate is
+\[
+        \e^{-u_i x}+\e^{-u_j y}\le\e^{-u_n x}.
+\]
+For $x\ge1/2$, the ratios to the right side are at most $(i/n)^{4x}$ and $(j/n)^{4x}$, whose sum is at most one. For $x<1/2$, the ratio of the second term to the first is at most $\e^{-t/8}$, using $u_j\ge3t/8$. By (6) this is at most $\Delta x$, so the sum is at most $\e^{-u_i x}\e^{\Delta x}$.
+
+\parhead{If $x<1/(4b)$.}
+When the second child already fires on $X$, use the first child's list. Otherwise use just the ordinary cover of the first child with $S=\varnothing$. Both choices are valid. Write $z$ for the probability that the second child has failed. By (4), $z\le\e^{-3t/4}$. By independence and the one-cover estimate on the preceding page, the expected weight is at most
+\[
+ (1-z)\e^{-u_i x}+z\e^{btx/2}
+     =\e^{-u_i x}\big[1+z(\e^{Dx}-1)\big],\qquad D=u_i+bt/2 .
+\]
+Now $D\le bt$ and $Dx\le t/4$. Therefore
+\[
+ z(\e^{Dx}-1)\le zDx\e^{Dx}\le bt\e^{-t/2}x
+       \le \Delta x\le \e^{\Delta x}-1 .
+\]
+This gives the required $\e^{-u_n x}$ and completes the induction.
+\newpage
+\section{6. The two maps from the simpler estimate}
+
+Let $S$ be accepted, $U'$ undecided, $S\cap U'=\varnothing$ and $S\in\Ind(H)$. The residual family is
+\[
+       J=\{E\setminus S:E\in H,\ E\subseteq S\cup U'\}.
+\]
+It has no empty edge. Set the leaves over $S$ to one, those outside $S\cup U'$ to zero, and simplify. The remaining formula computes containing an edge of $J$. The constant true cannot arise. If the event is constant false the cover costs zero. Otherwise each old simple witness for a surviving edge supplies a witness on the free labels after the fixed leaves are removed. Simplification can only shorten it. Thus Section 2 applies with the same $r,b$.
+
+Take $a=2bq\ln r$ and $\beta=\delta/(2b)\le1$. By (3) at every node,
+\[
+             a\tau_q(J)\le 2bq\, D_J(a).
+\]
+If $a\ge\beta$, return $S=C=I$. Otherwise start with $S=\varnothing$ and $U'=W$. When $D_J(a)\le\beta a|U'|$, return $S$ and $C=S\cup U'$. A cover of $J$ covers $H[C]$ and costs at most $\delta q|U'|$.
+
+\parhead{Choosing a question.}
+Otherwise put $\rho=\e^a-1$ and place mass $\rho^{|Z|}$ on each independent $Z\subseteq U'$, with total mass $P$. Under the normalized distribution, sequential conditional inclusion probabilities are in $[0,\ch(a)]$ by downward closure. On that interval concavity gives $h(x)+x\ln\rho\ge ax/\ch(a)$ for the binary entropy $h$ in nats. The entropy chain rule gives
+\[
+   a\Exp|Z|/\ch(a)\le\ln P=a|U'|-D_J(a)<(1-\beta)a|U'|.
+\]
+Query a point of marginal below $(1-\beta)\ch(a)$ for membership in $I$. Remove it from $U'$ and, on yes, add it to $S$. A yes multiplies $P$ by at most $(1-\beta)\ch(a)/\rho\le\e^{-\beta}$ and a no never raises it. Since $1\le P\le\e^{aN}$, at most $aN/\beta$ yes answers occur. Fix ties in advance. The final $S$ then reconstructs the path and gives (2).
+\newpage
+\section{7. A family requiring exactly \texorpdfstring{$b$}{b} occurrences}
+
+One might hope to apply the read-once proof after changing the formula. We give examples ruling this out, even if the rewritten formula may increase the rank. They also retain the usual transversal obstruction to improving the sampling multiplier below $4/3$.
+
+\parhead{Theorem 2.}
+For all integers $d,k,m\ge1$ there is a $2k$-uniform family $H_{d,k,m}$ on $N=2Lkm$ points with $L=3^{2d}$, having the following properties.
+\begin{itemize}
+\item It has a formula as in Theorem 1 with $b=d+1$ and $r=2k$. Every formula with the simple parse condition needs at least $d+1$ occurrences of some variable, irrespective of its rank.
+\item At $q=1/m$ one has $\tau_q=L$. With $C_i$ as in (4) and $p=\ch(t/m)$, for all $t\ge0$,
+\[
+       \e^{-L C_k(t)}\le\Prob(W_p\in\Ind(H_{d,k,m}))
+                          \le \e^{-L C_{2k}(t)}. \tag{7}
+\]
+\item At $q=1/m$ the probability bound in (1) holds for $p\ge (4/3)q\ln(2k)$. Fix $d\ge1$ and $\gamma<4/3$. For arbitrarily large $k$ there are $m$, $0<q=1/m<\delta<1/2$ and $0<p<1$ such that
+\[
+  p\ge\gamma q\ln(2k),\quad \tau_q=4\delta qN,\quad
+  \Prob(W_p\in\Ind(H_{d,k,m}))>\e^{-\delta pN}.
+\]
+\end{itemize}
+
+\parhead{Scope.}
+The optimal multiplier in Theorem 2 concerns this family at one price per row size. The upper bound here has a short proof using disjoint pairs. It gives no optimal multiplier for all formulas with $b$ occurrences. Also $\tau_q/(qN)=1/(2k)$ vanishes. The example tests representation and the small-density window. It does not test large fixed density as $k$ grows.
+\newpage
+\section{8. The base graph and the formula}
+
+A vertex of the base graph is $(s,w)$ with $s\in\{0,1\}$ and $w\in(\mathbb Z/3)^{2d}$, the axes indexed by $(s,i)$ with $i\in[d]$. Put $\epsilon_s=(-1)^s$. From $x=(s,w)$ draw arcs to
+\[
+            T_i x=(1-s,w+\epsilon_s e_{(s,i)})
+                       \qquad (1\le i\le d).
+\]
+View the resulting edges as undirected. Each $T_i$ is a bijection. The reverse move on the same axis is absent from the outgoing list at the target, so the $2Ld$ arcs give $2Ld$ distinct edges. In particular the graph is bipartite and $2d$-regular. The arcs from side zero with $i=1$ give a perfect matching.
+
+\parhead{There is no four-cycle.}
+All neighbours of $(s,w)$ are given by a step of sign $\epsilon_s$ on one of the $2d$ axes. Two vertices with a common neighbour must be on the same side. For distinct such vertices a common neighbour gives $w'-w=\epsilon_s(e_a-e_c)$ with $a\ne c$. Over $\mathbb Z/3$ the coordinates $+1$ and $-1$ distinguish the two axes in order. There is at most one common neighbour.
+
+\parhead{Replacing a vertex by rows.}
+Give each vertex $x$ a private array of $k$ rows, with $m$ different points in each row. Denote by $A_x$ the event that all its rows are hit. For every adjacent pair $x,y$ include all transversals of the $2k$ rows in the two arrays. This defines $H_{d,k,m}$. It has the formula
+\[
+        \bigvee_x\left(A_x\wedge\bigvee_{i=1}^{d} A_{T_i x}\right),
+       \qquad
+       A_x=\bigwedge_{j=1}^k\left(\bigvee_{a=1}^m z_{xja}\right).
+\]
+Each point appears once as part of the first factor of a term and once for each $i$ as part of a second factor. Each parse uses $2k$ distinct points. This proves the upper bound on the occurrence count.
+\newpage
+\section{9. Counting exposed pairs}
+
+\parhead{A restriction.}
+Fix all but row one in each array to have exactly one chosen point per row. Leave one free point in row one of each array and set all its other points to zero. The restricted problem is precisely to find an adjacent pair of chosen vertices of the base graph.
+
+Consider any formula of the required kind for the original problem, with at most $a$ occurrences of each variable. Set the fixed occurrences accordingly. On the unfolded formula the empty set and each singleton of free occurrences fail to fire. Any two occurrences that fire have labels forming an edge, by monotonicity and exact computation on equal copies.
+
+Conversely, each edge of the base graph is exposed by some pair of free occurrences. Indeed the two chosen free points together with the fixed selections in their two arrays form an edge of $H_{d,k,m}$. Its simple parse uses one occurrence of each of these two free labels. All its remaining leaves are already true.
+
+\parhead{The count.}
+At a subtree which fails on the empty set and on every singleton of its free occurrences, let $M$ be the number of different label pairs it exposes. Suppose all these pairs are edges of a fixed simple graph with no four-cycle. If $M>0$, then
+\[
+              M<\text{number of free occurrences in the subtree}.
+\]
+Induct on the tree. A leaf exposes no such pair. At an OR both children satisfy the hypotheses. Add their two counts, with strict inequality for at least one child. At an AND with one child already true, apply induction to the other child. If both fail on the empty set, any firing pair has to supply one firing singleton to each child.
+
+In the last case take the two sets of labels of firing singletons. Their cross product gives all exposed pairs, since the children use disjoint occurrences. The label sets are disjoint because loops are forbidden. The product is a biclique, hence a star, so has fewer edges than the sum of its two side sizes. This proves the count.
+
+At the root we deduce $2Ld<2La$, hence $a\ge d+1$. The reduction to pairs uses the simple parse hypothesis. It makes no assertion about unrestricted Boolean readability.
+\newpage
+\section{10. Price, tails and the factor \texorpdfstring{$4/3$}{4/3}}
+
+Set $q=1/m$. Taking all singleton tests from the first row of each array on side zero gives price $L$. For a matching edge, restrict attention to its two arrays and draw a uniform transversal. Any fixed nonempty test $A$ occurs in this transversal with probability at most $m^{-|A|}$. Thus the cost of the tests that can cover its transversals is at least one. The $L$ matching edges use disjoint points and no test can be useful for two of them. This proves $\tau_q=L$.
+
+\parhead{Two events.}
+At $p=\ch(t/m)$ each row is occupied with probability $\ch(t)$, independently. If all $L$ arrays on side zero have an empty row, the sample is independent. Conversely an independent sample cannot have both arrays of any matching pair completely occupied in the sense of hitting every row. These two comparisons give (7).
+
+For actual inclusion probability $p\in[0,1]$, use (7) at $t=mp$ and $\ch(p)\le p$. When $mp\ge(4/3)\ln(2k)$, (4) gives $C_{2k}(mp)\ge mp/4$. This proves the claimed upper bound at $q=1/m$.
+
+\parhead{The other direction.}
+For $t\ge\ln k$,
+\[
+       1-\ch(t)^k\ge1-\exp(-k\e^{-t})\ge k\e^{-t}/2,
+       \qquad C_k(t)\le t-\ln k+\ln2.
+\]
+Take $\max(1,\gamma)<x<4/3$ and $x<c<1+x/4$. For all sufficiently large $k$, setting $t=c\ln k$ gives
+\[
+       \gamma\ln(2k)<x\ln k<t,\qquad C_k(t)<x\ln k/4 .
+\]
+Choose $m>8k$ sufficiently large for $mp=m\ch(t/m)>x\ln k$, using $m\ch(t/m)\ge t/(1+t/m)$. Put $\delta=1/(8k)$. Then $0<q<\delta<1/2$, $4\delta qN=L$ and $\delta pN=Lmp/4$. By the lower bound in (7) the independent probability exceeds $\exp(-\delta pN)$ despite $p>\gamma q\ln(2k)$. This proves Theorem 2.
+\newpage
+\section{11. Context and verification}
+
+\parhead{Terminology.}
+The bound on the number of occurrences follows the formula convention for readability, as in K. Elbassioni, K. Makino and I. Rauf, \href{https://imranrauf.wordpress.com/wp-content/uploads/2011/12/cocoon09.pdf}{\emph{On the Readability of Monotone Boolean Formulae}}. The simple parse requirement also imposes the read-1 condition on the monomials of the expanded expression, in the sense of S. Jukna, \href{https://eccc.weizmann.ac.il/report/2022/094/}{\emph{Notes on Boolean Read-$k$ and Multilinear Circuits}}. These are different restrictions. The count in Section 9 uses the elementary fact that a biclique in a graph without four-cycles is a star. For the local biclique cover framework see T. Pinto, \href{https://arxiv.org/abs/1307.6363}{\emph{Biclique Covers and Partitions}}.
+
+\parhead{Relation to the container problem.}
+The questions are those of M. Campos and X. Cheng, \href{https://arxiv.org/pdf/2612.07914v1}{\emph{Containers meets Park--Pham}}, Conjectures 1.3 and 5.2. Section 2 uses our earlier read-once bound and Section 6 uses the earlier decision procedure. The additional argument for the exponent in (1) is the construction in Sections 3--5. Neither the optimal dependence on $b$ nor a general bound independent of $b$ is established here.
+
+\parhead{Lean guide.}
+Start at \lean{Flagship.Containers.Routing.Reused}. In \lean{Model}, the predicate means failure to fire. It is evaluated on subsets of occurrences. The natural number $m$ in \lean{Model} denotes $b$ in this paper. The last five rows of the following index use the further namespace \lean{Hierarchy}, where $m$ denotes row size.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.27\linewidth}>{\raggedright\arraybackslash}p{.69\linewidth}@{}}
+\textbf{Result} & \textbf{Declarations}\\\hline
+Theorem 1 & \lean{Model}, \lean{Simple}, \lean{price}, \lean{density}, \lean{maps}\\
+Projection and lists & \lean{compare}, \lean{Menu}, \lean{descend}, \lean{charge}, \lean{conditional}\\
+Induction & \lean{Record.little}, \lean{Record.big}, \lean{simultaneous}, \lean{budget}\\
+Two maps & \lean{Simple.fix}, \lean{sections}, \lean{maps}\\
+Theorem 2 & \lean{power}, \lean{price\_exact}, \lean{bounds}, \lean{threshold}, \lean{sharp}\\
+Construction & \lean{test}, \lean{extent}, \lean{upper}, \lean{no\_square}\\
+Lower bound & \lean{Thin.width}, \lean{pairs}, \lean{occurrence}, \lean{strictly}\\
+Matching & \lean{unique}, \lean{floor}, \lean{rows\_probability}\\
+Parameters & \lean{adjusted}
+\end{tabular}
+\endgroup
+
+The formal statements use only Mathlib as background. The literature comparison is separate from the kernel checks.
+\end{document}

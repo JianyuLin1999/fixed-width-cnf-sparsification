@@ -1,0 +1,257 @@
+\section{How many slots can one clause list occupy?}
+\label{sec:dual}
+
+All slots on a path edge use the same system of dual vectors. This
+dependence rules out a transversal that mixes slots. We now show that
+it still allows a product bound for arbitrary tests on individual slots.
+
+\subsection{A joint bound for dual rows}
+
+Let $V=\mathbb F_2^d$, $N=2^d$ and $W=V\times V$. A dual system of
+length $Q$ is an ordered sequence of rows $(X_i,Y_i)\in W$ such that
+$X_i\cdot Y_j=\mathbf 1_{i=j}$ for all $i,j$. We use the uniform law on
+these systems. The first $Q$ standard basis vectors paired with themselves
+give an example whenever $Q\le d$.
+
+Equivalently, one can take the first $Q$ columns of a uniform invertible
+matrix and the corresponding columns of its inverse transpose. Indeed,
+given a dual system, the remaining columns of the matrix may be any
+ordered basis of the common kernel of the functionals $v\mapsto v\cdot Y_i$.
+This kernel complements the span of the $X_i$, and the number of choices
+depends only on $d$ and $Q$. The proof below counts the systems directly.
+
+\begin{lemma}[Dual rows]
+\label{lem:dual}
+Let $1000Q\le d$ and take a uniform dual system of length $Q$. For
+arbitrary sets $B_i\subseteq W$ of densities $z_i=|B_i|/N^2$,
+\begin{equation}
+\label{eq:dual-event}
+  \Pr\bigl((X_i,Y_i)\in B_i\text{ for every }i\bigr)
+  \le 8^Q\prod_{i=1}^Q z_i^{3/4}.
+\end{equation}
+For arbitrary nonnegative functions $g_i$ on $W$,
+\begin{equation}
+\label{eq:dual-function}
+  \mathbb E\prod_{i=1}^Q g_i(X_i,Y_i)
+  \le 32^Q\prod_{i=1}^Q\|g_i\|_2,
+  \qquad
+  \|g_i\|_2^2=\frac{1}{N^2}\sum_{w\in W}g_i(w)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The assertions are immediate for $Q=0$. Assume $Q\ge1$.
+
+\paragraph{A slice estimate.}
+For $S\subseteq W$ and $w=(x,y)\in W$, write
+\[
+  S_w=\{(a,b)\in S:a\cdot y=b\cdot x=0\}.
+\]
+These are the rows of $S$ compatible with $w$ at a different index.
+We first prove
+\begin{equation}
+\label{eq:dual-energy}
+  \sum_{w\in W}(4|S_w|-|S|)^2\le 9N^3|S|.
+\end{equation}
+Put $\chi_a(y)=(-1)^{a\cdot y}$. Expanding the two zero tests expresses
+$4|S_w|-|S|$ as the sum of
+\[
+  \sum_{(a,b)\in S}\chi_a(y),\qquad
+  \sum_{(a,b)\in S}\chi_b(x),\qquad
+  \sum_{(a,b)\in S}\chi_a(y)\chi_b(x).
+\]
+By orthogonality the sum of squares of the first expression over $w$
+is $N^2\sum_a |\{b:(a,b)\in S\}|^2\le N^3|S|$. The second obeys the
+same bound. The corresponding sum for the third expression is
+$N^2|S|$. This proves \eqref{eq:dual-energy} by Cauchy--Schwarz.
+
+For the rest of the counting argument put $D=2^{Q+4}$. We have
+$D\ge32$, $16Q\le D$, $4^Q\le D^2$ and $D^{100}\le N$. For
+$0\le r\le Q$ we will use
+\begin{equation}
+\label{eq:dual-powers}
+  (1-1/D)^r\ge 15/16,\qquad (1+1/D)^r\le 5/4.
+\end{equation}
+The first follows from Bernoulli's inequality and the second by
+multiplying the two powers.
+
+Call $S$ large if $D^{16}|S|\ge N^2$. For a large set define
+\[
+  E(S)=\{w\in W:\bigl|4|S_w|-|S|\bigr|\ge |S|/D\}.
+\]
+For other sets let $E(S)=\varnothing$. By
+\eqref{eq:dual-energy}, for a large set
+\[
+  |E(S)|\le \frac{9D^2N^3}{|S|}
+             \le 9D^{18}N\le N^2D^{-30}.
+\]
+Consequently, for any large $S$ and any $r\le Q$ sets $S_1,\ldots,S_r$,
+\begin{equation}
+\label{eq:dual-exceptions}
+  4^r\left|\bigcup_{i=1}^r E(S_i)\right|
+  \le 4^r r N^2 D^{-30}\le |S|/16.
+\end{equation}
+In particular $|E(S)|\le |S|/16$ for large $S$.
+
+\paragraph{Counting compatible rows.}
+For $n\le Q$ let $T_n(S_1,\ldots,S_n)$ be $4^{\binom n2}$ times the
+number of ordered choices $(x_i,y_i)\in S_i$ satisfying
+$x_i\cdot y_j=0$ for every $i\ne j$. The diagonal tests will be imposed
+by the sets $S_i$. Starting with $T_0=1$, we have
+\begin{equation}
+\label{eq:dual-recursion}
+  T_n(S_1,\ldots,S_n)
+  =\sum_{w\in S_1}4^{n-1}T_{n-1}((S_2)_w,\ldots,(S_n)_w).
+\end{equation}
+To keep the estimate valid for small sets at every stage, define
+\[
+  U_n(S)=\max\bigl\{|S|,\;4^{n-Q}N^{1/2}|S|^{3/4}\bigr\}.
+\]
+We claim that
+\begin{equation}
+\label{eq:dual-upper}
+  T_n(S_1,\ldots,S_n)\le (3/2)^n\prod_{i=1}^n U_n(S_i).
+\end{equation}
+For $n\ge1$, $U_{n-1}(S_w)\le U_n(S)$ always. More precisely,
+\begin{equation}
+\label{eq:dual-step}
+  w\notin E(S)\quad\Longrightarrow\quad
+  4U_{n-1}(S_w)\le(1+1/D)U_n(S).
+\end{equation}
+The second term in the maximum gains a factor of four from the change
+of index alone. For the cardinality term, the definition of $E(S)$
+suffices when $S$ is large. Otherwise,
+\[
+  4^n |S|\le U_n(S),
+\]
+since $4^Q(|S|/N^2)^{1/4}\le 4^Q D^{-4}\le1$. This also proves
+\eqref{eq:dual-step} in the small-set case.
+
+Induct on $n$ in \eqref{eq:dual-upper}. The empty case is immediate.
+Set $r=n-1$ and $L=(3/2)^r\prod_{i=2}^n U_n(S_i)$. By induction each
+summand in \eqref{eq:dual-recursion} is at most $4^r L$. Outside
+$\bigcup_{i=2}^n E(S_i)$ it is at most $(5/4)L$, by
+\eqref{eq:dual-step} and \eqref{eq:dual-powers}. For large $S_1$,
+\eqref{eq:dual-exceptions} therefore bounds the sum by
+$(5/4+1/16)|S_1|L$. For small $S_1$ even the bound $4^r|S_1|L$
+is at most $U_n(S_1)L$. This proves \eqref{eq:dual-upper}.
+
+For the denominator, we claim that
+\begin{equation}
+\label{eq:dual-lower}
+  T_n(S,\ldots,S)\ge (3|S|/4)^n
+  \quad\text{if}\quad 4\cdot8^{Q-n}|S|\ge N^2 .
+\end{equation}
+Such an $S$ is large because $4\cdot8^Q\le D^{16}$. Again induct from
+$n=0$. At least $15|S|/16$ choices of $w\in S$ lie outside $E(S)$.
+For each such choice,
+$4|S_w|\ge(1-1/D)|S|$, so $|S_w|\ge |S|/8$ and the size hypothesis
+holds at the next step. With $r=n-1$, induction in
+\eqref{eq:dual-recursion} gives
+\[
+  T_n(S,\ldots,S)
+  \ge \frac{15}{16}|S|(1-1/D)^r(3|S|/4)^r
+  \ge (3|S|/4)^n .
+\]
+
+Let $A=\{(x,y):x\cdot y=1\}$. It has size $(N-1)N/2\ge N^2/4$.
+Use \eqref{eq:dual-upper} for $B_i\cap A$ and \eqref{eq:dual-lower}
+for $A$. Since $U_Q(B_i)=N^2 z_i^{3/4}$, the common scaling factor
+in the two counts cancels and we obtain
+\[
+  \frac{T_Q(B_1\cap A,\ldots,B_Q\cap A)}{T_Q(A,\ldots,A)}
+  \le \frac{(3/2)^Q N^{2Q}\prod_i z_i^{3/4}}{(3N^2/16)^Q}.
+\]
+This is \eqref{eq:dual-event}.
+
+\paragraph{From events to functions.}
+If any norm is zero the result is immediate. Normalize each function
+to have norm one, so it is bounded by $N$. Put $b=25/16$ and take an
+integer $J$ with $b^J\ge N$. For each normalized function $g$,
+\[
+  g\le 1+\sum_{j=0}^{J-1}(b-1)b^j\mathbf1_{\{g\ge b^j\}} .
+\]
+The density of the $j$th level set is at most $b^{-2j}$. Expand the
+product of these finite majorants and apply \eqref{eq:dual-event}
+to every term, using $W$ for the constant term. The contribution of
+the levels in each row is bounded by
+\[
+  1+(b-1)\sum_{j=0}^{J-1} b^{-j/2}
+  \le 1+\frac{9/16}{1-4/5}<4.
+\]
+Multiplying by $8^Q$ and restoring the norms proves
+\eqref{eq:dual-function}.
+\end{proof}
+
+\subsection{From one edge to a block}
+
+Take $t=\lfloor d/1000\rfloor$ rows on each of the $k-1$ path edges,
+independently between edges. Write $Z_i$ for the sequence of pairs in
+row $i$ along the path. For any nonnegative functions $f_i$ of these
+sequences,
+\begin{equation}
+\label{eq:dual-tensor}
+  \mathbb E\prod_{i=1}^t f_i(Z_i)
+    \le 32^{(k-1)t}\prod_{i=1}^t\|f_i\|_2 .
+\end{equation}
+The norms use independent uniform pairs at all edges. Indeed, condition
+on the other edges and apply \eqref{eq:dual-function} at one edge.
+This replaces each row function by its $L^2$ norm over that pair.
+Iteration gives the full norm, since the successive squared norms sum
+over the product space.
+
+For each slot $i$ let $A_i$ be its independent uniform pair of unused
+endpoint labels. If $0\le g_i\le1$ depends on $(Z_i,A_i)$, set
+$f_i(z)=\mathbb E_{A_i} g_i(z,A_i)$. Then $f_i^2\le f_i$. If $b_i$ is
+the mean of $g_i$ with all labels independent and uniform, we obtain
+\begin{equation}
+\label{eq:dual-tests}
+  \mathbb E\prod_{i=1}^t g_i(Z_i,A_i)
+    \le 32^{(k-1)t}\prod_{i=1}^t\sqrt{b_i}.
+\end{equation}
+Here we use the full system of $t$ rows even when only a subset is
+tested, setting the remaining functions equal to one.
+
+\begin{lemma}[Free slots]
+\label{lem:free}
+Suppose $d=k\ge2000$. Fix a list of at most
+$m\,2^{-100k}(h/k)^k$ pure positive clauses of length $k$, each
+internal to one of the $m$ blocks. Call a slot \emph{free} if a uniform
+transversal of its $k$ roles belongs to the list with probability at
+most $1/4$, conditional on the template. For independent block templates,
+\begin{equation}
+\label{eq:bad-templates}
+  \Pr\bigl(\text{fewer than }mt/8\text{ free slots}\bigr)
+    \le 2^{m-(10k-1)tm/4}\le 2^{-mkd/256000}.
+\end{equation}
+In particular the last bound is $2^{-mk^2/256000}$ when $d=k$.
+\end{lemma}
+
+\begin{proof}
+At least half the blocks are light, meaning that the list contains
+at most $2^{1-100k}(h/k)^k$ clauses in each such block. In a light block,
+take $g_i$ equal to the conditional hit probability of a uniform
+transversal in slot $i$, averaging over its columns and values. This
+depends only on the labels of slot $i$. With fully independent labels
+there are $(h/k)^k$ equiprobable transversals, each yielding a different
+unordered support since the roles are distinct. Hence $b_i\le 2^{1-100k}$.
+
+Fix $q=\lceil t/2\rceil$ slots in this block. Use \eqref{eq:dual-tests}
+with the hit probabilities on these slots and constant one elsewhere.
+If all specified slots are nonfree, their product exceeds $4^{-q}$.
+Thus
+\begin{equation}
+\label{eq:specified}
+  \Pr(\text{all specified slots are nonfree})
+  \le 4^q 32^{(k-1)t} 2^{(1-100k)q/2}\le 2^{-20kq}.
+\end{equation}
+Indeed $t\le 2q$ makes the exponent at most $(-40k-15/2)q$.
+
+A union bound over at most $2^t$ choices shows that the probability
+of fewer than $t/2$ free slots in a light block is at most
+$2^{-(10k-1)t}$. Unless at least $m/4$ light blocks fail this test,
+at least $m/4$ blocks each have at least $t/2$ free slots.
+Independence across blocks and a union bound over at most $2^m$ choices
+give the first bound in \eqref{eq:bad-templates}. The second follows
+from $t\ge d/2000$ and $d\ge2000$.
+\end{proof}

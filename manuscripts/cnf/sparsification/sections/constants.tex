@@ -1,0 +1,80 @@
+\section{Explicit finite bounds}\label{sec:constants}
+
+\paragraph{The total number of clauses.}
+The grid proof gives constants for each fixed width and finite
+inequalities at individual cover rates. For $x_+=\max\{0,x\}$ and
+$\delta_k=\log_2(2k^2/(2k^2-1))$, the choice of $h$ in the proof of
+Theorem~\ref{thm:gridpower} gives
+\[
+ C\ \ge\ \frac{1}{2k}\left(\frac{\delta_k}{k\eps}-1\right)_+^{k-1},
+ \qquad
+ C\eps^{k-1}\ \ge\ \frac{1}{2k}
+    \left(\frac{\delta_k}{2k}\right)^{k-1}
+ \quad\text{if }0<\eps\le\frac{\delta_k}{2k}.
+\]
+A sharper finite comparison keeps $h$ free. At any integer $h\ge1$,
+Proposition~\ref{thm:grid} and the same limit over $t$ give
+$2^{-\eps kh}\le\rho$, or equivalently
+\[
+ C\ \ge\ \frac{h^{k-1}}{k}\left[1-k^2(1-2^{-\eps kh})\right].
+\]
+For $k=3$, take $h=4m$ with $m\ge1$ an integer and
+$100m\eps\le1$. The integer inequality $2^3\,265^{25}<288^{25}$
+gives $2^{-3/25}>265/288$, so $9\cdot2^{-12m\eps}-8>9/32$.
+It follows that $C>3m^2/2$. In particular, $C>3/2$ at
+$\eps=1/100$ and $C>150$ at $\eps=1/1000$.
+
+\paragraph{Counting a designated literal.}
+The next finite bound concerns outputs for which just one specified
+literal in each block has restricted occurrence. All other literals may
+occur arbitrarily often, and the total number of clauses is unrestricted.
+For integers $h,t\ge1$, use fresh variables in each block of
+\[
+ B_{t,h}=\bigwedge_{r=1}^{t}\ \bigwedge_{i,j=1}^{h}
+              (\neg x_r\vee y_{ri}\vee z_{rj}).
+\]
+There are $(2h+1)t$ occurring variables. Changing the orientation of
+all centre variables gives an equivalent all-positive input if desired.
+
+\begin{proposition}\label{prop:centre}
+Suppose each member of an exact width-three cover of $B_{t,h}$ on the
+original variables contains $\neg x_r$ in at most $D$ clauses for
+every $r$. If $h^2\ge2D$, the cover has at least $(18/17)^t$ members.
+\end{proposition}
+
+\begin{proof}
+At cell $(i,j)$ set $x_r=1$, $y_{ri}=z_{rj}=0$ and all other leaves to
+one. The cell clause is false. Flipping the centre or either of the two
+selected leaves gives three repairs, for $q=3h^2$ labels in total.
+If an output accepts all three repairs with the outside blocks fixed,
+a clause false before the repair must contain $\neg x_r,y_{ri},z_{rj}$.
+The width bound forces that very clause to occur verbatim. Distinct
+cells give distinct clauses containing $\neg x_r$, so at most $D$ cells
+per block can have all three repairs accepted. Every accepted word
+therefore loses at least $h^2-D\ge q/6$ substitution labels in each
+block. A uniformly random reading order reveals all external blocks
+of a clause witnessing a rejected substitution before the current
+block with probability at least $1/3$. The mean number of extendible
+labels in each position is at most $q-(q/6)/3=17q/18$.
+Applying the prefix count of Proposition~\ref{thm:grid}, each output
+accepts at most $(17q/18)^t$ label words. All $q^t$ must be covered.
+\end{proof}
+
+If a bound $D$ on every signed literal works for all sufficiently large
+inputs with at most $A(1+n)^d2^{\eps n}$ outputs, take
+$h=1+\lfloor\sqrt{2D}\rfloor$. With $c=\log_2(18/17)$,
+Proposition~\ref{prop:centre} gives $c\le\eps(2h+1)
+\le\eps(2\sqrt{2D}+3)$ by letting $t$ tend to infinity. Consequently
+\[
+ D\ \ge\ \tfrac18(c/\eps-3)_+^2,
+ \qquad D\eps^2\ \ge\ c^2/32
+       \quad\text{for }0<\eps\le c/6 .
+\]
+Proposition~\ref{prop:centre} caps one designated literal per block.
+Suppose instead that $D$ is a feasible cap on \emph{every} signed literal
+in every output at width $k$. Each satisfiable output has at most $2nD$
+clauses, since each clause contributes to at least one of the $2n$
+literal counts. Removing unsatisfiable outputs preserves the cover.
+Thus $\dens_k(\eps)\le 2D$, and Theorem~\ref{thm:main} gives
+$D\ge a_kL_k(\eps)/2$ for every fixed $k\ge2$ and sufficiently small $\eps>0$.
+At $k=3$ this includes the squared logarithm.

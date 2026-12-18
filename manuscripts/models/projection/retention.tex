@@ -1,0 +1,91 @@
+\section{7. Literal retention on a deterministic input}
+
+Take $t\ge1$ disjoint blocks of rank $k$. Forbid every core in each block, in addition to its base clauses. Denote this formula by $F_0$, its solution set by $S$, and its number of distinct clauses by $p$. There are no incidence choices here. Direct enumeration is polynomial in the number of variables at fixed $k$. Writing $C=X_k$ and $L_k=2(k+1)^k4^k$, we have
+\[
+                  tC\le p\le(1+L_k/U)tC.                       \tag{9}
+\]
+Indeed every base clause either uses a representative or contains two points of a common pool. With the notation of Section 3 the two counts per block are bounded by $B\ell V_k^{k-1}$ and $kU^2g^2 V_k^{k-2}$, respectively. Each is at most $((k+1)h)^k/U$.
+
+\textbf{Theorem 5.} There are positive constants $c_k',H_k$ with the following property. Take $0<\epsilon\le1$, $\epsilon w\ge H_k$ and $0\le\delta<1$. For any family of projected pieces with $a_i$ witness bits, suppose
+\[
+          \sum_i2^{a_i}\le(1-\delta)\exp(c_k'\epsilon tw).
+                                                               \tag{10}
+\]
+If the union has relative error at most $\delta$, some piece contains more than $(1-\epsilon)p$ clauses that are either longer than $k$ or literal copies of clauses of $F_0$. In particular, at width at most $k$ that piece reproduces more than $(1-\epsilon)p$ actual input clauses on the original variables. At arbitrary width the same lower bound applies to the number of distinct positive supports on original variables in some piece.
+
+\subsection{7.1. A one-piece estimate}
+
+The positive support of a signed clause consists of all variables appearing positively in it. Consider first a piece on the original variables with accepted zero sets $W$. Call a support relevant if it has size greater than $k$ or is itself outside $S$. Let $\mathcal P$ be the family of distinct relevant supports. Write
+\[
+ d_0=k+1,\quad m_0=(k2^k)^{-1},\quad
+ \sigma=\min\{1/4,m_0^{d_0}/d_0\},\qquad c_*=\frac{\sigma}{128(k+1)}.
+\]
+We will prove that, for $0<\beta\le1$ with $\beta w\ge512(k+1)$,
+\[
+ |\mathcal P|\le(1-\beta)tC
+ \quad\Longrightarrow\quad
+ |W\cap S|\le2e^{-c_*\beta tw}|S|+e^{-c_*\beta tw^2}|W|.       \tag{11}
+\]
+
+A fact about signed clauses will be useful. If, for every positive support $P\subseteq Z$ of the formula, there is a $Y\in W$ with $P\subseteq Y\subseteq Z$, then $Z\in W$. For a clause whose positives are all zero on $Z$, such a $Y$ must satisfy the clause by a negative literal. This literal is still true at $Z$. This criterion places no bound on the number of negative literals.
+
+\subsection{7.2. Sampling virtual cores}
+
+Put $J_0=(g+1)^k-g^k$. In an intact block choose the representatives, plan and all $kw$ digits, including digits at positions that will later be unused. Assign each such choice weight $(J_0/g^k)^w$. It gives $w$ disjoint virtual cores, one per slot. Alternatively take a damaged legal block of weight one, with no slots. Multiply over blocks. At each slot choose a mask $B'\subseteq[k]$ and set exactly its indicated points to zero, with weight $g^{|B'|}/J_0$. Proper masks have total weight one. A specified mask with one missing point has weight at least $m_0$, and the full mask has weight at least $g m_0\ge\ell$.
+
+For a fixed mask the unused digits contribute $g^{k-|B'|}$ possibilities, canceling the weights. By the cycle argument, proper masks therefore give each legal assignment total weight one. Allowing full masks also gives weight one to each additional assignment obtained, all of which violate an input core. Damaged blocks in this count are held fixed and legal. In particular the total weight before choosing masks is $|S|$. Normalize by $|S|$ to obtain a probability on the choices before masks.
+
+Write $T$ for the union of the virtual cores and $R_0$ for all point coordinates in the intact blocks. Two estimates hold under this probability.
+\begin{enumerate}\tightlist
+\item For any fixed set $Q$ of points, $\Pr(Q\subseteq T)\le g^{-|Q|}$. Condition on plans and damage. Each point requires a different independent digit or the event is impossible.
+\item If a fixed list contains at most $(1-\beta)tC$ sets of points, and $L$ slots have their core outside the list, then
+$\mathbb E e^{-L}\le e^{6t-\beta tw/2}$.
+Indeed each listed core identifies one label by injectivity. Conditional on an intact block, the digits are uniform. For each tag average the penalty $e^{-1}$ on unlisted digits and one otherwise. Apply (2) on that block. The relative weight of damaged choices is at most $e^{-w^2-w}$ by (3), since $J_0\ge1$. The argument of (4) gives $e^{6-aw/2}$ for a block with missing label fraction $a$. Multiply and sum the missing fractions.
+\end{enumerate}
+
+\subsection{7.3. Why a short description leaves many free slots}
+
+Let $r=\lfloor\beta tw/(64(k+1))\rfloor$, so $r\ge4t$ and $128(k+1)r\ge\beta tw$. We seek at least $2r$ slots such that every support with $P\cap R_0\subseteq T$ meets at most $d_0$ of them and contains none of their cores. All irrelevant supports already have this property. They have at most $k$ elements and cannot contain a forbidden $k$-set.
+
+There are at most $2^t$ possible choices for $R_0$. Fix one and take the list $\mathcal L$ of intersections of members of $\mathcal P$ with this fixed set of points. We estimate failures for this list under the original probability, without conditioning on the chosen pattern. Take a subfamily $\mathcal B$ of maximum cardinality whose union $Q$ lies in $T$ and satisfies $|Q|\ge(k+1)|\mathcal B|$. Each $P'\in\mathcal L$ contained in $T$ then has $|P'\setminus Q|\le k$, by maximality.
+
+If $|Q|<r$ and at least $4r$ slots are outside the residual list
+$\{P'\setminus Q:P'\in\mathcal L\}$, discard those touching $Q$. At least $2r$ remain. On them each live support touches at most $k$ slots and cannot contain a whole core, since that would identify it with a residual set. Thus failure for a fixed candidate $\mathcal B$ requires $Q\subseteq T$ and either $|Q|\ge r$ or fewer than $4r$ slots outside that fixed residual list.
+
+Set $a=U^{-4}$, $q_1=a^{4k-1}$, so $a q_1=1/g$. If $a^{|Q|}\le e^{-r}$, the first estimate in Section 7.2 bounds this probability by $e^{-r}q_1^{|Q|}$. Otherwise $|Q|<r$ and $q_1^{|Q|}\ge e^{-4kr}$. The second estimate and Markov's inequality bound the probability by $e^{4r+6t-\beta tw/2}\le e^{-(4k+1)r}$. The same bound $e^{-r}q_1^{|Q|}$ follows. Summing over the candidate subfamilies gives at most
+\[
+ e^{-r}(1+q_1^{k+1})^{|\mathcal L|}\le e^{-r/2}
+\]
+since $q_1^{k+1}C\le1$. Summing over the possible point sets $R_0$ costs the factor $2^t$.
+
+\subsection{7.4. A weighted shattering argument}
+
+On a successful choice keep a set $G$ of at least $2r$ free slots. Freeze the other masks at proper values. In a node of the following recursion let $s\subseteq G$ be the still free slots. We bound the mass of accepted proper completions. Stop when $|s|\le r$.
+
+Suppose first that every prescription of maximal proper masks at any at most $d_0$ free slots has an accepted proper completion. Set all still free masks to full. For each positive support contained in this new zero set, its free part meets at most $d_0$ slots and omits a point at each. Prescribe maximal proper masks containing these parts. The resulting accepted completion is between the support and the new zero set. The criterion of Section 7.1 proves acceptance of the full completion. For $|s|>r$ this is an error, of weight at least $\ell^r$ times the entire proper mass of the node. Charge the node to that error and stop.
+
+Otherwise choose a missing prescription on $j\le d_0$ slots. If $j=0$ there is nothing to count. Branch on all proper masks there. The surviving proper mass is at most $1-m_0^j\le\exp(-j\,m_0^{d_0}/d_0)$ times the parent mass. Charges made at distinct stopping nodes are disjoint, since branches have different fixed masks. The mass reaching $|s|\le r$ without a charge is at most $\exp(-r\,m_0^{d_0}/d_0)$ by induction on $|s|$, as at least $r$ coordinates have been fixed. Integrate this bound using Section 7.2. We obtain
+\[
+ |W\cap S|\le
+ \big(2^t e^{-r/2}+e^{-r m_0^{d_0}/d_0}\big)|S|
+       +\ell^{-r}|W\setminus S|.
+\]
+Since $r\ge4t$ and $\ell\ge e^w$, this proves (11).
+
+\subsection{7.5. Restoring witnesses and reading off clauses}
+
+Apply (11) at $\beta=\epsilon/2$. By (9), $(1-\epsilon)p\le(1-\beta)tC$ once $\beta U\ge L_k$. Fix each witness string in turn. The resulting positive supports are among the observed positive supports of the original piece. A relevant one of size at most $k$ must be a forbidden $k$-set. If the original clause has length at most $k$, it therefore equals the corresponding input clause, with no room for any other literal. Thus both costs in Theorem 5 control the number of relevant supports.
+
+For $M=\sum_i 2^{a_i}$, if every piece were cheap, sum (11) over the slices. Each slice has size at most $(1+\delta)|S|$. The union must cover at least $(1-\delta)|S|$, giving $1-\delta\le4M e^{-c_*\beta tw}$. This contradicts (10) for
+\[
+ c_k'=c_*/4,\qquad H_k=\max\{1024(k+1),2L_k,8/c_*\}.
+\]
+This proves Theorem 5.
+
+\textbf{Signed sums.} If $|W_i\cap S|\le\tau_i|S|+\pi_i|W_i|$ and
+$\sum_{x\in S}(1-\sum_i c_i1_{W_i}(x))_+\le\delta|S|$, then
+\[
+ (1-\delta-2\textstyle\sum_i\tau_i)|S|
+       \le 2\textstyle\sum_i\pi_i |c_i|\,|W_i|.
+\]
+Remove from $S$ all intersections of size at most $2\tau_i|S|$. On the remainder each intersection has size at most $2\pi_i|W_i|$. Sum the deficit inequality there. This consequence allows arbitrary signs and puts no constraint on values outside $S$.

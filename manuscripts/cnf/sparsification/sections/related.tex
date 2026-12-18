@@ -1,0 +1,128 @@
+\section{Relation to earlier sparsification bounds}\label{sec:related}
+
+\paragraph{The fixed-width upper bound.}
+Impagliazzo, Paturi and Zane~\cite[Corollary~1]{ipz} constructed exact
+covers of bounded-width CNFs by formulas with linearly many clauses.
+Calabro, Impagliazzo and Paturi sharpened the dependence on width~\cite[Section~6]{cip}.
+The estimate we use is the penultimate expression in Calabro's
+equation~(5.4), in the proof of Lemma~5.14 on printed page~46~\cite{calabro}.
+Let $U$ be a nonempty set of signed literals, with $r=|U|\le k$.
+Write $N_G(U)$ for the number of distinct clauses in a leaf $G$ that contain $U$.
+Calabro's proof gives $N_G(U)=O_k((\eps^{-1}\log_2(1/\eps))^{k-r})$.
+The last inequality in (5.4) relaxes this estimate. Calabro explicitly
+discusses $k=2$ immediately after the equation. Theorem~5.15 gives at
+most $2^{\eps n}$ leaves whose solution sets have union equal to the input solution set.
+The counting variant records branch decisions by unit clauses, making the
+leaves disjoint~\cite[Appendix~A]{dell}.
+
+To see why the logarithm survives in the checked proof, choose an
+integer $\alpha$ so that both
+\[
+   \frac{(k-1)^2\log_2(32\alpha)}{\alpha}\le\eps,
+   \qquad 32\alpha=O_k(\eps^{-1}\log_2(1/\eps)).
+\]
+The left side is the exponent in the imported bound on the number of
+leaves~\cite{anthropic}. The terminal branching thresholds give
+$8N_G(U)\le16+(32\alpha)^{k-r}$, including the unit clauses recording
+earlier decisions. The same $\alpha$ thus controls the number of pieces
+and the occurrences in each piece. With $r=1$, every signed literal
+occurs in $O_k(L_k(\eps))$ clauses. On discarding unsatisfiable leaves,
+each remaining clause contributes at least one occurrence among $2n$
+signed literals. The resulting clause budget proves the upper half of
+Theorem~\ref{thm:main}. Lokshtanov, Saurabh and Xue~\cite{lsx} give a
+different proof of sparsification by a measure-and-conquer argument.
+
+At width two the argument in Section~\ref{sec:binary} uses a different
+quantity. It records the number of earlier costly choices and compares
+their cost to the current maximum degree. The dependence on the number
+of live variables yields the coefficient $1/8$ for density. The
+coefficient for a signed literal alone would not imply this bound.
+
+The same fixed-width calculation gives a consequence for maximum occurrence.
+If $D_k(\eps)$ is the optimal cap imposed on \emph{every} signed literal
+in every piece under the same cover-size allowance, then
+$\dens_k(\eps)\le2D_k(\eps)$. Our density lower bound and Calabro's
+occurrence upper bound therefore give the same fixed-$k$ order for
+$D_k(\eps)$. Quantitatively, the branching threshold above yields
+$32\alpha=O(k^2\eps^{-1}\log_2(k/\eps))$ and hence an upper bound whose
+base inside the $(k-1)$-th power is $O(k^2\eps^{-1}\log_2(k/\eps))$,
+whereas Theorem~\ref{thm:main} achieves the explicit lower base
+$(3072\,k^2(k+1))^{-1}\eps^{-1}\log_2(1/\eps)$ for $0<\eps\le\delta_k$.
+The prime-field family keeps the input rule particularly simple.
+Theorem~\ref{thm:range} replaces the width-dependent constant in the
+lower base by an absolute one once $L\ge k$ and $\eps\le R(k)$.
+For fixed $k$, $L_k(\eps)=o(\eps^{-k})$. The question in
+Section~5.5 of~\cite{calabro} therefore requires control of how width
+and rate vary together.
+
+\paragraph{Comparison on the same Boolean cube.}
+The companion proof of exact hypergraph containers gives a disjoint
+partition for every signed input, with at most $2^{\eps n}$ members
+and at most $n(65536k\ln(2/\eps)/\eps)^{k-1}/k$ clauses per member,
+for $0<\eps\le1$. The module \texttt{SeriesBounds} proves
+\texttt{upper\_feasible} and \texttt{lower\_infeasible} using the same
+model and quantifiers. At $\eps_k$ the upper base inside the
+$(k-1)$st power is $O(k^2/\eps_k)$. The lower bound forces a base
+of order at least $k/\eps_k$. Closing the remaining factor in the
+base is a separate problem.
+
+\paragraph{Lower bounds with growing input width.}
+Santhanam and Srinivasan~\cite[Theorem~1]{ss} show that for any
+$f(n)=\omega(n)$ there are inputs with at most $f(n)$ clauses for which
+$2^{(1-\eta)n}$ pieces of size $cn$ do not suffice, for any fixed $c>0$
+and $0<\eta<1$ and all sufficiently large $n$. Their parity construction
+takes the number of variables in each equation to infinity. Their Theorem~2 gives a size hierarchy. Its proof uses Theorem~6,
+with random clauses of width $(2a+\delta)\log_2 n$ for $a\ge1$ and
+$\delta>0$. Their proof of Theorem~5 already extracts a sound piece accepting many
+solutions from a short disjunction. Their Lemma~5 requires both $r=o(n)$ and
+$r=\omega(n/\ell)$ for $r$ parity equations of width $\ell$.
+These two conditions cannot hold at a fixed $\ell$.
+After Lemma~1, Santhanam and Srinivasan also point out that the
+CNF-to-DNF bounds of Miltersen, Radhakrishnan and Wegener~\cite{mrw}
+force an exponential dependence on width in the sparsification constant.
+For $k\mid n$, their disjoint parity blocks already have a width-$k$ CNF
+with $2^{k-1}n/k$ clauses. At fixed $k$ that single formula meets a
+constant density budget for every $\eps$.
+In Theorem~\ref{thm:main} the width stays fixed while the required density diverges as
+$\eps$ decreases. Papp~\cite[Section~5.2]{papp} also constructs
+fixed-width examples with many leaves for specified branching rules.
+Theorem~\ref{thm:main} quantifies over every exact cover on the original variables.
+
+\paragraph{The algebra used in the explicit construction.}
+Datta and Johnsen~\cite[Theorem~2.1]{datta-johnsen} bound the zeros of a linear combination of elementary symmetric polynomials on tuples of distinct field elements. Applied to the coefficients of a polynomial with prescribed roots, their theorem gives the precise counting estimate used in Lemma~\ref{lem:explicit-miss}. Averaging a character along a line is also classical~\cite[Lemma~2.1]{sin-sorci-xiang}. Our use of these facts is to select one alphabet of polynomial graphs that leaves many input clauses in place and simultaneously restricts every signed test arising from an output prefix. This connects the algebraic estimate to a clause budget on each output.
+
+\paragraph{Counting choices.}
+Paturi, Pudl\'ak and Zane~\cite{ppz} reveal variables in a random order
+to count forced decisions. Scheder~\cite[Sections~2--3]{scheder}
+counts the remaining choices for variables with more than two values.
+Paturi, Saks and Zane~\cite{psz} study covers by $2$-CNFs without a
+linear clause cap on each piece. Hirahara~\cite{hirahara} relates the
+size of a depth-three formula to how much mass a sound CNF can accept
+under a hard distribution. We use this covering principle on a product
+of explicitly enumerated polynomial graphs. An omitted input clause
+exposes a restriction on the next block when its other blocks have
+already been read. Counting selected assignments to bound the number of
+covering formulas also appears in work on threshold functions~\cite[Observation~4]{gkp}.
+The lower bound here allows overlapping pieces, so it applies as well to
+disjoint covers used in counting sparsification~\cite[Appendix~A]{dell},
+including the width-three setting discussed by Majdoddin~\cite[Section~3.10]{maj}.
+
+\paragraph{Hypergraph containers.}
+For a positive input, the coordinates set to false form an independent set
+of its clause hypergraph. Saxton and Thomason~\cite[Theorem~3.8]{st}
+bound how many small vertex sets are needed to contain all independent sets.
+Their logarithmic factor in part~(ii) counts generating sets inside the
+independent sets. One sound sparse CNF need not fit in one such container.
+For example, take disjoint positive edges and use their conjunction as
+the output. Each singleton is an allowed set of false coordinates, so
+their union is the whole vertex set.
+
+\paragraph{Descriptions by satisfying assignments.}
+Li and Zhong~\cite[Theorems~1.4 and~2.1]{lizhong} partition a
+fixed-width CNF into width-preserving pieces, each determined by a
+short list of satisfying assignments. Their bound controls list
+length and imposes no clause-count bound on a piece. Our retained polynomial graphs
+define a positive input block. The estimate we need concerns the
+fraction of their product assignments accepted by \emph{any} sound signed
+output within its clause budget, including outputs coupling different
+blocks.

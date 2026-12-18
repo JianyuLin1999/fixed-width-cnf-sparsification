@@ -1,6 +1,6 @@
 # The high-confidence cost in the Park–Pham theorem
 
-[Research guide](README.md) · [General avoidance bounds](avoidance.md) · [Independent finite check](finite/confidence.py)
+[Research guide](README.md) · [General avoidance bounds](avoidance.md) · [Independent finite check](finite/confidence.py) · [PDF](../manuscripts/probability/confidence.pdf) · [TeX](../manuscripts/probability/confidence/main.tex)
 
 ## Uniform sampling
 

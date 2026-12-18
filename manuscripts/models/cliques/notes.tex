@@ -1,0 +1,77 @@
+
+\section{7. Verification and scope}
+
+The Lean development uses the namespace \lean{Typical.Survival}.
+Here is a reading guide. Source names are included so that the precise
+quantifiers can be checked independently of this exposition.
+
+\begin{itemize}
+\item \lean{all_marks}, \lean{precise_whp} and \lean{Precise.pin_exact}
+give the random-host events. In \lean{all_marks} the families and
+coefficients are quantified inside the event. The rank of a tested
+mark is unrestricted. The additional moment estimate applies to
+bounded-size pins.
+\item \lean{bilinear}, \lean{erase_shift}, \lean{price_square} and
+\lean{local_square} contain the transfer of the square inequality.
+\lean{masked_step}, \lean{Ladder.lower}, \lean{Flatten.smooth}
+and \lean{moon_moser} pass to the product bound.
+\item \lean{Precise.color_attack} includes the hard budget repair.
+\lean{sharp_deletion} proves the simultaneous statement in
+\lean{EdgeProfile}, including the full finite bounds
+\eqref{eq:main}, \eqref{eq:recip} and \eqref{eq:series}.
+\lean{uniform_curve} gives \eqref{eq:area} with the constant two.
+The two existential thresholds may be intersected. The product
+density in the code is \lean{available}, the normalized minimum
+is \lean{survivor} and the rate is \lean{area}.
+\item \lean{promote}, \lean{double_payment}, \lean{enlarge},
+\lean{trace_induction}, \lean{uniform_lower} and \lean{tariff}
+give Theorem 2. The final type \lean{Tariff} exhibits an admissible
+family for the upper bound and quantifies over every admissible
+family for the lower bound.
+\end{itemize}
+
+The layer event is stated using the uniform law on all labeled graphs
+on $[n]$. In the cost notation the variables $q$, $p$ and $p'$ have
+different roles. The first is a sampling fraction $j/n$ and the other
+two are normalized deletion budgets. The finite bounds are the
+formal claims. The asymptotic illustrations, comparisons and open
+problems here are prose deductions or contextual remarks.
+
+The lower-bound application to higher integer windows for typical
+CNFs only requires the qualitative consequence of Theorem 2 that
+a sufficiently small constant times $n^h/r^{h-1}$ leaves at least
+$e^{-\xi r}I_j$ cliques for any prescribed $\xi>0$. The companion
+manuscript develops that consequence in its own notation. The
+quantitative minimization and the two-candidate argument are the
+subject of the present work.
+
+\head{Further questions}
+How far does the rate $A$ persist as $\alpha$ increases toward one?
+At general budgets, can one determine the bounded correction to the
+logarithm between reciprocal points? For rank three and higher, even
+the analogue of the rate function at small positive $W/j$ is open
+in this argument.
+
+\section{References}
+
+\begin{enumerate}
+\item J. W. Moon and L. Moser.
+\emph{On a problem of Turán}. Magyar Tud. Akad. Mat. Kutató Int.
+Közl. 7 (1962), 283--286.
+\item C. Reiher. \href{https://arxiv.org/abs/1212.2454}
+{\emph{The clique density theorem}}. Annals of Mathematics 184 (2016).
+\item J. Ma, T. Wang and T. Zhu. \href{https://arxiv.org/abs/2606.31967}
+{\emph{On clique-to-clique densities}}. Preprint, 2026.
+\item N. Alon and B. Sudakov. \href{https://arxiv.org/abs/1002.1748}
+{\emph{Increasing the chromatic number of a random graph}}.
+See Section 2 on the distribution of independent sets.
+\item S. Griffiths and L. Mattos. \href{https://arxiv.org/abs/2405.00667}
+{\emph{Clique packings in random graphs}}.
+\item P. Allen, J. Böttcher, J. Lada and D. Mergoni Cecchelli.
+\href{https://arxiv.org/abs/2608.17982}
+{\emph{A generalised transference principle}}. Preprint, 2026.
+See Theorem 2.4.
+\item R. Nenadov. \href{https://arxiv.org/abs/2610.39176}
+{\emph{Simplified dense model theorem for random discrete structures}}.
+Preprint, 2026. See Theorem 1.1.
+\end{enumerate}

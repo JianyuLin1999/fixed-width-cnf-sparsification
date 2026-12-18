@@ -1,0 +1,205 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Counting Logarithmic Cliques after Adversarial Deletions}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Counting surviving cliques\hfil\textsf{RESEARCH DRAFT \ \ / \ \ EXTREMAL THEORY}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.45em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\LP}{\mathcal L}
+\newcommand{\lean}[1]{\textsf{\small\textcolor{accent}{\detokenize{#1}}}}
+\newcommand{\head}[1]{\par\textbf{#1.}\enspace}
+\begin{document}
+{\small\color{accent}\textsf{\textbf{RANDOM GRAPHS}\quad/\quad 14 DECEMBER 2026}}\par
+{\LARGE\bfseries\color{ink}Counting Logarithmic Cliques after\\[1pt]Adversarial Deletions\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+
+\textbf{Abstract.}
+Let $H\sim G(n,1/2)$ and $\log_2 n\le j\le\gamma\log_2 n$, where
+$1<\gamma<2$ is fixed. After seeing $H$, delete up to $m$ edges
+so as to minimize the fraction $Z$ of surviving $j$-cliques.
+Writing $\alpha=4mj/n^2$, we prove, simultaneously for all such
+layers and all $0\le\alpha\le\delta_\gamma$, that
+\[
+  -\log Z=j\left(1+\frac{1-\alpha}{\alpha}\log(1-\alpha)\right)+O(1).
+\]
+The value at zero is defined by continuity. We give a second-order
+estimate with a uniform remainder and exponentially accurate counts
+at reciprocal densities. For forbidden sets of any fixed bounded
+rank we determine the first-order exponent under mixed quotas.
+The main step is a positivity inequality for two alternate extensions
+of a long prefix of a random clique. It is deduced from short samples
+even when almost all full cliques have no one-vertex extension.
+
+\section{1. The deletion game}
+
+Write $r=\log_2 n$. Unless a base is specified, logarithms are natural.
+Let $\K_i(H)$ be the family of vertex sets of $i$-cliques, with
+$\K_0(H)=\{\varnothing\}$. Fix $1<\gamma<2$. All high probability
+claims refer to the limit $n\to\infty$, with a single event per $n$
+valid for every integer $r\le j\le\gamma r$. The adversary may choose
+the layer, its budget and its entire deletion set on this event.
+Set
+\[
+ Z_j(H,m)=\min_{\substack{D\subseteq E(H)\\ |D|\le m}}
+            \frac{|\K_j(H-D)|}{|\K_j(H)|},\qquad
+ P_j(p)=\prod_{i=0}^{j-1}(1-ip).
+\]
+The denominators are positive on the event in question. Our parameter
+$p=4m/n^2$ uses the deterministic edge normalization $n^2/4$.
+It is distinct from the host probability $1/2$.
+
+\head{Theorem 1 (adaptive edge deletion)}
+There are constants $0<\delta\le1/4$ and $c>0$, depending only on
+$\gamma$, with the following properties with high probability.
+For all $m\ge0$ with $\alpha=pj\le\delta$ one has $Z=Z_j(H,m)>0$
+and
+\begin{equation}
+  |\log Z-\log P_j(p)|\le 2\alpha^2+24e^{-cr}p j^2 .
+  \label{eq:main}
+\end{equation}
+For every integer $b\ge1$ with $j/b\le\delta$ the finer bound
+\begin{equation}
+  \left|\log Z_j(H,\lfloor n^2/(4b)\rfloor)-\log P_j(1/b)\right|
+     \le 2e^{-cr}
+  \label{eq:recip}
+\end{equation}
+holds, including when the budget is zero. At general budgets the
+consequences include
+\begin{equation}
+ \left|\log Z+j A(\alpha)\right|\le 2,
+   \qquad A(x)=\frac{x+(1-x)\log(1-x)}x,\qquad A(0)=0, \label{eq:area}
+\end{equation}
+\begin{equation}
+ \left|\log Z+\binom j2p+\frac{j(j-1)(2j-1)}{12}p^2\right|
+ \le 2\alpha^2+24e^{-cr}p j^2+2j\alpha^3. \label{eq:series}
+\end{equation}
+In particular at $m\sim \alpha n^2/(4j)$ with $0<\alpha<\delta$
+the limiting cost per clique vertex is $A(\alpha)$.
+If $\alpha\to0$ with $\alpha/e^{-cr}\to\infty$, the error in
+\eqref{eq:series} is $o(j\alpha^2)$. The finite formula keeps the
+factor $j-1$, which matters for sparse deletions.
+
+For example, take $m=\lfloor u n^2/(4j^{3/2})\rfloor$ for fixed $u>0$.
+Then $-\log Z=u\sqrt j/2+u^2/6+o(1)$. The second term describes
+a gain available to the adversary. Uniform independent deletion at
+rate $p$ gives an expected fraction $(1-p)^{\binom j2}$ and lacks
+this constant correction.
+
+\head{The range}
+We do not identify the largest possible $\delta$. Deleting the present
+edges inside $j-1$ nearly equal classes destroys every $j$-clique
+at a budget with $\alpha=1+o(1)$ with high probability. Theorem 1
+is a positive interval result near zero. For fixed nonreciprocal
+densities on the $1/j$ scale it determines the exponential rate,
+leaving a bounded error in the logarithm.
+
+\subsection{1.1. Mixed sizes}
+
+For $\F$ a family of nonempty subsets of $[n]$, write $f_{\F}(X)$
+for the indicator that no member of $\F$ is contained in $X$ and set
+\[
+ z_j(\F)=\EE_{X\in\K_j(H)} f_{\F}(X),\qquad
+ L_s=2^{\binom s2},\quad q=j/n,\quad
+ W(\F)=\sum_{E\in\F} L_{|E|}q^{|E|}.
+\]
+All finite averages in the paper are uniform. A family has rank at most
+$h$ if all its members have size at most $h$. For integer quotas
+$m_1,\ldots,m_h\ge0$, set $W=\sum_{s=1}^h m_s L_s q^s$.
+
+\head{Theorem 2 (mixed quotas)}
+For each fixed $h\ge1$ there are $C,\eta>0$ depending only on
+$h,\gamma$ such that, with high probability, whenever $W\le\eta j$,
+\begin{equation}
+ e^{-W-CW(W+1)/j}\ \le\
+ \min_{\F} z_j(\F)\ \le\
+ e^{-(1-(h^2+1)/j)W}.
+ \label{eq:mixed}
+\end{equation}
+The minimum is over all families of rank at most $h$ containing at
+most $m_s$ sets of size $s$ for each $s$. The upper bound uses only
+sets spanning cliques and holds without the restriction on $W$.
+The lower bound holds with the actual price $W(\F)$ for each family
+in range. Thus the optimal cost is $(1+o(1))W$ for $0<W=o(j)$,
+even for a single deletion. When $W=o(\sqrt j)$ the minimum is
+$(1+o(1))e^{-W}$.
+
+The price of one $s$-set comes from conditioning on its internal
+edges. A random $j$-clique contains a specified present $s$-clique
+at the nominal rate $L_s(j)_s/n^s$, where $(j)_s$ is a falling
+factorial. The relative difference from $L_s q^s$ is $O_h(1/j)$.
+A rank-$h$ list of order $n^h/j^{h-1}$ can therefore cause a cost
+linear in $j$. This scale arose in our work on unions of typical
+positive CNF solution sets. The counting problem here is intrinsic
+to random graphs and its proof uses no representation model.
+
+\subsection{1.2. Context and proof strategy}
+
+The recurrence behind $P_j$ goes back to Moon and Moser [1].
+The clique density theorem of Reiher [2] gives the sharp deterministic
+bound at arbitrary edge density. See also the recent clique-to-clique
+extension of Ma, Wang and Zhu [3]. Applying deterministic density
+bounds directly at the retained edge density near $1/2$ yields
+no positive conclusion for logarithmic $j$. Here the product sees
+the fraction removed from the random host.
+
+Alon and Sudakov [4] study adversarial additions in the complementary
+graph and exploit the distribution of large independent sets. A
+surviving clique obtained by pruning a larger one need not account
+for an appreciable part of the layer being counted. For $j\ge
+(1+\epsilon)r$, the conditional probability that a planted clique has
+any extension is at most $n2^{-j}\le n^{-\epsilon}$. Concentration
+of the denominator and Markov's inequality give the corresponding
+vanishing proportion in the host. The study of edge-disjoint packings,
+including the work of Griffiths and Mattos [5], asks for a different
+statistic. Dense-model transference for fixed configurations [6,7]
+is also relevant. The clique here uses $\binom j2$ edge variables
+and the proportion we need to retain may decay as $e^{-\Theta(j)}$.
+A fixed additive tolerance on configuration counts is insufficient.
+
+Our proof samples a whole $j$-clique first and orders its vertices at
+random. Local row estimates give a mixing statement on short prefixes.
+A low-degree approximation then transfers a two-extension inequality
+to long prefixes. Summing the resulting linear inequalities avoids
+dividing by small survival probabilities. For general ranks we use
+a separate argument. It protects every good subset against large local
+costs by sampling pairs of punctured forbidden sets. The expense of
+protection is quadratic to first order in $W+1$, so the leading
+constant in \eqref{eq:mixed} survives.
+
+\input{short}
+\input{positive}
+\input{edge}
+\input{color}
+\input{ranks}
+\input{notes}
+\end{document}

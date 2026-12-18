@@ -1,6 +1,6 @@
 # Bounded-degree universality in the random graph process
 
-[Research guide](README.md) · [Input from integral covers](avoidance.md) · [Small graphs](finite/universality.py)
+[Research guide](README.md) · [Input from integral covers](avoidance.md) · [Small graphs](finite/universality.py) · [PDF](../manuscripts/probability/universality.pdf) · [TeX](../manuscripts/probability/universality/main.tex)
 
 Fix integers $\Delta\ge 2$ and $h\ge 0$ before taking $n\to\infty$. Put $d=\Delta+1$ and $b=\binom d2$. Expose the pairs on $n$ vertices in uniformly random order, and write $G_i$ for the graph after $i$ steps.
 

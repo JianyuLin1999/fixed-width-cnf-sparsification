@@ -1,0 +1,110 @@
+
+\section{4. The adaptive Moon--Moser bound}
+
+We first prove that for some $\delta,c_2>0$ and every collection
+$F$ of pairs, putting $p=4|F|/n^2$,
+\begin{equation}
+ pj\le\delta\quad\Longrightarrow\quad
+ z_j(F)\ \ge\ P_j(p)-e^{-c_2r}.
+ \label{eq:moon}
+\end{equation}
+Throughout this section apply Section 3 with $D=2$.
+
+\subsection{4.1. Eliminating large stars}
+
+Choose a vertex set $S$ minimizing
+$j|G|+2n|S|$, where $G=\{E\in F:E\cap S=\varnothing\}$. Put
+$s=|S|/n$, $p'=4|G|/n^2$ and $d_v=\deg_G(v)$.
+Comparison with the empty set and with $S\cup\{v\}$ gives
+\begin{equation}
+ p'j+8s\le pj,\qquad jd_v\le2n .
+ \label{eq:trim}
+\end{equation}
+Forbid all singletons from $S$ together with $G$, and call this
+family $\F$. Avoiding $\F$ implies avoiding $F$.
+
+To verify \eqref{eq:light}, take the constant $a$ from Section 3.
+A candidate set $C$ has
+\[
+ Q(C)\le s+\frac2n\sum_{v\in C}d_v .
+\]
+Let $V_*=\{v:8jd_v>an\}$. Double counting gives
+$a|V_*|/n\le4p'j$. Choose an integer $\ell$ a sufficiently small
+positive fraction of $r$ rounded down, with $16\ell\le aj$ and
+$\ell\le t$. Next choose $0<b\le1/2$ so small that
+$b^\ell\le e^{-c_0r}$. Finally require $4\delta\le ab$.
+Then $s\le a/2$ and $|V_*|/n\le b$. The chance that $B$ contains
+at least $\ell$ vertices of $V_*$ is at most
+$4{\cal B}_t e^{-c_0r}$. Indeed use the center calculation of
+Lemma 5 with empty center, forbidden singletons from $V_*$ and
+cost at most $b$. The same calculation also follows by exposing
+$\ell$ vertices and taking a union bound over positions.
+On all other samples every subset of $B$ satisfies
+$Q(C)\le s+a/4+4\ell/j\le a$, as required.
+
+\subsection{4.2. A linear recurrence with no small denominators}
+
+Set $y=1-s$, $q'=p-4s/j$, so $0\le q'\le p$ and $p'\le q'y$
+by \eqref{eq:trim} when $pj\le1/2$. Write $z_i=\EE f_\F(X_i)$
+and $\epsilon=e^{-c_1r}$ with the exponent reduced as necessary.
+By \eqref{eq:one} on the forbidden singletons alone, for every $i<j$,
+\begin{equation}
+ R_i:=\EE f_\F(X_i)\ind_{\{v\notin S\}}=y z_i\pm\epsilon.
+ \label{eq:mask}
+\end{equation}
+This term accounts for the vertex loss at every step. We have
+$z_0=1$ and $z_1=R_0$. Also $z_2\ge y z_1-p'-4\epsilon$.
+For details, the remaining loss from $R_1$ is at most
+$\EE f_\F(X_1)H_G(X_1,v)$. Its mean term in \eqref{eq:one}
+is at most $(2/n)\EE d_{v_1}$ for the first vertex $v_1$.
+Applying \eqref{eq:short} at $i=0$ to each neighborhood in $G$
+gives $\EE d_{v_1}\le2|G|/n+n\epsilon$. Thus
+\begin{equation}
+ y\le z_1+\epsilon,\qquad (y-q')z_1\le z_2+5\epsilon .
+ \label{eq:init}
+\end{equation}
+
+For $i+1<j$ we have the deterministic inequality
+\[
+ (i+1)T_i\le R_{i+1}+i z_{i+2}.
+\]
+Indeed take a good $X=X_{i+1}$ and examine the next vertex $v$.
+For $v\in S$ no replacement works. If $v\notin S$ but the new
+set is bad, at most one choice of a vertex to erase from $X$
+can repair it. For a good extension all $i+1$ choices work.
+Averaging proves the claim. Combining with \eqref{eq:psd}
+and \eqref{eq:mask} gives, for all $x\in[0,1]$,
+\begin{equation}
+ (i+1)(2xz_{i+1}-x^2 z_i)
+ \le y z_{i+1}+i z_{i+2}+(i+2)\epsilon.
+ \label{eq:chain}
+\end{equation}
+
+Use $x=\lambda_i=y-iq'$ and put $D_i=\lambda_i z_i-z_{i+1}$.
+All $\lambda_i$ in use lie in $[0,1]$. The terms in
+\eqref{eq:chain} collect to give
+\[
+ iD_{i+1}\le(i+1)\lambda_i D_i+(i+2)\epsilon .
+\]
+Starting with \eqref{eq:init}, induction gives
+$D_i\le5(i+1)^2\epsilon$. Indeed for $i\ge1$,
+$5(i+1)^3+i+2\le5i(i+2)^2$. A second induction gives
+\[
+ z_j\ge\prod_{i<j}\lambda_i-5j^3\epsilon .
+\]
+This calculation avoids any preliminary lower bound on the $z_i$.
+
+\subsection{4.3. Returning to the original edge price}
+
+Compare $\lambda_i$ with $a_i=1-ip$. Pair each $i$ with
+$k=j-1-i$. Then
+\[
+ \lambda_i+\lambda_k-a_i-a_k=-2s+(j-1)4s/j\ge0,\qquad
+ |\lambda_i-\lambda_k|\le|a_i-a_k|.
+\]
+The factors are nonnegative, so comparison of the squared sums
+and squared differences shows $\lambda_i\lambda_k\ge a_i a_k$.
+Multiplying over $i$ and taking square roots yields
+$\prod_i\lambda_i\ge P_j(p)$. Since the trimmed family only
+reduces survival, this proves \eqref{eq:moon}. In particular the cost
+of the discarded stars has not altered the product.

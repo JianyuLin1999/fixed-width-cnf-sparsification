@@ -1,0 +1,58 @@
+
+\subsection{1.2. Relation to earlier work}
+
+Krapivin, Przybocki and Subercaseaux \href{https://arxiv.org/abs/2611.05614}{[1]}
+study the number of clauses needed to encode a Boolean function.
+Their Theorem 4 allows unbounded clause width. Their Corollary 9
+concerns a uniform random function among $k$-CNF functions.
+Here the input law is a product on positive $k$-clauses and the output
+width is fixed. The distinction matters because one long clause may carry
+far more information than one of our tests. We use the witness-pruning
+principle of their Proposition 30.
+
+In dimension two there is a classical explanation for the entropy
+constant. Nechiporuk's depth-three bound for linear Boolean operators
+of prescribed matrix density has leading term $H(p)n^2/(2\log n)$.
+See Jukna and Sergeev \href{https://igorssergeev.github.io/papers/linear.pdf#page=21}{[2]},
+Theorem 2.4 and the discussion immediately following it.
+A middle wire between two precomputed families describes a rectangle.
+One can also localize the pairing construction to groups of rows when
+the witness budget is smaller. Thus the two-dimensional unrestricted
+coefficient has a known antecedent. The difficulty with using just two
+coordinates in dimension $k$ is the denominator. That argument alone
+pays for two logarithms of the alphabet where the counting bound calls
+for $k$ of them.
+
+We use all $k$ coordinates symmetrically. Independently chosen
+one-dimensional transversals give many candidate boxes per stored side.
+The first-moment argument for the number of successful candidates needs
+a correction for pairs sharing some of their indices. We prove this
+correction before fixing the library. Then an averaging argument
+selects a single library and a deterministic rule for using it. A new
+coordinate at the next round keeps the required input law exact. The
+resulting estimate holds for $g$ tending to infinity at any rate.
+We make no assertion of a matching worst-case constant in dimensions
+$k\ge3$.
+
+\subsection{1.3. From sides to clauses}
+
+For ordinary projection introduce one bit $y_S$ per side and use
+\[
+     \neg y_S\lor x_v \quad(v\in S),\qquad
+     \bigvee_{S\in T}y_S \quad(T\in\mathcal D).
+\]
+The implications force each selected side to be all true. Conversely,
+setting every bit to the actual conjunction satisfies the implications
+and all required tests whenever the tests hold. This uses exactly the
+stated cost as an upper bound, even with shared or repeated sides.
+
+For unique projection at width $k\ge3$, compute each conjunction
+with binary AND gates and constants, including unused sides. Enforce
+each gate by its full equivalence. One can use at most $|S|$ gates per
+side and four clauses per gate. Wire the tests to the recorded values,
+simplifying constants as necessary. All auxiliary values are forced.
+In the formal proof, if every side has size at most $D$, both the
+witness count and the number of gate definitions are bounded using
+$|\B|D$ in place of $I(\B)$. Section 6 verifies enough slack even
+for this charge. This proves the lower-bound implication in Theorem 3
+and reduces the other upper bounds to the construction of the book.

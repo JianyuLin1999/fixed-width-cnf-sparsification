@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{175977}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Sharp Auxiliary Budgets for Typical Positive CNFs}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Entropy and auxiliary variables\hfil\textsf{RESEARCH DRAFT \ \ / \ \ BOOLEAN COMPLEXITY}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.45em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\LP}{\mathcal L}
+\newcommand{\lean}[1]{\textsf{\small\textcolor{accent}{\detokenize{#1}}}}
+\newcommand{\head}[1]{\par\textbf{#1.}\enspace}
+
+\newcommand{\cost}{\mathrm{cost}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\Price}{\mathcal P}
+\newcommand{\Red}{\mathsf R}
+\newcommand{\Blue}{\mathsf B}
+\newcommand{\White}{\mathsf W}
+\newcommand{\N}{\mathbb N}
+\newcommand{\vol}{\mathrm{vol}}
+\begin{document}
+{\small\color{accent}\textsf{\textbf{CNF REPRESENTATIONS}\quad/\quad 14 DECEMBER 2026}}\par
+{\LARGE\bfseries\color{ink}Sharp Auxiliary Budgets for\\[1pt]Typical Positive CNFs\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
+
+\textbf{Abstract.}
+Choose each positive clause of size $k$ independently with probability $p$.
+How many clauses of width at most $k$ suffice to represent the resulting
+function using $A$ auxiliary variables? For fixed $k\ge2$ and $0<p<1$,
+put $V=\binom nk$ and $g=\min\{A,n^k\}/n$. As soon as $g\to\infty$,
+the optimum under existential projection is, with high probability,
+\[
+              (H(p)+o(1))\frac{V}{k\log g},
+       \qquad H(p)=-p\log p-(1-p)\log(1-p).
+\]
+For $k\ge3$ the same optimum is attained with unique extensions.
+For $k=2$ uniqueness forces the full original clause count.
+Our construction fixes an alphabet of subsets of vertices before seeing
+the input. It pays for a Cartesian product with one clause. We tilt
+the selection of overlapping products toward uncovered cells and use
+different coordinates in successive rounds. Only one-cell marginals
+must survive each round. A simultaneous version allows the vertex set
+and the budget to be chosen after seeing the entire input.
+
+\section{1. Model and results}
+
+All logarithms are natural. For a $k$-uniform hypergraph $E$ on $[n]$
+write
+\[
+ F_E(x)=\bigwedge_{e\in E}\ \bigvee_{i\in e}x_i .
+\]
+An encoding is a signed CNF $G(x,y)$ with $F_E(x)=1$ if and only if
+some assignment to $y$ satisfies $G$. Its size is the number of clauses
+and its width is the maximum clause length. Let $\opt_w(E,A)$ denote
+the least size at width at most $w$ and with at most $A$ auxiliary
+variables. For $\opt_w^!(E,A)$ we additionally require that each
+satisfying $x$ have just one extension. The input itself is always
+an option at $w\ge k$. Variables in a lower bound can be counted by
+the number of distinct auxiliary names actually occurring.
+
+\head{Theorem 1 (the entropy law)}
+Let $k\ge2$ be fixed, let $E$ contain each $k$-set independently with
+fixed probability $p\in(0,1)$, and set
+\[
+ L=L(n,k,A)=\log(\min\{A,n^k\}/n).
+\]
+For every $\epsilon,\gamma>0$ there is $L_0>0$ such that for $n\ge2k$
+and $L\ge L_0$, except with probability at most
+$3\exp(-V/e^{\gamma L})$,
+\begin{equation}
+ (H(p)-\epsilon)V < kL\,\opt_k(E,A)
+ \le kL\,\opt_k^\star(E,A) \le (H(p)+\epsilon)V .
+ \tag{1}
+\end{equation}
+Here $\opt_k^\star=\opt_k^!$ if $k\ge3$ and $\opt_k^\star=\opt_k$
+if $k=2$. For \emph{every} graph $E$, $\opt_2^!(E,A)=|E|$ for all $A$.
+
+\head{Examples}
+At $p=1/2$ and $A=n(\log n)^c$ with $c>0$ fixed, the leading size is
+$V/(kc\log_2\log n)$. At $A=n^{1+\alpha}$ with
+$0<\alpha\le k-1$ it is $V/(k\alpha\log_2 n)$. Allowing arbitrarily
+many witnesses does not improve the last coefficient at $\alpha=k-1$.
+Integer roundings are immaterial in these examples.
+
+\head{Theorem 2 (uniform restrictions)}
+Fix $\epsilon>0$ and $0<\delta<k-1$. There exists $L_0>0$ with
+the following property for all $n\ge3$. With probability at least
+$1-2/n$, (1) holds on \emph{every} induced hypergraph on $m$ vertices
+and for \emph{every} $A$ for which
+\begin{equation}
+ 2k\le m,\qquad
+ 4(2^k k!)\log n\le m^{k-1-\delta},\qquad L(m,k,A)\ge L_0 .
+ \tag{2}
+\end{equation}
+Use $V=\binom mk$ and $L=L(m,k,A)$ throughout (1).
+This includes every $m\ge(\log n)^{1/(k-1)+\xi}$ for any fixed
+$\xi>0$ and all sufficiently large $n$, by choosing $\delta$ small.
+All labelings are allowed. The encodings can depend on the chosen
+restriction.
+
+\subsection{1.1. A fixed library of sides}
+
+A book $\B$ consists of subsets of $[n]$. For $T\subseteq\B$ with
+$|T|\le k$ form the test
+\[
+        D_T(x)=\bigvee_{S\in T}\bigwedge_{i\in S}x_i.
+\]
+A family $\mathcal D$ describes $E$ if the conjunction of these tests
+equals $F_E$. Charge $|\mathcal D|+I(\B)$, where
+$I(\B)=\sum_{S\in\B}|S|$. When $T$ has $k$ pairwise disjoint nonempty
+members, it accounts for all clauses obtained by choosing one vertex
+per member. These are the cells of a box. Multiple boxes can cover
+the same clause. A box with an empty side contributes a tautology.
+
+\head{Theorem 3 (static book)}
+For fixed $\epsilon,\gamma>0$ there is an $\alpha<1$ such that
+for all sufficiently large $L$ and all $n$ with $e^L\le n^{k-1}$, one
+can fix a book $\B$ with
+\[
+ |\B|,\ I(\B)\le ne^{\alpha L}.
+\]
+Except with probability $\exp(-V/e^{\gamma L})$ there exists a
+description of cost at most $(H(p)+\epsilon)V/(kL)$. The book is
+independent of $E$. For $L=L(n,k,A)$ the lower bound in (1) also
+applies to this cost, even when $\B$ can depend on $E$ and $|\B|\le A$.
+
+In the construction each nontrivial box joins distinct vertex groups.
+The incidence cost is negligible since $n e^L\le n^k$ and
+$Le^{-(1-\alpha)L}=o(1)$. Thus the leading term counts the boxes
+themselves. Each piece of the book is shared across the incident tests.
+
+\input{scope}
+\input{lower}
+\input{round}
+\input{compose}
+\input{global}
+\clearpage
+\input{audit}
+\end{document}

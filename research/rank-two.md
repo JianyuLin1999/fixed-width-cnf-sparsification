@@ -1,6 +1,6 @@
 # The price correction in rank two
 
-[Extremal problem](confidence.md) · [Proof index](index.md) · [Independent calculations](finite/dyad.py)
+[Extremal problem](confidence.md) · [Proof index](index.md) · [Independent calculations](finite/dyad.py) · [PDF](../manuscripts/probability/rank-two.pdf) · [TeX](../manuscripts/probability/rank-two/main.tex)
 
 Working note 113 extends the bound to arbitrarily large prices in rank two. The estimate and the matching examples use different sampling conventions. The two sections below give their precise scopes.
 

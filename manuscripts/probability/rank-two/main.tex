@@ -1,0 +1,279 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={A sharp cost correction in rank two}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}A sharp cost correction in rank two\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.19}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\bd}{\partial}
+\newcommand{\fee}{\Phi}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\dset}{\mathcal K}
+\newcommand{\init}{\mathcal H}
+\newcommand{\sm}{\mathcal B}
+\newcommand{\mins}{\mathcal M}
+\newcommand{\cov}{\tau}
+\newcommand{\sig}{\rho}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Lin}{\mathop{\rm Link}}
+\newcommand{\gam}{\pi}
+\newcommand{\ep}[1]{\vfill{\raggedright\footnotesize\color{shade}#1\par}}
+
+\newcommand{\on}[1]{\operatorname{#1}}
+\newcommand{\emp}[1]{\textbf{\color{accent}#1}}
+\newcommand{\nb}{N}
+\newcommand{\low}{\mathcal L}
+\newcommand{\ill}{\mathcal C}
+\newcommand{\fre}{\mathcal I}
+\newcommand{\sur}{Z}
+\newcommand{\price}{\tau}
+\newcommand{\dgm}{\mathcal G}
+\newcommand{\proc}{\mathcal D}
+\newcommand{\status}{\color{shade}\footnotesize}
+{\small\color{accent}\textsf{\textbf{WORKING NOTE 113}\quad/\quad INTEGRAL COVERS}}\par
+{\LARGE\bfseries\color{ink}\raggedright A sharp cost correction for avoiding edges in rank two\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{3pt}
+
+Give each vertex $v$ of a finite set $V$ a weight $w_v>0$. Each edge of $H$ consists of one or two vertices. A family of nonempty tests covers $H$ if every edge contains a test. Its cost is the sum over tests of the products of their vertex weights. Write $\tau_w$ for the minimum cost. In particular, buying a vertex costs $w_v$ and buying a pair costs $w_v w_u$. We allow $\tau_w$ to be arbitrarily large.
+
+Independently include $v$ with probability $1-e^{-t w_v}$. Let $Z(t)$ be the probability that the resulting set contains no edge. All logarithms are natural.
+
+\parhead{Theorem A.} For $0<z\le1/16$ and $t\ge(10^4/z^2)^4$,
+\[
+\boxed{\quad Z(t)\le\exp\bigl(-(t-\log 2-4z)\tau_w\bigr).\quad} \tag{1}
+\]
+Thus the error beyond $\log 2$ is $O(t^{-1/8})$, uniformly in the instance and the cost. One edge on two vertices of unit weight has $\tau_w=1$ and $Z(t)=e^{-t}(2-e^{-t})$. Taking disjoint copies shows that the correction $\log 2$ per unit cannot be decreased, even at arbitrarily large integer costs.
+
+\parhead{Why the scale matters.} At bounded costs up to one, a separate two-term estimate already gives the correct asymptotics for every fixed rank. An additive error of order $e^{-t}$ in a probability estimate can exceed its leading term by an arbitrarily large factor at higher cost. Here the bound controls the logarithm divided by the cost, all the way to unbounded cost.
+
+The numerical threshold in (1) is very large. The argument gives an asymptotic statement and uses specific properties of pairs. It does not establish the conjectured logarithmic sampling rate uniformly in the rank.
+
+\ep{Formal namespace \lean{Flagship.Containers.Routing.Precision.Dyad}. Theorem A is \lean{large\_time}, with a general lower bound $T\le\tau_w$.}
+
+\newpage
+\section{Ordinary sampling and the supremum}
+
+For $q>0$, take $w_v=q$ for all $v$. Write $\tau_q$ for the same price and now use ordinary independent sampling with probability $p\in[0,1]$. For $t>0$ and $T\ge0$ write $A_2(T,t)$ for the supremum of the avoidance probability over all finite instances with $p/q=t$ and $\tau_q\ge T$. The supremum allows $q$ and the graph to vary. All the conclusions below also hold with the strict condition $\tau_q>T$.
+
+\parhead{Theorem B.} Put $T=m+x$ where $m$ is a nonnegative integer and $0\le x<1$. At the parameters of Theorem A,
+\[
+ (2-e^{-t})^m\ \le\ e^{tT} A_2(T,t)\ \le\ \exp\bigl((\log 2+4z)T\bigr).
+ \tag{2}
+\]
+For each fixed positive integer $m$ this gives
+\[
+ A_2(m,t)=(2^m+o(1))e^{-tm}.
+ \tag{3}
+\]
+More generally, as $t\to\infty$,
+\[
+ t+\frac{\log A_2(T,t)}{T}\ \longrightarrow\ \log 2
+ \tag{4}
+\]
+uniformly over all positive integers $T$. The same limit holds along every real $T=T(t)\to\infty$. The two conditions on the price can be interchanged at each time in (4).
+
+\parhead{Proof of the upper bound.} The ordinary sample contains a coupled sample with inclusion probability $1-e^{-tq}=1-e^{-p}\le p$. Avoidance is decreasing. Apply (1) and use $\tau_q\ge T$. We prove the matching examples on page \pageref{boxes}.
+
+At a fixed noninteger $T>1$, (2) leaves a gap between the limiting lower coefficient $2^m$ and the upper coefficient $2^{m+x}$. The factor is less than two. Even for integer $T$ depending on $t$, (4) alone does not imply a multiplicative error tending to one in (3) without a restriction on the growth of $T$.
+
+\ep{The formal statements are \lean{sampling}, \lean{bracket\_rank\_two}, \lean{fixed\_integer}, \lean{integer\_law} and \lean{growing\_law}. The supremum and its strict variant are defined by \lean{Precision.worst}.}
+
+\newpage
+\section{A cost seen from a legal sample}
+
+Call a set legal if it contains no edge. Write $w(S)=\sum_{v\in S}w_v$, $H[S]=\{E\in H:E\subseteq S\}$ and $D(u)=-\log Z(u)$. Fix $u>0$. From now on $X$ is the sample at time $u$, conditioned on being legal. Set
+\[
+ C=C(X)=\{v:X\cup\{v\}\text{ is illegal}\},\qquad I=V\setminus C.
+\]
+Use singleton tests on $C$ and pay individually for the pairs in $H[I]$. The resulting cost is
+\[
+ L(X)=w(C)+\sum_{\{v,y\}\in H[I]}w_vw_y.
+\]
+All singleton edges belong to $C$ and the sum counts unordered pairs once. Write $A=\Exp L(X)$ and $W=\Exp w(C)$.
+
+\parhead{The basic estimates.}
+\[
+ A\ge \tau_w,\qquad W=D'(u),\qquad (1-1/u) A\le W .
+ \tag{5}
+\]
+The first bound follows from the cover. For the derivative, take a further independent sample at time $\Delta$. A single insertion at a site of $C$ has total probability $\Delta w(C)+O(\Delta^2)$. Union adds the intensities, so $-Z'(u)=Z(u)W$.
+
+Here is a short rank-two proof of the last inequality. For a pair in $H[I]$, neither endpoint is in $X$. Insert one endpoint $y$ and keep the other, $v$, as a mark. The new set is legal, with $v$ blocked. It identifies $y$ as the unique neighbour of $v$ in that set. The ratio of old to new probabilities is $(e^{u w_y}-1)^{-1}$. Thus the original charge $w_vw_y$ contributes at most $w_v/u$ at the new set. Counting both orders gives $2(A-W)\le W/u$, which implies (5).
+
+For $T\le\tau_w$ with $T\ge0$, integration from one to $u\ge1$ gives
+\[
+ D(u)\ge (u-1-\log u) T . \tag{6}
+\]
+\ep{The formal proof of (5) invokes the general switching estimate \lean{Precision.tangent}. The two forms are connected by \lean{whole\_le} and \lean{speed\_eq}. Equation (6) is the rank-two case of \lean{Precision.integrated}.}
+
+\newpage
+\section{If the estimate fails}
+
+Set $t=M^4$ with $M\ge100$ and $M z^2\ge10^4$. We prove for every $T\in[0,\tau_w]$ and $M^4/2\le u\le M^4$ that
+\[
+ D(u)\ge (u-b(u))T,\qquad b(u)=\log 2+4z+(M^4-u)/M^2 . \tag{7}
+\]
+Use strong induction on the number of sites, simultaneously for all such $T,u$. The cases $T=0$ or $u\le b(u)$ are automatic. At the left endpoint (6) suffices because $1+\log(M^4/2)\le1+4M\le M^2/2$.
+
+Suppose that (7) fails somewhere. Apply the mean value theorem between the last zero of $D(s)-(s-b(s))T$ before a failure and the point of failure. There is an interior $u$ where
+\[
+ D(u)< (u-b)T,\qquad W<(1+1/M^2)T,\qquad b=b(u)<u. \tag{8}
+\]
+Every subsequent probability is at this $u$, conditional on legality.
+
+\parhead{Missing a set.} For $S\subseteq V$ write $H-S=H[V\setminus S]$. Any cover of $H-S$, together with the singletons of $S$, covers $H$. Thus its minimum cost is at least $T-w(S)$. For $S\ne\varnothing$, induction or the bound $D_{H-S}\ge0$ gives
+\[
+ D_{H-S}(u)\ge(u-b)(T-w(S)).
+\]
+Using (8), for all $S$ including the empty set,
+\[
+ \Prob(X\cap S=\varnothing)
+ =e^{-u w(S)}\frac{Z_{H-S}(u)}{Z(u)}
+ \ \le\ e^{-b w(S)}. \tag{9}
+\]
+
+This comparison holds for all deletions at once. The moving affine bound is useful here. Its slope makes the derivative close to $T$, while its value at the left endpoint allows the logarithmic loss in (6).
+
+\ep{See \lean{initial}, \lean{descending}, \lean{expose} and \lean{line\_bound}. Lean uses a common positive factor $Z(u)$ to avoid divisions in the averages.}
+
+\newpage
+\section{What a large correction would force}
+
+Let $a_v=\Prob(v\in I)$ denote the chance of being available. By conditioning on the other sites,
+\[
+ (1-e^{-u w_v})a_v=\Prob(v\in X)\ge1-e^{-b w_v}.
+\]
+Since $0<b<u$, concavity of $s\mapsto 1-e^{-s w_v}$ gives $a_v\ge b/u$. In particular there are no singleton edges. Write $N(v)$ for the neighbours of $v$ and $d_v=w(N(v))$. Availability means that $X$ misses $N(v)$. By (9),
+\[
+ b/u\le a_v\le e^{-b d_v},\qquad
+ d_v\le 2\log(2u)\le 10M . \tag{10}
+\]
+
+The important comparison is between $d_va_v$ and $1-a_v$. Let $\low=\{v:d_v<1-z\}$. At sites outside $\low$,
+\[
+ (1+z)d_v a_v\le 1-a_v . \tag{11}
+\]
+Indeed $b(1-z)\ge\log 2+z$, so $e^{b(1-z)}\ge2(1+z)\ge1+(1+z)(1-z)$. The secant slope $(e^{bd}-1)/d$ is nondecreasing for $d>0$. Apply this at $d=d_v$ and use (10). At the other sites $b\ge 1/2$ still gives $d_va_v\le2(1-a_v)$.
+
+Write
+\[
+ P=\Exp\sum_{v\in I}w_v d_v,\qquad U=\Exp w(C\cap\low).
+\]
+Since $(1+z)^{-1}\le1-z/2$ for $0\le z\le1$, the two estimates give
+\[
+ P\le(1-z/2)W+2U . \tag{12}
+\]
+This is where $\log 2$ enters. At $d=1$, the critical value for $(e^{bd}-1)/d\ge1$ is exactly $\log 2$.
+
+\ep{See \lean{pin\_identity}, \lean{pin\_floor}, \lean{no\_loops}, \lean{pin\_ceil}, \lean{degree\_ub}, \lean{bulk\_slope} and \lean{free\_ub}.}
+
+\newpage
+\section{Two ways to change the singleton tests}
+
+Put $G=A-T$. By (5), (8) and $T>0$,
+\[
+ W>0,\qquad M^2 G\le 4 W . \tag{13}
+\]
+In fact $u\ge M^2\ge2$ gives $A\le2W$ and $M^2(A-W)\le A$. Also $M^2(W-T)\le T\le A$.
+
+For each legal $X$ remove the singleton tests at a set $B\subseteq C$ from the cover of cost $L(X)$. Pay individually for all pairs that have become uncovered. Only pairs from $B$ to $I$ and pairs inside $B$ are required. With $d_v(S)=w(N(v)\cap S)$, counting the latter pairs twice gives
+\[
+ w(B)\le L(X)-T+\sum_{v\in B}w_v\bigl(d_v(I)+d_v(B)\bigr).
+ \tag{14}
+\]
+This uses the absence of singleton edges.
+
+\parhead{Remove all sites of small degree.} With $B=C\cap\low$ the sum is at most $(1-z)w(B)$. Hence
+\[
+ zU\le G . \tag{15}
+\]
+\parhead{Remove a random set.} Given $X$, include each site of $C$ in $B$ independently with probability $\lambda=z/(100M)$. The average charge from $B$ to $I$ is bounded by
+\[
+ \lambda\sum_{v\in C} w_vd_v(I)
+ =\lambda\sum_{v\in I}w_v d_v(C)
+ \le\lambda\sum_{v\in I}w_vd_v .
+\]
+Each ordered internal pair has two distinct endpoints, so the expected second charge is at most $\lambda^2\,10M\, w(C)$ by (10). Average (14) over both choices to obtain
+\[
+ \lambda W\le G+\lambda P+10M\lambda^2 W . \tag{16}
+\]
+\ep{The deterministic comparison is \lean{replace\_sites}. The two applications are \lean{weighted\_gap} and \lean{weighted\_charge}. Independent deletion is verified by finite weighted sums.}
+
+\newpage
+\section{Closing the bound}
+
+By (12), (15), (16) and $2\lambda\le z$,
+\[
+ \lambda z W/2\le G+2\lambda U+10M\lambda^2 W
+ \le 2G+\lambda z W/10.
+\]
+Consequently $\lambda z W\le 5G$. Inserting (13) and $\lambda=z/(100M)$ and cancelling $W>0$ yields $Mz^2\le2000$, which contradicts $Mz^2\ge10^4$. This proves (7). At the right endpoint, $b(M^4)=\log 2+4z$. Taking $M=t^{1/4}$ proves Theorem A.
+
+\section{Extremal examples}\label{boxes}
+
+Take $m$ vertex-disjoint complete bipartite graphs with $n$ vertices on each side. Set $q=1/n$, $p=t/n<1$ and add $j=\lfloor nx\rfloor+1$ singleton edges on fresh vertices. Every cover of one bipartite component costs at least one. In fact a uniformly chosen edge contains any given test with probability at most its cost. One side gives a cover of cost one. Since all tests are nonempty, relevant tests in distinct components are disjoint as families. The price is $m+j/n>m+x$.
+
+The avoidance probability is
+\[
+ \left[1-\left(1-(1-t/n)^n\right)^2\right]^m(1-t/n)^j
+ \ \longrightarrow\ \big[e^{-t}(2-e^{-t})\big]^m e^{-tx}.
+\]
+This proves the lower bound in (2), including the strict version. The formal proof allows general complete multipartite components and obtains the lower coefficient by arbitrarily fine finite grids.
+
+For $T>0$ the normalized logarithm in (4) lies between
+\[
+ \frac mT\log(2-e^{-t})\qquad\text{and}\qquad\log 2+4z.
+\]
+First take $t$ large, then $z$ arbitrarily small. For integer $T$ we have $m/T=1$, and $m/T\to1$ whenever $T\to\infty$. For fixed integer $m$ exponentiation gives (3).
+
+\ep{See \lean{obstruction}, \lean{line\_bound}, \lean{attach}, \lean{box\_lower} and \lean{deficit\_bounds}.}
+
+\newpage
+\section{Scope and tests}
+
+\parhead{A fixed graph.} Let $\sigma$ be the minimum weight of a vertex cover and let $N$ count such minimum covers. In general $\sigma\ge\tau_w$. The event that the sample misses a given minimum cover has probability $e^{-t\sigma}$. Two distinct minimum covers have union of weight strictly greater than $\sigma$. Inclusion--exclusion over the finitely many covers therefore gives
+\[
+ Z(t)=(N+o(1))e^{-t\sigma}.
+\]
+When $\sigma=\tau_w$, (1) yields $N\le2^{\tau_w}$. This observation for fixed instances does not give a uniform estimate over graphs or weights changing with $t$. This paragraph is an elementary consequence outside the formal statements.
+
+\parhead{Related estimates.} Kahn and Zhao obtained sharp independent-set bounds on regular graphs. The upper bounds of Sah, Sawhney, Stoner and Zhao \href{https://arxiv.org/pdf/1805.04021}{[SSSZ]} for irregular graphs use the degrees at the ends of an edge. For example, a unit-weight triangle has integral price $2$. Replacing it in the regular bound by the corresponding power of a complete bipartite graph gives an exponential rate of only $3/2$. Controlling the price requires an additional argument. For the general avoidance and fingerprint questions see Campos and Cheng \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{[Conjecture 1.3]} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{[Conjecture 5.2]}.
+
+\parhead{Finite tests and an open comparison.} The accompanying integer calculation checks every simple graph on four and five vertices up to relabelling, with several weight grids and intensities. It evaluates the price, the derivative and a stronger candidate inequality
+\[
+                  Z(t)\ \le\ \bigl(2e^{-t}-e^{-2t}\bigr)^{\tau_w}. \tag{17}
+\]
+The checks use $w_i=a_i/d$, $t=d\log b$ and integer powers after clearing denominators. Equation (17) is open here. The examples have no role in the proof.
+
+\ep{The formal scope ends at Theorems A and B and the intermediate estimates used for them. The example in this section and the finite comparisons are independent checks.}
+\end{document}

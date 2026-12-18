@@ -18,6 +18,14 @@ The separate [finite suite](finite/README.md) matched the recorded output in all
 
 ## 1. Inspect the snapshot without Lean
 
+The [manuscript check](../manuscripts/README.md#check-a-manuscript) uses Python 3.10+. It separately checks the PDF and source inventory, links and example theorem locations.
+
+~~~sh
+python3 manuscripts/check.py
+~~~
+
+For the Lean source inventory and lookup, run the following commands.
+
 ~~~sh
 python3 research/verify.py --check-files
 python3 research/lookup.py EdgeOrders.process --paths

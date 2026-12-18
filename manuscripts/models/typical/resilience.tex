@@ -1,0 +1,221 @@
+\section{12. Surviving adaptive forbidden sets}
+
+The lower edge of every integer window depends on a resilience
+question which makes no mention of representations. Put $r=\log_2 n$,
+$\mu_j=\binom n j 2^{-\binom j2}$ and
+$I_j=n^j2^{-\binom j2}/j!$. In the range below
+$\mu_j/I_j=1+O(j^2/n)$. Let $H\sim G(n,1/2)$.
+
+\textbf{Theorem 7 (resilience of the clique count).}
+Fix an integer $h\ge1$, $1<\beta<2$ and $\xi>0$.
+There is a $\delta>0$ such that with probability tending to one
+the following holds simultaneously for every integer $r\le j\le\beta r$
+and every family $\mathcal B$ of at most $\delta n^h/r^{h-1}$
+forbidden $h$-sets. At least $e^{-\xi r}I_j$ cliques of size $j$
+contain no member of $\mathcal B$. Both $j$ and the family can be
+chosen after $H$ is known.
+
+The power of $j$ is best possible. For $h\ge2$, partition the vertices
+into $\lfloor(j-1)/(h-1)\rfloor$ nearly equal parts and forbid the
+$h$-sets inside parts. This uses $O_h(n^h/j^{h-1})$ forbidden sets and
+leaves no $j$-set. For $h=2$ the theorem allows adversarial deletion of
+edges. It counts surviving cliques even in the range where a typical
+$j$-clique cannot be extended by a single vertex. Indeed for $j\ge(1+\eta)r$
+the expected number of extensions per planted clique is at most
+$n^{-\eta}$. Concentration of the clique count and Markov's
+inequality turn this into a statement about the fraction in the host.
+
+The distinction between finding one surviving clique and counting
+them is material here. Compare the independent-set argument of
+\href{https://arxiv.org/abs/1002.1748}{Alon and Sudakov} in the
+complementary graph. Pruning a larger clique that meets few forbidden
+pairs can prove existence. It gives no direct estimate on cliques
+that have no one-vertex extension.
+
+\subsection{12.1. Short samples from a long clique}
+
+Once $H$ is fixed, expose a uniform $j$-clique in random order. Write
+$X_i$ for the unordered first $i$ vertices and $v$ for the next
+vertex. Put $N(X)=\bigcap_{x\in X}N(x)$, $N(\varnothing)=[n]$.
+For any family of vertex sets $U_Y$ indexed by sets $Y$ of size less
+than $h$ put
+\[
+ m_Y(v)={\bf1}_{v\in U_Y},\qquad
+ q_Y=2^{|Y|}|U_Y\cap N(Y)|/n .
+\]
+There are $c,\lambda_0>0$ depending only on $h,\beta$ for which,
+with high probability, simultaneously for all $i\le\lambda_0j$,
+all these sets and all real coefficients $g(X,Y)$ of absolute value
+at most one,
+\begin{equation}
+ \left|\mathbb E\sum_{\substack{Y\subseteq X_i\\|Y|<h}}
+ g(X_i,Y)(m_Y(v)-q_Y)\right|\le e^{-cj}.
+ \label{eq:shortmarked}
+\end{equation}
+The constants may be decreased without further mention.
+
+Here are details justifying the uniformity. Write $I_s=n^s2^{-\binom
+s2}/s!$. Up to total variation error $n^{-\Omega(1)}$, the law of
+$X_s$ for $s\le\lambda_0j+1$ is counting measure on $s$-cliques
+divided by $I_s$. Indeed, conditional on a fixed $s$-set being a
+clique, its count of extensions to size $j$ has mean within relative
+$O(j^2/n)$ of
+\[
+ A_s=n^{j-s}2^{-\binom j2+\binom s2}/(j-s)! .
+\]
+Its second moment divided by $A_s^2$ is at most
+$1+\sum_{\ell=1}^{j-s}(j^2/n)^\ell 2^{s\ell+\binom\ell2}$,
+by classifying a second extension according to overlap $\ell$ with
+the first. The sum is $n^{-\Omega(1)}$ if $\lambda_0$ is sufficiently
+small, since $s+(\ell-1)/2\le(j+s)/2$. Cauchy--Schwarz and Markov's
+inequality, summed over present $s$-cliques and then over the
+$O((\log n)^2)$ choices of $j,s$, prove the assertion using
+$I_s A_s=\binom js I_j$. The case $s=0$ gives concentration of the
+total count. Counts of short cliques are in particular at most $2I_s$.
+
+Also every common neighborhood of at most $2\lambda_0j+2$ vertices
+has size $(1\pm n^{-c_1})2^{-|X|}n$ for some fixed $c_1>0$, by
+a binomial tail estimate and a union bound. For each $Y$ apply the
+disjoint-row argument to $W=U_Y\cap N(Y)$ and rows $N(T)$ of size
+parameter $t=i-|Y|$. For $t>0$ there is a set $B_Y$ of at most
+$O(t\,2^t n^{2c_2})$ vertices, where $0<c_2<c_1/3$, such that
+\[
+  \big||W\cap N(T)|-2^{-t}|W|\big|\le 2n^{-c_2}2^{-t}n
+        \quad(T\cap B_Y=\varnothing).
+\]
+For clarity, for any $m$ disjoint rows, the squared deviations of the
+column sums from $m2^{-t}$ sum to at most
+$n(2m2^{-t}+4n^{-c_1}m^2 2^{-2t})$ by expanding the square.
+Cauchy--Schwarz bounds the number of disjoint rows with a positive
+deviation on $W$ by $8\cdot2^t n^{2c_2}$. Apply the same bound to the
+complement, and take unions of maximal disjoint collections. For
+$t=0$ the estimate holds without exceptions.
+
+For $|Y|=d<i$ the number of pairs $(X,Y)$ with $X$ an $i$-clique,
+$Y\subset X$, and $(X\setminus Y)\cap B_Y\ne\varnothing$, is at most
+\[
+ n^d O(i\,2^i n^{2c_2})\,2I_{i-d-1}.
+\]
+Divide by $I_i$ and use $I_{s-1}/I_s=s2^{s-1}/n$. For sufficiently
+small $\lambda_0,c_2$ this is $n^{-\Omega(1)}$ even after summing
+over $d<h$. Off the exceptions the sum over $v\in N(X)$ of
+$m_Y(v)-q_Y$ is $O_h(n^{-c_2}2^{-i}n)$. Under the counting measure
+on $(i+1)$-cliques the deletion of one uniform vertex gives the
+normalizer $(i+1)I_{i+1}=2^{-i}n I_i$. This proves
+\eqref{eq:shortmarked}, allowing for a polynomial in $j$ in the
+total variation comparison. All arguments hold for every choice
+of the tests in the same host.
+
+\subsection{12.2. Making a forbidden family locally sparse}
+
+Fix a small constant $a>0$. We enlarge $\mathcal B$ to a family
+$\mathcal F$ of nonempty sets of sizes at most $h$. Call $C$ good
+if it contains no member of $\mathcal F$. Use the tests
+\[
+ U_Y=\{v\notin Y:Y\cup\{v\}\in\mathcal F\}
+ \quad (|Y|<h),\qquad
+ Q(C)=\sum_{\substack{Y\subseteq C\\ |Y|<h}}q_Y .
+\]
+We can ensure that except on at most an $e^{-j}$ fraction of the
+$j$-cliques, \emph{every} good subset $C$ of a sampled clique
+satisfies $Q(C)\le a$.
+
+To see this, put $b=a/(h2^h)$ and start with
+$\mathcal F_h=\mathcal B$. Given $\mathcal F_d$ for $d\ge2$, form
+the list of pairs $(E,v)$ with $E\in\mathcal F_d$, $v\in E$.
+Sample $\lfloor4j d|\mathcal F_d|/(bn)\rfloor$ entries independently
+with replacement, placing $E\setminus\{v\}$ into $\mathcal F_{d-1}$.
+Skip an empty list. If more than $bn$ entries have
+$E\setminus\{v\}\subseteq C$, the probability of missing all of
+them is at most $e^{1-4j}$, with the factor $e$ allowing for the
+floor. For a fixed $j$-clique sum over its $2^j$ subsets. Averaging
+over cliques gives a deterministic choice at each step with
+exceptional fraction at most $e^{-2j}$. Summing over the fixed
+number of steps costs less than $e^{-j}$ for large $n$.
+The recurrence on sizes gives
+$|\mathcal F_1|\le(8h/b)^{h-1}\delta n$, at most $bn$ for
+small enough $\delta$. This proves the claim since $q_Y\le
+2^h|U_Y|/n$. No independence between successive choices is required.
+
+\subsection{12.3. A finite difference needs many blocked vertices}
+
+Write $f(C)={\bf1}_{C\text{ good}}$ and
+\[
+ D(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|} f(T),\qquad
+ f(X)=\sum_{S\subseteq X}D(S).
+\]
+If $D(S)\ne0$, some good $C\subseteq S$ blocks at least $|S|/h$
+vertices of $S\setminus C$. A vertex is blocked when adding it
+destroys goodness. Here is a direct proof. Allow a fixed good base
+$A$ disjoint from $S$ and use $f(A\cup T)$ in the difference.
+If $S$ is nonempty then $A\cup S$ is bad, or the difference would
+be zero. Choose a forbidden edge in $A\cup S$ and let $R$ be its
+nonempty intersection with $S$. Expand the difference first over the
+possible subsets of $R$. At least one choice has a nonzero difference
+on $S\setminus R$ with the chosen subset added to the base.
+Induct there, then extend the resulting good set maximally within
+$A\cup S$. All previously blocked vertices remain blocked, and at
+least one vertex of $R$ is now blocked. Since $|R|\le h$, this proves
+the assertion, including the empty starting case.
+
+Fix a small $\lambda>0$ and let $u=\lfloor\lambda j\rfloor$,
+$t=hu$. If any nonzero difference on a subset of $X$ has order at
+least $t$, choose $u$ blocked vertices from the preceding argument.
+Retain in $C$ only the other vertices of one witnessing forbidden
+edge for each. The resulting good center $C$ has size at most
+$(h-1)u$ and blocks all $u$ vertices. Except for the exceptional
+cliques from Section~12.2 we also have $Q(C)\le a$.
+
+For fixed $r\le (h-1)u$, expose a center of size $r$, followed by
+$\ell$ vertices. Let $p_\ell$ be the probability that the center is
+good, has $Q\le a$, and blocks all $\ell$ vertices. Then
+\[
+              p_{\ell+1}\le a p_\ell+e^{-cj},\qquad \ell<u .
+\]
+Indeed, conditional on the unordered prefix, the center is a
+uniform $r$-subset. For a good center $C$ the indicator of blocking
+$v$ is at most $\sum_{Y\subseteq C,\,|Y|<h}m_Y(v)$. Apply
+\eqref{eq:shortmarked} with coefficient the conditional probability
+that the previous requirements hold and $Y\subseteq C$. This is
+permitted for $t+h\le\lambda_0j$. Consequently $p_u\le
+a^u+2e^{-cj}$ if $a<1/2$. A union bound over positions for the
+center and blocked vertices introduces a factor at most
+$\sum_{s\le t}\binom js2^s$.
+
+\subsection{12.4. Transferring the insertion bound to a long prefix}
+
+Put $P(X)=\sum_{S\subseteq X,\,|S|<t}D(S)$ and
+$B_j=\sum_{s\le t+h}\binom js 4^s$. Then $|P|\le B_j$. By the
+previous subsection the probability that $P$ fails to equal $f$
+anywhere on the sampled clique is at most
+$e^{-j}+B_j(a^u+2e^{-cj})$. We may decrease $c$ to be less than one.
+Choose $\lambda$ so small that $B_j\le e^{cj/10}$ for large $j$,
+using $\binom js\le(ej/s)^s$. Then choose $a$ so small that
+$a^u\le e^{-cj}$.
+
+For every $i<j$, the expectation of
+\[
+           f(X_i)\sum_{\substack{Y\subseteq X_i\\ |Y|<h}}
+                        (m_Y(v)-q_Y)
+\]
+has absolute value at most $e^{-cj/2}$ for all sufficiently large
+$j$. Replacing $f$ by $P$ costs at most the preceding failure
+probability times $(1+B_j)O_h((1+j)^h)$. Group the expanded terms
+by $W=S\cup Y$. For fixed $W,Y$ the coefficient is a sum of at most
+$2^{|W|}$ differences each bounded by $2^{|W|}$. Conditional on
+$|W|=s$, averaging the $s$-subsets of the prefix with the next
+vertex has exactly the short-sample law at $s$. Thus
+\eqref{eq:shortmarked} bounds the polynomial contribution by
+$B_j e^{-cj}$. This argument avoids any independence claim about
+long prefixes.
+
+Finally put $z_i=\Pr(f(X_i)=1)$. A first violation requires one of
+the marked insertions. Section~12.2 bounds
+$\mathbb E[f(X_i)Q(X_i)]\le a z_i+O_h((1+j)^h)e^{-j}$.
+Hence $z_{i+1}\ge(1-a)z_i-2e^{-cj/2}$. As $z_0=1$,
+\[
+                   z_j\ge (1-a)^j-2j e^{-cj/2}.
+\]
+Take $a$ still smaller if necessary so that
+$-\ln(1-a)<\min\{\xi/4,c/4\}$. Concentration of the original clique
+count proves Theorem~7.

@@ -1,0 +1,188 @@
+
+\section{6. The first-order price for every bounded rank}
+
+We now prove Theorem 2. Write $q=j/n$ as in Section 1 and
+$\mu(\G)=\sum_{E\in\G}q^{|E|}$. Then
+$\mu(\G)\le W(\G)\le L_D\mu(\G)$ at rank at most $D$.
+We shall impose \eqref{eq:light} at $D=2h$. Its cost in the
+price will be $O_h(W(W+1)/j)$, where constants in this section
+may depend also on $\gamma$.
+
+\subsection{6.1. Paying once for common cores}
+
+Say that $\G$ shields $\F$ if avoiding $\G$ implies avoiding $\F$
+on every vertex set. Choose a minimum-price shielding family of rank
+at most $h$. It exists and has price at most $W=W(\F)$. For every
+nonempty set $S$ one has
+\begin{equation}
+ \sum_{E\in\G,\,E\supseteq S}q^{|E|}\le q^{|S|}.
+ \label{eq:cap}
+\end{equation}
+Indeed, if there are terms, we may replace all such edges by $S$.
+The removed price is at most $L_{|S|}q^{|S|}$ by minimality and
+$L_{|E|}\ge L_{|S|}$. Consequently
+\begin{equation}
+ \sum_{E,E'\in\G}q^{|E\cup E'|}
+       \le\mu(\G)\big(\mu(\G)+2^h\big).
+ \label{eq:pair}
+\end{equation}
+Fix $E$ and group by $S=E\cap E'$. After factoring out $q^{|E|}$,
+the empty intersection costs at most $\mu(\G)$ and each nonempty
+intersection costs at most one by \eqref{eq:cap}. This bound is
+useful precisely when many candidate obstructions share vertices.
+
+\subsection{6.2. Sampling two punctured sets at a time}
+
+We use a finite sampling observation. Given a list $A_1,\ldots,A_N$
+of nonempty sets, possibly repeated, and $b>0$, there is a subfamily
+$\HH$ with
+\begin{equation}
+ \mu(\HH)\le\frac{8j}{b}\sum_{\nu=1}^N q^{|A_\nu|}
+ \label{eq:sample}
+\end{equation}
+such that, except on a $2e^{-2j}$ fraction of full samples $B$,
+every subset of $B$ avoiding $\HH$ contains at most $b$ list entries
+counted with multiplicity. Draw $\lfloor4jN/b\rfloor$ indices
+with replacement and discard repetitions. The expected mass is at
+most half the right side. If a subset contains more than $b$
+entries, its miss probability is at most $\exp(1-4j)$ by the floor
+bound. A union bound over the $2^j$ subsets gives expected failure
+fraction at most $e^{-2j}$. By averaging the sum of the two costs,
+each divided by its own expectation, both targets can be met.
+Terms with zero expectation vanish almost surely. The empty list is
+immediate. This argument applies to any distribution on $j$-sets.
+
+Fix $x=a/((D+1)2^{D+1})$ and $b=xn$. An edge $E$ with $|E|\ge2$
+contributes a token $E\setminus\{v\}$ for every $v\in E$.
+Tokens retain their origins. Apply \eqref{eq:sample} to the list
+of unions of \emph{ordered pairs} of tokens of $\G$, with threshold
+$b^2$. A set containing $m$ tokens contains $m^2$ list entries.
+Hence avoiding the selected family $\HH_0$ keeps the token count
+at most $b$ on every subset of a typical $B$. Its rank is at most
+$D$. By \eqref{eq:pair}, since removing two vertices can increase
+mass by at most $q^{-2}$,
+\[
+ \mu(\HH_0)
+ \le\frac{8j h^2}{b^2q^2}\mu(\G)(\mu(\G)+2^h)
+ \le \frac{8h^2 2^h}{x^2}\frac{W(W+1)}{j}.
+\]
+This is the step that preserves the leading coefficient. Sampling
+the single tokens of $\G$ at the outset would only bound the
+additional mass by a constant multiple of $W$.
+
+The selected sets must themselves have small insertion cost. Starting
+from $\HH_0$, apply \eqref{eq:sample} to the single tokens of the
+current family with threshold $b$ and add the selected family to
+the list of constraints. Iterate only on the new family.
+Each step decreases the rank by at least one and multiplies mass
+by at most $8D/x$, since the token list has mass at most $D/q$
+times the current mass. The accumulated mass, including $\HH_0$,
+is at most $(1+8D/x)^D\mu(\HH_0)$. Singletons in any family
+contribute at most its mass divided by $q$ in empty punctures.
+For $W+1\le\eta_0 j$ with $\eta_0>0$ sufficiently small, both
+$\mu(\G)$ and the accumulated mass are at most $xj$. Thus at each
+level the empty punctures contribute at most $b$.
+
+Let $\B$ be the union of $\G$ and the added families. Except with
+probability $2(D+1)e^{-2j}$, each $\B$-good subset $C$ of $B$
+contains at most $2(D+1)b$ punctures, including empty ones.
+Each contributes at most $2^D/n$ to $Q_\B(C)$. This proves
+\eqref{eq:light}. We have established
+\begin{equation}
+ \B\text{ shields }\F,\qquad
+ \operatorname{rank}(\B)\le D,\qquad
+ M:=W(\B)\le W+C_0 W(W+1)/j .
+ \label{eq:protected}
+\end{equation}
+Here we may reduce $c_0$ in the short tests to ensure the required
+failure exponent. The construction can depend on the full host.
+
+\subsection{6.3. Tracing the first forbidden occurrence}
+
+Put $f=f_\B$ and $z_i=\EE f(X_i)$. For any $s$-uniform test family
+$\mathcal U$ with $0\le s\le D$ set
+\[
+ R_i(\mathcal U)=\EE f(X_i)\sum_{E\in\mathcal U}\ind_{\{E\subseteq X_i\}}.
+\]
+For $s\ge1$ write $J_i(\mathcal U)=\EE f(X_i)H_{\mathcal U}(X_i,v)$.
+Denote the $(s-1)$-uniform link at $w$ by
+$\mathcal U_w=\{E\setminus\{w\}:w\in E\in\mathcal U\}$.
+For $\epsilon=e^{-c_1r}$, \eqref{eq:one} gives
+\begin{equation}
+ J_i(\mathcal U)\le\frac{2^{s-1}}n\sum_w R_i(\mathcal U_w)+\epsilon,
+ \qquad s R_{i+1}(\mathcal U)\le(i+1)J_i(\mathcal U).
+ \label{eq:trace}
+\end{equation}
+The first inequality drops the restriction $w\in N(Y)$ from
+the nonnegative mean. For the second, delete a uniform vertex
+from $X_{i+1}$. Each internal edge has $s$ choices of a vertex
+that could have arrived last. Goodness is inherited on deletion.
+
+Set
+\[
+ V_i=\sum_{E\in\B} L_{|E|}(i/n)^{|E|},\quad
+ \rho=2^D D M/j,\quad \lambda=1+2\rho,
+\]
+\[
+ E_s=[j(2^D+1)]^s\epsilon,\quad
+ R=D(2^D+1)E_D,\quad y_i=z_i+iR .
+\]
+Shrink $\eta_0$ so $\rho\le1/2$. We induct simultaneously on $i$
+to maintain
+\begin{align}
+ R_i(\mathcal U)&\le L_s(\lambda i/n)^s |\mathcal U|\,y_i+E_s,
+      \label{eq:track}\\
+ y_{i+1}&\ge(1-\lambda^D(V_{i+1}-V_i))y_i. \label{eq:hazard}
+\end{align}
+The trace statement is immediate at $i=0$ or $s=0$ with $0^0=1$.
+By \eqref{eq:trace}, \eqref{eq:track} at $i$ implies
+\[
+ J_i(\mathcal U)\le
+  \frac{s L_s}{n}(\lambda i/n)^{s-1}|\mathcal U|\,y_i
+       +(2^D+1)E_{s-1},
+\]
+since $\sum_w|\mathcal U_w|=s|\mathcal U|$. The drop $z_i-z_{i+1}$
+is bounded by the sum of these insertion counts for the positive
+size levels of $\B$. Use $s i^{s-1}\le(i+1)^s-i^s$.
+The added $R$ absorbs all errors, giving \eqref{eq:hazard}.
+Its loss $v_i=\lambda^D(V_{i+1}-V_i)$ is at most
+$2^D DM/j=\rho$ by the upper difference bound $s j^{s-1}$.
+Hence $y_i\le\lambda y_{i+1}$. Inserting this back into the
+second part of \eqref{eq:trace} proves \eqref{eq:track} at
+$i+1$, since $(i+1)i^{s-1}\le(i+1)^s$ and
+$(i+1)(2^D+1)E_{s-1}\le E_s$.
+
+Now $1-v_i\ge e^{-\lambda v_i}$ because
+$\lambda(1-v_i)\ge1$. Multiplication and \eqref{eq:protected}
+give
+\[
+ z_j(\F)\ge z_j(\B)
+  \ge e^{-\lambda^{D+1}M}-jR
+  \ge e^{-W-C_1 W(W+1)/j}-e^{-c_3r}
+\]
+for fixed $C_1,c_3>0$. In the last step
+$\lambda^{D+1}=1+O_D(M/j)$ and $R$ is polynomial in $j$
+times an exponentially small error.
+
+\subsection{6.4. Closing both sides of the minimax bound}
+
+For $4jW\le1$, \eqref{eq:pin} and a union bound directly give
+$z_j(\F)\ge1-(1+1/j)W$ for sufficiently large $n$. This is at
+least $\exp(-W-4W(W+1)/j)$, using $e^{-x}\le1/(1+x)$.
+For $4jW\ge1$, increasing $C_1$ by four absorbs the additive error
+after shrinking $\eta_0$ again. Indeed the new exponent in absolute
+value is at most $c_3r/2$, and the difference of the two exponentials
+is at least $e^{-c_3r/2}\,4W/j\ge e^{-c_3r}$ for large $n$.
+Taking $\eta<\eta_0$ proves the lower bound in \eqref{eq:mixed}.
+
+For the reverse inequality, at each size $s$ repeatedly choose a
+present $s$-clique hitting the largest number of remaining
+$j$-cliques, stopping early if none remain. Double counting shows
+that the fraction removed is at least
+\[
+ \frac{\binom js}{|\K_s|}\ \ge\
+ \left(1-\frac{h^2+1}{j}\right)L_s(j/n)^s
+\]
+by \eqref{eq:pin} and $(j)_s\ge j^s(1-h^2/j)$.
+Multiplying the bounds $1-x\le e^{-x}$ proves the upper bound for
+arbitrary quotas and completes Theorem 2.

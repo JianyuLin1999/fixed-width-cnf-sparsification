@@ -1,0 +1,89 @@
+\paragraph{The sharp binary theorem.}
+In \texttt{Flagship.Binary}, \texttt{exact\_constants}
+in \texttt{TwoLimits} gives all four limits for infima over the common
+cover model. The declaration \texttt{joint\_upper} supplies one
+partition. The lower bound starts with \texttt{designs} and
+\texttt{section\_exists}. The proofs of \texttt{Queries.scarce} and
+\texttt{Scene.present} handle the single-zero and two-zero tests,
+respectively. The finite inequality \eqref{eq:two-retain} is
+\texttt{Design.one\_piece}. The declaration \texttt{profile}
+gives the maximum-degree consequence of the lower profile through \texttt{Resists}, including
+the partial-coverage test \texttt{Challenge} for ordinary and projected
+families. This proof uses the random alphabet of Section~\ref{sec:binary}.
+
+The namespace \texttt{Flagship.Binary.Paper} uses \texttt{Occurring}
+to require every input variable to occur after tautologies are
+discarded. Its feasibility condition \texttt{Possible} spells out
+$A(1+n)^d$ and the threshold on $n$. The theorem \texttt{constants}
+gives the same four limits directly in this convention.
+For Theorem~\ref{thm:profile} the two statements are
+\texttt{envelope\_upper} and \texttt{envelope\_lower}.
+The latter uses \texttt{ChallengeCurve} and counts only positive
+literals in retained input clauses, also in a projected parent.
+For Corollary~\ref{cor:curvecost}, see \texttt{both\_quantiles},
+\texttt{variational} and \texttt{moments}. The Lean copy of $\varphi$
+can be extended constantly to negative arguments. Its power maximum
+is proved using weighted arithmetic and geometric means.
+
+\paragraph{Explicit binary blocks.}
+The separate proof in \texttt{Flagship.Folded} uses
+\texttt{Frame.short\_list}, \texttt{Mix.small}, \texttt{Base.internal}
+and \texttt{Base.external}. The finite result is
+\texttt{Threshold.ready}, followed by \texttt{Ready.one\_piece}.
+The theorem \texttt{explicit\_curve} supplies \texttt{Certified}
+for all sufficiently small positive rates. This includes every
+permitted choice of prime, primitive element and injective numbering.
+The declaration \texttt{deterministic\_lower} returns the same
+\texttt{Lower} statement as the random argument. For the generation
+rules see \texttt{local\_access} and \texttt{Base.marking}. These
+cover the linear test and a count of pairs to mark. They do not
+verify the Python implementation or its running time.
+
+\paragraph{The uniform obstruction.}
+The new Lean project builds the single block, then fixes the law for
+each repetition count before quantifying over the output. Its file
+\texttt{Flagship.lean} exports the following declarations, all in the
+namespace \texttt{Flagship}.
+\begin{itemize}
+\item \texttt{hard\_block} proves Theorem~\ref{thm:uniform} for every
+$k\ge2000$. The construction can use any retained half of the coefficient
+vectors. The formal proof uses the uniform law on partial dual systems
+directly and the finite level estimate with constant $32$.
+\item \texttt{partial\_obstruction} and \texttt{exact\_obstruction} give
+Corollary~\ref{cor:base} for a polynomially bounded prefactor. The former
+allows a fixed positive fraction of the hard law. The latter assumes
+only equality of solution sets and the size and width bounds.
+\item \texttt{no\_uniform\_base} proves the negation of
+\texttt{Rate.UniformBase}. The width threshold, rate interval and
+quantifier order are explicit in \texttt{Rate.lean}.
+\item The namespace \texttt{Flagship.Existential} contains the projection
+consequence. The endpoints are
+\texttt{exact\_obstruction} and \texttt{no\_uniform\_base}.
+\end{itemize}
+The assembly passes through \texttt{Construction.block\_exists}.
+The inputs to the intermediate \texttt{Sampler} and \texttt{Block}
+interfaces are supplied by the polynomial and dual-system proofs.
+In particular \texttt{Poly.sampler} proves the local estimates and
+\texttt{Geometry.specified} supplies the specified-slot bound.
+\paragraph{The continuous range.}
+In \texttt{Flagship.Tuned}, \texttt{block\_exists} and
+\texttt{hard\_block} construct the two-parameter family and prove
+Lemma~\ref{lem:tuned}. The proof uses the same dual-system and restoration
+theorems. The parameter $d$ now controls the field and slot count,
+while $k$ is the arity of each challenge.
+\texttt{continuum} gives a block and the guarantee
+\texttt{Hard}, including unequal auxiliary budgets, partial coverage
+and literal occurrence. \texttt{bounds} checks both sides of
+\eqref{eq:range} in the common feasibility model.
+\texttt{base\_price}, \texttt{no\_inverse}, \texttt{necessary} and
+\texttt{sufficient} give Theorem~\ref{thm:cutoff} and its proof at
+$\eps=k^{-k}$. In \texttt{Window} each piece may choose either resource
+bound. The positive answer at very small rates uses
+\texttt{tiny} together with \texttt{Flagship.upper}.
+
+The combined verifier recompiles the release and extensions from source,
+checks the axioms of every local declaration, and replays the modules
+with the Lean kernel. The index points to selected
+statements. Check their hypotheses in the source or the verifier output. The project does not certify the
+running time of a generator, equivalence to a particular random-matrix
+implementation, or any claim of historical priority.

@@ -1,0 +1,102 @@
+\section{Adaptive negative literals and the cost of acceptance}
+\label{sec:conditioning}
+
+Fix a sound piece $G$ meeting \eqref{eq:budget}, and a template with
+at least $M/8$ free slots among $M=mt$ slots. Write $W\subseteq R^M$
+for the words whose assignments satisfy $G$. We will prove
+\begin{equation}\label{eq:word-cutoff}
+ |W|/|R|^M \le 2^{-kM/128}.
+\end{equation}
+No factor depending on $M$ can be afforded in the local error bound.
+This is why the choice of a second slot in a negative query requires care.
+
+\begin{lemma}[Restoring two-coordinate bounds]\label{lem:restoration}
+If \eqref{eq:word-cutoff} fails, we may fix fewer than $M/16$
+coordinates and retain a nonempty section of $W$. Write $\pi$ for
+the uniform law on the section and $\nu$ for the uniform law on $R$.
+For each remaining $i$ and every two distinct remaining $i,j$,
+\begin{equation}\label{eq:marginals}
+  \pi_i\le D\nu,\qquad \pi_{ij}\le D(\nu\times\nu),
+  \qquad D=2^{k/4}.
+\end{equation}
+These inequalities hold at each atom. Some free slot remains.
+\end{lemma}
+
+\begin{proof}
+Whenever one of the inequalities fails, fix the corresponding one or
+two letters at a violating atom of probability $p_0$. If $r$ letters
+are fixed, the relative density inside the remaining product grows by
+the factor $p_0 |R|^r>D$. A section of relative density at most one,
+starting above $2^{-kM/128}$, admits fewer than $M/32$ such steps.
+The stated count and both inequalities follow at termination.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:word-cutoff}]
+Suppose the bound fails. Use Lemma~\ref{lem:restoration} and fix a
+surviving free slot $i$. Retain the zeros of the fixed coordinates.
+Set every other variable to one except the points of a full challenge
+$e$ in slot $i$, which we set to zero. In particular the other
+unfixed slots have no zeros. With probability at least $1/2$ this
+assignment violates an input clause, hence falsifies a clause of $G$
+by soundness. Since $i$ is free, with probability at least $1/4$ this
+happens and the full positive clause on $e$ is absent from $G$.
+
+Define $\mathcal D$ to be the set of tuples $Y$ with one role omitted
+for which these same fixed zeros together with $Y$ falsify a clause
+of $G$. On the event just described, take a falsified clause.
+If every point of $e$ occurred positively, its $k$ literals would
+already exhaust the width and give precisely the missing clause.
+There is thus a point whose deletion preserves the violation.
+By uniform deletion,
+\[
+     \rho=\Pr(Y\in\mathcal D)\ge 1/(4k).
+\]
+
+For each $Y\in\mathcal D$, choose one falsified clause as a function
+of $Y$ alone. If $Y=Y_{f_i}$ on a word accepted by $G$, all positive
+literals of the chosen clause remain false. Negative literals at fixed
+coordinates cannot change. Consequently some negative point in a
+remaining slot must become zero. Write the query lists as empty on a
+miss. The local list has at most $k$ points outside $Y$. Its rescue
+probability is at most $2Dk/p$ by Lemma~\ref{lem:roles} and the first
+inequality in \eqref{eq:marginals}.
+
+For an external rescue fix the independent choice $o$ of roles and
+columns. Write $N_j(a,o)$ for the negative points queried in remaining
+slot $j\ne i$ when $f_i=a$. The expected number of external rescues
+for this fixed $o$ is bounded by
+\begin{align*}
+  &\sum_{j\ne i}\sum_{a,b\in R}\pi_{ij}(a,b)
+             \sum_{z\in N_j(a,o)}\mathbf{1}_{z\text{ on graph }b}\\
+  &\qquad\le D\sum_{a\in R}\nu(a)\sum_{j\ne i}\sum_{z\in N_j(a,o)}
+                  \Pr_{b\sim\nu}(z\text{ on graph }b)
+       \le 2Dk/p .
+\end{align*}
+Here both sums over $j$ range only over unfixed slots. Every term uses
+the same reference law $\nu$ for $a$, and
+$\sum_{j\ne i}|N_j(a,o)|\le k$ pointwise. We have not conditioned on a
+rare value of $a$ and asserted independence. We used the pair inequality
+before summing over the selected queries.
+
+Averaging also over $o$ gives $\bbE_\pi g(f_i)\le 4Dk/p$.
+On the other hand, the pointwise inequality
+$\rho^2\le (g-\rho)^2+2\rho g$ and \eqref{eq:role-var} give
+\[
+   \rho^2\le D\,\frac{2k\rho}{s}+\frac{8\rho Dk}{p}
+       \le \frac{10\rho Dk}{2^k}<\rho^2 .
+\]
+For the last strict inequality use $\rho\ge1/(4k)$ and
+$40k^2<2^{3k/4}$ for $k\ge2000$. The latter holds at $2000$ and
+persists since $(1+1/k)^2<2^{3/4}$. This contradiction proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Use the input and law of Section~\ref{sec:multi}. Lemma~\ref{lem:free}
+and \eqref{eq:word-cutoff} give
+\[
+  \mu(\Sol(G))\le 2^{-mk^2/256000}+2^{-kmt/128}
+             \le 2^{-mk^2/512000}.
+\]
+Indeed $t\ge k/2000$ and $mk^2/512000\ge1$.
+The assertion about all covers now follows from Corollary~\ref{cor:base}.
+\end{proof}

@@ -1,0 +1,343 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Clause savings and overlap in exact binary covers}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Clause savings and overlap in exact binary covers\hfil\textsf{WIDTH TWO}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.155}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\mathop{\rm D}}
+\newcommand{\cost}{M_b(t,s)}
+\newcommand{\sol}{\mathop{\rm sol}}
+\newcommand{\deficit}{\mathop{\rm def}}
+\newcommand{\wt}{\mathop{\rm alt}}
+\newcommand{\Range}{\mathcal S}
+\newcommand{\B}{\mathcal B}
+\newcommand{\st}{\star}
+\newcommand{\side}[1]{{\small\color{shade}#1\par}}
+{\small\color{accent}\textsf{RESEARCH NOTE 111b \hfill 17 DECEMBER 2026}}
+
+{\fontsize{23}{28}\selectfont\bfseries\color{ink}Clause savings and overlap in\\exact covers by binary CNFs\par}
+
+Take a set $S$ of Boolean assignments on $n$ variables. Represent $S$ as a finite union of solution sets of signed CNFs of width at most two, on the same variables. Allow up to $n-s$ clauses in each piece. We study the \emph{load}, the largest number of pieces accepting any one assignment. There is no restriction on the total number of pieces.
+
+\parhead{The structure behind a saving.} Each piece admits a disjoint refinement into products of $s$ factors on disjoint coordinates. Each factor is an edge or a three-vertex path in the Boolean cube. The remaining bits are fixed. The refinement preserves every point's load. Theorem 4 proves this even when clauses mix signs and connect arbitrary pairs of bits.
+
+\parhead{A complete test for saving one clause.} For any $S$ and integer $L\ge0$, a cover with $s=1$ and load at most $L$ exists precisely when
+\[
+       |T|\le 2L\,|N_S(T)|\qquad\text{for every }T\subseteq S.
+\]
+Here $N_S(T)$ contains points of $S$ differing in one bit from some member of $T$. A classical star-factor criterion supplies the graph-theoretic part. We include a short proof in the bipartite setting.
+
+\parhead{An input family.} In each of $t$ blocks of $b$ variables require all positive binary pairs. A solution has at most one zero per block. Two results quantify the distinction between covers and partitions.
+\begin{itemize}
+\item Fix $b\ge3$. If $s/t\to\alpha>2/b$, the minimum load grows exponentially at rate $\dd(\alpha\Vert 2/b)$ in natural units. For $s/t\le2/b$, at most $b$ layers suffice.
+\item A partition requires load one. If $b\to\infty$ and $t/b\to\infty$, the largest possible saving is $(2/\ln3+o(1))t/b$. The proof uses the exact load for one saving at every $t,b$.
+\end{itemize}
+\side{Sections 1--4 give the exponential rate, Sections 5--7 the structure and the general test, and Sections 8--11 the partition results. Section 12 lists Lean proofs and separate finite checks. The refinement can greatly increase the number of pieces, so these results do not supply the short covers in the main sparsification manuscript.}
+\newpage
+\section{1. The tradeoff}
+Write $[b]=\{1,\ldots,b\}$. In each block $u\in[t]$, the input $F_{t,b}$ contains the clause $x_{ui}\vee x_{uj}$ for every $i<j$ in $[b]$. A \emph{leaf} denotes the position of a unique zero. The \emph{centre} $\st$ denotes a block with no zero. Thus the solution set is $([b]\cup\{\st\})^t$. A \emph{full word} is in $[b]^t$.
+
+A cover is a finite indexed family $G_a$ of CNFs of width at most two, each with at most $bt-s$ clauses, such that $\bigcup_a\sol(G_a)=\sol(F_{t,b})$. Clauses are sets of literals. Units are allowed. All variables are original. Define
+\[
+ L=\max_{z\in\sol(F_{t,b})}\#\{a:z\in\sol(G_a)\},\qquad
+ \cost=\min_{\text{covers}} L.
+\]
+Repeated indices count separately. Feasibility and integrality give a minimum in the range below. The formal definition uses an infimum of real upper bounds.
+
+\parhead{Theorem 1.} Let $t\ge1$, $b\ge3$ and $s$ be a nonnegative integer. The cover problem is feasible exactly when $s\le t$. Put $p=2/b$ and $x=s/t$. For feasible budgets,
+\[
+ \begin{array}{ll}
+    1\le\cost\le b,& x\le p,\\[3pt]
+    B\le\cost\le(tb+1)(t+1)B+1,& x\ge p,
+ \end{array}
+ \qquad B=\left(\dfrac{1-x}{1-p}\right)^{t-s}\left(\dfrac{x}{p}\right)^s.
+\]
+Throughout, $0^0=1$. For $b=2d$ we have $M_{2d}(t,t)=d^t$. For $b=4$ and $s\ge1$ we have $M_4(2s,s)=2$.
+
+Let $\dd(y\Vert p)=y\ln(y/p)+(1-y)\ln((1-y)/(1-p))$, with the continuous endpoint convention. Along every feasible sequence $s_t/t\to\alpha$,
+\[
+ \lim_{t\to\infty}\frac{\ln M_b(t,s_t)}{t}
+ =\dd(\max\{\alpha,p\}\Vert p).
+\]
+The rate vanishes throughout an interval of positive length. Rate zero alone cannot settle whether a partition exists.
+
+\side{Formal entry points include \lean{Scheme.max\_saving}, \lean{tradeoff}, \lean{small}, \lean{exact\_endpoint}, \lean{limit} and \lean{Parity.critical}. The total number of pieces is a different resource from $L$.}
+\newpage
+\section{2. Simultaneous erasures in a single piece}
+Fix a sound piece $G$, meaning $\sol(G)\subseteq\sol(F_{t,b})$. Let $z$ be a full word accepted by $G$. The following fact applies regardless of the signs of its clauses.
+
+\parhead{Lemma 2.} There are $s$ distinct blocks $J$ such that
+\begin{enumerate}
+\item Replacing the leaves of $z$ by centres in any subset of $J$ preserves membership in $\sol(G)$.
+\item For each $u\in J$, fix any legal pattern in the other blocks. At most two leaf choices at $u$ can then give a solution of $G$.
+\end{enumerate}
+In particular $s\le t$ whenever a cover exists.
+
+\parhead{Proof.} Mark one variable per clause. For a positive pair within one block whose two entries are both true at $z$, mark the unique zero of that block. In every other case choose a true literal of the clause and mark its variable. Repeated marks are allowed.
+
+Every true variable must be marked. Otherwise changing it to zero leaves every ordinary chosen literal true. An exceptional pair still has at least one true variable. The resulting word satisfies $G$ and has two zeros in a block, contradicting soundness. Since $G$ has at most $bt-s$ clauses, there are at least $s$ unmarked zeros. Pick $s$ of them. Changing any subset of these zeros to ones keeps every ordinary chosen literal true and preserves the exceptional pairs. This proves the first assertion.
+
+Fix the other blocks, and suppose two distinct leaves $i,j$ give accepted words. Setting both $i$ and $j$ to zero must violate a clause of $G$. Restoring either entry to one makes this clause true. It must contain both positive literals, so width two forces precisely the pair $x_{ui}\vee x_{uj}$.
+
+If three leaves were possible, two would be different from $z_u$. Their positive pair was true in both entries at $z$. The exceptional marking rule would therefore have marked $z_u$, a contradiction. \hfill$\square$
+
+\side{The second assertion concerns every setting of the other blocks. A bound only in the fibre containing $z$ would not justify recovery after several erasures. See \lean{Tagged.valid}, \lean{force\_pair} and \lean{Tagged.narrow}.}
+\newpage
+\section{3. Counting erasures with weights}
+\parhead{Lemma 3.} For every cover of load at most $L$ and all $a,c\ge0$,
+\begin{equation}
+ b^t a^{t-s}(a+c)^s\le L(ba+2c)^t.
+\end{equation}
+
+\parhead{Proof.} For each full word choose an accepting piece and the $s$ coordinates furnished by Lemma 2. Erase any subset of those coordinates, turning leaves into centres. A pattern $w$ with $k$ erased entries receives weight $a^{t-k}c^k$ per preimage. A full word contributes exactly $a^{t-s}(a+c)^s$. This gives the left-hand side.
+
+For a fixed pattern $w$ and a fixed accepting piece, each erased coordinate has at most two possible original symbols. Indeed a putative preimage can restore just that coordinate of $w$ and remain accepted by the same piece. Apply the second part of Lemma 2 with all other entries as in $w$. Once a preimage exists, these sets of at most two symbols can be read directly from the piece and $w$.
+
+There are at most $2^k$ preimages per piece, and at most $L$ pieces at $w$. Summing over all patterns gives the right-hand side of (1). \hfill$\square$
+
+\parhead{Optimizing.} In (1) replace $a+c$ by $y$ and divide by $b^t$. This gives
+\[
+ a^{t-s}y^s\le L\big((1-p)a+py\big)^t,\qquad 0\le a\le y.
+\]
+If $x\ge p$, choose $a=(1-x)/(1-p)$ and $y=x/p$. The bracket equals one. This proves $B\le L$, including $x=1$.
+
+For $s=t$ every full word can be erased to the all-centre word. At most $2^t$ full words can be charged to any one accepting piece there. Thus the load at this specific word is at least $(b/2)^t$. For a partition, differentiating the inequality from the right at $a=y=1$, holding $a$ fixed, gives $s\le pt$. Section 6 gives a different necessary condition that improves this for $b=4$.
+
+\side{The formal proof sums over every accepting piece in the lower estimate, which can only increase that sum. The comparison is \lean{Scheme.lower}.}
+\newpage
+\section{4. From pairs to covering rows}
+A row chooses an unordered pair of distinct positions in each block. In each block, partition the alphabet into a flexible cell consisting of the centre and the chosen pair, and singleton cells for the outside leaves. A singleton costs $b$ units. The flexible cell costs $b-1$ clauses, namely $b-2$ positive units outside the pair and the positive pair itself.
+
+Take products of these cells. Keep only products with at least $s$ flexible blocks. Each remaining product is one sound piece of cost at most $bt-s$. The products from one row are disjoint. We need only enough rows that each full word has a leaf in the chosen pair in at least $s$ coordinates of some row. A pattern containing centres can be completed arbitrarily to a full word. Replacing the extra leaves by centres preserves every flexible hit.
+
+\parhead{Two direct choices.} Arrange the $b$ symbols on a cycle. Use $b$ rows, each taking the same cyclic pair in all coordinates. Any full word scores $2t$ hits in total, so one row scores at least $s$ when $bs\le2t$. For $b=2d$ a partition into $d$ pairs gives $d$ rows with total score $t$. At $s=t$ instead use all $d^t$ sequences of these pairs. Section 3 proves the optimality of this last number.
+
+\parhead{Covering a higher target.} In one random row choose independent uniform cyclic pairs. For each fixed word the probability of exactly $s$ hits is
+\[
+ Q=\binom ts p^s(1-p)^{t-s}.
+\]
+Choose $N=\lceil(tb+1)/Q\rceil$ independent rows. The expected number of words missed at this level is at most $b^t(1-Q)^N\le b^t e^{-tb-1}<1$. Therefore some $N$ rows suffice.
+
+With $x=s/t$, the quantity $QB=\binom ts x^s(1-x)^{t-s}$ is the mass at a mode of the binomial distribution of parameters $t,x$. This follows by taking the ratio of consecutive terms. It is one at $x=1$ and in all cases at least $1/(t+1)$. This proves the upper bound of Theorem 1.
+
+\side{The probabilistic argument is a finite counting argument in \lean{net\_exists}. The elementary mode estimate is \lean{mode}. The conversion into exact signed covers appears in \lean{Palette.Net.scheme}.}
+\newpage
+\section{5. The limit and the partition question}
+Define $R_b(x)=\dd(\max\{p,x\}\Vert p)$. For $s\le t$ the previous bounds imply
+\[
+ R_b(x)\le\frac{\ln\cost}{t}
+ \le R_b(x)+\frac{\ln(4(b+2))+2\ln t}{t}.
+\]
+Indeed $\ln B=t\dd(x\Vert p)$ for $x\ge p$ and the remaining factors are bounded by $4(b+2)t^2$. The error tends to zero uniformly in $s$ for fixed $b$. Continuity of $x\ln x$ at zero with its usual extension gives Theorem 1's limit, also for sequences approaching either endpoint or $p$.
+
+\parhead{Three exact examples for $b=4$.} Clause budgets $3t$, $7t/2$ and $4t$ give least loads $2^t$, $2$ (positive even $t$) and $1$ respectively. The middle example uses the obstruction in Section 6. The last uses singleton assignments.
+
+\parhead{An atom on $n$ bits.} Choose a centre $A\in\{0,1\}^n$ and $s$ pairwise disjoint nonempty groups of bit positions, each of size at most two. For each group independently allow either no change to $A$ or one flip within the group. Keep every bit outside these groups fixed. This product consists of edges and three-vertex paths. A two-bit group gives the centre and two neighbours, with the opposite corner absent.
+
+\parhead{Theorem 4 (refinement).} Let $G$ be a signed CNF of width at most two, with at most $n-s$ clauses. Its solution set has a partition into atoms with $s$ groups. Conversely each such atom has a width-two description with $n-s$ clauses. Thus in any finite indexed cover by such formulas one can replace the pieces by atoms, preserving the exact number of pieces accepting each point.
+
+\parhead{The easy direction.} Pin each bit outside the groups by a unit clause. For each group of size two impose one clause, satisfied when at least one bit agrees with the centre. A size-one group needs no clause. Each group saves one clause. A disjoint refinement of each piece preserves the pointwise counts, even in the presence of repeated pieces.
+
+\parhead{Starting the other direction.} We may have some fixed bits. Count only the $n'$ free bits and suppose at most $n'-s$ clauses remain. For $s=0$ use singleton pieces. Otherwise, if a free bit occurs in both signs, split into the two values of that bit. Each branch deletes a satisfied clause and fixes the bit, maintaining the same saving. Apply induction on $n'$.
+
+\side{A clause satisfied by the fixed bits may be deleted. An empty solution set uses no atoms. The argument also works with tautologies.}
+\newpage
+\section{6. A deficient set of coordinates}
+Suppose each free bit now occurs in at most one sign. Choose an inclusion-minimal nonempty set $X$ of free bits incident to fewer than $|X|$ clauses. The full set of free bits has this property. Deleting any one bit from $X$ leaves at least $|X|-1$ incident clauses. Thus exactly $|X|-1$ clauses meet $X$, each of them on at least two distinct bits of $X$. Width two implies that all these clauses lie entirely inside $X$.
+
+The average number of clauses meeting a bit of $X$ is less than two. An isolated bit gives a free edge factor. Remove that bit and apply induction with saving $s-1$. Otherwise take a bit $i$ with a unique incident clause, on $i,j$. Call a value \emph{good} if it makes its literal in that pair true.
+
+Within $X$, fix all bits except $i,j$. Whenever this fibre is nonempty it includes the assignment where both are good. Making $j$ good can never spoil a clause. With $j$ good, $i$ is free. With $j$ bad, $i$ must be good and other clauses may rule this out. Hence the fibre is an edge or the path of three points about the all-good pair.
+
+For each such fibre the remaining variables outside $X$ have $n'-|X|$ free bits and at most $(n'-|X|)-(s-1)$ clauses. The choices inside and outside are independent. Apply induction outside $X$ and adjoin the fibre as a new factor. The resulting products are disjoint and exhaustive. This proves Theorem 4. \hfill$\square$
+
+\parhead{Corollary 5 (parity).} For any solution set $S$ as in Theorem 4, or a disjoint union of such sets, let $\wt(S)$ be the number of points with an even number of zeros minus the number with an odd number. Then
+\begin{equation}
+                  3^s|\wt(S)|\le |S|.
+\end{equation}
+An edge factor cancels the signed sum. A three-point path has signed sum of absolute value one and size three. Multiply across factors and sum over the partition. A product of positive pairs attains equality.
+
+For $F_{t,b}$ the signed and ordinary counts are $(1-b)^t$ and $(b+1)^t$. A partition therefore requires $3^s(b-1)^t\le(b+1)^t$. When $b=4$ and $t=2s>0$ this fails since $27^s>25^s$. Section 4 supplies two layers. \hfill$\square$
+\newpage
+\section{7. An exact criterion for any solution set}
+Let $S\subseteq\{0,1\}^n$ and $T\subseteq S$. Write $N_S(T)$ for the open neighbourhood in the subgraph of the Boolean cube induced by $S$. Thus $N_S(T)$ may intersect $T$.
+
+\parhead{Theorem 6.} For any integer $L\ge0$, the set $S$ has an exact cover of load at most $L$ by signed binary formulas of cost at most $n-1$ if and only if
+\begin{equation}
+       |T|\le 2L\,|N_S(T)|\quad\text{for all }T\subseteq S.
+\end{equation}
+Here a binary formula is a CNF of width at most two. The input set itself need not have a binary description.
+
+\parhead{Necessity.} Use Theorem 4 to refine to edges and paths. For each such piece $P$,
+$|T\cap P|\le 2|N_S(T)\cap P|$.
+Indeed if the centre belongs to $T$ all its leaves are neighbours. Otherwise, if any leaf is in $T$, the centre is a neighbour. Sum over $P$ and use the load bound.
+
+\parhead{Sufficiency.} We give the bipartite star-factor argument explicitly. By Hall's theorem, (3) gives an injection
+\[
+   x\longmapsto (f(x),\ell(x),e(x))\in S\times[L]\times\{0,1\}
+\]
+with $f(x)$ adjacent to $x$. The next step prevents a vertex from having to serve both as a leaf and as a centre.
+
+For $Z\subseteq S$ put $F(Z)=f(S\setminus Z)$. The map $F$ reverses inclusion, so $F^2$ has a fixed point $X$, obtained by iterating from the empty set. Put $Y=F(X)$. Take $Z$ to consist of the even vertices of $X$ and the odd vertices of $Y$. Since every edge joins opposite parities, the even vertices of $F(Z)$ are those of $F(Y)=X$ and the odd ones those of $F(X)=Y$. Thus $F(Z)=Z$.
+
+For each $z\in Z$, group the leaves $x\notin Z$ with $f(x)=z$ by the label $\ell(x)$. Each nonempty group has size one or two. Together with $z$ it is one atom and uses at most $n-1$ clauses. The leaves appear once and each centre appears between one and $L$ times. \hfill$\square$
+\newpage
+\section{8. Products of stars have normalized matching}
+For $t,b\ge1$, let $P$ and $Q$ be the two parity classes of the solutions of $F_{t,b}$. Each class is nonempty. Include $t=0$ temporarily for the induction. Write $x\sim y$ for one-bit adjacency.
+
+\parhead{Lemma 7.} For either order of the two classes, and any real functions $f,g$ on the solution set satisfying $f(x)\le g(y)$ whenever $x\sim y$, we have
+\[
+                   |Q|\sum_{x\in P} f(x)\le |P|\sum_{y\in Q}g(y).
+\]
+
+\parhead{Proof.} At zero blocks both sides vanish. In adding a block, write $u,v$ for the old sizes of $P,Q$ respectively. The new sizes are $u+bv$ and $v+bu$. Write $F,H$ for the sums of $f$ over the new first class when the new coordinate is a centre, or any leaf, respectively. Use $G,K$ for the corresponding sums of $g$ over the new second class.
+
+Induction inside each slice and comparison along the new edges give, in this order,
+\[
+ vF\le uG,\qquad uH\le vK,\qquad bF\le K,\qquad H\le bG.
+\]
+The slice at a leaf uses the opposite order of the old classes. For example, each point counted by $F$ is adjacent to all $b$ points in the new leaf slices with the same old coordinates. We want
+\[
+      (v+bu)(F+H)\le (u+bv)(G+K).
+\]
+When $u\ge v$, multiply the first three comparisons by $u+bv$, $v+bu$ and $u^2-v^2$, respectively. Adding gives the desired inequality multiplied by $u$. When $v\ge u$, multiply the first, second and fourth comparisons by $v+bu$, $u+bv$ and $v^2-u^2$. Adding gives the inequality multiplied by $v$. The larger class is nonempty. \hfill$\square$
+
+Apply the lemma to $f=\mathbf1_T$ and $g=\mathbf1_{N_S(T)}$. If both $|P|\le2L|Q|$ and $|Q|\le2L|P|$ hold, the two orders give (3) upon addition. Conversely, taking the whole of either class in (3) forces these inequalities. Hence testing these two classes suffices.
+
+\side{The graph is the Cartesian product of $t$ stars with $b$ leaves. The calculation in this section is a normalized matching argument, independent of the clause syntax.}
+\newpage
+\section{9. The cost of requiring a partition}
+\parhead{Theorem 8.} For $b,t\ge1$ set $V=(b+1)^t$ and $D=(b-1)^t$. Then
+\[
+       M_b(t,1)=\left\lceil\frac{V+D}{2(V-D)}\right\rceil .
+\]
+In particular, saving one clause permits a partition exactly when $3D\le V$.
+
+Indeed the larger and smaller parity classes have sizes $(V+D)/2$ and $(V-D)/2$. Use Lemma 7 and Theorem 6. The claim for $b=1$ uses a declared set of $t$ variables, with no input clauses.
+
+\parhead{Theorem 9.} Let $s_*(t,b)$ be the largest integer $s$ for which a partition is possible. For $b\ge2$, define $m=\lceil(b+1)\ln3/2\rceil$. Then
+\[
+ \lfloor t/m\rfloor \le s_*(t,b)\le \frac{t}{\ln3}\ln\!\frac{b+1}{b-1}.
+\]
+For every sequence with $b\to\infty$ and $t/b\to\infty$,
+\begin{equation}
+                \frac{b\,s_*(t,b)}{t}\ \longrightarrow\ \frac{2}{\ln3}.
+\end{equation}
+
+\parhead{Proof.} The upper bound is Corollary 5. For the lower bound use
+\[
+  \frac{2}{b+1}\le\ln\!\frac{b+1}{b-1}\le\frac{2}{b-1}.
+\]
+Theorem 8 gives a partition saving one clause on each group of $m$ blocks. Take products of these partitions and use singleton pieces on any remaining blocks. The savings add and the partitions remain disjoint. For $t>0$ the resulting bounds imply
+\[
+ \frac{2}{\ln3+(\ln3+2)/b}-\frac bt
+ \le\frac{b\,s_*(t,b)}{t}\le\frac{2}{\ln3-(\ln3)/b}.
+\]
+Both extremes tend to $2/\ln3$. \hfill$\square$
+
+\side{Thus the leading constant for partitions is about $1.82048$ in this joint limit. The elementary row construction allows saving $\lfloor 2t/b\rfloor$ with load at most $b$. That load bound grows with $b$. The exponential-rate assertion of Theorem 1 was for fixed $b$.}
+\newpage
+\section{10. A small partition one can check by hand}
+Let $P_t$ be the least clause budget for a partition on $t$ blocks of size four, with any finite number of pieces. Singletons give $P_t\le4t$. Our lower bound determines $P_1=4$ and $P_2=8$. It also gives $P_3\ge11$. We describe an explicit partition giving $P_3=11$. The example has both a Lean certificate and a direct truth-table check.
+
+Use symbols $0,1,2,3,4$, with $0$ the centre. In a single coordinate, a cell fixing one symbol costs four units. A flexible cell containing $0$ and one or two leaves costs three clauses. Partition the leaves into groups $A_0=\{1,2\}$ and $A_1=\{3,4\}$. For each consecutive pair in the cyclic list
+\[
+ 000,\ 001,\ 011,\ 010,\ 110,\ 111,\ 101,\ 100,
+\]
+let $u$ be the unique changing coordinate. From the starting word $z$, use $\{0\}\cup A_{z_u}$ at $u$ and choose one leaf of $A_{z_j}$ at each other coordinate. These $32$ cells partition the $64$ full words and use $32$ distinct single-centre words. The latter are distinct because they record the edge traversed in the cube, together with the two retained leaves.
+
+The remaining $11$ cells are listed below. A string such as $034$ in a column denotes the set $\{0,3,4\}$. Each row expands over its indicated choices.
+\begin{center}\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccl@{}}
+\hline
+Block 1&Block 2&Block 3&Choices\\ \hline
+$0$&$k$&$034$&$1\le k\le4$\\
+$k$&$0$&$012$&$k\in\{3,4\}$\\
+$\{0,a\}$&$0$&$a$&$a\in\{1,2\}$\\
+$a$&$0$&$\{0,c\}$&$a,c\in\{1,2\}$ and $a\ne c$\\
+$0$&$0$&$034$&one choice\\ \hline
+\end{tabular}\end{center}
+The unused edges are $*01,*11,0*0,1*0$, where $*$ marks the varying coordinate. The first four rows fill just those gaps at the single-centre level. The table also covers every word with two or three centres exactly once. Taking products gives $P_t\le4t-\lfloor t/3\rfloor$. A larger certificate improves this bound.
+\newpage
+\section{11. Five blocks and two savings}
+\parhead{Proposition 10.} For four-leaf blocks,
+\[
+ \left(4-\frac{\ln(5/3)}{\ln3}\right)t\ \le\ P_t\ \le\
+                 4t-\lfloor 2t/5\rfloor .
+\]
+In particular $P_1,\ldots,P_6$ are $4,8,11,15,18,22$. The bounds leave the general fixed-$b$ partition problem open.
+
+\parhead{A certificate.} In the first two positions group leaves $3,4$ under symbol $3$. In the last three positions group the pairs $1,2$ and $3,4$ under symbols $1$ and $2$ respectively. Zero always denotes the centre. Each table entry is a box. A dot separates coordinates, and digits within a coordinate list its allowed symbols.
+
+\begin{center}
+{\fontsize{10.95}{11.3}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{0.97}
+\begin{tabular}{@{}llll@{}}
+\hline
+\texttt{012.012.0.0.1} & \texttt{03.01.0.0.0} & \texttt{01.3.0.1.02} & \texttt{3.03.2.2.01} \\
+\texttt{012.012.0.0.2} & \texttt{03.02.2.1.0} & \texttt{02.3.1.0.02} & \texttt{1.2.02.01.0} \\
+\texttt{012.012.1.1.2} & \texttt{03.03.2.1.2} & \texttt{03.3.1.2.02} & \texttt{2.1.02.02.0} \\
+\texttt{012.012.2.2.1} & \texttt{012.1.01.2.1} & \texttt{0.01.01.1.1} & \texttt{3.1.01.01.1} \\
+\texttt{012.01.1.0.1} & \texttt{012.1.02.1.2} & \texttt{1.012.01.1.1} & \texttt{3.2.02.01.2} \\
+\texttt{012.01.1.0.2} & \texttt{012.3.02.1.1} & \texttt{1.01.01.0.0} & \texttt{3.3.01.02.1} \\
+\texttt{012.02.0.1.2} & \texttt{01.1.02.2.0} & \texttt{2.012.01.2.2} & \texttt{3.3.02.02.2} \\
+\texttt{012.02.0.2.1} & \texttt{03.2.01.1.1} & \texttt{3.012.02.2.2} & \texttt{2.0.02.1.01} \\
+\texttt{012.03.1.2.1} & \texttt{012.1.2.02.2} & \texttt{3.01.02.0.2} & \texttt{2.1.02.1.01} \\
+\texttt{012.03.2.2.2} & \texttt{012.2.1.02.1} & \texttt{3.02.01.0.1} & \texttt{2.2.02.1.01} \\
+\texttt{01.012.0.2.2} & \texttt{012.2.2.01.2} & \texttt{3.03.01.1.2} & \texttt{2.3.01.2.02} \\
+\texttt{01.012.1.1.0} & \texttt{012.3.1.01.1} & \texttt{1.012.2.01.1} & \texttt{3.0.01.1.01} \\
+\texttt{01.01.0.1.0} & \texttt{012.3.2.02.1} & \texttt{1.03.2.02.0} & \texttt{3.1.02.1.02} \\
+\texttt{01.02.0.2.0} & \texttt{01.1.2.01.0} & \texttt{2.02.0.02.0} & \texttt{3.2.02.2.01} \\
+\texttt{01.03.2.0.2} & \texttt{01.3.0.02.2} & \texttt{2.03.2.01.2} & \texttt{3.3.01.1.01} \\
+\texttt{02.012.1.2.0} & \texttt{02.3.0.02.1} & \texttt{1.012.1.2.02} & \texttt{1.3.0.02.01} \\
+\texttt{02.012.2.0.1} & \texttt{02.3.2.01.0} & \texttt{1.03.2.1.02} & \texttt{1.3.1.02.02} \\
+\texttt{02.01.1.0.0} & \texttt{03.2.0.01.0} & \texttt{2.012.1.1.01} & \texttt{2.3.0.01.02} \\
+\texttt{02.02.2.0.0} & \texttt{03.3.0.02.0} & \texttt{3.012.1.2.01} & \texttt{3.1.1.01.02} \\
+\texttt{02.03.2.2.0} & \texttt{012.2.1.0.02} & \texttt{3.01.0.2.01} & \texttt{3.1.2.02.01} \\
+\texttt{03.012.1.2.2} & \texttt{012.2.2.2.02} & \texttt{3.02.2.0.01} & \texttt{3.2.1.01.02} \\
+\texttt{03.012.2.1.1} & \texttt{012.3.1.1.02} & \texttt{3.03.1.0.02} & \texttt{3.3.2.01.01} \\
+\hline
+\end{tabular}}
+\end{center}
+These $88$ boxes partition the $4^2 3^3=432$ compressed words. A group alone in a coordinate splits into singleton choices of its leaves. A group with zero expands to a single flexible cell. This gives $382$ boxes with exactly two flexible positions each. There are $8$ boxes of size four, $91$ of size six and $283$ of size nine. The boxes partition all $3125$ solutions at cost $18$.
+
+Use a five-block partition for each full group of five. If the remainder is three or four, use Section 10 once. Pin leftover bits. This gives the upper bound. The lower bound follows from (2). \hfill$\square$
+\newpage
+\section{12. Verification and context}
+\parhead{Lean proofs.} The Lean 4.33.1 proofs in \lean{research/lean/multiplicity} share the assignment and clause definitions of the sparsification proofs. Names below omit \lean{Flagship.Binary}.
+
+\begin{itemize}
+\item In \lean{Multiplicity}, \lean{Scheme}, \lean{Bounded} and \lean{prices} define the problem. See \lean{face}, \lean{recovery} and \lean{Scheme.lower} for the erasure argument, then \lean{tradeoff}, \lean{precision} and \lean{limit}.
+\item In \lean{Stars}, \lean{normal\_form}, \lean{refine\_family} and \lean{formula\_budget} prove the refinement and its converse. \lean{criterion} and \lean{test\_all} give the one-clause test. \lean{Parity.bias} also proves (2) directly using cancellation at a leaf.
+\item In \lean{Stars.Balance}, see \lean{normalized}, \lean{exact\_one} and \lean{partition\_test}. For (4), use \lean{joint\_limit} in \lean{Stars.Repetition}.
+\item In \lean{Multiplicity.Boxes}, see \lean{certificate}, \lean{three}, \lean{five} and \lean{improved}. Both finite partitions are checked by kernel reduction of a recursive verifier. The five-block witness was found using a SAT search. No solver is used in verification.
+\end{itemize}
+
+\parhead{Independent calculations.} The script \lean{multiplicity.py} finds minimum clause counts for $4169$ nonempty signed binary truth tables on four variables and checks constructions through three blocks. The script \lean{stars.py} compares (3) to direct representability for all $65{,}536$ subsets of the four-cube. It expands Section 11 and checks the resulting clauses on all $2^{20}$ assignments. These are separate finite tests.
+
+\parhead{Context.} Critical clauses and Hamming neighbours are classical. See \href{https://courses.cs.washington.edu/courses/cse599i/24sp/papers/PaturiPudlakZane_1997_focs.pdf}{Paturi, Pudl\'ak and Zane}. For alternating counts on trees see \href{https://arxiv.org/pdf/0904.4819}{Levit and Mandrescu, Theorem 2.4}. Bounded star factors have a general graph criterion due to \href{https://doi.org/10.1016/0012-365X(82)90048-6}{Amahashi and Kano (1982)}. Section 7 gives a self-contained bipartite proof. The step connecting this criterion to arbitrary signed binary representations is Theorem 4. Priority and the correspondence to the intended models need independent review.
+\end{document}

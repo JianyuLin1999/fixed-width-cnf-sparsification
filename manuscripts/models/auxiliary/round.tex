@@ -1,0 +1,141 @@
+
+\section{3. One round of the construction}
+
+A local grid is $U^k$. Its cells have one of three colors. A red
+cell is a required edge that still has to be covered. Blue cells are
+required edges already covered. A white cell is forbidden. A round
+selects some boxes containing no white cell and paints their cells
+blue. All required edges must be covered by the end. Initially
+the white mass is $a=1-p$, and the red mass is $p$.
+
+At the start of the round under analysis the cells are independent.
+Their red, white and blue probabilities are respectively
+$u,a,1-\theta$, where
+\[
+       0<u\le p,\qquad \theta=u+a,\qquad
+       \lambda=\log(\theta/u)>0 .
+\]
+Here $u$ is bounded below by a positive constant during the main
+rounds. Empty color classes are allowed for blue.
+We need a fixed book on $U$ and a rule, possibly randomized, that
+takes $u$ to $u-\Delta$ at each cell. The expected price we seek
+per cell is close to $\Delta\lambda/(kL)$.
+
+\subsection{3.1. A tilted reward}
+
+Assign weights $w(\Red)=e^\lambda$, $w(\Blue)=1$, $w(\White)=0$.
+Their mean is one. For a box $C$ of $d$ cells and a small $\eta>0$
+write $r_C$ for its red count and define
+\[
+      W_C=\Big(\prod_{v\in C}w(x_v)\Big)
+               \ind\{r_C\le(\theta+\eta)d\}.
+\]
+If $d\eta^3\ge1$, then
+\begin{align}
+  & 0\le W_C\le e^{\lambda(\theta+\eta)d},\qquad
+     \EE W_C\le 1,\qquad
+     \EE (r_C W_C)\ge(\theta-\eta)d,\tag{4}\\
+  & \EE W_C W_{C'}\le e^{\lambda |C\cap C'|}.\tag{5}
+\end{align}
+Indeed, under the untruncated product weight the red count is
+$\Bin(d,\theta)$, and its variance is at most $d$. Truncation loses
+at most $d/(\eta^2 d)\le\eta d$ in its expectation. For (5) remove
+the truncations and charge one extra factor $e^\lambda$ at each
+intersection cell. The remaining product over the union has mean one.
+Only boxes with no white cells have positive weight.
+
+\subsection{3.2. Random transversals with shared sides}
+
+Take $U=[s]\times[m]$, $d=s^k$, and let $M=(sm)^k$ be the number
+of cells. In each of $k$ directions independently sample $B$ sides
+of size $s$. A side takes one uniformly chosen vertex in each of
+the $s$ slots, independently. Use all $N=B^k$ index words. They
+define boxes $C_i$, with repetitions allowed. The table of choices
+is denoted by $A$ and is independent of the colors.
+
+\head{Lemma 4 (pair estimate)}
+Suppose $s,m,B\ge1$ satisfy
+\begin{equation}
+    m^k\le B,\qquad
+    (s/m)\exp(\lambda s^{k-1})\le1 .
+    \tag{6}
+\end{equation}
+Then, writing $K=e^{\lambda+k}+ke$ with $e=\exp(1)$,
+\begin{equation}
+ \EE_A\sum_{i\ne h}|C_i\cap C_h|\,\EE_x W_{C_i}W_{C_h}
+              \le N^2\frac{d}{m^k}\,K . \tag{7}
+\end{equation}
+Pairs are ordered. Two different indices may define the same box.
+
+\emph{Proof.}
+For one pair let $r_j$ be the intersection size of the two sides
+on axis $j$. Then $R=|C_i\cap C_h|=\prod_j r_j$. Shared indices
+give $r_j=s$. Every other $r_j$ has law $\Bin(s,1/m)$ and the
+different axes are independent. By (5) it suffices to bound
+$\EE_A R e^{\lambda R}$. Put $t=\lambda s^{k-1}$. For a nonshared
+axis, writing $r=r_j$,
+\[
+ \EE e^{tr}\le \exp((s/m)e^t)\le e,\qquad
+ \EE [r e^{t(r-1)}]\le (s/m)\exp((s/m)e^t)\le es/m .
+\]
+For the second inequality, distinguish one successful slot and
+take the moment on the other $s-1$ slots.
+
+If all indices differ, whenever $R>0$ telescoping the product gives
+\[
+        R\le 1+s^{k-1}\sum_j(r_j-1).
+\]
+Thus $R e^{\lambda R}\le e^\lambda\prod_j r_j e^{t(r_j-1)}$,
+also when $R=0$. Independence gives an upper bound
+$e^{\lambda+k}d/m^k$. Otherwise choose any nonshared axis $j$.
+Since $i\ne h$ there is at least one. From
+$R\le s^{k-1}r_j$ and $R\le d$ the expectation is at most $de$.
+For each $i$ at most $kN/B$ words share at least one index.
+Equation (7) follows from $B\ge m^k$.\hfill$\square$
+
+\subsection{3.3. Fixing the library}
+
+For a positive constant $c\le1$ assume
+\begin{equation}
+  2\eta<\theta,\qquad cK\le\eta/2,\qquad
+  m^k e^{\lambda(\theta+\eta)d}\le B^k .
+  \tag{8}
+\end{equation}
+Conditional on the table and on the colors, activate each index
+independently with probability $\tau W_{C_i}$, where $\tau=cm^k/N$.
+These probabilities are at most one by (4) and (8). Let $G$ count
+distinct red cells newly covered, and $D$ count activated indices.
+Repeated indices in the list of boxes can be charged in full.
+Writing $v=(\theta-2\eta)d>0$, (4) and the ordered-pair correction
+give
+\[
+\begin{split}
+ \EE [G-vD]
+ &\ge N\tau\,\eta d
+       -\tau^2\,\EE_A\sum_{i\ne h}
+             |C_i\cap C_h|\,\EE_x W_{C_i} W_{C_h}\\
+ &\ge (\eta c-c^2 K)M \ \ge\ (\eta c/2)M.
+\end{split}
+\tag{9}
+\]
+For a red cell with $z$ active incident indices the pointwise
+inequality used here is $\ind\{z>0\}\ge z-z(z-1)$. Including nonred
+cells in the correction can only decrease the lower bound.
+
+For each table and coloring choose a deterministic action with
+$G-vD$ at least its conditional mean among the valid actions.
+Averaging over the table yields a single table satisfying (9) in
+expectation over the colors. This table is fixed for all subsequent
+uses and all ambient groups.
+
+To equalize cell marginals, identify $U$ with a cyclic group. Include
+all translates of its $kB$ sides, so the new book has size at most
+$|U| kB$. Randomly translate the grid independently on the $k$ axes,
+apply the rule, and translate back. The input law is invariant.
+Every cell has the same probability $\overline G/M$ of turning from
+red to blue, where $\overline G=\EE G$. Run this entire procedure
+with probability $\Delta M/\overline G$ and otherwise do nothing.
+For $0<\Delta\le\eta c/2$ this is legal by (9). Each marginal now has
+red mass exactly $u-\Delta$ and the expected number of boxes is at
+most $\Delta M/v$. This last adjustment uses one coin for the entire
+grid. There is no need to thin individual cells of a selected box.

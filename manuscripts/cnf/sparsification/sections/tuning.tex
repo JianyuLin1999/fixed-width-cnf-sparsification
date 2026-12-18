@@ -1,0 +1,122 @@
+\section{Separating the label dimension from the width}
+\label{sec:tuning}
+
+In the proof above two estimates compete. The exceptional templates
+cost order $k$ bits per slot because a charged clause list occupies
+an exponentially small fraction of the transversal space. The
+accepted words cost order $d$ bits per slot because the local
+sampler has $2^d$ columns per role. There are order $d$ slots.
+Keeping these two estimates separate gives an exponent proportional
+to $d\min(k,d)$.
+
+\begin{lemma}[Two parameters]\label{lem:tuned}
+Suppose $k\ge2$, $d\ge2000$ and $k^4\le2^d$. Write
+\[
+  h=k2^{5d},\quad t=\lfloor d/1000\rfloor,\quad
+  B=d\min(k,d),\quad a=1/512000,\quad e_d=\frac{aB}{2h}.
+\]
+There is a positive block on $h$ occurring variables, every clause of
+size $k$. Whenever $mB\ge512000$, there is a law on the solutions
+of the $m$ copies such that every sound width-$k$ piece with at most
+\[
+                 m\,2^{-100k}(h/k)^k
+\]
+internal positive clauses of length $k$ has mass at most $2^{-amB}$.
+\end{lemma}
+
+\begin{proof}
+Use $s=2^d$, $p=2^{2d}$, and dual systems in $\mathbb F_2^d$ of
+length $t$. The injection of the columns exists since $k\le2^d$.
+The path still has $k$ roles. Its noninteraction argument and the
+anchor construction use only $k\ge2$. In the proof of
+Lemma~\ref{lem:roles}, replacing the two alphabet sizes leaves the
+variance bound $2(k-1)\rho/2^d$ and the two query bounds
+$2/2^{2d}$ and $2k/2^{2d}$.
+
+For the template estimate, set $q=\lceil t/2\rceil$. The number of
+unrestricted labelled transversals is $(2^{5d})^k$. The right hand
+side in \eqref{eq:specified} still bounds the probability for $q$
+specified slots. Indeed $t\le2q$ gives an exponent at most
+$(-40k-15/2)q$ in base two. The exceptional probability is at most
+\[
+   2^{\,m-(10k-1)t\lceil m/4\rceil}
+          \le 2^{-mB/256000}.
+\]
+Here $t\ge d/2000$, $t\ge1$ and $k\ge2$ imply
+$(10k-1)t\ge4+kd/64000$.
+
+In the word argument take the restoration factor $2^{d/4}$ and the
+cutoff $2^{-dmt/128}$. Failure of this cutoff again permits fewer
+than $mt/32$ fixing steps. The final numerical comparison becomes
+$40k^2\,2^{d/4}<2^d$, which follows from $k^4\le2^d$ and $d\ge2000$.
+Thus the word term is at most $2^{-md^2/256000}\le2^{-mB/256000}$.
+Adding the two terms proves the lemma.
+\end{proof}
+
+After division by $n=mh$ the charged threshold is
+\begin{equation}\label{eq:tuned-density}
+             N_d=\frac{2^{-100k}}{k}\,(2^{5d})^{k-1}.
+\end{equation}
+For a rate $\eps\le e_d$ all sound pieces meeting the threshold
+together cover at most $P(mh)2^{-amB/2}$ of the hard law when the
+number of pieces is at most $P(mh)2^{\eps mh}$. This tends to zero.
+For projected pieces enumerate the witnesses of each piece separately.
+By the width constraint, every resulting clause with $k$ original
+literals already occurred in the original-only part of its parent.
+The number of pieces after enumeration is exactly $\sum_i2^{b_i}$
+when repetitions are retained. Counting $k$ positive incidences per
+charged clause gives the occurrence assertion.
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+Let $d_0=\max\{2000,\lceil\log_2 k^4\rceil\}$. Since
+$2^{d_0}\le2^{2000}k^4$, we have $h_0=k2^{5d_0}\le2^{10000}k^{21}$
+and $e_{d_0}\ge2^{-20}/h_0\ge R(k)$. For every $d\ge d_0$ the
+hypotheses of Lemma~\ref{lem:tuned} hold. The rates tend to zero and
+$e_d\le32e_{d+1}$. Choose the last $d$ with $e_d\ge\eps$. Then
+\[
+                   \eps\le e_d<32\eps .
+\]
+Use $e_d\ge2^{-20}/h$ and $k\le2^d$ to get
+$2/\eps\le2^{26+6d}$, so $L\le7d$. Hence
+\[
+ \frac{L\min(k,L)}{k\eps}
+    \le \frac{49B}{k\eps}
+    \le \frac{49\cdot64}{a}\,2^{5d}.
+\]
+Multiplying by $c_0$ gives at most $2^{-202}2^{5d}$.
+Since $k\le2^k$ and $202(k-1)\ge101k$, taking the $(k-1)$st
+power proves $D(k,\eps)\le N_d$. The preceding mass estimate proves
+infeasibility, also for partial coverage under the stated soundness
+assumption. The upper bound in \eqref{eq:range} is the signed
+partition consequence of the companion container theorem in
+Section~\ref{sec:related}. Its Lean statement is
+\texttt{Flagship.upper}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+First consider $\eps=x^{-k}$ with $x\ge k$ and $k$ sufficiently
+large. Then $\eps\le R(k)$, $L\ge k\ln k\ge k$. Put
+$A=c_0k\ln k$. Theorem~\ref{thm:range} forces
+\[
+ (C/\eps)^k > (A/\eps)^{k-1}
+ \quad\Longrightarrow\quad (Cx)^k>A^{k-1}
+ \quad\Longrightarrow\quad Cx>A/4 .
+\]
+Indeed the same piece violates both possible resource bounds if
+the first inequality fails. The last implication uses
+$A\le k^2\le4^k$. Taking $x=k$ gives the quantitative assertion.
+Taking $x=ck\ln k$ with $c=c_0/(4(C+1))$ shows that this rate
+must lie above the admitted interval for every sufficiently large $k$.
+
+Conversely, fix $b>0$ and let $z=b k^2\ln k$. For large $k$,
+$z\ge1$, $\ln k\ge1$ and $\ln z\le4\ln k$. For
+$\eps=x^{-k}\le z^{-k}$ we have $x\ge z$. The elementary bound
+$\ln(x/z)\le x/z-1$ gives
+\[
+ z\ln x\le z\ln z+x\le5x\ln k,\qquad
+ bkL=bk(\ln2+k\ln x)\le6x .
+\]
+Set $C=1+393216/b$. The upper bound in \eqref{eq:range} is at most
+$(Cx/\eps)^{k-1}/k\le(C/\eps)^k$ since $x^{k-1}\le1/\eps$.
+The signed partition has the required size even with prefactor one.
+\end{proof}

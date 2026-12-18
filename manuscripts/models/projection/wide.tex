@@ -1,0 +1,85 @@
+\section{11. Two simultaneous inequalities at arbitrary width}
+
+Here only the number of clauses is charged, with arbitrary clause lengths and arbitrary finite witness alphabets. There is a substantial gap between the known lower and upper bounds even for one piece. In the single-piece exact model, \href{https://arxiv.org/pdf/2611.05614\#page=31}{Krapivin, Przybocki and Subercaseaux, Proposition 35} give a counting lower bound of order $N^{k/2}$. Their \href{https://arxiv.org/pdf/2611.05614\#page=4}{Theorem 4} gives the upper bound $N^k/2^{\Omega_k(\sqrt{\log_2 N})}$ for $k$-CNF functions. Thus (1) cannot remain valid in this model.
+
+\textbf{Effective alphabet.}
+Let $p_i$ be the clause count of a projected piece and let $a_i$ be the smaller of its number of active witness variables and $\max(p_i-1,0)$. Take $a_i=0$ for a unique-witness 2-CNF. We claim its projection can be preserved using at most $a_i$ auxiliary variables and without increasing clause count or width. The exceptional case follows from Section 9.4. Otherwise apply the argument of \href{https://arxiv.org/pdf/2611.05614\#page=30}{Krapivin et al., Proposition 30}. If a nonempty set of active auxiliaries touches at most its own number of clauses, take an inclusion-minimal such set $B$ with incident clauses $C$. Every subset $C'$ of $C$ has at least $|C'|$ neighbors in $B$. Otherwise deleting these neighbors would leave a smaller nonempty deficient set, since $|C|\le|B|$. Hall's theorem matches the touched clauses to distinct variables of $B$. Satisfy their matched literals and delete the clauses. This preserves the projection. Repeat until there is no deficient set. If the active set is nonempty it now touches strictly more clauses than its size. This operation need not preserve witness multiplicities.
+
+\textbf{Theorem 7.} For each $N,s$ in the range of Section 1, there exists one positive $k$-uniform input with every variable occurring that has the following property. For any projected union of at most $e^s$ pieces satisfying the error bound with $\delta_*<1-1/N$, let $w_i\ge k$ be any respective width bounds. For a constant $0<\lambda\le1/4$ depending only on $k$, some \emph{single} piece satisfies both
+\[
+\begin{split}
+ p_i\left(\ln\frac{(w_i+1)2^{w_i}}{\lambda}
+ +(w_i-k)\ln N+(k-1)\ln(N/x)+w_i R_{a_i}\right)&>\lambda PD,\\
+                  p_i(N+a_i)&>\lambda N^2 x^{k-2},
+\end{split}                                                     \tag{16}
+\]
+where $R_a=\ln(1+\min(a,N^k)/N)$. The same input works for all widths, alphabets and admissible errors. In particular some piece has more than
+$(\lambda/2)N x^{(k-2)/2}$ clauses, since $a_i\le p_i$. At $w_i=k$ the first inequality gives the lower bound of (1) with the actual effective alphabet of that piece.
+
+\textbf{Proof.} We build one dictionary for pieces failing either inequality. Suppress subscripts. The only parameters we need to list are integral. Write $T(w,a)$ for the parenthesis in (16).
+
+\emph{If $pT(w,a)\le\lambda PD$}, then $p\le N^k$ because $PD\le N^k$ and $T(w,a)\ge1$. The inequality $PD\le N^k$ follows from $1+\ln v\le v^{k-1}$ at $v=N/x$. Also $a\le p$. For $p>0$ one may use $w\le O(N^k)$ as $T(w,a)\ge w\ln2$. The case $p=0$ contributes just the constant true piece. The universe of clauses has size at most
+$Q=(w+1)2^w(N+a)^w=\lambda P\exp T(w,a)$.
+Weighting the binomial sum by $e^{-T(w,a)}$ bounds the log cost of this entry of the dictionary by
+$pT(w,a)+Qe^{-T(w,a)}\le2\lambda PD$.
+
+\emph{If $p(N+a)\le\lambda N^2x^{k-2}$}, set
+\[
+      K_0=8(k+1),\qquad u=\left\lceil K_0 x(N+a)/N\right\rceil,
+      \qquad z_0=x^k .
+\]
+As long as a clause is longer than $u$, choose $u$ of its literals. In one branch replace that clause by the selected disjunction. In the other require all selected literals false and delete these literals everywhere, retaining the requirements separately. This preserves the union, also after projection. The number of long clauses decreases in the first branch. In the second branch the available signed alphabet decreases by $u$, and no clause becomes longer.
+
+With $j$ long clauses and $i$ remaining signed letters, an upper bound for the leaf count is
+$\exp(j/z_0+i\ln(1+z_0)/u)$.
+Indeed $e^{-1/z_0}+1/(1+z_0)\le1$. At the root the logarithm of this bound is at most
+\[
+ \frac p{x^k}+\frac{2(N+a)\ln(1+x^k)}u
+     \le \frac{N(1+\ln x)}{2x}\le\Lambda
+\]
+by (14). Each leaf is described by a set of at most $p$ short clauses and a set of signed letters required false. The number of possible short clauses is at most $e^{uD}$, using a binomial sum tilted by $x/N$ and $2(N+a)x/N\le u$. The log size of the dictionary of leaf records for this $a,p$ is at most
+\[
+       1+p uD+2(N+a)\ \le\ (K_0+6)\lambda PD .
+\]
+For this last inequality use $p\le\lambda N x^{k-2}$, $a\le p$ and take the minimum $x$ large enough that $N\le\lambda PD$.
+
+In both cases there are polynomially many parameter choices, including the count bound $p$ for short records. Choose $\lambda$ small and then the minimum $x$ sufficiently large. The combined log dictionary cost is at most $\nu_k PD$ from Section 8. If no piece satisfied both inequalities, the projected union could be represented using this dictionary with at most $e^{s+\Lambda}$ members. This contradicts (15). \hfill$\square$
+
+At $x=\Theta(N)$ the second inequality preserves the order $N^{k/2}$ even with many adaptive pieces and approximation. Its interest away from the dense end is the dependence on the rate and on the effective alphabet. For example at $k=2$ this width-free argument gives only a linear bound. It leaves open the sharp worst-case scale.
+
+\section{12. What transfers to typical and growing-width inputs}
+
+\textbf{Typical positive inputs.} Include each positive $k$-clause independently with probability $1/2$. Equivalently take the complement hypergraph as the allowed $k$-sets for zeros. Put
+$r=((k-1)!\log_2 N)^{1/(k-1)}$. For fixed $\alpha\ge0$ and fixed $0\le\delta<1$, with probability tending to one every width-$k$ projected representation with at most $e^{\alpha r}$ pieces and relative error at most $\delta$ has a piece satisfying
+\[
+                         p_i(1+R_{a_i})>c_{k,\alpha} N^k.        \tag{17}
+\]
+This is simultaneous over the piece counts and the effective alphabets, with the constant independent of $\delta$. For a common alphabet the matching order holds by Section 9.3 with $x=N$ and a single piece. At width two the unique-witness lower bound again ignores the alphabet. The width restriction in (17) matters. For unrestricted encodings \href{https://arxiv.org/pdf/2611.05614\#page=6}{Krapivin et al., Corollary 9} obtain an upper bound $\widetilde O_k(N^{k/2})$ for uniformly random $k$-CNF functions.
+
+To prove (17), apply the typical dictionary lower theorem of the companion paper \emph{Sharp Costs for Unions of Typical CNF Solution Sets}. At this envelope any dictionary of log size below a sufficiently small constant times $N^k$ fails with probability tending to one. Its lower coefficient $e^{-k\alpha}$ in units of $\binom Nk$ bits suffices also at zero error by monotonicity. Apply the first counting argument of Section 11 at $x=N,w=k$, with small fixed $\lambda$, and take $c_{k,\alpha}$ small enough to pay that cost. The entire dictionary is fixed before the input is drawn.
+
+\textbf{Growing width.} The companion paper on width dependence provides a different transfer. For $k\ge2$, $0<\varepsilon\le2^{-10020}k^{-21}$, and $L=\ln(2/\varepsilon)$, there is a positive block whose disjoint repetitions have a hard probability law on their solutions. For any polynomial factor $P_0$ and fixed positive covered mass, every sound projected width-$k$ cover of that mass with $\sum_i 2^{a'_i}\le P_0(N)2^{\varepsilon N}$ has a piece containing more than
+\[
+ N\left(\frac{2^{-214}}{512000}\frac L\varepsilon
+                   \min\{1,L/k\}\right)^{k-1}
+\]
+positive $k$-clauses on original variables internal to the blocks, for sufficiently many repetitions. Here $a'_i$ is the number of witness variables before taking slices. Fixing witnesses gives the transfer because a surviving clause of length $k$ could have lost no literal. This statement concerns sound coverage under a specified distribution. The symmetric-error conclusions in Sections 4--11 use counting measure on the entire cube.
+
+\textbf{Proof files.} Selected entry points in the Lean companion are listed below.
+
+{\small
+\begin{tabular}{@{}ll@{}}
+\textbf{Claim} & \textbf{Lean declaration}\\[2pt]
+Finite family & \texttt{Robust.Design.physical}\\
+Literal retention & \texttt{Robust.Explicit.stable\_projected}\\
+Long clauses or copies & \texttt{Robust.Explicit.stable\_or\_long}\\
+Exact tradeoff & \texttt{Robust.Guards.frontier}\\
+No copies & \texttt{Robust.Guards.optimal}\\
+Unrestricted supports & \texttt{Robust.Explicit.all\_widths}\\
+Matching fixed-width orders & \texttt{Robust.all\_scales}\\
+Two inequalities & \texttt{Robust.Wide.two\_prices}\\
+Typical budgets & \texttt{Typical.Budget.universal}\\
+Growing width & \texttt{Flagship.Tuned.continuum}
+\end{tabular}\par}
+
+The executable audit checks formal statements directly. The circuit descriptions, construction-time remarks and Section 10 call for separate verification.

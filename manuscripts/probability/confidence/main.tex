@@ -1,0 +1,761 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Sharp high-confidence bounds for hypergraph containment}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Sharp high-confidence bounds for hypergraph containment\hfil\textsf{PROBABILITY}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.19}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\wt}{\mathop{\rm wt}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\bell}{\href{https://arxiv.org/abs/2210.03691}{[B]}}
+\newcommand{\tv}{\href{https://arxiv.org/abs/2303.02144}{[TV]}}
+\newcommand{\pv}{\href{https://arxiv.org/abs/2306.12576}{[PV]}}
+\newcommand{\liu}{\href{https://aixiv.online/abs/2612.02573}{[L]}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ok}{\mathbf 1}
+\newcommand{\cost}{\tau}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\bd}{\partial}
+\newcommand{\bdry}{\mathcal B}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\footentry}[1]{\vfill{\footnotesize\color{shade}\textsf{Lean}\quad#1\par}}
+
+{\small\textsf{\textbf{\color{accent}COMBINATORIAL PROBABILITY}\quad / \quad WORKING PAPER}}
+\par\smallskip
+{\LARGE\bfseries\color{ink}\raggedright
+Sharp high-confidence bounds for\\hypergraph containment\par}
+\vspace{7pt}{\color{accent}\hrule height 1.2pt}\vspace{6pt}
+
+How much does it cost to drive the failure probability in the Park--Pham theorem down to $\eps$? Bell proved that the correct order of the multiplier is $\log(r/\eps)$, where $r$ is a bound on edge size. We determine the coefficient of $\ln(1/\eps)$ and the first two terms of the extremal failure probability at fixed rank.
+
+Let $H$ be a family of nonempty subsets of a finite set $W$. Each edge has at most $r$ vertices, $r\ge1$. A cover is a collection of nonempty sets such that every edge contains at least one of them. Put
+\[
+ \tau_q(H)=\min_{G\ \mathrm{covers}\ H}\ \sum_{F\in G}q^{|F|}.
+\]
+Let $W_p$ include vertices independently with probability $p$. Write $P_H(p)$ for the probability that $W_p$ contains no edge.
+
+\parhead{Theorem A.}
+For $0<\eps<1$, $q>0$ and $0\le p\le1$,
+\[
+ \tau_q(H)\ge\tfrac12,\qquad
+ \frac{p}{q}\ge 4\log_2 r+2\ln(1/\eps)+30
+ \quad\Longrightarrow\quad P_H(p)\le\eps .
+\]
+The coefficient $2$ is best possible even if the additive term may depend arbitrarily on $r$. We make no optimality claim for the rank coefficient or the additive constant.
+
+\parhead{Theorem B.}
+Let $A_r(T,t)$ be the supremum of $P_H(p)$ over all the above instances with $\tau_q(H)\ge T$ and $p/q=t$. For every fixed $r\ge1$ and $0<T\le1$,
+\[
+ A_r(T,t)=\e^{-tT}+\big(r-1+o(1)\big)\e^{-t}
+ \qquad (t\to\infty).
+\]
+The same expansion holds for strict cost $>T$ when $T<1$. At $T=1$ the two exponentials coincide and the leading coefficient is $r$.
+
+The upper estimates hold for unequal vertex weights as well. The lower estimates already hold for ordinary Bernoulli sampling.
+
+\newpage
+\section{1. Weights, sampling and the scope of the supremum}
+
+Give each $v\in W$ a weight $w_v>0$. Put $w(F)=\prod_{v\in F}w_v$, $w(\varnothing)=1$, and denote the sum of these products over $G$ by $c_w(G)$. Write $\tau_w(H)$ for the minimum of $c_w(G)$ over covers. We can discard every test lying in no edge. The minimum is attained, including when $H$ is empty. There is no truncation of the cost at one.
+
+Let $X_t$ include $v$ with probability $1-\e^{-t w_v}$, independently over vertices. We call $X$ legal for $H$ if it contains no edge of $H$. Define
+\[
+ Z_H(t)=\Prob(X_t\text{ is legal for }H),\qquad D_H(t)=-\ln Z_H(t).
+\]
+The weights will be specified when they change. For finite $t\ge0$, the empty outcome has positive probability, so $D_H(t)$ is finite. Intermediate families containing an empty edge have survival zero and are handled separately.
+
+Two independent samples at times $s,t$ have union distributed as $X_{s+t}$. Rescaling weights by $b>0$ and time by $1/b$ preserves the law. For constant weights $q$ and $t=p/q$, the inclusion probabilities are $1-\e^{-p}\le p$. Coupling the coordinates gives $P_H(p)\le Z_H(t)$.
+
+\parhead{What varies in Theorem B.}
+At each $t$ the ground set, the family and the common price $q$ may all vary. Even the number of vertices is unbounded. This order of quantifiers is essential for the lower examples. In particular we do not claim the expansion for every fixed family.
+
+\parhead{A first example.}
+Consider a single $r$-edge with weights $T,1,\ldots,1$, where $0<T\le1$. Its cost is $T$, and its survival is exactly
+\[
+ 1-(1-\e^{-tT})(1-\e^{-t})^{r-1}.
+\]
+This gives the coefficients in the weighted model immediately. Section~17 recovers them in the common-price model, including the strict inequality in the cost. The main question is whether many intersecting edges can make the second coefficient larger.
+
+\footentry{Precision.Hits, Costly, lower, optimum, law\_formula, ordinary, outcomes and worst.}
+
+\newpage
+\section{2. Context and main estimates}
+
+Park and Pham \pp\ proved the expectation-threshold theorem. Bell \bell\ obtained the optimal order in the error parameter. His Theorem~3 gives a multiplier $48\log_2(r/\eps)$ under the strict cost hypothesis. Park and Vondr\'ak \pv\ treated nonuniform probabilities and gave a small explicit constant at fixed success probability. Tran and Vu \tv\ obtained a rank coefficient about $3.998$ in their regime. A recent AI-authored manuscript \liu\ gives further explicit tradeoffs. Its abstract includes $5\log_2 r+6\log_2(1/\eps)+61$ and the sharp rank-one confidence coefficient.
+
+Our proof uses the minimal differences of \pp, product weights as in \pv, and retries as in \bell. The new estimates use a differential inequality for the cost, the effect of replacing a singleton in an optimal cover and a rank induction that keeps the original event present throughout. This last point matters close to cost one.
+
+\parhead{Finite form of Theorem B.}
+Suppose
+\[
+ 0<z\le1/64,\qquad rz\le1,\qquad t z^{20}\ge8192(r+1).
+ \tag{1}
+\]
+If $z\le T\le1-2z^2$ or $T=1$, then
+\[
+ r-1-3z\le \e^t\big(A_r(T,t)-\e^{-tT}\big)\le r-1+10z.
+ \tag{2}
+\]
+The upper bound holds pointwise for $Z_H(t)$ at any weights with $\tau_w(H)\ge T$. One may replace the last condition in (1) by $tz^{24}\ge1$. The time cutoff is large and has not been optimized.
+
+\parhead{An all-time estimate.}
+For $h\ge12$ and $r\le2^h$, put $d_h=4h+O(1)$ with the explicit absolute term in Section~19. For every $t\ge0$,
+\[
+ Z_H(t)\le\e^{-t\tau_w(H)}+\e^{4d_h-t}.
+ \tag{3}
+\]
+When $\tau_w(H)\ge1/2$, the $4d_h$ in the second exponent can be replaced by $3d_h$. This separates the leading exponential from a term with polynomial dependence on rank. At large cost the second term can dominate. In particular (3) does not give the general large-cost conjecture of Campos and Cheng \cc.
+
+\footentry{Precision.bracket, polynomial and polynomial\_half.}
+
+\newpage
+\section{3. Minimal differences and the common intersection}
+
+For a legal $X$, let $H_X$ consist of the inclusion-minimal members of $\{E\setminus X:E\in H\}$. All are nonempty. For a further sample $Y$, legality of $X\cup Y$ for $H$ is equivalent to legality of $Y$ for $H_X$. Every cover of $H_X$ covers $H$, so $\tau_w(H_X)\ge\tau_w(H)$.
+
+For $Y$ containing an edge put
+\[
+ I(Y)=\bigcap_{\substack{E\in H\\E\subseteq Y}}E,
+\]
+and put $I(Y)=\varnothing$ for legal $Y$. Thus $|I(Y)|\le k$ if $H$ has rank at most $k$. For $u>0$ write $a_v(u)=w_v/(\e^{uw_v}-1)$ and $a_F(u)=\prod_{v\in F}a_v(u)$. In particular $a_v(u)\le 1/u$.
+
+\parhead{Switching identity.}
+For any nonnegative function $f$ on nonempty subsets,
+\[
+ \Exp\bigg[\ok_{\{X_u\ \mathrm{legal}\}}\!
+       \sum_{F\in H_{X_u}} w(F)f(F)\bigg]
+   =\Exp\sum_{\varnothing\ne F\subseteq I(X_u)}a_F(u)f(F).
+ \tag{4}
+\]
+The integrand on the left is zero on illegal inputs. Indeed the map $(X,F)\mapsto(X\cup F,F)$ sends a legal $X$ and $F\in H_X$ to a pair $(Y,F)$ with $\varnothing\ne F\subseteq I(Y)$. Any edge in $Y$ missing a point of $F$ would give a strictly smaller difference. Conversely, deleting $F$ from such a $Y$ produces a legal set and every edge contained in $Y$ has difference precisely $F$. The ratio of the product probabilities of $Y$ and $X$ is $\prod_{v\in F}(\e^{uw_v}-1)$.
+
+For $u\ge1$ and $d\ge0$, let $c_d(X)$ be the cost of all members of $H_X$ of size $>d$, counted once each, and set it to zero on illegal sets. There are at most $2^k$ terms on the right of (4), giving
+\[
+              \Exp c_d(X_u)\le 2^k u^{-d-1}.
+ \tag{5}
+\]
+\footentry{Profile.weighted and Precision.live\_price, ticket\_mean, average.}
+
+\newpage
+\section{4. Cost and the logarithmic derivative}
+
+Write $L(Y)=\sum_{v\in I(Y)}a_v(u)$, suppressing $u$. At a legal $X$ let $\bd H(X)$ be the vertices whose insertion creates an edge. Their singletons are exactly the singleton differences. Differentiating the finite product law gives
+\[
+ -Z'_H(u)=\Exp\bigg[\ok_{\{X_u\ \mathrm{legal}\}}\!
+       \sum_{v\in\bd H(X_u)}w_v\bigg]=\Exp L(X_u).
+ \tag{6}
+\]
+For the first identity one may add an independent sample at time $\Delta$ and retain the single insertions of order $\Delta$. The second identity is (4) restricted to singletons.
+
+Put $M(Y)=\prod_{v\in I(Y)}(1+a_v(u))-1$. Taking $f=1$ in (4),
+\[
+ \tau_w(H)Z_H(u)\le\Exp M(X_u),\qquad
+ M(Y)\le \e^{L(Y)}-1,\qquad 0\le L(Y)\le k/u.
+\]
+The scalar inequality $(1-x/2)(\e^x-1)\le x$ for $x\ge0$ follows by differentiating $2+x-(2-x)\e^x$ and using $1-x\le\e^{-x}$. Thus (6) gives
+\[
+ D'_H(u)\ge \max\{0,1-k/(2u)\}\,\tau_w(H).
+ \tag{7}
+\]
+For a positive rank bound $k$ and $u\ge k/2$, integration yields
+\[
+ D_H(u)\ge \left[u-\tfrac{k}{2}\big(1+\ln(2u/k)\big)\right]\tau_w(H).
+ \tag{8}
+\]
+We use two consequences. For $u\le9k$, including $u<k/2$, we have $D_H(u)\ge(u-2k)\tau_w(H)$ since $\ln18<3$. For $u\ge45k/7$ we have $D_H(u)\ge(5u/7)\tau_w(H)$. Indeed $(1+\ln v)/v$ is decreasing for $v\ge1$, and $1+\ln(90/7)<180/49$.
+
+Although (7) is useful at bounded rank, its integrated loss grows with $u$. The replacement argument on the next page removes this loss from the leading exponential.
+
+\footentry{Profile.velocity, derivative and Precision.halves, tangent, transient, seven.}
+
+\newpage
+\section{5. Exclusive links and replacement of a singleton}
+
+Let $S\subseteq W$ and put $s=\sum_{v\in S}w_v$. Write $H_0$ for the edges of $H$ disjoint from $S$. For $v\in S$ consider the exclusive link
+\[
+ H_v=\{E\setminus\{v\}:E\in H,\ E\cap S=\{v\}\}.
+\]
+These families live on $W\setminus S$. On missing $S$ we must avoid $H_0$. Conditional on any nonempty intersection with $S$, we must avoid $H_v$ for each present $v\in S$. The coordinates outside $S$ retain their original law. Thus if $Z_{H_v}(t)\le B$ for all $v\in S$, then
+\[
+ Z_H(t)\le\e^{-ts}Z_{H_0}(t)+(1-\e^{-ts})B.
+ \tag{9}
+\]
+
+\parhead{Optimal covers at larger weights.}
+Fix $b\ge1$ and choose $G$ minimizing $c_{bw}(G)$ among covers of $H$. Let $S$ consist of all vertices occurring as singleton tests in $G$ and let $G_0=G\setminus\{\{v\}:v\in S\}$. Write $a=c_w(G_0)$.
+
+Every cover $J$ of $H_v$ gives a replacement of the test $\{v\}$ by $\{F\cup\{v\}:F\in J\}$. Edges meeting $S$ at another vertex are already covered by another singleton. It follows from optimality, after dividing by $b w_v$, that $\tau_{bw}(H_v)\ge1$ whenever the link has no empty edge.
+
+Similarly $G_0$ must be optimal for $H_0$ at weights $bw$. Otherwise we could replace all of $G_0$ by a cheaper cover. Every test in $G_0$ has at least two elements, whence
+\[
+ \tau_{bw}(H_0)=c_{bw}(G_0)\ge b^2 a,\qquad s+a\ge\tau_w(H).
+ \tag{10}
+\]
+For arbitrary $S$ we will also use $\tau_w(H_0)\ge\tau_w(H)-s$, by adjoining all singleton tests from $S$.
+
+\footentry{Precision.private\_cost, mixture, split\_bound and outside\_budget.}
+
+\newpage
+\section{6. Preserving the leading exponential}
+
+Suppose $x>0$ and every family $K$ on a subset of $W$ with rank at most $k$ and no empty edge satisfies
+\[
+ Z_K(t)\le\exp\{-x\min(1,\tau_{bw}(K))\}.
+ \tag{11}
+\]
+Here $Z_K(t)$ is sampled at the original weights $w$. One way to prove (11) is to use time $t/b$ at weights $bw$. Taking the optimal cover of Section~5, (9) and (10) give
+\[
+ Z_H(t)\le \e^{-ts-x\min(1,b^2a)}+(1-\e^{-ts})\e^{-x}.
+ \tag{12}
+\]
+A link containing the empty edge has survival zero, as required by this bound.
+
+\parhead{Transfer.}
+If $xb^2\ge t$, then
+\[
+              Z_H(t)\le\e^{-t\tau_w(H)}+\e^{-x}.
+ \tag{13}
+\]
+Indeed if $b^2a\ge1$ the whole right side of (12) equals $\e^{-x}$. Otherwise the first term of (12) is at most $\e^{-t(s+a)}$. The coefficient one in (13) will matter in the second-order question.
+
+\parhead{An explicit long-time bound.}
+Take $t\ge9k$, $b=7/5$, $x=25t/49$. Applying (8) at time $t/b\ge45k/7$ proves (11), and $xb^2=t$. Consequently
+\[
+ Z_H(t)\le\e^{-t\tau_w(H)}+\e^{-25t/49}.
+ \tag{14}
+\]
+If $0\le T\le\min(1/2,\tau_w(H))$, this is at most $\e^{1-tT}$. For $t\le9k$ we have $Z_H(t)\le\e^{2kT-tT}$ by (8) and the trivial bound one at short times. Combining the two regimes gives, at any positive rank bound $k$,
+\[
+                  Z_H(t)\le\e^{k-tT},\qquad t\ge0.
+ \tag{15}
+\]
+We now reduce the $k$ in this exponent to a logarithmic cost in rank.
+
+\footentry{Precision.Envelope, amplify, long\_run, large\_time and rank\_only.}
+
+\newpage
+\section{7. A rank reduction that can be retried}
+
+Fix a cap $M>0$. At rank $k$ seek a constant $C$ such that for all $t\ge0$ and $0\le T\le\min(M,\tau_w(H))$,
+\[
+                        Z_H(t)\le\e^{C-tT}.
+ \tag{16}
+\]
+Assume (16) holds at rank $d<k$ with constant $B$. Choose $a\ge1$, $C\ge aM$, and a cutoff $u_0$ beyond which (16) at rank $k$ is already known. A sufficient condition for the induction step is
+\[
+ \e^{aM}\big(\e^{B-C}+t\,2^k/a^{d+1}\big)\le1
+             \qquad(0\le t\le u_0).
+ \tag{17}
+\]
+
+\parhead{Proof.}
+Induct on an integer upper bound on time. Times $t\le a$ are trivial. For $a<t\le u_0$, take the first sample $X=X_a$ and put $v=t-a$. On an illegal outcome the conditional survival is zero. On a legal outcome the residual $H_X$ still has rank at most $k$ and cost at least $T$. The induction at time $v$ therefore bounds its survival by $\e^{C-vT}$.
+
+Alternatively, keep only the differences of size at most $d$. Their cost is at least $\max(0,T-c_d(X))$, since all the larger ones can be bought at their full cost. The rank-$d$ estimate bounds survival by $\e^{B-vT+v c_d(X)}$.
+
+For $y\in\mathbb R$ and $z\ge0$ we have $\min(1,\e^{y+z})\le\e^y+z$, by the unit Lipschitz bound on $y\mapsto\min(1,\e^y)$. Using the better of the two estimates, averaging and applying (5),
+\[
+ \begin{aligned}
+ Z_H(t)&\le\e^{C-vT}\big(\e^{B-C}+v\Exp c_d(X)\big)\\
+ &\le\e^{C-tT}\e^{aM}\big(\e^{B-C}+t\,2^k/a^{d+1}\big).
+ \end{aligned}
+\]
+This proves the step. Retaining the original rank as an option gives the linear dependence on the large differences in this calculation.
+
+\footentry{Precision.short\_price, clipped, two\_bounds, step and retry.}
+
+\newpage
+\section{8. The explicit schedule}
+
+Take $M=1/2$. For $k=2^h$ with $h\ge4$ set
+\[
+ C_h=2h+13-\frac{12h+32}{2^h}.
+\]
+We claim (16) at rank $k$ with this constant. The base $h=4$ follows from (15), as $C_4=16$. At $h\ge5$ choose $d=k/2$, $a=4\e^{4h/k}$, $u_0=9k$. For $t\ge u_0$ use (14). The remaining estimates are recorded below to specify the additive constant in Theorem~A.
+
+Since $4h/k\le5/8$, the chord bound $\e^x\le1+3x/2$ on $[0,5/8]$ gives $a/2\le2+12h/k$. Also $4\le a\le15/2$ by $\e^{5/8}\le15/8$. Direct calculation gives
+\[
+ C_h-C_{h-1}=2+(12h+8)/k,\qquad
+ \frac{2^k}{a^{d+1}}=\frac{\e^{-2h}}{a}.
+\]
+In particular $C_h\ge16\ge a/2$. The first term on the left of (17) is at most $\e^{-8/k}$. The second is bounded by
+\[
+ \e^{15/4}\,\frac{9k}{4}\e^{-2h}
+     \le 99 k\e^{-2h}\le 6/k .
+\]
+For the last inequality it suffices that $(\e^2/4)^h\ge99/6$, which follows from $\e^2/4\ge9/5$ and $h\ge5$. The displayed exponential comparisons follow, for instance, from $2.71828<\e<2.71829$ by taking integer powers. Finally $\e^{-8/k}+6/k\le1$ for $k\ge32$ by $\e^{8/k}\ge1+8/k$. Thus (17) proves the claim.
+
+Dropping the last term of $C_h$ and using (15) when $h<4$ proves
+\[
+ Z_H(t)\le\e^{2h+13-tT}\quad
+ (r\le2^h,\quad 0\le T\le\min(1/2,\tau_w(H))).
+ \tag{18}
+\]
+Taking $h=\ceil{\log_2 r}$ and $T=1/2$, then using Section~1, proves the upper bound of Theorem~A.
+
+\footentry{Precision.batch\_bounds, time\_budget, climb, dyadic, sharp\_tail and bernoulli.}
+
+\newpage
+\section{9. Sharpness and the next question}
+
+\parhead{The lower bound of Theorem A.}
+Let $0\le c<2$ and fix an arbitrary finite nonnegative constant $A$. Choose $T>1/2$ so that $cT<1$. On $n$ vertices take all singleton edges and put $q=T/n$. Any cover must include every singleton, so its price is at least $T$. Write $t=A+c\ln(1/\eps)$ and take $p=tq$. For fixed $\eps$ and large enough $n$,
+\[
+ P_H(p)=(1-tT/n)^n\longrightarrow\e^{-AT}\eps^{cT}.
+\]
+For arbitrarily small $\eps$ this limit exceeds $\eps$. This contradicts a proposed bound with coefficient $c$, even at rank one. Since rank is an upper bound, the same argument works for every prescribed positive rank bound.
+
+\parhead{Why determine the second term?}
+At $T=1/2$, (14) already gives
+\[
+ \e^{-t/2}\le A_r(1/2,t)\le\e^{-t/2}+\e^{-25t/49}\qquad(t\ge9r).
+\]
+The lower bound follows from the same singleton example at $T=1/2$. The gap in the exponents of the upper bound is small. The one-edge example in Section~1 instead suggests that the next contribution has exponent $-t$ and coefficient $r-1$.
+
+There are two difficulties. First, the inflated weights $bw$ in (12) yield only rate $t/b$ for a link of price one. Sending $b$ to one can still leave a loss in the exponent that diverges with time. Second, a rank induction on the links may compound a small loss in price over every step. We address these in turn.
+
+\parhead{Plan for Theorem B.}
+Discount only singleton tests. A minimizer with very few such tests gives a slightly faster differential inequality. Otherwise, with high probability we see a singleton vertex and must avoid a link of smaller rank. To preserve the rate we keep the original event in this induction and control the number of vertices seen using an exponential moment. After proving the endpoint bound at cost one, we use it once more on the links of the original family.
+
+\footentry{Precision.point\_price, point\_probability, price\_tail, points\_at and sharp.}
+
+\newpage
+\section{10. Discounting singletons}
+
+For a family $K$ and $0\le\alpha<1$ give a singleton test $\{v\}$ price $(1-\alpha)w_v$. Keep all other prices unchanged. Denote the minimum discounted cost by $P_\alpha(K)$. If $G$ attains this minimum, let $S$ be its singleton vertices and $s=\sum_{v\in S}w_v$. Then
+\[
+ P_\alpha(K)=c_w(G)-\alpha s\ge\tau_w(K)-\alpha s.
+\]
+For each $v\in S$ the replacement argument of Section~5 now gives
+\[
+                 \tau_w(K_v)\ge1-\alpha
+ \tag{19}
+\]
+unless $K_v$ contains an empty edge. Indeed adjoining $v$ to a nonempty test in a cover of $K_v$ produces a test of size at least two at its original price. Dividing the replacement cost by $w_v$ gives (19).
+
+\parhead{Discounted derivative inequality.}
+For a rank bound $i$ on $K$ and $u>0$,
+\[
+             P_\alpha(K)\le(\e^{i/u}-\alpha)D'_K(u).
+ \tag{20}
+\]
+To see this, use the legal residual family $K_{X_u}$ itself as a candidate cover. Its discounted cost is its full cost less $\alpha$ times the total weight of singleton differences. Multiply by the indicator of legality and take expectations. With $L,M$ now defined for $K$, (4) and (6) give
+\[
+ P_\alpha(K)Z_K(u)\le\Exp M(X_u)-\alpha\Exp L(X_u).
+\]
+Since $M(Y)\le\e^{L(Y)}-1\le\e^{i/u}L(Y)$, division by $Z_K(u)$ proves (20).
+
+The subtraction of $\alpha$ on the right of (20) is exact. The next step uses it when the total mass of singleton tests in an optimum is small. Without this term a link of price slightly below one could lose more in the derivative estimate than is available in the induction.
+
+\footentry{Precision.adjusted, Best, minimize, link\_price, exposed\_sites and best\_speed.}
+
+\newpage
+\section{11. Estimates in the long-time window}
+
+Assume (1) throughout Sections~11--17. Put $\eta=z^{10}$ and $u_0=t\eta/32$. Whenever $u\ge u_0$ and $i\le r$, we have $i/u\le\eta/64$ by (1), so $\e^{i/u}\le1+\eta/32$. Therefore (20) implies
+\[
+ D_K(v)\ge(v-u_0)\frac{P_\alpha(K)}{1+\eta/32-\alpha}
+                         \qquad(v\ge t/2).
+ \tag{21}
+\]
+For $\alpha=0$, since $u_0/v\le\eta/16$, this yields
+\[
+ D_K(v)\ge(1-\eta/8)v\,\tau_w(K)\qquad(v\ge t/2).
+ \tag{22}
+\]
+
+\parhead{Few singleton tests.}
+Suppose $1/2\le T\le1$, $0\le\alpha\le z^9$ and
+$\tau_w(K)\ge T(1-\alpha+\eta)$. If the discounted optimum has singleton mass $s\le z/16$, then
+\[
+ \begin{aligned}
+ P_\alpha(K)&\ge T(1-\alpha+\eta)-\eta/16\\
+ &\ge(1+\eta/32-\alpha)(1+\eta/4)T.
+ \end{aligned}
+\]
+The second inequality follows by expanding and using $\eta\le1$ and $T\ge1/2$. At $v=t$, (21) gives
+\[
+                         Z_K(t)\le\e^{-tT}.
+ \tag{23}
+\]
+
+\parhead{Two useful consequences of (1).}
+For $y\ge x+tz^9$ we have
+$\e^{-y}\le z^3\e^{-x}$ since $tz^{12}\ge1$ and $\e^a\ge a$ for $a>0$.
+Also, $tz^{24}\ge1$ implies the time requirement in (1), as
+$8192(r+1)z^4\le8192(1+z)z^3\le1$.
+We will repeatedly use the first comparison to bound terms whose exponential rate is slightly larger than one.
+
+\footentry{Precision.Late, late\_of, integral\_price, plain, small\_sites and Late.decay.}
+
+\newpage
+\section{12. A second family to carry the induction}
+
+Fix $H$ of rank at most $r$ with $\tau_w(H)\ge T$ and $1/2\le T\le1$. We keep $H$ fixed while lowering the rank of a family $K$ on the same ground set. Suppose $K$ has no empty edge, rank at most $i\le r$, and
+\[
+ \tau_w(K)\ge T(1-\phi),\qquad \phi\ge0,\qquad \phi+i\eta\le z^9.
+ \tag{24}
+\]
+We will prove
+\[
+                 Z_{H\cup K}(t)\le i(1+8z^2)\e^{-tT}.
+ \tag{25}
+\]
+Rank zero is impossible since the cost in (24) is positive. For $i\ge1$ choose a discounted optimum for $K$ with $\alpha=\phi+\eta$. When $s\le z/16$, (23) proves (25). Suppose then that $s\ge z/16$.
+
+\parhead{The event missing $S$.}
+Take $b=1+z^2$ and $x=(1-3z^2/2)t$. Direct expansion using $z\le1/64$ gives
+\[
+ x b\le (1-\eta/8)t,\qquad x b^2\ge (1+z^2/4)t.
+ \tag{26}
+\]
+Use (22) at weights $bw$ and time $t/b\ge t/2$ to obtain (11). Hence (13) applied to $H_0$ gives
+\[
+ \begin{aligned}
+ \Prob(X_t\text{ avoids }H\cup K,\ X_t\cap S=\varnothing)
+  &\le\e^{-ts} Z_{H_0}(t)\\
+  &\le\e^{-tT}+\e^{-ts-x}\le\e^{-tT}+z^3\e^{-t}.
+ \end{aligned}
+ \tag{27}
+\]
+Here $\tau_w(H_0)\ge T-s$, and $ts+x\ge t+tz^9$.
+
+For a vertex $v\in S$, (19) shows that $K_v$ satisfies (24) with $i-1$ and $\phi'=\alpha$, or has survival zero. The induction hypothesis can thus control $H\cup K_v$ on $W$. Simply conditioning on $X_t\cap S$ would lose the information from $H$ inside $S$. We next bound the event hitting $S$ without that loss.
+
+\footentry{Precision.Late.product, pulsed, unmarked, avoid and partners.}
+
+\newpage
+\section{13. Counting hits while retaining the original event}
+
+Put $\ell(y)=y/(1-\e^{-y})$ for $y>0$. Define the weighted count
+\[
+       N=\sum_{v\in X_t\cap S}\ell(tw_v),\qquad \Exp N=ts .
+\]
+Write $A$ for the event that $X_t$ avoids both $H$ and $K$. Suppose $Z_{H\cup K_v}(t)\le B$ for every $v\in S$. Then
+\[
+                         \Exp[N\ok_A]\le ts B.
+ \tag{28}
+\]
+Indeed $v\in X_t$ and $A$ imply avoidance of $H\cup K_v$ on the entire ground set. A decreasing event has conditional probability given $v\in X_t$ at most its unconditional probability, by coupling the other coordinates. Thus
+$\Prob(A,v\in X_t)\le(1-\e^{-tw_v})B$. The definition of $\ell$ makes the sum in (28) exact up to this single inequality.
+
+\parhead{An exponential moment.}
+For $\lambda\ge0$,
+\[
+             \Exp\e^{-\lambda N}\le
+                    \exp\{ts(\e^{-\lambda}-1)\}.
+ \tag{29}
+\]
+In one coordinate of intensity $y$, multiplying the desired estimate by $\e^y$ reduces it to
+\[
+             (\e^y-1)\e^{-\lambda\ell(y)}
+                     \le \exp(y\e^{-\lambda})-1.
+\]
+Both sides agree at zero. The derivative of the logarithm on the right, as a function of $\lambda$, is $-\ell(y\e^{-\lambda})\ge-\ell(y)$. This uses monotonicity of $\ell$, a consequence of $\e^u\ge1+u$. Multiplying the coordinate inequalities proves (29).
+
+The count $N$ is useful even for highly unequal weights. A vertex of intensity much larger than one may contribute much more than a single unit when present. Formula (29) still has precisely the total intensity $ts$ in its exponent.
+
+\footentry{Precision.insert\_point, counting, hitRate, odds\_tilt and moment.}
+
+\newpage
+\section{14. Closing the rank induction}
+
+Continue with $s\ge z/16$. Set $\lambda=z^3$, $c=(1-\lambda)ts$ and $A_+=A\cap\{X_t\cap S\ne\varnothing\}$. Pointwise
+\[
+ \ok_{A_+}\le c^{-1} N\ok_A + \e^{\lambda(c-N)}\ok_{A_+}.
+\]
+On $A_+$ the first term suffices when $N\ge c$, the second when $N<c$. By (28) the expectation of the first term is at most $B/(1-z^3)$, where we take $B=(i-1)(1+8z^2)\e^{-tT}$ by the induction hypothesis.
+
+For the second term fix $X_t\cap S$ first. If nonempty, choose any one of its vertices $v$. Avoidance requires avoiding $K_v$ on $W\setminus S$. By (19), (22) and $\alpha\le z^9$, the conditional probability is at most $\exp(-(1-2z^9)t)$. If the intersection is empty the term vanishes. Since $N$ is determined by the intersection, (29) gives
+\[
+ \begin{aligned}
+ \Exp[\e^{\lambda(c-N)}\ok_{A_+}]
+ &\le \exp\{\lambda c-(1-2z^9)t+ts(\e^{-\lambda}-1)\}\\
+ &\le \exp\{-t+2tz^9-tsz^6/2\}\le z^3\e^{-t}.
+ \end{aligned}
+\]
+Here $\e^{-\lambda}\le1-\lambda+\lambda^2/2$, and $sz^6/2\ge3z^9$.
+Adding (27) and using $T\le1$, the coefficient of $\e^{-tT}$ is at most
+\[
+  1+2z^3+\frac{(i-1)(1+8z^2)}{1-z^3}\le i(1+8z^2),
+\]
+since $(i-1)z\le1$ and $z\le1/64$. This proves (25).
+
+Putting $K=H$, $i=r$ and $\phi=0$ is permissible by $rz\le1$. Thus
+\[
+ Z_H(t)\le r(1+8z^2)\e^{-tT}\quad(1/2\le T\le1,\ \tau_w(H)\ge T).
+ \tag{30}
+\]
+In particular (2) holds on the upper side at $T=1$.
+
+\footentry{Precision.rare, marked\_bound, Late.saving, large\_sites, partners and boundary.}
+
+\newpage
+\section{15. The second coefficient below cost one}
+
+Suppose $z\le T\le1-2z^2$ and $\tau_w(H)\ge T$. This time choose a discounted optimum for $H$ itself at $\alpha=z^3/t$. Write $S,s$ for its singletons and their mass. By (1), $0<\alpha\le z^2/4$.
+
+\parhead{Case 1. $s\ge z/16$.}
+By (27), applied with $K=H$, the contribution from missing $S$ is at most $\e^{-tT}+z^3\e^{-t}$. The derivation of (27) needs only the cost bound on $H$ and $s\ge z/16$, so it still applies when $T<1/2$.
+
+Each exclusive link $H_v$ has cost at least $1-\alpha$ or contains the empty edge. The former case has rank at most $r-1$ and (1) remains true with that rank bound. From (30), conditioning on $X_t\cap S$ as in Section~5, we obtain
+\[
+ \Prob(X_t\text{ avoids }H,\ X_t\cap S\ne\varnothing)
+       \le(r-1)(1+8z^2)\e^{-t+z^3}.
+\]
+Here a rank-zero family of positive cost cannot occur. Now
+$(1+8z^2)\e^{z^3}\le1+9z^2$ by the chord bound of Section~8. As $rz\le1$,
+\[
+                     Z_H(t)\le\e^{-tT}+(r-1+10z)\e^{-t}.
+ \tag{31}
+\]
+
+\parhead{Case 2. $s\le z/16$.}
+We compare two different optimizing covers. In addition to the discounted optimum just chosen, take the optimum at inflated weights $bw$, with $b,x$ as in (26). Write $s_0$ for the latter singleton mass at $w$, and $a_0$ for the cost of its other tests at $w$. The two optimality conditions imply
+\[
+       (1-\alpha)s_0+a_0\ge P_\alpha(H)\ge T-\alpha s.
+\]
+The comparison uses the ordinary cost of the same higher-order tests in both expressions.
+
+\footentry{Precision.heavy\_sites, Late.second\_factor and raise.}
+
+\newpage
+\section{16. Recovering the main term in Case 2}
+
+By (26), $x b^2\ge t(1+\alpha)$. If $b^2a_0\le1$, the first exponent cost in (12) is
+\[
+ ts_0+x b^2a_0\ge t(1+\alpha)\big((1-\alpha)s_0+a_0\big)
+                  \ge t(1+\alpha)(T-\alpha s).
+\]
+If $b^2a_0\ge1$, (12) already gives $Z_H(t)\le\e^{-x}$. Together these give
+\[
+ Z_H(t)\le \e^{-t(1+\alpha)(T-\alpha s)}+\e^{-x}.
+\]
+The gain over $tT$ in the first exponent cost is at least
+\[
+        t\alpha\big(T-(1+\alpha)s\big)\ge z^4/2=:g.
+\]
+Furthermore $x-tT\ge tz^2/2$, so $g(x-tT-g)\ge1$ by (1). Hence $\e^{-(x-tT-g)}\le g$, and
+\[
+ Z_H(t)\le\e^{-tT-g}(1+g)\le\e^{-tT}.
+\]
+This proves (31) in both cases. Together with Section~14 it gives the upper half of (2).
+
+\parhead{What the split tells us.}
+A family with survival strictly above the leading exponential must have a discounted optimum of appreciable singleton mass. For its exceptional contribution we paid for an exclusive link, which has one fewer vertex per edge. This is the source of the $r-1$ in (31). At cost one the original constraint must be kept through the rank induction to get the coefficient $r$.
+
+No assertion here concerns the uniqueness of an extremal family. The estimates also leave a finite transition region $1-2z^2<T<1$ between the two cases of (2). The condition $T\ge z$ is automatic eventually for any fixed positive $T$.
+
+\footentry{Precision.Late.gap, light\_sites, two\_terms, second\_order, second\_bernoulli and boundary\_bernoulli.}
+
+\newpage
+\section{17. Ordinary sampling attains the coefficients}
+
+Take $i=r-1$. Use $i+1$ disjoint vertex classes, one of size $m=\lfloor Tn\rfloor+1$ and the others of size $n$. The edges are all transversals taking one vertex per class. Put $q=1/n$ and $p=t/n$, choosing $n>t$.
+
+\parhead{Cover cost.}
+Set $T'=\min\{1,m/n\}$. For a uniformly chosen transversal $E$ and a test $F$, $\Prob(F\subseteq E)\le q^{|F|}/T'$. Indeed $F$ hits the first class at most once if containment is possible. Summing over a cover gives $\tau_q(H)\ge T'$. Thus $\tau_q(H)\ge T$, strictly if $T<1$. This lower estimate remains true for fractional covers.
+
+\parhead{Probability.}
+The classes are independent, giving
+\[
+  P_H(p)=1-\big(1-(1-t/n)^m\big)\big(1-(1-t/n)^n\big)^i .
+\]
+For fixed $i,T,t$ this tends to $1-(1-A)(1-B)^i$, where $A=\e^{-tT}$ and $B=\e^{-t}$. As $(1-B)^i\le\e^{-iB}\le1-iB+(iB)^2/2$, the limit is at least $A+iB-iAB-(iB)^2/2$. By (1) and $T\ge z$, $A,B\le z^3$ and $iz\le1$. Thus $iAB+(iB)^2/2\le(z^2+z/2)B$. This proves the lower half of (2).
+
+The formal proof chooses a finite $n$ directly. Given $\delta=z^3 B$, take $n>t(1+t+\delta)/\delta$. Then $-\ln(1-p)\le p/(1-p)$ yields $(1-p)^m\ge\e^{-tT-\delta}$ and $(1-p)^n\ge\e^{-t-\delta}$. This reduces the lower estimate by at most $(i+1)\delta\le z^2 B$.
+
+\parhead{Conclusion of Theorem B.}
+Fix $r,T$ and take arbitrarily small $z>0$ satisfying $rz\le1$ and the cost condition in (2). For each such $z$, (1) holds for every sufficiently large $t$. The two sides of (2) then squeeze the required limit, also for the strict version below one.
+
+\footentry{Precision.exact\_boxes, fine\_grid, matching, sharp\_second, sharp\_boundary, bracket and coefficient.}
+
+\newpage
+\section{18. A finite-horizon bound at larger cost}
+
+Fix $M\ge1$, $t\ge0$ and $r\le2^h$. Write
+\[
+ L=8M+\ln(1+t),\qquad
+ B(h,M,t)=9h+2L\big(1+\ln(1+t/(2L))\big).
+\]
+For all $0\le u\le t$ and $0\le T\le\min(M,\tau_w(H))$ we claim
+\[
+ Z_H(u)\le\exp\{M B(h,M,t)-uT\}.
+ \tag{32}
+\]
+Apply induction on $h$, writing $k=2^h$. For $k\le4L$, use (8) when $u>k/2$. Its loss per unit cost is at most $2L(1+\ln(1+t/(2L)))$. Indeed for $0<x\le y$, $\ln(y/x)\le y/x-1$ yields $x(1+\ln(u/x))\le y(1+\ln(1+t/y))$ for $0<u\le t$. At $u\le k/2$ the bound one suffices.
+
+For $k>4L$, use the step of Section~7 with $d=k/2$, $a=8$. The penalties of the two successive ranks differ by $9M$. Here $2^k/8^{d+1}\le\e^{-k/4}/8$. Hence the left side of (17), with time $u$, is at most
+\[
+                  \e^{-M}+\e^{8M}t\e^{-k/4}/8\le1/2+1/8.
+\]
+This proves (32) up to the prescribed horizon.
+
+\parhead{Disjoint copies.}
+The cost of a disjoint union of copies is additive, since each useful nonempty test lies within a single copy. Survival multiplies. For $0<T\le M$ take the smallest power of two $m$ for which $mT\ge M/2$, so $mT\le M$. Apply (32) to the $m$ copies at cost $mT$ and take the $m$th root to get
+\[
+ Z_H(t)\le\exp\{-(t-2 B(h,M,t))T\}.
+ \tag{33}
+\]
+This yields a relative loss $o(1)$ in the exponent if $M+h=o(t)$. It does not cover $M$ arbitrarily large compared to $t$.
+
+\footentry{Precision.excess, wide\_tax, capped, two\_copies, doubled and relative.}
+
+\newpage
+\section{19. Removing time from the penalty}
+
+For $h\ge12$ set
+\[
+ C_*=B(12,1,\e^{480})+16,\qquad d_h=4h+2C_* .
+\]
+For $M\in[1/2,1]$ and $k=2^h$, (16) holds at all times with
+\[
+                  C_h(M)=4hM+C_*-(768h+1544)/2^h.
+ \tag{34}
+\]
+The constants are chosen for a short verification of polynomial dependence on rank. They are too large to recommend for numerical use.
+
+\parhead{Long times.}
+For $t\ge\e^{40h}$ use $z=2^{-h-6}$. Then $tz^{24}\ge1$, and (1) holds with $r=2^h$. For $T\ge1/2$, (30) gives a prefactor at most $2^{h+1}$, and for $T\le1/2$ use (18). Both are covered by $C_h(M)\ge2h+13$, since $(768h+1544)/2^h\le3$.
+
+\parhead{Shorter times.}
+At $h=12$ apply (32) up to time $\e^{480}$ with cap one. At $h>12$, take $a=4\exp(128h/k)$ and $d=k/2$. Since $128h/k\le5/8$, the chord bound gives $4\le a\le15/2$ and $a\le4+768h/k$. The difference $C_h(M)-C_{h-1}(M)$ equals $4M+(768h+8)/k\ge aM+8/k$. Moreover $2^k/a^{d+1}=\e^{-64h}/a$. At time at most $\e^{40h}$ the left side of (17) is bounded by
+\[
+            \e^{-8/k}+\e^{15/2-24h}\le\e^{-8/k}+6/k\le1 .
+\]
+This proves (34) by induction.
+
+For $1/2\le T\le1$ choose $M=T$ to obtain a penalty at most $d_h T$. For smaller positive $T$, double the family repeatedly on disjoint ground sets until $mT\in[1/2,1]$. Taking roots gives
+\[
+         Z_H(t)\le\e^{-(t-d_h)T}
+         \quad(0\le T\le\min(1,\tau_w(H))).
+ \tag{35}
+\]
+
+\footentry{Precision.scaled, scaled\_tax, extended, per\_cap, unit\_pair and delay\_bound.}
+
+\newpage
+\section{20. A polynomial error term and near equality}
+
+\parhead{Proof of (3).}
+Let $d=d_h$. For $t\ge4d$ put $b=t/(t-2d)$, $x=t-3d$. Then $x=t/b-d$ and $xb^2\ge t$. By (35) at weights $bw$ and time $t/b$, condition (11) holds. Thus (13) yields
+\[
+ Z_H(t)\le\e^{-t\tau_w(H)}+\e^{3d-t}.
+\]
+For $t\le4d$ the second term of (3) is at least one. When $\tau_w(H)\ge1/2$, (35) with $T=1/2$ gives $Z_H(t)\le\e^{(d-t)/2}\le\e^{3d-t}$ on this shorter interval. This proves both versions.
+
+\parhead{Near equality below cost one.}
+Suppose $\tau_w(H)\ge T$ and (11) holds for some $b\ge1$. Take $0<\gamma\le1$ and $\delta\ge0$ with $x b^2\ge t(1+\gamma)$ and $x>tT+\delta$. Suppose further that
+\[
+             Z_H(t)\ge\e^{-tT-\delta}+\e^{-x}.
+\]
+Then in (12) we must have $b^2a<1$ and $ts+x b^2a\le tT+\delta$. As $s+a\ge T$, it follows that
+\[
+                   ta\le\delta/\gamma,\qquad t|s-T|\le\delta/\gamma.
+\]
+Let $A$ be survival and $B$ the event of missing $S$. The link estimate gives $\Prob(A\setminus B)\le\e^{-x}$. Therefore
+\[
+ \Prob(A\mathbin{\triangle}B)
+ =\e^{-ts}-Z_H(t)+2\Prob(A\setminus B)
+ \le\e^{-tT}(\e^{\delta/\gamma}-\e^{-\delta})+\e^{-x}.
+\]
+For fixed $0<T<1$, $h=o(t)$ and $Z_H(t)\ge(1-o(1))\e^{-tT}$, one may choose $1<b<1/T$, $x=t/b-d_h$ and a small fixed $\gamma$ with $1+\gamma<b$. The hypotheses then hold for suitable $\delta=o(1)$. Thus near equality forces a cover outside $S$ of cost $o(1/t)$ and disagreement probability $o(\e^{-tT})$.
+
+\footentry{Precision.shifted, polynomial, polynomial\_half, stable\_sites and delay\_envelope.}
+
+\newpage
+\section{21. Consequence for the required sampling ratio}
+
+Theorem~B can be read as a statement about how much larger than $T^{-1}\ln(1/\eps)$ the ratio $p/q$ must be. We give this elementary consequence separately to specify the normalization.
+
+Fix $r=i+1$ and $0<T<1$. Write $b=1/T$, $\eps=\e^{-L}$ and $u=\e^{-(b-1)L}=\eps^{b-1}$. For every fixed $a\in\mathbb R$, take
+\[
+                           t=bL+au .
+\]
+For either cost convention of Theorem~B,
+\[
+       \lim_{L\to\infty}\e^{bL}\big(A_r(T,bL+au)-\e^{-L}\big)
+                         =i-aT .
+ \tag{36}
+\]
+Indeed the expression under the limit is
+\[
+ \e^{-au}\e^t\big(A_r(T,t)-\e^{-tT}\big)
+      +\frac{\e^{-aTu}-1}{u}.
+\]
+The two terms converge to $i$ and $-aT$ respectively.
+
+\parhead{At cost one half.}
+Take $t=2\ln(1/\eps)+a\eps$. For fixed $a>2(r-1)$ the worst failure is below $\eps$ for all sufficiently small $\eps$. For fixed $a<2(r-1)$ there exist examples with failure above $\eps$ for all sufficiently small $\eps$. The assertion at the exact dividing value of $a$ would require a finer estimate.
+
+For example, at rank two the first correction to the required ratio is $2\eps$. At cost one the two exponentials coincide instead. Theorem~B gives $A_r(1,t)\sim r\e^{-t}$, with a constant shift of $\ln r$ in the required ratio for fixed rank.
+
+The comparison is with the supremum at each prescribed ratio. Monotonicity in the ratio follows by lowering $p$ at fixed $q$ in any example. The large time required by (1) is an important restriction for growing rank. For a numerical bound valid without this restriction, use Theorem~A.
+
+\footentry{Precision.shiftScale, nearTime, first\_order, split\_window and invert.}
+
+\newpage
+\section{22. Checking the statements}
+
+The proofs use Lean 4 and Mathlib. Names below use the prefix \lean{Flagship.Containers.\allowbreak Routing.Precision}. The verifier checks the statements and their dependencies. A separate review is needed to compare the definitions with the literature.
+
+\parhead{Theorem A.}
+Use \lean{bernoulli} for common probability $p$ and \lean{product\_bound} for arbitrary positive weights. The threshold uses $\log_2$ in the rank term and $\ln$ in the error term. The lower example is in \lean{sharp}.
+
+\parhead{Theorem B.}
+The finite upper bounds are \lean{two\_terms} and \lean{boundary}. The matching Bernoulli construction is \lean{matching}. The definition \lean{outcomes} uses arbitrary finite subsets of $\mathbb N$ as ground sets, which suffices by relabelling. The limit \lean{coefficient} is stated for rank at most $i+1$ with limit $i$. The Boolean flag requests strict cost when true. The change of variables in Section~21 appears in \lean{invert}. The last paragraph of Section~20 is an asymptotic consequence of the finite estimates.
+
+\parhead{Limits of the results.}
+The optimal coefficient of $\log_2 r$ in the uniform high-confidence bound remains open here. The cutoff (1) does not locate the transition to two-term asymptotics. In the large-cost question of \cc, one seeks an exponent proportional to $t\tau_q(H)$ already at $t=O(\log r)$ without a cap on cost. The arguments above leave this problem open.
+
+\section{Sources}
+{\small
+\pp\ J. Park and H. T. Pham, \emph{A proof of the Kahn--Kalai conjecture}, arXiv:2203.17207.
+
+\bell\ T. Bell, \emph{The Park--Pham theorem with optimal convergence rate}, arXiv:2210.03691, Theorem~3 and Proposition~4.
+
+\pv\ B. Park and J. Vondr\'ak, \emph{A simple proof of the non-uniform Kahn--Kalai conjecture}, arXiv:2306.12576, Theorem~1.
+
+\tv\ P. Tran and V. Vu, \emph{A short proof of Kahn--Kalai conjecture}, arXiv:2303.02144, Section~4.
+
+\liu\ J. Liu, \emph{Explicit small constants in the Park--Pham theorem with success probability $1-\eps$}, aiXiv:2612.02573v3. The record states that the draft is AI-generated and has not received human expert review.
+
+\cc\ M. Campos and X. Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1, Conjectures~1.3 and~5.2.
+}
+\end{document}

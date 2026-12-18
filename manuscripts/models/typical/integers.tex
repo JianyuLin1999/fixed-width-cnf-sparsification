@@ -1,0 +1,203 @@
+\section{13. The scale of every higher integer transition}
+\label{sec:integers}
+
+Throughout this section $k=2$, $r=\log_2 n$ and $h=m+1$ is a
+fixed integer at least two. Define
+\[
+ B_h=\frac{n^h}{r^{h-1}},\qquad
+ A_h=\frac{2^{-\binom h2}(h-1)^{h-1}}{h!},\qquad
+ D_h(b)=4^{-(h-1)}2^{-2/b}.
+\]
+Here $b\in[1,2]$ is the error parameter of Section 10. Exact
+representation has $b=2$.
+
+\textbf{Theorem 8.} Suppose $M=n^{h+o(1)}$.
+\begin{enumerate}
+\item If $M=o(B_h)$, the sharp coefficient is $D_h(b)$.
+For $b>1$ and every $\epsilon>0$ there is a $c>0$ such that
+even $M\le cB_h$ gives probability tending to zero of success
+at coefficient $D_h(b)-\epsilon$. This last assertion does
+not need the logarithmic rate assumption. In particular every
+fixed saving from $D_h(b)$ requires $M=\Omega(B_h)$.
+\item For every $y\in(1/2,1]$, the sharp coefficient is $4^{-h}$
+whenever
+\[
+ \liminf_{n\to\infty}M/B_h\ \ge\
+ A_h\, y^h\left(\log_2\frac{y}{y-1/2}\right)^{h-1}.
+ \tag{24}
+\]
+The upper bound is exact and the lower bound only needs relative
+errors bounded away from one.
+\end{enumerate}
+Both conclusions use the three normalizations of Section~8.
+For exact representations $D_h(2)=2\cdot4^{-h}$.
+At $h=2$, $M=\lceil n^2/r^2\rceil$ gives $1/8$.
+For $M=\lceil0.22141n^2/r\rceil$ this drops to $1/16$.
+At $h=3$, $0.08302n^3/r^2$ rounded up suffices for $1/64$.
+These constants in the sufficient condition need not be optimal.
+The limit at intermediate positive values of $M/B_h$ is open.
+
+\subsection{13.1. The upper bounds}
+
+For the first assertion take all $m$-clique anchors. Each allows
+$n^{1+o(1)}$ masks on its common neighborhood, up to a constant
+factor in the number of masks. The argument of Section~10 gives
+the desired cost. One can allow all subsets of the anchor in
+the piece. All smaller cliques extend to an $m$-clique with high
+probability, so no further pieces are needed.
+
+We give a two-parameter construction for the other assertion.
+Let $0<y\le1$, $z>0$. If
+\[
+ \liminf M/B_h\ \ge\
+ c_h(y,z):=\frac{2^{-\binom h2} y^h}{h!\,z^{h-1}},
+\]
+the following coefficient is attainable with no error:
+\[
+ \left(\max\{2^{-h},\ 2^{-m}(1-y+y\,2^{-1/(mz)})\}\right)^2.
+ \tag{25}
+\]
+We may first increase $z$ by an arbitrarily small fixed amount,
+making the budget inequality strict, and then use continuity.
+Choose a fixed set $P$ of $\lfloor yn\rfloor$ vertices. Partition
+it into $q=\lfloor zr\rfloor$ classes with sizes differing by
+at most one.
+
+For every $h$-clique inside one class, store a table on its
+entire common neighborhood, as in Section~8.1. All cliques
+with more than $mq$ vertices in $P$ have such an anchor.
+There are at most
+\[
+ q\binom{\lfloor |P|/q\rfloor+1}{h}
+ \le \left(\frac{y^h}{h!\,z^{h-1}}+o(1)\right) B_h
+\]
+candidate sets. The expected number of actual anchors is
+$2^{-\binom h2}$ times the candidate count. Pairs sharing
+fewer than two vertices have independent indicators, so the
+variance is $O_h(n^{2h-2})=o(B_h^2)$. With high probability
+these pieces fit the budget with room to spare and all their
+table supports have size at most $(2^{-h}+o(1))n$.
+
+For every $m$-clique $X$, keep all of $N(X)\setminus P$ in
+each of its masks. Cover the subsets of $P\cap N(X)$ of size
+at most $mq$ by masks of any fixed relative size $v>2^{-1/(mz)}$
+less than one, up to rounding. Indeed $-mz\log_2 v<1$.
+Choose $a<1$ above this exponent. A list of $\lceil n^a\rceil$
+uniform masks suffices by the union bound in Section~6.
+Even over all anchors this uses $o(B_h)$ pieces. With high
+probability the two portions of each common neighborhood
+have sizes $(2^{-m}y+o(1))n$ and $(2^{-m}(1-y)+o(1))n$,
+simultaneously by Chernoff. All cliques with at most $mq$
+vertices in $P$ are covered. Each table checks its non-anchor
+vertices and allows any subset of $X$. Let $v$ tend down to its
+endpoint. This proves (25). The formal version uses the sampling
+lemma on $P$, avoids a bounded exceptional vertex set when
+selecting $X$ and first extends small cliques if necessary.
+
+For (24) take $z=1/(m\log_2(y/(y-1/2)))$. The two terms of the
+maximum agree. The matching lower bound follows from Theorem~1.
+Putting $y=1$ gives $A_h$. For $h=2$ take $y=7/10$ and for
+$h=3$ take $y=15/16$. The displayed rational sufficient constants
+follow from $(7/2)^{244}<2^{441}$ and $(15/7)^{221}<2^{243}$.
+The use of only part of the vertex set for the partition is
+responsible for these improvements.
+
+\subsection{13.2. A bounded list of exceptional anchors}
+
+Fix $1<\beta<2$ and $j=\lfloor\beta r\rfloor$. For every fixed
+$h\ge1$ and $d<D_h(\beta)$, the following statement holds.
+There are $\omega,\sigma>0$ such that, with high probability,
+every region of Section~8.5 of density at most $d$ admits a list
+of $O(1)$ sets of size $h$ for which
+\[
+ \#\{Y\text{ a }j\text{-clique}:
+       |{\textstyle\binom Y2}\setminus\mathcal R|\le\sigma\tbinom j2,\
+       Y\text{ contains no listed set}\}
+ \le \mu_j n^{-h-\omega}.
+ \tag{26}
+\]
+The tolerance is chosen before fixing the number of classes.
+The list bound may depend on the class bound. As in (16) the
+same statement holds in the common neighborhood of a clique of
+any fixed bounded size, with the residual size, density and
+normalization computed there. Only boundedly many depths will
+be required. All estimates below are simultaneous over the
+anchors at those depths.
+
+Here is an induction on $h$. Enlarge $d$ slightly within the
+strict margin, absorbing changes between diagonal conventions.
+Put $u=-\tfrac12\log_2 d$. Then
+\[
+ \beta u>h,\qquad F_\beta(u)\ge h .
+\]
+The second inequality follows by considering $\ell\le h-1$
+and $\ell\ge h$ separately in the minimum defining $F_\beta$.
+It continues to hold for a small fixed increase of $d$.
+Inside a link with base $X$, discard for the moment the
+boundedly many exceptional vertices given by the class sampling
+argument of Section~9 applied to the restricted classes.
+Every pair of remaining vertices sees region density at most
+that slightly increased bound in its common neighborhood.
+The region inside this new link is still a bounded class rule.
+
+By (16) and (17) the number of qualifying extensions through
+any such pair is at most $\mu_X n^{-2-h+\eta}$ for arbitrarily
+small fixed $\eta>0$. Here and below the errors $o(1)$ in powers
+of $n$ are absorbed in fixed margins. Use (16) with level at
+least $h$ and enough depth for the additional pair and all
+the bounded initial anchors. Choose $\omega>0$ sufficiently
+small compared with $\beta u-h$ and take
+\[
+ T=\mu_X n^{-h-\omega},\quad
+ \Delta=T/n^{1+\omega},\quad
+ Q=\lfloor n^{1+\omega/2}\rfloor .
+\]
+The preceding pair bound is at most $\Delta$ when
+$2\omega+\eta<1$. By (13) the expected qualifying count for a
+fixed region is $o(T)$. The packing estimate of Section~8.3
+applied with threshold $T/2$ and list length $Q$ therefore
+bounds the count avoiding exceptional vertices by $T/2$.
+As in Section~8.5 apply the estimate to all low-load
+subfamilies before choosing the exceptional vertices. Its
+failure probability permits a union bound over all the
+class rules and bounded initial anchors. The small tolerance
+$\sigma$ may be chosen uniformly since only finitely many
+induction steps and strict density margins are involved.
+
+At $h=1$ put the exceptional vertices on the list. For $h>1$,
+the link of each exceptional vertex has relative density at most
+$4d+o(1)<D_{h-1}(\beta)$. Apply the preceding induction level
+there and prefix its list by that vertex. Its contribution off
+the resulting list is at most
+$\mu_X n^{-1+o(1)}n^{-(h-1)-\omega'}$ for some fixed
+$\omega'>0$. Decrease $\omega$ and $\sigma$ as needed before
+applying the packing estimate. In particular, the outside-pair
+tolerance can be decreased by a constant factor at each step to
+account for deleting one or two vertices. The total number of
+exceptional vertices is bounded, so their total additional
+contribution is at most $T/2$. This proves (26).
+
+\subsection{13.3. One forbidden family for the whole representation}
+
+For $b=1$ use Theorem~1 at the specified rate. Otherwise take
+$d<D_h(b)$ strictly above the proposed dictionary coefficient
+and choose $\beta<b$ close enough to $b$ that $d<D_h(\beta)$.
+Use Section~10 to obtain sound layer pieces. The uncovered
+fraction is $O(n^{-4})$ when $M\le n^h$. By (11) and the
+dictionary union bound all used regions have density below $d$
+with high probability. Section~8.2 allows the number of cliques
+away from each such region to be at most $\mu_j n^{-h-\omega}$.
+Use (26) first to fix $\omega,\sigma$, and only then choose the
+region complexity. We may suppose $\omega<1$.
+
+Take the union of the lists in (26). Its size is at most $K M$
+for a fixed $K$. Theorem~7, with $\xi<\omega\ln(2)/2$ and with
+an upper endpoint strictly between $\beta$ and two, gives
+at least $\mu_j n^{-\omega/2}$ surviving cliques if $M\le cB_h$
+for a sufficiently small fixed $c$. The transformation loss and
+all the pieces together can account for only
+$O(\mu_j(n^{-4}+M n^{-h-\omega}))$ of them. This is a
+contradiction. It applies on every subsequence obeying the
+small-budget inequality. Thus a fixed saving with success
+probability tending to one requires the asserted lower order
+bound on $M$. This completes the proof of Theorem~8.

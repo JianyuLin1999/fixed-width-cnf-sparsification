@@ -1,0 +1,243 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Local and mean bounds in one downset}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Local and mean bounds in one downset\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.19}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\bd}{\partial}
+\newcommand{\fee}{\Phi}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\dset}{\mathcal K}
+\newcommand{\init}{\mathcal H}
+\newcommand{\sm}{\mathcal B}
+\newcommand{\mins}{\mathcal M}
+\newcommand{\cov}{\tau}
+\newcommand{\sig}{\rho}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Lin}{\mathop{\rm Link}}
+\newcommand{\gam}{\pi}
+\newcommand{\ep}[1]{\vfill{\footnotesize\color{shade}#1\par}}
+
+{\small\color{accent}\textsf{\textbf{WORKING NOTE 109}\quad/\quad A REDUCTION FOR INTEGRAL COVERS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Local and mean bounds in one downset\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{3pt}
+
+Let $\init$ be a nonempty downset on a finite set $W$. Thus $\varnothing\in\init$ and every subset of a member belongs to $\init$. Take $Q_t$ by keeping each point independently with probability $\sig(t)=1-\e^{-t}$. Write
+\[
+  Z_{\dset}(t)=\Prob(Q_t\in\dset),\qquad
+  D_{\dset}(t)=-\ln Z_{\dset}(t),\qquad
+  \mu_t^{\dset}=\mathop{\rm Law}(Q_t\mid Q_t\in\dset).
+\]
+For an allowed $X$, put $\bd_{\dset}X=\{v\in W:X\cup\{v\}\notin\dset\}$. Write
+$J_{\dset}=\bd_{\dset}\varnothing$ and $B_{\dset}(X)=\bd_{\dset}X\setminus J_{\dset}$.
+
+\parhead{Theorem 1.}
+For each $0<p\le1$ there exist a nonempty downset $\dset\subseteq\init$ and $p/2<t\le p$ with the following properties. Write $D=D_{\init}(p)$ and take $Y\sim\mu_t^{\dset}$. Then
+\[
+ D_{\dset}(t)\le 4D,\qquad
+ p\,\Exp|\bd_{\dset}Y|\le 2D.                                      \tag{1}
+\]
+Simultaneously, every $X\in\dset$ satisfies
+\[
+\begin{aligned}
+ p|B_{\dset}(X)|&\le 8|X|\ln 8,\\
+ \Prob(Y\cup X\in\dset)&\ge 64^{-|X|}\exp\big(p|B_{\dset}(X)|/8\big).
+\end{aligned}                                                       \tag{2}
+\]
+For every nonempty downset $\sm\subseteq\dset$ one also has
+\[
+ \mu_t^{\dset}(\sm)\exp\big(p|J_{\sm}\setminus J_{\dset}|/8\big)
+ \le \mu_{p/8}^{\dset}(\sm)^2.                                       \tag{3}
+\]
+
+\parhead{Scope.}
+We use (1) to reduce the general avoidance and fingerprint questions of Campos and Cheng to a sufficient condition about links. We prove the condition for edges of size at most two. Its validity for general rank at logarithmic intensity is open in this note.
+
+\ep{Lean entry points in \lean{Flagship.Containers.Routing.Regular} include \lean{selection}, \lean{Interior.gain} and \lean{Interior.local\_bound}. The proof represents a downset by its forbidden sets.}
+\newpage
+\section{1. Choosing the downset and the intensity}
+
+Write $u=p/8$. For $4u\le s\le p$ and a nonempty downset $\dset\subseteq\init$ consider
+\[
+     \fee(\dset,s)=D_{\dset}(s)-2D_{\dset}(u)-u|J_{\dset}|.
+\]
+Each of four independent samples of intensity $u$ must belong to $\dset$ if their union does. Also, a sample in $\dset$ must avoid every member of $J_{\dset}$. Thus
+\[
+ D_{\dset}(s)\ge 4D_{\dset}(u),\qquad D_{\dset}(s)\ge 4u|J_{\dset}|,
+ \qquad \tfrac14 D_{\dset}(s)\le\fee(\dset,s)\le D_{\dset}(s).
+\]
+
+Set $c=2D_{\init}(p)/p$. Choose a minimum of $\fee(\dset,s)-cs$ over both arguments. There are finitely many downsets and the functions of $s$ are continuous on a compact interval. At $s=p/2$ the objective is at least $-D_{\init}(p)$. At $(\init,p)$ it is at most this number. Consequently there is a minimizer $(\dset,t)$ with $t>p/2$, even in the equality case. Comparing to $(\init,p)$ gives
+\[
+  D_{\dset}(t)/4\le\fee(\dset,t)\le\fee(\init,p)-c(p-t)\le D_{\init}(p).
+\]
+
+\parhead{The derivative.}
+Differentiating the objective from the left gives $D'_{\dset}(t)\le c$. To identify the derivative, take an independent sample of intensity $h$ and add it to $Y\sim\mu_t^{\dset}$. The probability of leaving $\dset$ is
+\[
+   1-\frac{Z_{\dset}(t+h)}{Z_{\dset}(t)}
+       = h\,\Exp|\bd_{\dset}Y|+O_W(h^2)\qquad(h\downarrow0).
+\]
+The probability of adding two or more points is $O_W(h^2)$. The derivative exists on $(0,\infty)$ by the finite sum formula. This proves (1).
+
+\parhead{Comparison.}
+At the same $t$, compare $\fee(\dset,t)$ to $\fee(\sm,t)$ for any nonempty $\sm\subseteq\dset$. Since $J_{\dset}\subseteq J_{\sm}$ and $\mu_s^{\dset}(\sm)=Z_{\sm}(s)/Z_{\dset}(s)$, exponentiation gives (3).
+
+\ep{The formal proof uses the finite sum derivative \lean{loss\_rate}, the identity \lean{Shadow.instant\_eq} and a left derivative at a minimum in \lean{at\_minimum}.}
+\newpage
+\section{2. Two comparisons for the same insertion}
+
+For $X\in\dset$ and $s>0$ put
+\[
+ r_s(X)=\Prob_{Y\sim\mu_s^{\dset}}(Y\cup X\in\dset).
+\]
+The empty set has positive conditional probability, so $r_s(X)>0$. Forcing $X$ in the independent product gives
+\[
+    \mu_s^{\dset}\{Y:X\subseteq Y\}=\sig(s)^{|X|} r_s(X).               \tag{4}
+\]
+
+\parhead{First comparison.}
+Apply (3) to the downset $\sm=\{Y\in\dset:X\nsubseteq Y\}$. The empty family gives the same inequality with both sides zero. In particular $\mu_t^{\dset}(\sm)\le\mu_u^{\dset}(\sm)$. On taking complements and using (4),
+\[
+    r_t(X)\ge\big(\sig(u)/\sig(t)\big)^{|X|} r_u(X)
+          \ge 8^{-|X|} r_u(X).                                      \tag{5}
+\]
+Here $\sig(t)\le\sig(8u)\le 8\sig(u)$ follows by the union bound.
+
+\parhead{Second comparison.}
+Use instead the nonempty downset $\sm=\{Y:Y\cup X\in\dset\}$. Its excluded singletons are exactly $\bd_{\dset}X$. Hence
+\[
+   r_t(X)\exp\big(u|B_{\dset}(X)|\big)\le r_u(X)^2.
+\]
+Combine with (5), divide by $r_u(X)$ and use $r_u(X)\le1$ to obtain
+\[
+     8^{-|X|}\exp\big(u|B_{\dset}(X)|\big)\le r_u(X)\le1.
+\]
+This gives both conclusions of (2). In particular the local upper bound is on the \emph{newly} excluded sites. The cost of the fixed sites $J_{\dset}$ is included in (1). \hfill$\square$
+
+\parhead{Fixed intensity variant.}
+If only the local and total bounds are needed, set $t=p$ and $u=p/4$ and minimize $\fee$ over the downsets alone. The same argument gives $D_{\dset}(p)\le4D_{\init}(p)$, $p|B_{\dset}(X)|\le4|X|\ln4$ and $r_p(X)\ge16^{-|X|}$. The derivative estimate in (1) used a choice of $t$.
+
+\ep{See \lean{Interior.admit\_lower}, \lean{Interior.admit\_upper} and \lean{Interior.admit\_full}. The fixed intensity statement is \lean{core}.}
+\newpage
+\section{3. The local question}
+
+For a finite family $H$ of nonempty subsets of $W$, let $\Ind(H)$ be the sets containing no member of $H$. A cover of $H$ is a family of nonempty tests such that every edge contains a test. Write $\cov_q(H)$ for the minimum of $\sum_F q^{|F|}$ over covers, with $q>0$. For a family containing $\varnothing$ set $\cov_q=+\infty$. A family's rank is its largest edge size, with rank zero for the empty family.
+
+\parhead{The admissible pairs.}
+Fix $0<p\le1$. Allow \emph{every} pair $(\dset,t)$ with $\dset$ a nonempty downset and $p/2<t\le p$ for which
+\[
+      \fee(\dset,t)\le\fee(\sm,t)
+    \qquad\text{for every nonempty downset }\sm\subseteq\dset .
+\]
+The pair in Theorem 1 satisfies this condition. It does not require any bound on the rank of a defining family for $\dset$.
+
+Write $\mins$ for the minimal sets outside $\dset$ and take $Y\sim\mu_t^{\dset}$. For $v\in W$ set $\gam_v=\Prob(v\in\bd_{\dset}Y)$. If $\A\subseteq\mins$ consists of sets containing $v$, its link at $v$ is
+\[
+  \Lin_v(\A)=\{E\setminus\{v\}:E\in\A\}.
+\]
+Every member $F$ of this link belongs to $\dset$ but $F\cup\{v\}$ does not.
+
+\parhead{Sufficient condition $\mathrm{L}(r,q,p)$.}
+For all admissible pairs on $W$, all vertices $v$ and all such $\A$ of rank at most $r$, require
+\[
+   \boxed{\quad \min\{1,\cov_q(\Lin_v(\A))\}\le 2\gam_v .\quad}           \tag{6}
+\]
+When $\gam_v\ge1/2$ this is automatic. Otherwise an integral cover of the link is needed. One may take $\A$ to consist of all eligible edges at $v$, since discarding edges can only reduce the price.
+
+\parhead{Why this is a separate question.}
+Independent sampling estimates for hitting a family use the product law. The law of $Y$ is conditioned on $\dset$. Equations (2) and (4) only bound individual insertion probabilities. They give no immediate lower bound of the required size for the union of many overlapping events.
+
+\ep{In Lean, \lean{LinkBound} is a definition with a disjunction for the two cases in (6). The universal quantifier ranges over all finite ground sets of a fixed vertex type.}
+\newpage
+\section{4. A conditional reduction}
+
+\parhead{Theorem 2.}
+Suppose $\mathrm{L}(r,q,p)$ holds. For every $H$ of rank at most $r$ with no empty edge,
+\[
+       \cov_q(H)\le (4q/p)D_{\Ind(H)}(p).                              \tag{7}
+\]
+Consequently, if $W_p$ is sampled at retention probability $p$ and $\cov_q(H)\ge 4\delta q|W|$, then
+\[
+       \Prob(W_p\in\Ind(H))\le \exp(-\delta p|W|).                      \tag{8}
+\]
+
+\parhead{Proof.}
+Apply Theorem 1 to $\init=\Ind(H)$. Every edge of $H$ lies outside $\dset$ and contains some member of $\mins$. Keep only those $F\in\mins$ that are contained in at least one edge of $H$. They have rank at most $r$. Denote by $\A_v$ the retained sets containing $v$.
+
+For $\gam_v\ge1/2$ the single test $\{v\}$ costs at most $2q\gam_v$. Otherwise take a cover of $\Lin_v(\A_v)$ of price at most $2\gam_v$ from (6). Discard unused tests and adjoin $v$ to each remaining test. This covers $\A_v$ at a cost of at most $2q\gam_v$. Taking the union over all vertices and using (1) gives
+\[
+      \cov_q(H)\le 2q\sum_v\gam_v=2q\Exp|\bd_{\dset}Y|
+                \le (4q/p)D_{\Ind(H)}(p).
+\]
+Finally $\sig(p)\le p$ and independence is decreasing. This proves (8). \hfill$\square$
+
+\parhead{Fingerprints.}
+Let $a>0$ and $0<\delta\le1$. If $aq\le1$, assume (6) with $p=aq$ uniformly over finite ground sets. Then the intensity-to-fingerprint lemma from the earlier work, applied to (7), gives fixed maps $f,g$. Simultaneously for all $I\in\Ind(H)$, with $S=f(I)$ and $C=g(S)$, they satisfy
+\[
+  S\subseteq I\subseteq C\subseteq W,\qquad
+  |S|\le 8a q|W|/\delta,\qquad \cov_q(H[C])\le\delta q|C|.
+\]
+If $aq>1$ the choice $S=C=I$ already works. A uniform proof of (6) at $a=O(\ln(2r))$ would suffice for the fingerprint question.
+
+\ep{See \lean{integral}, \lean{density}, \lean{maps} and the earlier \lean{from\_intensity}. For (8), (6) is required at the actual value of $p$.}
+\newpage
+\section{5. The binary check and the remaining gap}
+
+\parhead{Proposition 3.}
+For $8q\le p\le1$, condition $\mathrm{L}(2,q,p)$ holds.
+
+\parhead{Proof.}
+Fix an admissible pair and a vertex $v$. Assume $\gam_v<1/2$ so that $\{v\}\in\dset$. Apply the second comparison in Section 2 to $X=\{v\}$. As $r_t(\{v\})=1-\gam_v$, we get
+\[
+  (1-\gam_v)\exp\!\left((p/8)|B_{\dset}(\{v\})|\right)\le1.
+\]
+The inequality $\e^x\ge 1+x$ implies
+\[
+       q |B_{\dset}(\{v\})|
+          \le \frac{\gam_v}{1-\gam_v}\le 2\gam_v .
+\]
+All the minimal nonfaces containing $v$ of size at most two are pairs. Their other endpoints are in $B_{\dset}(\{v\})$ by minimality. Buying those points as singletons proves (6). \hfill$\square$
+
+\parhead{What this example checks.}
+The proposition tests all constants and the use of minimality in the reduction. It gives no sharp binary threshold. At higher rank, an excluded set through $v$ can require several additional vertices before $v$ is blocked. Counting the newly excluded singletons alone then misses those links.
+
+\parhead{Independent calculation.}
+The script \lean{core\_cases.py} visits all $7\,580$ nonempty downsets on five labelled points. It uses $q=1/10$, $\exp(p/8)=9/8$, and $t=hp/8$ for $h=5,6,7,8$. Maximizing $\exp(-\fee)$ over the inner downsets uses integer comparisons of rational numbers. In each case it tests (2), (3) for insertion sections, and (6) for full links. No finite calculation is used as a premise of a theorem.
+
+\parhead{Context.}
+Campos and Samotij \href{https://arxiv.org/pdf/2408.06617v2\#page=6}{[Theorem E]} already use conditional inclusion bounds in a container construction. Our selection fixes one inner downset and gives (1)--(3) together. Campos and Cheng \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{[Conjecture 1.3]} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{[Conjecture 5.2]} are the two target questions. A counterexample to (6) would rule out this sufficient condition at the chosen parameters. It would leave the target questions undecided.
+
+\ep{The formal names are \lean{Interior.pins}, \lean{binary} and \lean{pair\_check}. The accompanying Lean package includes the exact dependencies for both the conditional implications and the proved cases.}
+\end{document}

@@ -1,18 +1,18 @@
 # Research after v1.2.0
 
-**18 December 2026** · [中文进展](STATUS.zh-CN.md) · [Proof index](index.md) · [Reproduce](verification.md) · [Released companion](../README.md)
+**18 December 2026** · [中文进展](STATUS.zh-CN.md) · [Manuscripts and TeX](../manuscripts/README.md) · [Proof index](index.md) · [Reproduce](verification.md) · [Released companion](../README.md)
 
-The first question is how expensive a short exact union of CNFs must be. The next questions change either the representation model or the objects being studied. The numbering in the table refers to working notes. Several numbers can describe stages of the same proof.
+The first question is how expensive a short exact union of CNFs must be. The next questions change either the representation model or the objects being studied. See the [crosswalk for earlier numbers](../manuscripts/README.md#finding-an-earlier-result) for superseded drafts and independent proof packages.
 
-| Reading order | Main result | Where to start in Lean | Working notes |
+| Reading order | Main result | Where to start in Lean | Current text |
 | --- | --- | --- | --- |
-| [Exact sparsification](cnf.md) | Two sharp leading constants at width two and a separate uniform obstruction at growing width | [`Paper.constants`](lean/binary/PrintedLimits.lean), [`Tuned.base_price`](lean/width/TunedBarrier.lean) | v1.2.0, 07, 40 |
-| [Overlap](multiplicity.md) and [partitions](partition.md) | Rate of growth of the load, a structural theorem for all signed pieces, an exact test at one saving and a partition limit | [`Multiplicity.limit`](lean/multiplicity/OverlapLimit.lean), [`Stars.test_all`](lean/multiplicity/BistarCriterion.lean), [`Repetition.joint_limit`](lean/multiplicity/BistarLimit.lean) | 111b, 112b |
-| [Universality in random graphs](universality.md) | A one-density bound and a hitting-time criterion, including bounded omissions | [`one_density_universal`](lean/universality/AnchorTheorem.lean), [`EdgeOrders.process` and `probability`](lean/universality/OrdersGraph.lean) | 58, 60, 67, 73, 76, 81b |
-| [Integral covers and containers](avoidance.md) | A general tradeoff, a limit of one proof method and structural cases | [`Barrier.clipped`](lean/methods/BarrierTail.lean), [`Barrier.route`](lean/methods/BarrierMaps.lean) | 08, 85 and supplements through 105, [109](regular.md) |
-| [High confidence](confidence.md) | Sharp confidence coefficient and two terms of the extremal failure probability | [`Precision.bernoulli`](lean/confidence/ConfidenceProduct.lean), [`Precision.coefficient`](lean/confidence/PeakLimit.lean) | 107, 108 |
-| [All costs in rank two](rank-two.md) | Sharp correction per unit of cost and the leading coefficient for each integer cost | [`Dyad.large_time`](lean/ranktwo/DyadSampling.lean), [`fixed_integer` and `growing_law`](lean/ranktwo/DyadLimits.lean) | 113, 114 |
-| [Representation models](representations.md) | Worst-case projection, typical inputs, auxiliary budgets and clique survival | [`Robust.all_scales`](lean/projection/LinkedSharp.lean), [`Typical.Profile`](lean/typical/ProfileLaw.lean) | 05, 27 and 04, 26, 29, 31 |
+| [Exact sparsification](cnf.md) | Two sharp leading constants at width two and a separate uniform obstruction at growing width | [`Paper.constants`](lean/binary/PrintedLimits.lean), [`Tuned.base_price`](lean/width/TunedBarrier.lean) | [40](../manuscripts/cnf/sparsification.pdf) |
+| [Overlap](multiplicity.md) and [partitions](partition.md) | Rate of growth of the load, a structural theorem for all signed pieces, an exact test at one saving and a partition limit | [`Multiplicity.limit`](lean/multiplicity/OverlapLimit.lean), [`Stars.test_all`](lean/multiplicity/BistarCriterion.lean), [`Repetition.joint_limit`](lean/multiplicity/BistarLimit.lean) | [111b](../manuscripts/cnf/multiplicity.pdf) |
+| [Universality in random graphs](universality.md) | A one-density bound and a hitting-time criterion, including bounded omissions | [`one_density_universal`](lean/universality/AnchorTheorem.lean), [`EdgeOrders.process` and `probability`](lean/universality/OrdersGraph.lean) | [81b](../manuscripts/probability/universality.pdf) |
+| [Integral covers and containers](avoidance.md) | A general tradeoff, a limit of one proof method and structural cases | [`Barrier.clipped`](lean/methods/BarrierTail.lean), [`Barrier.route`](lean/methods/BarrierMaps.lean) | [101](../manuscripts/containers/bounds.pdf), [103](../manuscripts/containers/barrier.pdf), [109](regular.md) and [structural cases](../manuscripts/README.md#integral-covers-and-containers) |
+| [High confidence](confidence.md) | Sharp confidence coefficient and two terms of the extremal failure probability | [`Precision.bernoulli`](lean/confidence/ConfidenceProduct.lean), [`Precision.coefficient`](lean/confidence/PeakLimit.lean) | [107](../manuscripts/probability/confidence.pdf) |
+| [All costs in rank two](rank-two.md) | Sharp correction per unit of cost and the leading coefficient for each integer cost | [`Dyad.large_time`](lean/ranktwo/DyadSampling.lean), [`fixed_integer` and `growing_law`](lean/ranktwo/DyadLimits.lean) | [113](../manuscripts/probability/rank-two.pdf) |
+| [Representation models](representations.md) | Worst-case projection, typical inputs, auxiliary budgets and clique survival | [`Robust.all_scales`](lean/projection/LinkedSharp.lean), [`Typical.Profile`](lean/typical/ProfileLaw.lean) | [26, 27, 29, 31](../manuscripts/README.md#projection-and-typical-inputs) |
 
 ## How the results fit together
 

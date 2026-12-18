@@ -1,0 +1,73 @@
+\section{8. Uniform bounds across the scales}
+
+We explain how to use Sections 4 and 7 at every prescribed $N,s$ in Section 1. We allow $0\le\delta_*<1-1/N$ throughout. Fix $\rho=1/100$ and take $D_0$ a sufficiently large constant satisfying the middle requirements of (5). Use $\beta=1/2$ in (11).
+
+Choose a sufficiently small constant $\alpha>0$ depending only on $k$. Let $w$ be the largest integer with $h=2^{b_k(w+1)}\le\alpha x$. Put
+$t=\lfloor N/(2(k+2)h)\rfloor$.
+By choosing $c_k$ small enough and then $N$ large, the minimum possible $x$ is as large as needed. Thus $2^{-b_k}\alpha x<h\le\alpha x$, $w=\Theta_k(\ln x)$, and all slot requirements hold. The last requirement in (5) follows by taking $\alpha$ small enough since $x\le N$. Both constructions leave at least $k$ spare variables. Impose all positive $k$-clauses among those variables. In the explicit construction, fixing them can only decrease the count of distinct positive supports. Apply (11) at each legal restriction and sum as for (6). The proportional statement (10) concerns the unpadded input.
+
+The two scales of information are
+\[
+         th^k=\Theta_k(P),\qquad K\ln t=\Theta_k(PD).
+\]
+In the second estimate use $4^{-k}th^k\le K\le th^k$ and $\ln t=\Theta_k(D)$. The padding cost $N\ln2$ in Theorem 2 is negligible compared to the lower budget by taking the minimum $x$ sufficiently large. For the number of pieces observe that
+\[
+ \max\{s,1+\ln N\}\le\frac{N(1+\ln x)}x
+                    \le 2(s+1+\ln N).                         \tag{14}
+\]
+The first inequality uses monotonicity in $x\ge1$ and the definition of $x$. For the second, when $x<N$ put $u=N/z$. Then $1+\ln x=1+\ln u+\ln(1+\ln u)\le2(1+\ln u)$. The case $x=N$ is immediate. The ratio $tw/(s+1+\ln N)$ can be made arbitrarily large by first decreasing $\alpha$ and then decreasing $c_k$, since $w\ge(\ln x)/(2b_k\ln2)$ for sufficiently large $x$.
+
+It follows that for some $\nu_k>0$ every dictionary with log size at most $\nu_k PD$ fails on a single input even if one allows
+\[
+                 \exp(s+\Lambda)\text{ pieces},\qquad
+                 \Lambda=s+1+\ln N.                            \tag{15}
+\]
+Indeed, for each member (6) holds, and $(\tau+2\pi)e^{s+\Lambda}<1/N$ by the choice of scale. Similarly (11) excludes unions of $e^s$ pieces having at most $\nu_k P$ distinct positive supports each, after reducing $\nu_k$ if needed. This proves the two lower bounds concerning supports and dictionaries. The former also applies to arbitrary-width projections with $\sum_i 2^{a_i}\le e^s$, by fixing witnesses. The latter will allow many more witnesses per piece.
+
+\section{9. Description length and the auxiliary budget}
+
+\subsection{9.1. Lower bounds for individual pieces}
+
+A projected width-$k$ formula of $p_0$ clauses uses at most $kp_0$ active auxiliaries. For a common budget $a$ take
+$p_0=\lfloor cPD/D_a\rfloor$ with $c$ small enough. Rename the active variables in a common set of $\min(a,N^k)$ names, since $kp_0\le N^k$. The log size of the dictionary containing all such pieces is at most
+\[
+ p_0\ln\!\left(\frac{e C_k(N+\min(a,N^k))^k}{p_0}\right)
+       \le O_k(c(1+\ln(1/c)))PD.
+\]
+Use the binomial sum bound on subsets of a universe of clauses, taking $C_k$ sufficiently large. Replace $p_0$ by its unrounded value by monotonicity, and use $\ln(N^k/P)=(k-1)\ln(N/x)$ and $\ln(D_a/D)\le D_a$. A sufficiently small $c$ contradicts Section 8. A stronger simultaneous result with different budgets on different pieces appears in Section 11.
+
+For fan-in-two circuits with $p_0$ gates, at most $2p_0+1$ additional existential input bits can matter. A topologically ordered description costs $O((p_0+1)\ln(N+p_0+2))$ bits, including the output. The same estimate holds for arbitrary-width formulas with $p_0$ literal occurrences, by listing signed indices and clause boundaries after treating the constants separately. A fixed width limit $d$ costs at most $d$ occurrences per clause. Taking $p_0$ a sufficiently small constant times $PD/\ln(eN)$ proves the other description lower bounds.
+
+\subsection{9.2. Exact partitions and the upper dictionary}
+
+The fixed-width tree bound from \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/releases/tag/v1.2.0}{Lin, v1.2.0}, based on \href{https://cseweb.ucsd.edu/~ccalabro/thesis.pdf\#page=57}{Calabro's sparsification argument}, gives an exact partition into at most $e^s$ pieces of width at most $k$ with $O_k(P)$ clauses each. Here the finite form matters. When $x=N$ take the whole input. Otherwise use rate $s/(N\ln2)$ in the bound on the leaf count and on each signed literal's occurrences. Summing over the $2N$ literals gives the asserted cost after removing duplicate clauses. The empty clause can be handled directly. The bridge to the tree in the proof files preserves disjointness on the original cube and incurs no polynomial factor in the number of pieces.
+
+Counting all subsets of at most $O_k(P)$ clauses from a universe of size $O_k(N^k)$ gives log cardinality $O_k(P\ln(eN^k/P))=O_k(PD)$, taking the entire power set when necessary. This proves the two matching upper bounds of Section 8.
+
+\subsection{9.3. One partition, all budgets}
+
+Use a grouping argument related to \href{https://doi.org/10.1006/jcss.1995.1065}{Feder and Motwani's graph compression} and \href{https://arxiv.org/pdf/2611.05614\#page=20}{Krapivin, Przybocki and Subercaseaux, Section 4.3}. Fix the partition before choosing any witness budget. For a leaf with $O_k(P)$ clauses represent every nonempty clause by one signed literal chosen canonically as a row and its remaining disjunction as a column. This includes unit clauses through the empty column. There are $2N$ possible rows and $O_k(N^{k-1})$ columns. Constants are immediate.
+
+Set $\gamma=(N/x)^{k-1}$, $R_a=D_a-D$, and $j=\lfloor R_a/(4k^2D)\rfloor$. If $j=0$ leave the formula unchanged. Otherwise partition the rows into groups of size at most $u=\lceil\gamma j\rceil$. In each group split each column's neighboring rows into chunks of size $j$, except possibly the last. For a nonempty chunk $T$ use a bit $y_T$ shared across columns in its group. Require
+\[
+   (\ell'\vee y_T)\quad(\ell'\in T),\qquad
+   (\neg y_T\vee C')\quad(C'\text{ a column using }T).
+\]
+A false row forces each corresponding column true. Conversely one can set $y_T$ to the OR of the falsities of the rows in $T$. At $k\ge3$ require exactly this value. Order the rows and define every pattern by extending its prefix by one element. Defining equivalences take at most three clauses of width at most three per pattern, including singleton patterns. All auxiliary bits are then unique.
+
+For the cost calculation,
+\[
+ \sum_{i\le j}\binom ui\le(eu/j)^j\le (2e\gamma)^j
+                 \le e^{kDj}\le e^{R_a/(4k)}\le\sqrt x .
+\]
+For the last step use $R_a\le k(D+\ln x)$ and $R_a\ge4k^2D$. This also bounds $u$ by $\sqrt x$. There are at most $3N/u$ groups. Hence the total number of auxiliary bits is at most $3Ne^{R_a/(4k)}\le a$. The setup costs $O(N e^{R_a/(4k)})$ clauses even if the binary implications are listed separately at width two, since $j\le u$. This is $O(P/j)$ since $j\le\sqrt x$ and $k\ge2$. The number of uses is
+\[
+      O_k(P/j)+O_k(N^k/u)=O_k(P/j).
+\]
+Together with $j=0$ this gives $O_k(PD/D_a)$. Circuits can compute each shared indicator deterministically and test the remaining clauses and conjunction at the same order of cost. With unrestricted witnesses $D_\infty=\Theta_k(\ln(eN))$.
+
+\subsection{9.4. The unique-witness exception at width two}
+
+A 2-CNF relation is closed under coordinatewise ternary majority. Otherwise two failed literals would each fail on two of three satisfying assignments, with a common failure. If there is at most one extension at each point in the projected domain, each auxiliary bit is therefore a majority-preserving function on that domain. See also \href{https://arxiv.org/abs/1906.07031}{Lagerkvist and Nordh on unique existential quantification}.
+
+For a nonconstant bit choose two domain points with opposite bit values at minimum Hamming distance. For any domain point $y$ the majority of the two endpoints and $y$ lies in their Hamming interval and has the auxiliary value of $y$. It must equal the endpoint with that value, since otherwise its distance to the opposite endpoint would be smaller. At every coordinate where the endpoints differ this majority has the coordinate of $y$. Thus the bit is a literal on the entire domain. Substitute these literals or constants. Every satisfying point supplies its own extension, and every projected solution still satisfies the result. The empty domain allows arbitrary constant substitutions. This preserves the projection with no increase in clause count. Theorem A now gives the claimed lower bound also under approximation.

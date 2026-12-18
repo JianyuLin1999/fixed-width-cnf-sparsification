@@ -1,0 +1,108 @@
+\section{4. A family with almost full description cost}
+
+Use $t$ disjoint blocks of rank $k-1$ on the left and $t$ of rank one on the right. Each label includes its block name. Write
+\[
+ X=X_{k-1},\quad Y=X_1,\quad m=tw,\quad K=tXY.
+\]
+There are $tX$ left and $tY$ right labels. A matrix $E$ selects incidences from these $tK$ pairs. For each selected incidence add the positive clause consisting of the union of the two cores. Together with the base clauses this is a positive $k$-uniform input. Given $N\ge(k+2)th+k$, pad on the remaining variables by all positive $k$-clauses among them. This ensures occurrence of every variable. Take the fixed family $\mathcal F$ of all these inputs with $|E|\le K$. The logarithm of its size is at most $K(1+\ln t)$ by the binomial sum bound.
+
+\textbf{Theorem 2.} Suppose $t\ge1$, $0<\rho\le1/100$ and an integer $D_0$ satisfies
+\[
+ \rho^3 w\ge4096,\qquad \rho D_0\ge1,\qquad
+ \rho^2D_0\ge256 k b_k,\qquad \ln(2D_0)+1\le\rho\ln t .
+                                                               \tag{5}
+\]
+For every nonempty dictionary $\mathcal D$ with
+\[
+       \ln|\mathcal D|+N\ln2\ \le\ (1-20\rho)K\ln t,
+\]
+there is one member of $\mathcal F$ with solution set $S$ such that every $W\in\mathcal D$ satisfies
+\[
+ |W\cap S|\le \tau|S|+\pi|W|,\qquad
+ \tau=e^{-\rho m/32},\qquad \pi=e^{-\rho^4tw^2/4096}.           \tag{6}
+\]
+In particular $\pi\le\tau$. A union of $M$ members with relative error at most $\delta$ has $1-\delta\le M(\tau+(1+\delta)\pi)$, since each member of the union has size at most $(1+\delta)|S|$.
+
+As $t,w\to\infty$ with $N=O_k(th)$ and $\ln M=o(tw)$, the minimum log dictionary size for this family at any fixed error below one is $(1+o(1))K\ln t$. Take $\rho$ arbitrarily small and fixed in the lower bound. Listing the solution sets gives the upper bound. This leading coefficient concerns the constructed family.
+
+\subsection{Controlling all dense sets of labels}
+
+For now omit the padding. Choose each matrix entry independently with probability $1-e^{-q}$, where $q=(1-\rho)/t$. Write $S_E$ for the paired base assignments $x,y$ avoiding all chosen incidences between their actual active labels. Use $P(x)$ and $P(y)$ for the unions of the proxies on either side. Let $Z_L=Z_{k-1}^t$, $Z_R'=Z_1^t$, $T=Z_L Z_R'e^{-qm^2}$, and set
+\[
+ A=e^{6t},\quad b=e^{-\rho m/4},\quad \eta=\rho m/8,\quad
+ \beta=e^{-\rho m/16},\qquad u(x)=e^{qm(m-|P(x)|)}.
+\]
+Use the same weight on the right. From (4) with $\lambda=qm$,
+\[
+ \sum_x u(x)e^{qm|P(x)\cap P(x')|}\le A Z_L,\qquad
+ \sum_{x:\,|P(x)\cap D'|\le\eta}u(x)\le b Z_L                 \tag{7}
+\]
+for each other base point $x'$ and each left label set $D'$ of fraction greater than $\rho$. Indeed the densities in the individual blocks sum to more than $\rho t$, and $6t-\rho m/2+\eta\le-\rho m/4$. The same estimates hold on the right.
+
+\textbf{Lemma 3.} With probability at least $1/(8A^4)$ all the following hold.
+\begin{itemize}\tightlist
+\item $|S_E|\ge T/2$, $|E|\le K$.
+\item Deleting up to a $4\rho$ fraction of the labels on each side leaves at least $(1-12\rho)K$ incidences.
+\item For every set of more than a $\rho$ fraction of the labels on either side, at most $\beta|S_E|$ pairs in $S_E$ have at most $\eta$ proxy hits on that set.
+\end{itemize}
+
+\textbf{Proof.}
+The full slots give $\mathbb E|S_E|\ge T$. Write $N_x$ for the number of partners of $x$ and define
+\[
+             \mathcal E_L=Z_L\sum_x N_x^2/u(x).
+\]
+For $p=|P(x)|$, simultaneous survival of $(x,y),(x,y')$ requires the absence of at least $p|P(y)\cup P(y')|$ entries. Its probability is at most
+\[
+ e^{-2qmp}\,u(y)u(y')e^{qm|P(y)\cap P(y')|}.
+\]
+Summing twice by (7) gives $\mathbb E N_x^2\le e^{-2qmp}(AZ_R')^2$. Hence $\mathbb E\mathcal E_L\le A^3T^2$. By Cauchy--Schwarz, $|S_E|^2\le A\mathcal E_L$. Thus $|S_E|\ge T/2$ with probability at least $1/(4A^4)$. By Markov's inequality the two energies are at most $32A^7T^2$ except with probability at most $1/(16A^4)$. On these events each low-hit count is at most
+$\sqrt{b\mathcal E_L}\le\sqrt{128 b A^7}|S_E|\le\beta|S_E|$ or its right analogue. Crucially the two energies work simultaneously for every label test.
+
+For completeness the two incidence failures each have probability at most $1/(32 A^4)$. For the upper tail use the exponential moment of $|E|$ at $\rho/2$. Its log tail is at most $K((1-\rho)(e^{\rho/2}-1)-\rho/2)\le-\rho^2K/4$. For a fixed deletion the lower tail at tilt $-\rho$ has log probability at most
+\[
+ \rho(1-12\rho)K-(1-e^{-q})(1-e^{-\rho})(1-8\rho)tK
+ \le -\rho^2 K.
+\]
+Here $1-e^{-v}\ge v(1-v)$ and $1/t\le\rho$. Sum this bound over at most $2^{t(X+Y)}$ choices. Since $X,Y\ge w$, (5) gives $t(X+Y)\ln2+29t\le\rho^2 K/4$. Subtraction proves the lemma. \hfill$\square$
+
+\section{5. Finding a rectangle with few unseen entries}
+
+Fix a matrix satisfying Lemma 3. Suppose that a test $W$ passes both inequalities
+\[
+ |W\cap S_E|>\tau |S_E|,\qquad |W\cap S_E|>\pi |W|.
+                                                               \tag{8}
+\]
+For a pair in the base reveal the Cartesian product of its proxy sets. Outside the base reveal nothing. A solution never reveals an entry of $E$. Put
+\[
+ J=D_0 K,\quad B=D_0 Y,\quad C=D_0 X,\quad
+ \chi=\frac{\rho^3w^2}{512XY},\quad\theta=\frac{\rho w}{8Y}.
+\]
+Call an entry rare when its probability of revelation on a uniform point of $W\cap S_E$ is at most $\chi$.
+
+\textbf{Lemma 4.} By deleting at most a $4\rho$ fraction of the labels on each side, one can leave fewer than $J$ rare entries.
+
+\textbf{Proof.} Otherwise take a maximal subgraph $G$ of rare entries with left and right degree caps $B,C$. The two total capacities equal $J$. If $|G|<4\rho J$, deleting saturated vertices on each side leaves only edges in $G$ by maximality, a contradiction. Thus $4\rho J\le |G|\le J$. After removing at most a $\rho$ fraction on either side there remains a left vertex of degree at least $z=\rho B$, by counting the surviving edges.
+
+At least half of $W\cap S_E$ reveals at most $2\chi J$ edges of $G$. For such a point, let $L',R'$ be its proxy sets. Starting with removed sets $U',V'$ empty, choose a remaining left vertex of residual degree at least $z$ by a fixed rule. Always remove it. Also remove all its remaining neighbors exactly when the vertex belongs to $L'$ and at most a $\theta$ fraction of those neighbors belong to $R'$. Stop as soon as one removed set has density greater than $\rho$.
+
+There are at most $q_0=\lfloor t/(\rho D_0)\rfloor$ steps removing neighbors, since each removes at least $z$ of the $tY$ right labels. The right set removed contains at most $\theta tY=\eta$ hits. Each removed left hit that did not remove neighbors accounts for more than $\theta z$ distinct revealed edges of $G$. Hence the left set has at most $q_0+2\chi J/(\theta z)\le\eta$ hits. The stopping set is therefore a test covered by Lemma 3.
+
+The number of possible stopping sets is at most $\sum_{j\le q_0}\binom{tX}{j}$. Record the steps removing neighbors, padding by negative answers, and replay the fixed rule. Weighting terms by $X^{-j}$ bounds its logarithm by $t+q_0\ln X$. From $\ln X\le2k b_k w$ and (5) this is at most $\rho m/32-\ln 2$. Lemma 3 now covers at most $\tau |S_E|/2$ pairs by all these tests, contradicting (8). \hfill$\square$
+
+\section{6. Reversing the sampling order}
+
+Take $v=\lceil2\ln t/\chi\rceil$ independent probes from $W\cap S_E$. The expected number of nonrare unseen entries is at most $tK e^{-v\chi}\le J/2$. With probability at least $1/2$, the unseen set contains $E$ and admits deletions of up to a $4\rho$ fraction per side leaving fewer than $2J$ entries. Therefore probes drawn uniformly from $W$ alone certify these two facts with probability at least $\pi^v/2$ whenever (8) holds.
+
+Now fix the probes before drawing the matrix. The unseen set is determined by the probes. If the requisite deletions exist, choose one such pair of deletions by a fixed rule. By Lemma 3 the residual set of fewer than $2J$ entries must contain at least $(1-12\rho)K$ incidences. At tilt $u_0=\ln t-\ln(2D_0)$ the probability of this event is at most
+\[
+ \exp\{2Jq e^{u_0}-u_0(1-12\rho)K\}
+ \le \exp\{K-u_0(1-12\rho)K\}.
+\]
+No choice of a rectangle depending on the random matrix is needed in this bound. Averaging, the probability that Lemma 3 and (8) hold for some member of a dictionary of size $L$ is at most
+\[
+              2L\pi^{-v}\exp\{K-u_0(1-12\rho)K\}.
+\]
+This is below $1/(8A^4)$ if $\ln L\le(1-20\rho)K\ln t$. Indeed $v\le3\ln t/\chi$,
+$v\ln(1/\pi)\le3\rho K\ln t/8$, and $(1+\ln(2D_0))K\le\rho K\ln t$. The remaining margin exceeds $24t+\ln 16$.
+
+For the prescribed $N$, take all sections of every dictionary member at every padding assignment. Their number is at most $2^N|\mathcal D|$. Apply the last inequality to this enlarged dictionary. For each section at least one inequality in (8) fails, which gives (6) on the unpadded cube. Sum over legal padding assignments, bounding the sum of section sizes by $|W|$. This finishes Theorem 2.

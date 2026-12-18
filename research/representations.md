@@ -1,6 +1,6 @@
 # Projection, typical inputs and adaptive deletion
 
-[Research guide](README.md) · [Exact worst-case model](cnf.md)
+[Research guide](README.md) · [Exact worst-case model](cnf.md) · [Manuscripts](../manuscripts/README.md#projection-and-typical-inputs)
 
 A projected piece accepts an assignment of the original variables if **some** witness on its auxiliary variables satisfies the piece. Projecting, admitting error, choosing a typical input, and counting a dictionary instead of clauses change different parts of the problem.
 

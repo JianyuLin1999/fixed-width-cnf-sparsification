@@ -1,6 +1,6 @@
 # Exact CNF sparsification
 
-[Research guide](README.md) · [Original fixed-width result](../README.md) · [Other representation models](representations.md)
+[Research guide](README.md) · [Original fixed-width result](../README.md) · [Other representation models](representations.md) · [PDF](../manuscripts/cnf/sparsification.pdf) · [TeX](../manuscripts/cnf/sparsification/main.tex)
 
 ## What is being optimized?
 

@@ -1,20 +1,22 @@
 # 研究进展与未解问题
 
-2026 年 12 月 18 日 · [English](README.md) · [证明索引](index.md) · [复核说明](verification.md) · [原版 v1.2.0](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.2.0)
+2026 年 12 月 18 日 · [English](README.md) · [手稿、源码与旧稿对照](../manuscripts/README.md) · [证明索引](index.md) · [复核说明](verification.md) · [原版 v1.2.0](https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/v1.2.0)
 
 **目前有两项最适合优先复核。** 原论文的直接升级是宽度二的精确首项和增长宽度的统一下界。另一项是随机图普适性的全过程判据，来自超图覆盖研究。两者在数学上可以分别审阅。高置信度概率界有独立的尖锐结论。一般超图的两道对数尺度猜想依然开放。
 
-下列编号沿用工作稿，便于找回旧结论。这里按问题归类，不按文件数计算成果。仓库记录形式化源码、证明入口、有限算例和复核程序。最新一次[合并复核](verification.md)覆盖原版和后续共 2,054 个模块，核对 3,413 个指定入口。17 项[有限检查](finite/README.md)也已通过。
+可直接阅读[40 号主稿](../manuscripts/cnf/sparsification.pdf)、[81b 号普适性](../manuscripts/probability/universality.pdf)与[101 号一般界](../manuscripts/containers/bounds.pdf)。编号沿用旧稿，多个编号可属于同一项成果。
+
+最新一次[合并复核](verification.md)覆盖原版和后续共 2,054 个模块，核对 3,413 个指定入口。17 项[有限检查](finite/README.md)也已通过。
 
 | 问题 | 当前结论 | 主要限制 | 入口 |
 | --- | --- | --- | --- |
-| 40，原稿升级 | 宽度二子句密度与出现次数的匹配首项。增长宽度下排除一种统一预算 | 精确保留解集。一般宽度常数和缩小速率区间仍有缺口 | [模型](lean/binary/PrintedModel.lean) · [极限](lean/binary/PrintedLimits.lean) · [增长宽度](lean/width/TunedBarrier.lean) |
-| 111b，宽度二补充 | 带符号公式的分割结构、少一条子句的充要条件、指定块族的指数和分割极限 | 总片数无限制。固定块大小下的分割预算仍有缺口 | [指数](multiplicity.md) · [结构与分割](partition.md) |
-| 81b，独立问题 | 最大一密度普适性。允许有界漏点的随机加边过程和临界窗 | 过程与窗口使用一项已发表的团因子定理。最大一密度结论自含 | [预嵌入与一密度](lean/universality/AnchorTheorem.lean) · [外部前提](lean/universality/OrdersFactor.lean) · [过程](lean/universality/OrdersGraph.lean) |
-| 08，超图覆盖 | 一般参数下的概率和指纹界，部分区间达到目标阶。另有若干结构特例 | 高费用、缺乏对称性时仍有对数损失 | [概率](lean/methods/BarrierTail.lean) · [指纹](lean/methods/BarrierMaps.lean) · [方法限制](lean/methods/BarrierStatement.lean) |
-| 113、114，高置信度的秩二延伸 | 任意大覆盖价下，每单位费用的对数修正为 $\ln 2+o(1)$。固定正整数费用给出精确系数 | 只对秩至多二成立，固定非整数费用大于一时尚有缺口 | [说明](rank-two.md) · [一般费用](lean/ranktwo/DyadSampling.lean) · [极限](lean/ranktwo/DyadLimits.lean) |
-| 107、108，高置信度 | 失败概率项的自然对数系数最优。固定秩下求出最坏避边概率的前两项 | 未确定秩项的最优系数，一般秩和无界费用的目标指数仍开放 | [上界](lean/confidence/ConfidenceProduct.lean) · [下界](lean/confidence/ConfidenceSharp.lean) · [极限](lean/confidence/PeakLimit.lean) |
-| 05、04、29、31，改变表示模型或输入分布 | 投影最坏情形、典型输入的字典成本、辅助变量预算、观察随机图后的删边 | 误差、输出宽度、是否唯一扩展、随机输入等条件不能混用 | [模型对照](representations.md) · [投影](lean/projection/LinkedSharp.lean) · [典型输入](lean/typical/ProfileLaw.lean) |
+| [40，原稿升级](../manuscripts/cnf/sparsification.pdf) | 宽度二子句密度与出现次数的匹配首项。增长宽度下排除一种统一预算 | 精确保留解集。一般宽度常数和缩小速率区间仍有缺口 | [模型](lean/binary/PrintedModel.lean) · [极限](lean/binary/PrintedLimits.lean) · [增长宽度](lean/width/TunedBarrier.lean) |
+| [111b，宽度二补充](../manuscripts/cnf/multiplicity.pdf) | 带符号公式的分割结构、少一条子句的充要条件、指定块族的指数和分割极限 | 总片数无限制。固定块大小下的分割预算仍有缺口 | [指数](multiplicity.md) · [结构与分割](partition.md) |
+| [81b，独立问题](../manuscripts/probability/universality.pdf) | 最大一密度普适性。允许有界漏点的随机加边过程和临界窗 | 过程与窗口使用一项已发表的团因子定理。最大一密度结论自含 | [预嵌入与一密度](lean/universality/AnchorTheorem.lean) · [外部前提](lean/universality/OrdersFactor.lean) · [过程](lean/universality/OrdersGraph.lean) |
+| [08，超图覆盖的结构报告 85](../manuscripts/containers/structure.pdf) | 一般参数下的概率和指纹界，部分区间达到目标阶。另有若干结构特例 | 高费用、缺乏对称性时仍有对数损失 | [概率](lean/methods/BarrierTail.lean) · [指纹](lean/methods/BarrierMaps.lean) · [方法限制](lean/methods/BarrierStatement.lean) |
+| [113，高置信度的秩二延伸](../manuscripts/probability/rank-two.pdf) | 任意大覆盖价下，每单位费用的对数修正为 $\ln 2+o(1)$。固定正整数费用给出精确系数 | 只对秩至多二成立，固定非整数费用大于一时尚有缺口 | [说明](rank-two.md) · [一般费用](lean/ranktwo/DyadSampling.lean) · [极限](lean/ranktwo/DyadLimits.lean) |
+| [107，高置信度](../manuscripts/probability/confidence.pdf) | 失败概率项的自然对数系数最优。固定秩、覆盖价门槛至多一时给出最坏避边概率的二项展开 | 未确定秩项的最优系数，一般秩和无界费用的目标指数仍开放 | [上界](lean/confidence/ConfidenceProduct.lean) · [下界](lean/confidence/ConfidenceSharp.lean) · [极限](lean/confidence/PeakLimit.lean) |
+| [26、27、29、31，表示模型与输入分布](../manuscripts/README.md#projection-and-typical-inputs) | 投影最坏情形、典型输入的字典成本、辅助变量预算、观察随机图后的删边 | 误差、输出宽度、是否唯一扩展、随机输入等条件不能混用 | [模型对照](representations.md) · [投影](lean/projection/LinkedSharp.lean) · [典型输入](lean/typical/ProfileLaw.lean) |
 
 ## 1. 原论文到底增加了什么
 

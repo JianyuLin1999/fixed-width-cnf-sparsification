@@ -1,6 +1,6 @@
 # Structure of signed pieces below one clause per variable
 
-[Load of covers](multiplicity.md) · [Proof index](index.md) · [Independent test](finite/stars.py)
+[Load of covers](multiplicity.md) · [Proof index](index.md) · [Independent test](finite/stars.py) · [PDF](../manuscripts/cnf/multiplicity.pdf) · [TeX](../manuscripts/cnf/multiplicity/main.tex)
 
 Working note 111b uses the original model of signed width-at-most-two formulas on a fixed set of variables. The size of the indexed family is unrestricted. The **load at a point** is the number of indices accepting it, including any repetitions. There are two different inputs below.
 

@@ -1,0 +1,126 @@
+\section{Packing polynomial graphs into one block}\label{sec:multi}
+
+We turn to Theorem~\ref{thm:uniform}. The fixed-width argument above
+uses the entropy lost when the next graph has few choices after reading
+a random prefix. At growing width we need order $k^2$ bits per block.
+We will obtain order $k$ bits on each of order $k$ slots. A slot
+consists of all points with specified labels, one label pair per role.
+Three tasks must be met simultaneously. The graphs in the slots must
+coexist in a solution. A short list of clauses must miss many of the
+slots. Finally, clauses with negative literals can refer to other slots,
+even those in other blocks.
+
+\subsection{A path of labels}
+Put $d=k$, $s=2^k$, $p=2^{2k}$ and $t=\lfloor k/1000\rfloor$.
+Use the field $K=\mathbb F_p$ of order $p$ and a set $B$ of size $s$.
+The letter $p$ here denotes a prime power. Fix an injection
+$E:[k]\times B\to K$, possible since $ks\le p$.
+Let $\mathcal P$ be the space of polynomials of degree less than $k$
+over $K$. Choose any half $R$ of $\mathcal P$. For instance one can
+require one binary coordinate of the leading coefficient to vanish.
+Index the variables by
+\[
+    (j,b,y,\ell,r)\in [k]\times B\times K\times V\times V,
+    \qquad V=\mathbb F_2^d.
+\]
+The role is $j$, its column is $E(j,b)$ and its value is $y$.
+There are exactly $h=k2^{5k}$ variables.
+
+A template chooses, independently at each path edge $(j,j+1)$,
+a uniform ordered system of $t$ pairs $(X_i,Y_i)$ of vectors in $V$
+satisfying $X_i\cdot Y_{i'}=\mathbf{1}_{i=i'}$. Use $X_i$ for the
+right label in role $j$ of slot $i$ and $Y_i$ for the left label
+in role $j+1$ of that slot. Choose the unused left and right endpoint
+labels independently and uniformly for every slot.
+At an incident edge, the dot products distinguish every two rows.
+Thus these slots have disjoint variable sets.
+
+A full challenge in a slot chooses one column in every role and
+a polynomial $f\in\mathcal P$, taking value $f(E(j,b))$ in each chosen
+column. Evaluation on the $k$ distinct columns is bijective by the
+Vandermonde determinant. Uniform independent choices of the columns
+and $f$ therefore give a uniform transversal of the slot.
+
+\paragraph{Input.}
+For every possible template, slot and full challenge with $f\notin R$,
+include the positive clause on those $k$ variables. Take the union as a
+set. This definition fixes the input before any template is sampled.
+Choose an anchor variable in role one with both labels zero. It cannot
+belong to a slot, since its outgoing dot product is zero. Add positive
+clauses of size $k$ containing the anchor so that every variable occurs.
+For each variable one may include it together with the anchor and fill
+out the clause with distinct variables. This is the input $H$.
+
+\paragraph{Law on solutions.}
+After sampling the template, independently choose a uniform
+$f_i\in R$ for each slot. Give value zero exactly to the points
+$(j,b,f_i(E(j,b)))$ in that slot and set everything else to one.
+The anchor is true. If all variables of a full challenge from
+\emph{any} template were zero, then each would be supplied by some
+sampled slot. The two labels on each edge have dot product one in
+the challenge. In the sampled template this forces both roles into the
+same slot. Connectivity forces a common slot for the entire challenge.
+Its $k$ values interpolate to that slot's polynomial, which belongs
+to $R$. This proves that every sample satisfies $H$. Use independent
+templates and independent words across the $m$ copies.
+
+\subsection{The local estimates on a role grid}\label{sec:role-grid}
+Delete a uniform role from a uniform full challenge to get a test
+tuple $Y$ of $k-1$ points. For a fixed polynomial $f$, choose the
+same roles and columns and take the values of $f$ to get $Y_f$.
+For any family $\mathcal D$ of test tuples put
+$\rho=\Pr(Y\in\mathcal D)$ and $g(f)=\Pr(Y_f\in\mathcal D)$.
+
+\begin{lemma}[Role grid]\label{lem:roles}
+With the expectation on the left taken uniformly in $R$,
+\begin{equation}\label{eq:role-var}
+ \bbE_R (g-\rho)^2 \le \frac{2(k-1)\rho}{s}.
+\end{equation}
+A specified point belongs to a uniform graph in $R$ with probability
+at most $2/p$. If a rule reads $Y_f$ and chooses at most $k$ points
+outside $Y_f$, the probability that the graph contains any of the
+chosen points is at most $2k/p$.
+\end{lemma}
+
+\begin{proof}
+We first average over the full additive group $\mathcal P$.
+Let $o$ specify the omitted role and the other columns $x_1,\dots,x_{k-1}$
+in role order, and write $g_o(f)$ for the test indicator.
+Then $\bbE_{o,f}g_o(f)=\rho$ by the deletion experiment.
+The indicator is invariant under translation by the entire line
+$KQ_o$ for $Q_o(X)=\prod_i(X-x_i)$. In particular its Fourier
+coefficient at an additive character $\chi$ vanishes unless $\chi$ is
+identically one on this line.
+
+For a nontrivial $\chi$ the polynomials $Q$ such that
+$\chi(uQ)=1$ for every $u\in K$ form a proper $K$-linear subspace
+$L$ of $\mathcal P$. This use of the whole line matters over
+extension fields. Some monomial $X^j$, $0\le j\le k-1$, lies outside
+$L$. For each omitted role we claim that
+$\Pr(Q_o\in L)\le (k-1)/s$.
+
+Here is the count. With $r$ factors left, suppose $qX^j\notin L$ for
+$0\le j\le r$ and $\deg q+r<k$. The probability that
+$q\prod_{i=1}^r(X-x_i)$ belongs to $L$ is at most $r/s$.
+This is immediate for $r=0$. Fix the last $r-1$ choices and put
+$w=q\prod_{i=2}^r(X-x_i)$. If two distinct first choices give
+$w(X-x_1)\in L$, subtraction gives $w\in L$, and hence $wX\in L$.
+For $j=0$ apply induction to $q$ with exponent zero. For $j>0$ apply
+it to $qX$ with exponent $j-1$. The event that the corresponding
+one of $w,wX$ lies in $L$ has probability at most $(r-1)/s$.
+Outside it at most one first choice works, proving the claim.
+
+For normalized Fourier coefficients, Cauchy--Schwarz now gives
+$|\widehat g(\chi)|^2\le ((k-1)/s)\bbE_o|\widehat g_o(\chi)|^2$
+at every nontrivial character. Sum and use Parseval and
+$g_o^2=g_o$. Restriction to the half $R$ doubles the bound at most,
+proving \eqref{eq:role-var}.
+
+For the last two estimates first use uniform $f\in\mathcal P$.
+Adding a constant makes the value at a specified column uniform.
+After observing $Y_f$, translate instead by $uQ_o$ for uniform $u$.
+The observed tuple and the query list stay fixed. A different value
+in a revealed column is impossible. In any other column the value
+runs through the field exactly once. Summing over the queries and
+then restricting the entire event to $R$ proves both estimates.
+\end{proof}
