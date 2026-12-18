@@ -70,6 +70,8 @@ The time requirement is large. The estimate leaves a gap for moving costs just b
 
 For $h\ge12$, $r\le 2^h$ and $d_h=4h+O(1)$ as specified in [the delay estimate](lean/confidence/PeakDelay.lean), the [all-time estimate](lean/confidence/PeakPolynomial.lean) gives $Z(t)\le e^{-t\tau_w(H)}+e^{4d_h-t}$ for every $t\ge0$. The absolute constant is large. For $\tau_w(H)\gg1$ the error can dominate the first term, so this gives no uniform large-cost exponent.
 
+For rank at most two, [a complementary argument](rank-two.md) controls arbitrarily large costs. It determines the leading coefficient at each positive integer cost and the sharp logarithmic correction per unit for growing costs.
+
 ## Context and limitations
 
 [Park and Pham](https://arxiv.org/abs/2203.17207) proved the expectation-threshold theorem. [Bell, Theorem 3](https://arxiv.org/pdf/2210.03691#page=2) already obtained the optimal order in both parameters. [Tran and Vu, Section 4](https://arxiv.org/pdf/2303.02144#page=5) also give an error-dependent bound and a slightly smaller asymptotic rank coefficient in their regime. An [aiXiv draft](https://aixiv.online/abs/2612.02573) discusses explicit constants. The comparison here concerns the confidence coefficient and the two-term supremum.

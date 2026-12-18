@@ -1,0 +1,11 @@
+vertices 4 numerators (1, 2, 3, 4) denominator 3 bases (2, 5, 11)
+graph representatives 11 weight assignments checked 2816
+labelled weighted graphs represented 16384
+price > 1 1370 maximum price numerator 36 denominator 9
+price below vertex-cover cost 371 positive-price count equality 30
+vertices 5 numerators (1, 2, 3) denominator 2 bases (2, 7)
+graph representatives 34 weight assignments checked 8262
+labelled weighted graphs represented 248832
+price > 1 6684 maximum price numerator 24 denominator 4
+price below vertex-cover cost 516 positive-price count equality 43
+PASS

@@ -23,6 +23,10 @@ tests = (
     "optimal",
     "barrier",
     "quota",
+    "core_cases",
+    "multiplicity",
+    "stars",
+    "dyad",
 )
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(

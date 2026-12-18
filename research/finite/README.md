@@ -9,7 +9,7 @@ python3 research/finite/run.py --only confidence
 python3 research/finite/run.py
 ~~~
 
-The driver reruns thirteen programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns seventeen programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -26,6 +26,8 @@ The driver reruns thirteen programs and compares their output with the [referenc
 | [optimal](optimal.py) | Maximization over downsets, local changes, inherited bounds and the score decoder |
 | [barrier](barrier.py) | An exact six-point downset calculation, numerical estimates at larger scales and 108,455 finite schedule transitions |
 | [quota](quota.py) | Critical differences, suffix bounds and lifting tests from classes to vertices |
+| [core_cases](core_cases.py) | All 7,580 nonempty downsets on five labelled vertices, two-intensity comparisons and link costs for four choices of time |
+| [multiplicity](multiplicity.py) | Every nonempty signed 2-CNF relation on four variables, exact covers and partitions for 41 positive inputs, and concrete product constructions on up to twelve variables |
 
 ## How to read the examples
 
@@ -34,5 +36,13 @@ At $n=5$, $\Delta=2$ with no omissions, the [transcript](expected/universality.t
 The [weighted transcript](expected/confidence.txt) includes 15,111 optimal covers and 1,317 family/weight instances with ties. The calculation checks private links and residual costs under rescaling. It does not test all possible weight vectors or the high-confidence limit.
 
 The [discount transcript](expected/correction.txt) covers 80,160 identities indexed by a candidate test, an input family, a weight profile and a product law. The separate replacement checks include all ties at discounts $0$, $1/3$ and $3/4$.
+| [stars](stars.py) | All 65,536 subsets of the four-cube, star products at every positive saving, and the 382-piece partition on twenty variables |
+| [dyad](dyad.py) | Weighted simple graphs on four and five points, exact test prices, the derivative identity and a finite-intensity comparison |
+
+The [multiplicity transcript](expected/multiplicity.txt) counts labelled graphs without isolated vertices. A strict reduction uses fewer clauses per piece than the input. Within each pair of numbers the first minimum allows overlap, and the second requires a partition. Zero denotes impossibility. The twelve-variable run only verifies the displayed constructions. It does not enumerate all signed formulas on twelve variables.
+
+The [second width-two test](expected/stars.txt) compares the Hall condition to direct representability. First, compute disjoint covers from all signed relations at budget three. Second, count unions of two such covers by subset inversion. All remaining targets have a point missed by every sound piece, even with unbounded load. On twenty variables the program checks the given boxes by packed truth tables. The [Lean checker for the boxes](../lean/multiplicity/TilingCertificate.lean) uses a recursive partition test independent of the Python calculation.
+
+The [rank-two calculation](expected/dyad.txt) uses one representative of each unlabelled simple graph and tries every assignment of the listed weights on that representative. It uses integer arithmetic throughout. Its last comparison is an open question in [the rank-two note](../rank-two.md), checked only on the stated grids.
 
 Most programs use integers or fractions. The large instances in [the method test](expected/barrier.txt) include decimal calculations. Finite enumeration and numerical estimates cannot prove the asymptotic statements. The Python programs themselves have no end-to-end Lean proof.

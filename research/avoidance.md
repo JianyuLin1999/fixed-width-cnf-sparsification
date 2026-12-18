@@ -40,6 +40,8 @@ Read the stronger [`route`](lean/methods/BarrierMaps.lean) statement for the cha
 
 **A simpler version for applications.** For integers $j,h\ge1$ with $N\le2^j$ and $r\le2^h$, the sufficient condition $4096 jh q\le p\le1$ yields $Z_H(p)\le\exp[-p\tau_q(H)/(3q)]$. [`RatioBound.logarithms`](lean/avoidance/RatioScale.lean) is the version used in the [random graph application](universality.md).
 
+For rank at most two there is also [an estimate with a sharp correction term at high sampling intensities](rank-two.md). Its time threshold is independent of the cost.
+
 ## Open range
 
 [Campos and Cheng, Conjectures 1.3 and 5.2](https://arxiv.org/pdf/2612.07914v1#page=3) seek a multiplier of order $\log r$ for avoidance and [fingerprints](https://arxiv.org/pdf/2612.07914v1#page=18), with $0<q<\delta<1/2$. Their probability hypothesis is $\tau_q(H)\ge4\delta qN$.
@@ -53,6 +55,10 @@ Read the stronger [`route`](lean/methods/BarrierMaps.lean) statement for the cha
 The main improvement compares two sampling intensities on the **same** downward-closed continuation family. Maximizing that ratio makes every sufficiently costly one-point extension forbidden throughout an optimizer. The resulting loss controls all these forbidden points at once. See the [local ratio](lean/avoidance/RatioLocal.lean), [cost comparison](lean/avoidance/RatioGate.lean), [inductive bound](lean/avoidance/RatioTail.lean) and [finite checks of the maximizing score](finite/optimal.py). The argument uses the residual-edge method of [Park and Pham](https://arxiv.org/abs/2203.17207) and [Campos and Cheng](https://arxiv.org/pdf/2612.07914v1#page=8).
 
 One remaining expense comes from charging every large minimal residual separately after sampling. [`Barrier.repeated`](lean/methods/BarrierStatement.lean) gives instances where even a global cap on this charge fails to rescue the proposed mean estimate in its stated parameter range. The examples themselves satisfy a strong avoidance bound. A promising test for a new proof is to allow many residual edges to share an integral test, then bound the price of a cover chosen after observing the sample. A fractional relaxation would need a separate rounding argument.
+
+## An additional route
+
+[Selection of an inner downset](regular.md) controls the mean number of blocked vertices together with all individual insertion probabilities. It reduces both questions to a sufficient condition on the links of minimal forbidden sets. The condition is verified at rank two only. The selection lemma does not change the general bounds above.
 
 ## Structural cases
 

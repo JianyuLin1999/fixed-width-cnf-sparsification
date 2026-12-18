@@ -1,0 +1,6 @@
+downsets=7580 vertices=5 q=1/10 exp(p/8)=9/8
+h=5 optima=1742 insertions=35538 links=8710 higher_rank_uncapped=7640 min_positive_ratio=22425577300/7971899861
+h=6 optima=2397 insertions=47468 links=11985 higher_rank_uncapped=10795 min_positive_ratio=950683389343679530/321220401117090931
+h=7 optima=2569 insertions=50240 links=12845 higher_rank_uncapped=11395 min_positive_ratio=164529859294175/68628943764469
+h=8 optima=2739 insertions=52160 links=13695 higher_rank_uncapped=10975 min_positive_ratio=14758594990156175/5935555239426181
+PASS (finite cases only)

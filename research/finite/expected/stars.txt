@@ -1,0 +1,7 @@
+dimension 4 all targets 65536 budget 3 loads 0, 1, 2, impossible 1 41233 1912 22390
+saving 1 nonempty relations 2181 distinct products 128
+saving 2 nonempty relations 405 distinct products 168
+saving 3 nonempty relations 33 distinct products 32
+saving 4 nonempty relations 1 distinct products 1
+variables 20 assignments 1048576 budget 18 disjoint pieces by size [(4, 8), (6, 91), (9, 283)] total solutions 3125
+PASS (finite checks only)

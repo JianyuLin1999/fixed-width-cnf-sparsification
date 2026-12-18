@@ -1,0 +1,14 @@
+n=4 nonempty_relations=4169 parity_ties_m_le_n=276
+labelled_binary_positive_inputs=41 (0 denotes no cover)
+budget 1 strict_reductions [((0, 0), 41)]
+budget 2 strict_reductions [((0, 0), 23), ((2, 0), 15)]
+budget 3 strict_reductions [((2, 0), 1), ((2, 2), 21)]
+budget 4 strict_reductions [((2, 2), 7)]
+budget 5 strict_reductions [((2, 2), 1)]
+K4 at budget 3 has ten nonempty sound relations, all contain 1111
+K4 blocks 1 budget 3 pieces 2 load_counts [(1, 4), (2, 1)]
+K4 blocks 2 budget 6 pieces 4 load_counts [(1, 16), (2, 8), (4, 1)]
+K4 blocks 3 budget 9 pieces 8 load_counts [(1, 64), (2, 48), (4, 12), (8, 1)]
+K4 blocks 2 budget 7 pieces 10 load_counts [(1, 8), (2, 17)]
+K4 blocks 3 budget 11 pieces 43 load_counts [(1, 125)]
+PASS (finite checks only)

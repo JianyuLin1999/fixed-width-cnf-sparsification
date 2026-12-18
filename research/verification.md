@@ -6,15 +6,15 @@ Run all commands at the **repository root**. The original release and the extens
 
 ## Scope of this record
 
-The [reference record](checks/verification.json) covers 1,942 modules in Lean 4.33.1. All were compiled from source and replayed. The declaration audit includes generated names. The last column counts specific formal statements listed for direct inspection.
+The [reference record](checks/verification.json) covers 2,054 modules in Lean 4.33.1. All were compiled from source and replayed. The declaration audit includes generated names. The last column counts specific formal statements listed for direct inspection.
 
 | Scope | Modules | Declarations | Theorems | Selected names |
 | --- | ---: | ---: | ---: | ---: |
 | Released library | 242 | 5,891 | 3,942 | 27 |
-| Follow-up sources | 1,700 | 16,782 | 13,244 | 3,117 |
-| Combined | 1,942 | 22,673 | 17,186 | 3,144 |
+| Follow-up sources | 1,812 | 17,976 | 14,072 | 3,386 |
+| Combined | 2,054 | 23,867 | 18,014 | 3,413 |
 
-The separate [finite suite](finite/README.md) matched the recorded output in all 13 checks. These counts document the scope of the tests. They give no measure of mathematical novelty.
+The separate [finite suite](finite/README.md) matched the recorded output in all 17 checks. These counts document the scope of the tests. They give no measure of mathematical novelty.
 
 ## 1. Inspect the snapshot without Lean
 
@@ -41,6 +41,9 @@ For a smaller check, replace the second command with one of the following.
 lake env python3 research/verify.py --track binary --jobs 2
 lake env python3 research/verify.py --track universality --jobs 2
 lake env python3 research/verify.py --track confidence --jobs 2
+lake env python3 research/verify.py --track regular --jobs 2
+lake env python3 research/verify.py --track multiplicity --jobs 2
+lake env python3 research/verify.py --track ranktwo --jobs 2
 ~~~
 
 A subject includes its transitive project imports. The [directory names](index.md) are the valid values of `--track`. Plain `lake build` at the root retains the original library targets. The research driver maps the topic directories back to Lean import names without installing new libraries or copying proof objects from this repository.

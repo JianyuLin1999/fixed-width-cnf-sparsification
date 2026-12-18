@@ -1,22 +1,25 @@
 # Research after v1.2.0
 
-**17 December 2026** · [中文进展](STATUS.zh-CN.md) · [Proof index](index.md) · [Reproduce](verification.md) · [Released companion](../README.md)
+**18 December 2026** · [中文进展](STATUS.zh-CN.md) · [Proof index](index.md) · [Reproduce](verification.md) · [Released companion](../README.md)
 
 The first question is how expensive a short exact union of CNFs must be. The next questions change either the representation model or the objects being studied. The numbering in the table refers to working notes. Several numbers can describe stages of the same proof.
 
 | Reading order | Main result | Where to start in Lean | Working notes |
 | --- | --- | --- | --- |
 | [Exact sparsification](cnf.md) | Two sharp leading constants at width two and a separate uniform obstruction at growing width | [`Paper.constants`](lean/binary/PrintedLimits.lean), [`Tuned.base_price`](lean/width/TunedBarrier.lean) | v1.2.0, 07, 40 |
+| [Overlap](multiplicity.md) and [partitions](partition.md) | Rate of growth of the load, a structural theorem for all signed pieces, an exact test at one saving and a partition limit | [`Multiplicity.limit`](lean/multiplicity/OverlapLimit.lean), [`Stars.test_all`](lean/multiplicity/BistarCriterion.lean), [`Repetition.joint_limit`](lean/multiplicity/BistarLimit.lean) | 111b, 112b |
 | [Universality in random graphs](universality.md) | A one-density bound and a hitting-time criterion, including bounded omissions | [`one_density_universal`](lean/universality/AnchorTheorem.lean), [`EdgeOrders.process` and `probability`](lean/universality/OrdersGraph.lean) | 58, 60, 67, 73, 76, 81b |
-| [Integral covers and containers](avoidance.md) | A general tradeoff, a limit of one proof method and structural cases | [`Barrier.clipped`](lean/methods/BarrierTail.lean), [`Barrier.route`](lean/methods/BarrierMaps.lean) | 08, 85 and supplements through 105 |
+| [Integral covers and containers](avoidance.md) | A general tradeoff, a limit of one proof method and structural cases | [`Barrier.clipped`](lean/methods/BarrierTail.lean), [`Barrier.route`](lean/methods/BarrierMaps.lean) | 08, 85 and supplements through 105, [109](regular.md) |
 | [High confidence](confidence.md) | Sharp confidence coefficient and two terms of the extremal failure probability | [`Precision.bernoulli`](lean/confidence/ConfidenceProduct.lean), [`Precision.coefficient`](lean/confidence/PeakLimit.lean) | 107, 108 |
+| [All costs in rank two](rank-two.md) | Sharp correction per unit of cost and the leading coefficient for each integer cost | [`Dyad.large_time`](lean/ranktwo/DyadSampling.lean), [`fixed_integer` and `growing_law`](lean/ranktwo/DyadLimits.lean) | 113, 114 |
 | [Representation models](representations.md) | Worst-case projection, typical inputs, auxiliary budgets and clique survival | [`Robust.all_scales`](lean/projection/LinkedSharp.lean), [`Typical.Profile`](lean/typical/ProfileLaw.lean) | 05, 27 and 04, 26, 29, 31 |
 
 ## How the results fit together
 
-- At width two, one degree profile accounts for multiple resource measures. The changing-width argument concerns the range of admissible rates. Both belong to the original sparsification question.
+- At width two, one degree profile accounts for multiple resource measures. The changing-width argument concerns the range of admissible rates. Both belong to the original sparsification question. The multiplicity result keeps the model of the pieces, lets their total number grow without restriction and asks how frequently the same solution must occur.
 - The avoidance estimate in [`RatioBound.logarithms`](lean/avoidance/RatioScale.lean) feeds the universality theorems. The latter do not require the width-two construction. The one-density theorem is proved within the collection. The process theorem has one explicit [literature hypothesis](lean/universality/OrdersFactor.lean).
-- The sharp confidence bound treats a cost of one half. The two-term expansion is for fixed cost levels up to one. The full Campos–Cheng problem asks for an exponent proportional to a cost that can grow without bound. [The remaining gap](avoidance.md#open-range) matters even at fixed density.
+- The sharp confidence bound treats a cost of one half. The two-term expansion is for fixed cost levels up to one. The [extension to rank two](rank-two.md) controls unbounded cost at high sampling intensities. The full Campos–Cheng problem asks for an exponent proportional to a cost that can grow without bound. [The remaining gap](avoidance.md#open-range) matters even at fixed density.
+- [Selection of an inner downset](regular.md) gives local and average bounds at the same sample intensity. The reduction to a link estimate retains a hypothesis for rank above two.
 - Projected pieces with error and typical positive inputs have different quantifiers from the exact worst-case model. [The model comparison](representations.md) specifies what a dictionary or an auxiliary variable can buy.
 
 ## Check before citing
