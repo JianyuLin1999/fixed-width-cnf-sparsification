@@ -97,6 +97,12 @@ Exact cells, insertion tests, structural bounds and counterexamples to candidate
 
 [TeX](containers/structure/main.tex) · [Details](../research/avoidance.md) · Lean [`exact_containers`](../research/lean/containers/ExactContainers.lean)
 
+### [Rounding Fractional Covers at the Original Prices](containers/rounding.pdf)
+
+At arbitrary nonnegative vertex prices, an integral cover of targets of size at most $r$ costs at most $O(r\ln(2k))$ times a fractional cover supported on tests of size at most $k$. A merging argument counts minimal sets by total weight. Complete families require a factor approaching $r$.
+
+[TeX](containers/rounding/main.tex) · [Details](../research/rounding.md) · Lean [`Rounding.rounding`](../research/lean/rounding/RoundUnit.lean)
+
 ### [Integral Covers after a Random Restriction](containers/restriction.pdf)
 
 After independent half sampling of rows of clones, the uniform reciprocal price has a continuous limit where the one-edge limit is a staircase. At the onset of empty rows the required prices differ by a factor of order $\ln m$ for $m$ clones per row.

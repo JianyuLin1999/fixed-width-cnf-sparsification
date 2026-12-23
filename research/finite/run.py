@@ -27,6 +27,7 @@ tests = (
     "intervals",
     "degree",
     "codegrees",
+    "rounding",
     "barrier",
     "quota",
     "core_cases",

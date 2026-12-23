@@ -1,0 +1,328 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Rounding fractional covers at the original prices}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Rounding fractional covers at the original prices\hfil\textsf{HYPERGRAPHS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}Integral and fractional covers\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{1.3ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.68em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.24}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\e}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\nn}{\varnothing}
+\newcommand{\w}{\omega}
+\newcommand{\f}{\varphi}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\named}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/rounding/Round#1.lean}{\lean{#2}}}
+{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad FRACTIONAL COVERS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Rounding fractional covers\\at the original prices\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+How much more does an integral cover cost if the prices stay fixed? For targets of rank $r$ and fractional tests of size at most $k$, we give an upper bound of order $r\ln(2k)$, independent of the number of vertices and the budget. Examples with only singleton fractional tests require a factor approaching $r$. The upper bound comes from a count of minimal sets after a random deletion.
+
+\section{1. The comparison}
+
+Let $V$ be finite and assign each vertex a price $q_v\ge0$. Write
+\[
+   \w(S)=\prod_{v\in S}q_v,\qquad
+   \tau_q(\Hh)=\min_{\G}\sum_{T\in\G}\w(T).
+\]
+Here $\Hh$ is a family of nonempty subsets of $V$. The minimum is over families of nonempty tests such that each $E\in\Hh$ contains some $T\in\G$. Unused tests may be dropped. Given a family $\A$ of nonempty tests with nonnegative weights $b_S$, put
+\[
+   b[E]=\sum_{S\in\A:\, S\subseteq E} b_S,\qquad
+   \f_q(b)=\sum_{S\in\A}b_S\,\w(S),\qquad
+   L_k=5+6\ln(288 k^6).
+\]
+
+\parhead{Theorem 1.} If $k\ge1$, $|S|\le k$ for $S\in\A$ and $b[E]\ge |E|-\tfrac12$ for all $E\in\Hh$, then $\tau_q(\Hh)\le L_k\f_q(b)$. The targets can have any size.
+
+\parhead{Corollary 2.} If instead $b[E]\ge1$ and $|E|\le r$ for $E\in\Hh$, $r\ge1$, then
+\[
+   \boxed{\displaystyle\quad \tau_q(\Hh)\le
+       (r-\tfrac12)\,L_k\,\f_q(b).\quad} \tag{1}
+\]
+Apply Theorem 1 to $(r-\tfrac12)b$. Taking $k=r$ after discarding unused tests gives the same bound against the unrestricted fractional minimum. The integral tests may lie outside $\A$.
+
+\newpage
+\section{2. How many sets can meet the trace conditions?}
+
+We first work with the weights $b_S$ alone. Let $T$ be an $n$-set, $n\ge1$. A test $S$ leaves trace $S\cap T$. For $U\subseteq T$ put
+\[
+   M_T(U)=\sum_{S\in\A:\,\nn\ne S\cap T\subseteq U} b_S,\qquad
+   W_T=M_T(T).
+\]
+Call $T$ critical if
+\[
+ W_T\ge n-\tfrac12,\qquad M_T(U)\le |U|-\tfrac12
+       \quad(\nn\ne U\subsetneq T). \tag{2}
+\]
+In particular, a test meeting two parts of a partition contributes to $W_T$ but to neither single-part sum.
+
+\parhead{Lemma 3.} For any family $\C$ of critical $n$-sets,
+\[
+    |\C|\le K^n \sum_{S\in\A} b_S,\qquad K=144 k^5. \tag{3}
+\]
+The bound is linear in the total weight even when $n$ exceeds the maximum test size $k$. We will apply it to the tests contained in a completed sample.
+
+\parhead{A consequence of (2).}
+Partition $T$ into $\ell\ge2$ nonempty parts. Write $c$ for the weight of tests meeting at least two parts. Summing the second inequality of (2) over the parts gives
+\[
+     W_T\le c+n-\ell/2,\qquad c\ge(\ell-1)/2. \tag{4}
+\]
+
+\parhead{Proof of Lemma 3.}
+Take a coloring $f:V\to V$. Say $T$ is pure if it is a union of whole color classes. A pure $T$ with $\ell$ colors earns the score
+\[
+   g(\ell)=\frac{(\ell-1)!}{(16 n k^2)^{\ell-1}}.
+\]
+All other sets earn zero. Write $p_f(T)$ for this score. Starting with a separate color for every vertex gives $\sum_{T\in\C}p_f(T)=|\C|g(n)$. Merging colors helps when two classes inside $T$ become one. It can cost the whole score when an inside class merges with an outside class.
+
+\newpage
+\section{3. Optimizing the coloring}
+
+For each ordered pair $u,v\in S$ let $f^{uv}$ recolor the entire class of $u$ with the color of $v$. Pairs in one class make no change. For each $T$ put
+\[
+   \Delta_T=\sum_{S\in\A} b_S\sum_{u,v\in S}
+          \big(p_{f^{uv}}(T)-p_f(T)\big).
+\]
+If $T$ is impure then $\Delta_T\ge0$. For pure $T$, a test disjoint from $T$ causes no loss. Every other test costs at most $k^2p_f(T)$ before counting any new scores.
+
+\parhead{At least two colors.}
+For a test meeting two parts choose one pair from two classes inside $T$. Its new score is $g(\ell-1)$. Thus (4) gives
+\[
+ \frac{\Delta_T}{g(\ell)}
+ \ \ge\ c\,\frac{16nk^2}{\ell-1}-k^2 W_T
+ \ \ge\ k^2\left(\frac{8nc}{\ell-1}-n\right)\ge n .
+\]
+Here $W_T\le c+n$ and $8n/(\ell-1)\ge1$ absorb the remaining $c$.
+
+\parhead{One color.}
+When $T$ is a single class, $p_f(T)=1$ and $\Delta_T\ge-k^2 W_T$. Since $W_T\ge n/2$, we have
+\[
+    n\,p_f(T)\le\Delta_T+(k^2+2)W_T .
+\]
+Distinct sets in this case are disjoint. Each test contributes to at most $k$ of their weights $W_T$.
+
+\parhead{The maximum.}
+Maximize the sum of scores over colorings. Each merger has nonpositive total change, so $\sum_{T\in\C}\Delta_T\le0$. Adding the three cases and comparing with separate colors gives
+\[
+   n|\C|g(n)\le n\sum_{T\in\C} p_f(T)
+      \le (k^2+2)k\sum_{S\in\A} b_S .
+\]
+The exponential series gives $n^{n-1}/(n-1)!\le\e^n\le3^n$, so
+\[
+    \frac1{g(n)}\le(48k^2)^n,\qquad (k^2+2)k\le(3k^3)^n.
+\]
+Multiplying the last two bounds gives (3). \hfill$\square$
+
+\newpage
+\section{4. Three kinds of tests}
+
+We prove Theorem 1. First fix $X\subseteq V$. For a point $v\in X$ set
+\[
+       h_X(v)=\sum_{S\in\A:\,v\in S\subseteq X}b_S.
+\]
+Buy the singleton $\{v\}$ if $h_X(v)\ge1/4$. For $T\subseteq V\setminus X$ put
+\[
+       m_X(T)=\sum_{S\in\A:\,\nn\ne S\setminus X\subseteq T} b_S.
+\]
+Let $\D_X$ contain the inclusion-minimal nonempty $T\subseteq V\setminus X$ satisfying $m_X(T)\ge |T|-\tfrac12$.
+
+\parhead{Why these sets suffice.}
+Suppose $E\in\Hh$ contains none of the purchased singletons. Every test inside $E$ contributes either to the projected mass or to a point sum, since the test is nonempty. Hence
+\[
+  |E|-\tfrac12\le b[E]\le m_X(E\setminus X)+
+    \sum_{v\in E\cap X}h_X(v)\le m_X(E\setminus X)+\tfrac14|E\cap X|.
+\]
+If $E\subseteq X$, this would imply $3|E|/4\le1/2$, which is impossible. Otherwise $m_X(E\setminus X)\ge|E\setminus X|-\tfrac12$. Thus $E$ contains a member of $\D_X$.
+
+\parhead{The remaining purchases.}
+Let $K=144k^5$ and $a=2\ln(2kK)$. Select each $S\in\A$ independently with probability $1-\exp(-a b_S)$. For every selected $S$ with $S\setminus X\ne\nn$, buy $S\setminus X$. Finally buy each $T\in\D_X$ containing none of these nonempty projections. The resulting family covers every target.
+
+Multiple original tests may project to the same set. We select their indices independently and charge at most the sum of their individual prices. For the final purchase, this gives the exact conditional probability
+\[
+   \Prob(T\text{ receives no projection}\mid X)=\e^{-a m_X(T)}
+       \le d_{|T|},\qquad d_n=\e^{-a(n-1/2)}. \tag{5}
+\]
+
+\newpage
+\section{5. The first two expenses}
+
+Choose $X$ independently by coordinate with probabilities
+\[
+    p_v=\frac{q_v}{k+q_v},\qquad
+    q_v(1-p_v)=k p_v. \tag{6}
+\]
+These probabilities work for all nonnegative prices. Write $P(X)$ for the mass of the exact sample $X$. The choice of odds in (6) will also pay for the final purchases.
+
+\parhead{Singletons.}
+Their price is at most
+\[
+   4\sum_{v\in X}q_v h_X(v)
+     =4\sum_{S\in\A}b_S\,\1_{\{S\subseteq X\}}\sum_{v\in S}q_v .
+\]
+Since $\prod_{v\in S}(k+q_v)\ge1+\sum_{v\in S}q_v$, we have
+\[
+    \Prob(S\subseteq X)\sum_{v\in S}q_v
+       =\frac{\w(S)\sum_{v\in S}q_v}{\prod_{v\in S}(k+q_v)}
+       \le\w(S).
+\]
+The expected cost of all singletons is therefore at most $4\f_q(b)$.
+
+\parhead{Projections.}
+Count even an empty projection at price one for this upper bound. Independence and (6) give
+\[
+ \begin{aligned}
+  \Exp\w(S\setminus X)
+   &=\prod_{v\in S}\big(p_v+(1-p_v)q_v\big)\\
+   &\le (1+1/k)^{|S|}\w(S)\le3\,\w(S).
+ \end{aligned}
+\]
+Indeed $p_v\le q_v/k$ and $|S|\le k$. The probability of selecting $S$ is at most $a b_S$, so the projections cost at most $3a\f_q(b)$ in expectation.
+
+The factor $k$ in the denominator of the odds keeps this expense bounded uniformly in $|S|$. In the last step the same factor will appear once for each point of a missing set. The exponential in (5) will absorb it.
+
+\newpage
+\section{6. Paying for the missing sets}
+
+For $T\in\D_X$ put $Y=X\cup T$. Given $Y$ and $T$ we recover $X=Y\setminus T$. By (6),
+\[
+        P(X)\w(T)=P(Y)k^{|T|}. \tag{7}
+\]
+This identity uses no division by a probability. For $U\subseteq T$ we also have
+\[
+   m_{Y\setminus T}(U)
+      =\sum_{\substack{S\in\A,\,S\subseteq Y\\
+                        \nn\ne S\cap T\subseteq U}} b_S. \tag{8}
+\]
+Indeed $S\setminus(Y\setminus T)\subseteq U$ forces $S\subseteq Y$. Once this holds, the difference on the left is exactly the trace $S\cap T$.
+
+\parhead{Counting at a fixed $Y$.}
+Write $\C_n(Y)$ for the $n$-sets $T\subseteq Y$ with $T\in\D_{Y\setminus T}$. By (8), every one satisfies (2) for the tests inside $Y$. The inequality on proper nonempty subsets is even strict by minimality. Lemma 3 gives
+\[
+      |\C_n(Y)|\le K^n b[Y].
+\]
+For $n\ge1$ the choice of $a$ gives
+\[
+       K^n k^n d_n\le(Kk)^n\e^{-a n/2}=2^{-n}.
+\]
+
+\parhead{Averaging.}
+By (5) and (7), the expected price of the final purchases is at most
+\[
+ \begin{aligned}
+  \sum_X P(X)\sum_{T\in\D_X}\w(T)d_{|T|}
+    &=\sum_Y P(Y)\sum_{n\ge1}|\C_n(Y)| k^n d_n\\
+    &\le \sum_Y P(Y)\, b[Y]\le \f_q(b).
+ \end{aligned}
+\]
+Indeed $\sum_{n\ge1}2^{-n}=1$, and expanding $b[Y]$ gives
+\[
+   \sum_Y P(Y)b[Y]=\sum_{S\in\A}b_S\prod_{v\in S}p_v
+                       \le\sum_{S\in\A}b_S\w(S).
+\]
+ Adding the three expenses gives $(5+3a)\f_q(b)=L_k\f_q(b)$. Some choice of the two samples attains at most this price. \hfill$\square$
+
+\newpage
+\section{7. Why the rank matters}
+
+\parhead{Proposition 4.}
+Fix an integer $r\ge1$ and $0<t\le1$. For each $c<r$ and each $A>0$ there is a family of rank $r$ and a unit fractional cover $b$ supported on singletons such that, at the constant price $t$,
+\[
+      \f_t(b)>A,\qquad \tau_t(\Hh)>c\,\f_t(b).
+\]
+The integral cover may use sets of any size.
+
+\parhead{Proof.}
+Let $\Hh$ contain all $r$-subsets of $N$ points, $N\ge r$. Assign weight $1/r$ to every singleton. This has cost $Nt/r$ and gives weight one on each target.
+
+Take an arbitrary integral cover $\G$. For a subset $X$ of the ground set, delete from $X$ one point of each $T\in\G$ contained in $X$. Repeated deletions can only decrease the number of distinct points removed. What remains contains no target and therefore has at most $r-1$ points. Thus
+\[
+       |X|\le r-1+|\{T\in\G:T\subseteq X\}|.
+\]
+Include each vertex independently with probability $t$. Taking expectations yields
+\[
+        Nt-r+1\le\sum_{T\in\G}t^{|T|}.
+\]
+In particular,
+\[
+   \frac{\tau_t(\Hh)}{\f_t(b)}
+         \ge r-\frac{r(r-1)}{Nt}.
+\]
+Taking $N$ sufficiently large gives both conclusions. \hfill$\square$
+
+\parhead{Singleton support.}
+For any fractional cover supported on singletons, buy those with weight at least $1/r$. These meet every target and cost at most $r\f_q(b)$. Thus the worst ratio against a given singleton solution is exactly $r$ as a supremum. For general test sizes these estimates leave open whether (1) holds with an absolute constant in place of $L_k$.
+
+\newpage
+\section{8. Scope of the comparison}
+
+At a fixed price vector, rounding by a coefficient threshold alone gives a bound of $2^r-1$. Each target has at most this many nonempty subsets, so one coefficient is at least $1/(2^r-1)$. Corollary 2 reduces this to $O(r\ln(2r))$. The dependence on the size of the ground set drops out in both bounds.
+
+\parhead{Two different cost questions.}
+In expectation-threshold comparisons the budget is fixed at $1/2$ and the price parameter changes. For example, \href{https://arxiv.org/pdf/2412.03540v2\#page=5}{Pham, Theorem~1.7}, obtains a factor of order $\ln(2k)$ in the price when the fractional tests have size at most $k$. \href{https://github.com/openai/math/blob/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/paper.pdf}{OpenAI, Theorem~1.1}, obtains a universal factor for arbitrary sizes. Such a change by a factor $C$ in the vertex price changes the cost of a $j$-set by a factor $C^j$.
+
+Here the same product prices apply to both covers and the budget may be arbitrarily large. Nonempty tests are essential for this question, since the empty set alone would buy every target for one unit. At total cost at most $1/2$, an empty-set coefficient $z$ can be discarded by dividing the other coefficients by $1-z$, since $(1/2-z)/(1-z)\le1/2$.
+
+\parhead{Why a probability bound needs more.}
+For the complete uniform example the fractional cost of the singleton solution is a factor close to $r$ below the integral cost. A bound on the fractional minimum by a multiple of the logarithm of an avoidance probability therefore need not transfer with the same multiple. The factor in (1) would enter such an argument. This distinction matters for \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture~1.3}, where the desired multiplier grows logarithmically with the rank.
+
+\parhead{Related method.}
+The difference $S\setminus X$ and its recovery from $X\cup T$ are related to the fragment method of \href{https://arxiv.org/abs/2203.17207}{Park and Pham}. In (8) the object to recover is a minimal set defined by a sum of weights. Lemma 3 bounds its multiplicity by merging color classes.
+
+\newpage
+\section{9. Checking the statements}
+
+The formalization uses the namespace \lean{Flagship.Containers.Routing.Rounding}. The files below are in \lean{research/lean/rounding}. The price in the statements is the sum of products used in Section 1.
+
+{\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.43\linewidth}p{.53\linewidth}@{}}
+\textbf{Statement}&\textbf{Lean declaration}\\ \hline
+Theorem 1 and Corollary 2 & \named{Dense}{dense}, \named{Unit}{rounding}\\
+Critical sets and (4) & \named{Trace}{Critical}, \named{Split}{Critical.split}\\
+Merger inequality & \named{Class}{movement}\\
+Disjoint classes and (3) & \named{Disjoint}{extras}, \named{Count}{count}\\
+Meeting all targets & \named{Hot}{enough}, \named{Assemble}{cover}\\
+Second sample and (5) & \named{Roll}{no\_hit}, \named{Billing}{budget}\\
+First two expenses & \named{Expected}{singletons}, \named{Expected}{samples}\\
+Sample change and (8) & \named{Switch}{switch}, \named{Traceback}{project\_trace}\\
+Final expense & \named{Series}{charged}, \named{Expected}{remainder}\\
+Proposition 4 & \named{Complete}{lower}, \named{Gap}{gap}\\
+\end{tabular}}
+
+\parhead{Conventions.}
+The formal cover predicate also requires that every purchased test be contained in some target. Filtering the purchases gives this property without increasing price. In \lean{dense} the weight function is nonnegative on all subsets. In \lean{rounding} it only needs to be nonnegative on the listed tests, as the proof extends it by zero. The function \lean{factor} is $L_k$ after expanding \lean{time} and \lean{scale}.
+
+\parhead{Independent checks.}
+The program \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/rounding.py}{\lean{research/finite/rounding.py}} uses half-integral weights. The chance of omitting $S$ is then the rational number $(288k^6)^{-2b_S}$. The checks include all $3^7$ assignments of $0,1/2,1$ to the nonempty subsets of three points, six four-point instances, and 63 complete families with constant prices.
+
+\parhead{Reproduction.}
+See the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/verification.md}{verification guide}. The Lean results concern Sections~1--7 through Proposition~4. The comparisons and open question in Sections~7--8 are explanatory.
+\end{document}

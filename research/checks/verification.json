@@ -9789,6 +9789,457 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Rounding.Captured": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Critical.split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Pure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.absent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.absent_products": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.batch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.below_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.charge_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.charged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.costBack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.critical_of_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.crossing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.demand_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.demand_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.demands": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.dense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.draw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.draw_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.erase_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.extract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.extras": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.fee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.fractional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.fractional_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.heat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.heating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.hot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.join": [],
+    "Flagship.Containers.Routing.Rounding.keeper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.level_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.level_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.maximal_moves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.movement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.no_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.odds_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.pin_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.pin_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.pins_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.present": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.proj_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.project_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.projected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.raw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.raw_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.rewritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.roll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.rounding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.sample_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.samples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.saved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.singletonBill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.singletons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.switch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.thick": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.tickets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.toll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.totalChange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.touch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.traceMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.useful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.within": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Seven.derivative_gap": [
       "Classical.choice",
       "Quot.sound",
@@ -21294,6 +21745,43 @@
     "RootTouched",
     "RootUnions",
     "RootVariance",
+    "RoundArithmetic",
+    "RoundAssemble",
+    "RoundBilling",
+    "RoundClass",
+    "RoundColor",
+    "RoundComplete",
+    "RoundCompletion",
+    "RoundCount",
+    "RoundDeletion",
+    "RoundDense",
+    "RoundDisjoint",
+    "RoundExpected",
+    "RoundFactor",
+    "RoundGap",
+    "RoundHeat",
+    "RoundHot",
+    "RoundLinear",
+    "RoundMaximum",
+    "RoundMeans",
+    "RoundMerger",
+    "RoundNumerics",
+    "RoundOdds",
+    "RoundProduct",
+    "RoundProductMean",
+    "RoundProjection",
+    "RoundRawPrice",
+    "RoundRecover",
+    "RoundReturn",
+    "RoundRoll",
+    "RoundSeries",
+    "RoundSplit",
+    "RoundSum",
+    "RoundSwitch",
+    "RoundTime",
+    "RoundTrace",
+    "RoundTraceback",
+    "RoundUnit",
     "RoutingDrop",
     "RoutingMaps",
     "RoutingMass",
@@ -21921,7 +22409,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "e04934d95c6807980ee1290a9052565b2431596f1e2d41aa8bf7ddf85f668a14",
+    "research/endpoints.txt": "f2b91d4ba408d6fa259d8e15a0b4ded5175409c491eb3fda286c5ce9581deaa1",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -27480,6 +27968,132 @@
     ],
     "RootVariance": [
       "PrefixCount"
+    ],
+    "RoundArithmetic": [
+      "RoundFactor"
+    ],
+    "RoundAssemble": [
+      "RoundBilling",
+      "RoundHot"
+    ],
+    "RoundBilling": [
+      "RoundLinear",
+      "RoundRoll"
+    ],
+    "RoundClass": [
+      "RoundArithmetic",
+      "RoundReturn"
+    ],
+    "RoundColor": [
+      "RoundTrace"
+    ],
+    "RoundComplete": [
+      "RoundDeletion"
+    ],
+    "RoundCompletion": [
+      "RoundBilling",
+      "RoundSum"
+    ],
+    "RoundCount": [
+      "RoundDisjoint",
+      "RoundMaximum",
+      "RoundNumerics"
+    ],
+    "RoundDeletion": [
+      "RoundUnit"
+    ],
+    "RoundDense": [
+      "RoundExpected",
+      "RoundRawPrice"
+    ],
+    "RoundDisjoint": [
+      "RoundClass"
+    ],
+    "RoundExpected": [
+      "RoundHeat",
+      "RoundSeries"
+    ],
+    "RoundFactor": [
+      "RoundTrace"
+    ],
+    "RoundGap": [
+      "RoundComplete"
+    ],
+    "RoundHeat": [
+      "RoundHot",
+      "RoundMeans"
+    ],
+    "RoundHot": [
+      "RoundProjection"
+    ],
+    "RoundLinear": [
+      "RoundProduct"
+    ],
+    "RoundMaximum": [
+      "RoundMerger"
+    ],
+    "RoundMeans": [
+      "RoundLinear",
+      "RoundOdds"
+    ],
+    "RoundMerger": [
+      "RoundColor",
+      "RoundFactor"
+    ],
+    "RoundNumerics": [
+      "RoundFactor"
+    ],
+    "RoundOdds": [
+      "RoundProductMean"
+    ],
+    "RoundProduct": [
+      "FragmentCover"
+    ],
+    "RoundProductMean": [
+      "RoundProduct"
+    ],
+    "RoundProjection": [
+      "RoundTrace"
+    ],
+    "RoundRawPrice": [
+      "RoundAssemble"
+    ],
+    "RoundRecover": [
+      "RoundSwitch",
+      "RoundTraceback"
+    ],
+    "RoundReturn": [
+      "RoundMerger",
+      "RoundSplit"
+    ],
+    "RoundRoll": [
+      "RoundProductMean",
+      "RoundProjection",
+      "RoundTime"
+    ],
+    "RoundSeries": [
+      "RoundCompletion"
+    ],
+    "RoundSplit": [
+      "RoundTrace"
+    ],
+    "RoundSum": [
+      "RoundRecover"
+    ],
+    "RoundSwitch": [
+      "RoundOdds"
+    ],
+    "RoundTime": [
+      "RoundCount"
+    ],
+    "RoundTrace": [
+      "FragmentCover"
+    ],
+    "RoundTraceback": [
+      "RoundProjection"
+    ],
+    "RoundUnit": [
+      "RoundDense"
     ],
     "RoutingDrop": [
       "RoutingMass"
@@ -36447,6 +37061,154 @@
       "declarations": 7,
       "theorems": 6
     },
+    "RoundArithmetic": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "RoundAssemble": {
+      "declarations": 4,
+      "theorems": 2
+    },
+    "RoundBilling": {
+      "declarations": 6,
+      "theorems": 2
+    },
+    "RoundClass": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "RoundColor": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "RoundComplete": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "RoundCompletion": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "RoundCount": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "RoundDeletion": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RoundDense": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "RoundDisjoint": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "RoundExpected": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "RoundFactor": {
+      "declarations": 17,
+      "theorems": 16
+    },
+    "RoundGap": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "RoundHeat": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "RoundHot": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "RoundLinear": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "RoundMaximum": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "RoundMeans": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RoundMerger": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "RoundNumerics": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "RoundOdds": {
+      "declarations": 13,
+      "theorems": 12
+    },
+    "RoundProduct": {
+      "declarations": 8,
+      "theorems": 4
+    },
+    "RoundProductMean": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "RoundProjection": {
+      "declarations": 8,
+      "theorems": 3
+    },
+    "RoundRawPrice": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "RoundRecover": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "RoundReturn": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "RoundRoll": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "RoundSeries": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "RoundSplit": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "RoundSum": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RoundSwitch": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "RoundTime": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "RoundTrace": {
+      "declarations": 14,
+      "theorems": 8
+    },
+    "RoundTraceback": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "RoundUnit": {
+      "declarations": 6,
+      "theorems": 5
+    },
     "RoutingDrop": {
       "declarations": 8,
       "theorems": 6
@@ -40919,6 +41681,97 @@
     "Flagship.Containers.Routing.Reused.tag_union": "ReusePairs",
     "Flagship.Containers.Routing.Reused.up": "ReuseModel",
     "Flagship.Containers.Routing.Reused.widen": "ReuseScalar",
+    "Flagship.Containers.Routing.Rounding.Captured": "RoundClass",
+    "Flagship.Containers.Routing.Rounding.Critical": "RoundTrace",
+    "Flagship.Containers.Routing.Rounding.Critical.split": "RoundSplit",
+    "Flagship.Containers.Routing.Rounding.Pure": "RoundColor",
+    "Flagship.Containers.Routing.Rounding.Valid": "RoundProduct",
+    "Flagship.Containers.Routing.Rounding.absent": "RoundProductMean",
+    "Flagship.Containers.Routing.Rounding.absent_products": "RoundProductMean",
+    "Flagship.Containers.Routing.Rounding.back": "RoundRecover",
+    "Flagship.Containers.Routing.Rounding.batch": "RoundRoll",
+    "Flagship.Containers.Routing.Rounding.below_mean": "RoundProduct",
+    "Flagship.Containers.Routing.Rounding.bill": "RoundBilling",
+    "Flagship.Containers.Routing.Rounding.budget": "RoundBilling",
+    "Flagship.Containers.Routing.Rounding.change": "RoundMerger",
+    "Flagship.Containers.Routing.Rounding.charge_size": "RoundCompletion",
+    "Flagship.Containers.Routing.Rounding.charged": "RoundSeries",
+    "Flagship.Containers.Routing.Rounding.costBack": "RoundCompletion",
+    "Flagship.Containers.Routing.Rounding.count": "RoundCount",
+    "Flagship.Containers.Routing.Rounding.cover": "RoundAssemble",
+    "Flagship.Containers.Routing.Rounding.critical_of_minimal": "RoundTraceback",
+    "Flagship.Containers.Routing.Rounding.crossing": "RoundTrace",
+    "Flagship.Containers.Routing.Rounding.demand_back": "RoundRecover",
+    "Flagship.Containers.Routing.Rounding.demand_forward": "RoundRecover",
+    "Flagship.Containers.Routing.Rounding.demands": "RoundProjection",
+    "Flagship.Containers.Routing.Rounding.dense": "RoundDense",
+    "Flagship.Containers.Routing.Rounding.draw": "RoundOdds",
+    "Flagship.Containers.Routing.Rounding.draw_valid": "RoundOdds",
+    "Flagship.Containers.Routing.Rounding.enough": "RoundHot",
+    "Flagship.Containers.Routing.Rounding.erase_tests": "RoundDeletion",
+    "Flagship.Containers.Routing.Rounding.extract": "RoundProjection",
+    "Flagship.Containers.Routing.Rounding.extras": "RoundDisjoint",
+    "Flagship.Containers.Routing.Rounding.factor": "RoundTime",
+    "Flagship.Containers.Routing.Rounding.fee": "RoundBilling",
+    "Flagship.Containers.Routing.Rounding.fractional": "RoundExpected",
+    "Flagship.Containers.Routing.Rounding.fractional_mul": "RoundUnit",
+    "Flagship.Containers.Routing.Rounding.full": "RoundProjection",
+    "Flagship.Containers.Routing.Rounding.gain": "RoundReturn",
+    "Flagship.Containers.Routing.Rounding.gap": "RoundGap",
+    "Flagship.Containers.Routing.Rounding.heat": "RoundHot",
+    "Flagship.Containers.Routing.Rounding.heating": "RoundHeat",
+    "Flagship.Containers.Routing.Rounding.hits": "RoundAssemble",
+    "Flagship.Containers.Routing.Rounding.hot": "RoundHot",
+    "Flagship.Containers.Routing.Rounding.join": "RoundColor",
+    "Flagship.Containers.Routing.Rounding.keeper": "RoundProjection",
+    "Flagship.Containers.Routing.Rounding.level": "RoundFactor",
+    "Flagship.Containers.Routing.Rounding.level_drop": "RoundFactor",
+    "Flagship.Containers.Routing.Rounding.level_floor": "RoundFactor",
+    "Flagship.Containers.Routing.Rounding.lower": "RoundComplete",
+    "Flagship.Containers.Routing.Rounding.maximal_moves": "RoundMaximum",
+    "Flagship.Containers.Routing.Rounding.mean": "RoundProduct",
+    "Flagship.Containers.Routing.Rounding.minimal": "RoundProjection",
+    "Flagship.Containers.Routing.Rounding.movement": "RoundClass",
+    "Flagship.Containers.Routing.Rounding.no_hit": "RoundRoll",
+    "Flagship.Containers.Routing.Rounding.observed": "RoundDeletion",
+    "Flagship.Containers.Routing.Rounding.odds_eq": "RoundOdds",
+    "Flagship.Containers.Routing.Rounding.pin_cover": "RoundComplete",
+    "Flagship.Containers.Routing.Rounding.pin_total": "RoundComplete",
+    "Flagship.Containers.Routing.Rounding.pins_one": "RoundMeans",
+    "Flagship.Containers.Routing.Rounding.present": "RoundProductMean",
+    "Flagship.Containers.Routing.Rounding.product": "RoundProduct",
+    "Flagship.Containers.Routing.Rounding.product_bound": "RoundOdds",
+    "Flagship.Containers.Routing.Rounding.proj_mean": "RoundMeans",
+    "Flagship.Containers.Routing.Rounding.project_trace": "RoundTraceback",
+    "Flagship.Containers.Routing.Rounding.projected": "RoundProjection",
+    "Flagship.Containers.Routing.Rounding.raw": "RoundAssemble",
+    "Flagship.Containers.Routing.Rounding.raw_price": "RoundRawPrice",
+    "Flagship.Containers.Routing.Rounding.remainder": "RoundExpected",
+    "Flagship.Containers.Routing.Rounding.residue": "RoundHot",
+    "Flagship.Containers.Routing.Rounding.rewritten": "RoundCompletion",
+    "Flagship.Containers.Routing.Rounding.roll": "RoundRoll",
+    "Flagship.Containers.Routing.Rounding.rounding": "RoundUnit",
+    "Flagship.Containers.Routing.Rounding.sample_card": "RoundDeletion",
+    "Flagship.Containers.Routing.Rounding.samples": "RoundExpected",
+    "Flagship.Containers.Routing.Rounding.saved": "RoundTime",
+    "Flagship.Containers.Routing.Rounding.scale": "RoundNumerics",
+    "Flagship.Containers.Routing.Rounding.scaled": "RoundNumerics",
+    "Flagship.Containers.Routing.Rounding.score": "RoundMerger",
+    "Flagship.Containers.Routing.Rounding.singletonBill": "RoundHeat",
+    "Flagship.Containers.Routing.Rounding.singletons": "RoundExpected",
+    "Flagship.Containers.Routing.Rounding.switch": "RoundSwitch",
+    "Flagship.Containers.Routing.Rounding.thick": "RoundProjection",
+    "Flagship.Containers.Routing.Rounding.tickets": "RoundBilling",
+    "Flagship.Containers.Routing.Rounding.time": "RoundTime",
+    "Flagship.Containers.Routing.Rounding.toll": "RoundBilling",
+    "Flagship.Containers.Routing.Rounding.total": "RoundProduct",
+    "Flagship.Containers.Routing.Rounding.totalChange": "RoundReturn",
+    "Flagship.Containers.Routing.Rounding.touch": "RoundTrace",
+    "Flagship.Containers.Routing.Rounding.traceMass": "RoundTrace",
+    "Flagship.Containers.Routing.Rounding.transport": "RoundRecover",
+    "Flagship.Containers.Routing.Rounding.useful": "RoundAssemble",
+    "Flagship.Containers.Routing.Rounding.weight": "RoundProduct",
+    "Flagship.Containers.Routing.Rounding.within": "RoundTraceback",
     "Flagship.Containers.Routing.Seven.derivative_gap": "ThetaFailure",
     "Flagship.Containers.Routing.Seven.instant_small": "ThetaMass",
     "Flagship.Containers.Routing.Seven.interval_gap": "ThetaFailure",
@@ -44612,6 +45465,43 @@
     "RootTouched",
     "RootUnions",
     "RootVariance",
+    "RoundArithmetic",
+    "RoundAssemble",
+    "RoundBilling",
+    "RoundClass",
+    "RoundColor",
+    "RoundComplete",
+    "RoundCompletion",
+    "RoundCount",
+    "RoundDeletion",
+    "RoundDense",
+    "RoundDisjoint",
+    "RoundExpected",
+    "RoundFactor",
+    "RoundGap",
+    "RoundHeat",
+    "RoundHot",
+    "RoundLinear",
+    "RoundMaximum",
+    "RoundMeans",
+    "RoundMerger",
+    "RoundNumerics",
+    "RoundOdds",
+    "RoundProduct",
+    "RoundProductMean",
+    "RoundProjection",
+    "RoundRawPrice",
+    "RoundRecover",
+    "RoundReturn",
+    "RoundRoll",
+    "RoundSeries",
+    "RoundSplit",
+    "RoundSum",
+    "RoundSwitch",
+    "RoundTime",
+    "RoundTrace",
+    "RoundTraceback",
+    "RoundUnit",
     "RoutingDrop",
     "RoutingMaps",
     "RoutingMass",
@@ -46534,6 +47424,43 @@
     "research/lean/regular/CoreStatement.lean": "89e85be6207a079c6a99ebc1e29d15dd77b1f1cf3a94117d24dc416b3d15c4d5",
     "research/lean/regular/CoreTransfer.lean": "820a982221390a63b081658c4b4ff5223cb8aff44d8344bdc57a9b88d2a7e27d",
     "research/lean/regular/CoreTwoScales.lean": "9b3c13329dc811b7d5b6e2abd5ef308d6cc4e8588cd1ab97455d4508f4736bb8",
+    "research/lean/rounding/RoundArithmetic.lean": "e82dbda1cdd222c423a7289db149f432c0e15d80710512f2c93f0f1a84155315",
+    "research/lean/rounding/RoundAssemble.lean": "185374bc4c7cf32812e669e7b8cdcadb4363ab293096b4856b4864747f9900b5",
+    "research/lean/rounding/RoundBilling.lean": "bf5827280806dc141144e3f58f11a7ac748e8616b075152a628731e3422b7313",
+    "research/lean/rounding/RoundClass.lean": "fd9d61f9f647a988f5c5e9be0c7c9e23932913aacd09845a39b263a8e4e4da24",
+    "research/lean/rounding/RoundColor.lean": "0a1d27e8485b327eda456debcc67cbaa0075242676727299a9fb99d36dc3790a",
+    "research/lean/rounding/RoundComplete.lean": "7455b9d85ed23334f31bc25134e7a74a3ff0ad09d872e0bda42c3d831beb9704",
+    "research/lean/rounding/RoundCompletion.lean": "d6748e1478df4f2e9feec27f21557ebef3ec9d40229205740baadcbff21a5561",
+    "research/lean/rounding/RoundCount.lean": "7273e06950b57fa9bb7a4b94d617fac9e2763b3656286f59bc5d0c2582d28872",
+    "research/lean/rounding/RoundDeletion.lean": "62fa50b2c343f31f871d1dbaa2bf214eb65109078bc40cba4629f5b25c345860",
+    "research/lean/rounding/RoundDense.lean": "c2e9865d4692609aac1ae92c0ee00716bb5d7d9439b8527359b75d665f5c3832",
+    "research/lean/rounding/RoundDisjoint.lean": "422dcd54378b2765bab41ed23978610bfcf9559745c49e737b67383b552643ca",
+    "research/lean/rounding/RoundExpected.lean": "a94c61667d9f34b8a73bffc77f52e9e8ddb6fd36053d0f525eab3471b47a02bb",
+    "research/lean/rounding/RoundFactor.lean": "d42f9cb2e107387f8356384260f9a60c5c9f8f09313f0efadbfec3eea0749ae4",
+    "research/lean/rounding/RoundGap.lean": "61ebc87f8447d2053e030f832d4ff435b4a7e1f990cac9c65c3859f8f082d682",
+    "research/lean/rounding/RoundHeat.lean": "1c8958a74cfc65b8a71e0400b007cedbe8342a9a4ac814d9450e1e30450965b3",
+    "research/lean/rounding/RoundHot.lean": "d0f1d3f26da109977d140cf20e168277bff5298fe60c08b0aef0e997d820ceca",
+    "research/lean/rounding/RoundLinear.lean": "69091476465ccd59654daa8ed1107f37569c8e41d81df3b3f0ebd11a10e94c7a",
+    "research/lean/rounding/RoundMaximum.lean": "18392e6c1abc56c0d330ca4809181cae2b14f86f958318e3dbd825fc4d4a89a7",
+    "research/lean/rounding/RoundMeans.lean": "de182536ad80aab60950b6b8a19664d80b572fc8841a65b257f831059ce6bf9c",
+    "research/lean/rounding/RoundMerger.lean": "7db2b37fe104f01001fee7ad7faf6824562d2f8ab17b45534b6005f2e83622fe",
+    "research/lean/rounding/RoundNumerics.lean": "397594754a9ba763e4b9a91c56c49971b109f07f7e08c9752e67673975926279",
+    "research/lean/rounding/RoundOdds.lean": "01f173925cfe0bda58edef662a525eaa20f4f95798f156c88dfa5a816f3d4ee3",
+    "research/lean/rounding/RoundProduct.lean": "d88bdd8484185d3f7cfe2bda8151c6347b7153525584d6cfe9f60f1d33ec4478",
+    "research/lean/rounding/RoundProductMean.lean": "c2736407b2d0d135c95ed5c7a38241f08e379adfd104ed435da87f6bc094e329",
+    "research/lean/rounding/RoundProjection.lean": "985a124e7ce685f9dcd64d40d2bcefdcbc6eb7689262b1b1ee42ab8536f54bdc",
+    "research/lean/rounding/RoundRawPrice.lean": "9af6fda9669b90fd9b424e2a35ebd07b8a05167324e86f9046eaa084903a13ef",
+    "research/lean/rounding/RoundRecover.lean": "c6a3328dd573716188e42f134f64bc030cdd4d1a95d97582a823cb74daad073a",
+    "research/lean/rounding/RoundReturn.lean": "669d4175eef0ec9e3bc5dd8d61aea80fbffab21d717f7ca3fff5e6d373afbbaf",
+    "research/lean/rounding/RoundRoll.lean": "5f115909488ed68df357671d0b18cbd1d17b730161bad05bbae81773ff8c84aa",
+    "research/lean/rounding/RoundSeries.lean": "cb6e4cd4ff71d410b0844dcbcbd9237b107aded0e33a7aa86eb700d001a23682",
+    "research/lean/rounding/RoundSplit.lean": "89cfa0fcc7539a412183447fd6f829996f8415c42d3821383eba4c69308ab98d",
+    "research/lean/rounding/RoundSum.lean": "359bd0fc3a8db60849bcf4c7be02b3a9b581536ac8214dde946c5d436c3b1984",
+    "research/lean/rounding/RoundSwitch.lean": "436a8bed302b77cab7d92be286e698a2c91567e06f1b649f414d5fdeb0b3416f",
+    "research/lean/rounding/RoundTime.lean": "fc248844d97c92fe248d2d9127e9c60afa43632b8835d6f3e593207181d2e007",
+    "research/lean/rounding/RoundTrace.lean": "c5f3ff39701aee94a3dbc5850dc05c009d591c91377820c0730ec42d339a97e8",
+    "research/lean/rounding/RoundTraceback.lean": "bca0398c4e1dd08acf609766262333be6bc98c7faf618b84b203ef38b44a632d",
+    "research/lean/rounding/RoundUnit.lean": "8a57a7bf838f35635c334dc3a2253e2ced56c023f66ccd83813e4f941f37ae2b",
     "research/lean/structure/AxisApplications.lean": "028950fda87cab026bb977e05c4f2af7c9c36dfb2a3f7205f69fcad4ec880cc9",
     "research/lean/structure/AxisDegree.lean": "a9cbf71755f929f0dbaaec89f23ebbd3c47d7d494c74c7498374bb1cda8e6f0a",
     "research/lean/structure/AxisExample.lean": "c9d8b13200dd8ad01257155152c101cd4c6c9301d4ee75ba51c14e6ef7839af4",

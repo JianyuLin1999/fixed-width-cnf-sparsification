@@ -13,6 +13,7 @@ python3 research/lookup.py Precision.bernoulli
 python3 research/lookup.py Walk.transition
 python3 research/lookup.py Traces.Rows.gap
 python3 research/lookup.py Soft.Families.sharp
+python3 research/lookup.py Rounding.rounding
 python3 research/verify.py --check-files
 python3 manuscripts/check.py
 ~~~
@@ -34,6 +35,7 @@ To check one topic, use its [directory name](index.md#directory-map) with `--tra
 lake env python3 research/verify.py --track binary --jobs 2
 lake env python3 research/verify.py --track universality --jobs 2
 lake env python3 research/verify.py --track ranktwo --jobs 2
+lake env python3 research/verify.py --track rounding --jobs 2
 ~~~
 
 The research driver maps topic directories to Lean import names. A plain `lake build` at the root builds the fixed-width library. Use the research driver to include the other topics.
@@ -44,10 +46,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,107 | 2,349 |
-| Declarations | 5,891 | 20,013 | 25,904 |
-| Theorems | 3,942 | 15,741 | 19,683 |
-| Selected names | 27 | 3,917 | 3,944 |
+| Modules | 242 | 2,144 | 2,386 |
+| Declarations | 5,891 | 20,221 | 26,112 |
+| Theorems | 3,942 | 15,904 | 19,846 |
+| Selected names | 27 | 4,008 | 4,035 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -64,7 +66,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 24 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 25 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

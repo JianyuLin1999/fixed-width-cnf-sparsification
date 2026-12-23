@@ -1,0 +1,5 @@
+Weight and price instances 2193
+Changes under color merging 37105
+Samples, transfers, transfers above test width 17592 22742 8
+Second samples inspected separately 20992
+Complete families with constant prices 63
