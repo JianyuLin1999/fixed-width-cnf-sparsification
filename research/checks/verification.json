@@ -2681,6 +2681,156 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Decision.Admits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.Hereditary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.Hereditary.ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.LocalMaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.LocalMaps.maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.Partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.Pays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.Ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.build": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.clipped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.compose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.fee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.finite_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.from_intensity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.from_sections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.gaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.hereditary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.intervals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.iterate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.localBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.local_maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.normalized_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.priced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.progress": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.refine_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Decision.together": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.DualTime.actual": [
       "Classical.choice",
       "Quot.sound",
@@ -11944,6 +12094,91 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Window.AllPrices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Thin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.bill_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.containers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.hereditary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.logarithmic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.price_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.raise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.thin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.trials": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.unrestricted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.accumulated": [
       "Classical.choice",
       "Quot.sound",
@@ -17314,7 +17549,19 @@
     "CutProduct",
     "CyclePools",
     "DamageControl",
+    "DecisionBarrier",
+    "DecisionCells",
+    "DecisionCompose",
+    "DecisionDrop",
+    "DecisionFamilies",
+    "DecisionIntervals",
+    "DecisionLength",
+    "DecisionLocal",
+    "DecisionRefine",
+    "DecisionStage",
+    "DecisionTogether",
     "DecisionTree",
+    "DecisionWorst",
     "DecoderEdges",
     "DegreeChoice",
     "DegreeClass",
@@ -18937,12 +19184,16 @@
     "WideGraph",
     "WidthK.Decode",
     "Window",
+    "WindowAllPrices",
     "WindowBarrier",
     "WindowBias",
     "WindowCeiling",
     "WindowCoins",
     "WindowConverse",
+    "WindowEndpoint",
+    "WindowEquivalent",
     "WindowFans",
+    "WindowFingerprint",
     "WindowGeometry",
     "WindowLaw",
     "WindowLimit",
@@ -18950,10 +19201,13 @@
     "WindowPoisson",
     "WindowPrices",
     "WindowRange",
+    "WindowScale",
     "WindowShadow",
     "WindowSieve",
     "WindowTail",
     "WindowTarget",
+    "WindowThin",
+    "WindowTrials",
     "WindowUpper",
     "WireRules",
     "WiredObstruction",
@@ -18993,7 +19247,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "e618d6f06ce296d9f65eb639ad840ccdf3660545f856f9ae8afe02e775eedb06",
+    "research/endpoints.txt": "6a8167d052bad24846cda51f892962454b78580d3e2dca417739eead670c328e",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -20228,9 +20482,50 @@
     "DamageControl": [
       "EncodingSpace"
     ],
+    "DecisionBarrier": [
+      "BarrierTail",
+      "DecisionLength"
+    ],
+    "DecisionCells": [
+      "DecisionWorst"
+    ],
+    "DecisionCompose": [
+      "DecisionLength"
+    ],
+    "DecisionDrop": [
+      "RoutingMass"
+    ],
+    "DecisionFamilies": [
+      "DecisionBarrier",
+      "DecisionTogether"
+    ],
+    "DecisionIntervals": [
+      "DecisionDrop",
+      "RoutingMaps"
+    ],
+    "DecisionLength": [
+      "DecisionLocal",
+      "ScopedRoute"
+    ],
+    "DecisionLocal": [
+      "DecisionCells",
+      "RobustOptimum"
+    ],
+    "DecisionRefine": [
+      "DecisionStage"
+    ],
+    "DecisionStage": [
+      "DecisionCompose"
+    ],
+    "DecisionTogether": [
+      "DecisionRefine"
+    ],
     "DecisionTree": [
       "Bernoulli",
       "TreeAssembly"
+    ],
+    "DecisionWorst": [
+      "DecisionIntervals"
     ],
     "DecoderEdges": [
       "LiveRemainders"
@@ -25480,6 +25775,9 @@
       "Anchor",
       "SecantLimit"
     ],
+    "WindowAllPrices": [
+      "WindowThin"
+    ],
     "WindowBarrier": [
       "WindowTarget"
     ],
@@ -25495,8 +25793,19 @@
     "WindowConverse": [
       "ListedCover"
     ],
+    "WindowEndpoint": [
+      "RobustOptimum"
+    ],
+    "WindowEquivalent": [
+      "TreeWindow",
+      "WindowAllPrices"
+    ],
     "WindowFans": [
       "WindowPoisson"
+    ],
+    "WindowFingerprint": [
+      "DecisionLength",
+      "WindowEquivalent"
     ],
     "WindowGeometry": [
       "WindowConverse"
@@ -25519,6 +25828,10 @@
     "WindowRange": [
       "WindowFans"
     ],
+    "WindowScale": [
+      "WindowEndpoint",
+      "WindowTrials"
+    ],
     "WindowShadow": [
       "WindowTail"
     ],
@@ -25530,6 +25843,14 @@
     ],
     "WindowTarget": [
       "WindowLimit"
+    ],
+    "WindowThin": [
+      "CappedSwitch",
+      "WindowScale"
+    ],
+    "WindowTrials": [
+      "CloneTransfer",
+      "RobustOptimum"
     ],
     "WindowUpper": [
       "RankRates"
@@ -27155,9 +27476,57 @@
       "declarations": 9,
       "theorems": 9
     },
+    "DecisionBarrier": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "DecisionCells": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "DecisionCompose": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "DecisionDrop": {
+      "declarations": 6,
+      "theorems": 3
+    },
+    "DecisionFamilies": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "DecisionIntervals": {
+      "declarations": 7,
+      "theorems": 4
+    },
+    "DecisionLength": {
+      "declarations": 24,
+      "theorems": 22
+    },
+    "DecisionLocal": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "DecisionRefine": {
+      "declarations": 2,
+      "theorems": 1
+    },
+    "DecisionStage": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "DecisionTogether": {
+      "declarations": 3,
+      "theorems": 3
+    },
     "DecisionTree": {
       "declarations": 8,
       "theorems": 8
+    },
+    "DecisionWorst": {
+      "declarations": 3,
+      "theorems": 3
     },
     "DecoderEdges": {
       "declarations": 7,
@@ -33647,6 +34016,10 @@
       "declarations": 15,
       "theorems": 15
     },
+    "WindowAllPrices": {
+      "declarations": 1,
+      "theorems": 1
+    },
     "WindowBarrier": {
       "declarations": 7,
       "theorems": 6
@@ -33667,9 +34040,21 @@
       "declarations": 2,
       "theorems": 2
     },
+    "WindowEndpoint": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "WindowEquivalent": {
+      "declarations": 6,
+      "theorems": 5
+    },
     "WindowFans": {
       "declarations": 13,
       "theorems": 9
+    },
+    "WindowFingerprint": {
+      "declarations": 4,
+      "theorems": 4
     },
     "WindowGeometry": {
       "declarations": 31,
@@ -33699,6 +34084,10 @@
       "declarations": 13,
       "theorems": 12
     },
+    "WindowScale": {
+      "declarations": 10,
+      "theorems": 10
+    },
     "WindowShadow": {
       "declarations": 7,
       "theorems": 6
@@ -33714,6 +34103,14 @@
     "WindowTarget": {
       "declarations": 10,
       "theorems": 7
+    },
+    "WindowThin": {
+      "declarations": 4,
+      "theorems": 2
+    },
+    "WindowTrials": {
+      "declarations": 10,
+      "theorems": 10
     },
     "WindowUpper": {
       "declarations": 4,
@@ -34404,6 +34801,36 @@
     "Flagship.Containers.Routing.Cross.unavoidable": "CrossSplit",
     "Flagship.Containers.Routing.Cross.via_spoke": "CrossAverage",
     "Flagship.Containers.Routing.Cross.zero_le_cost": "CrossInduct",
+    "Flagship.Containers.Routing.Decision.Admits": "DecisionIntervals",
+    "Flagship.Containers.Routing.Decision.Hereditary": "DecisionLocal",
+    "Flagship.Containers.Routing.Decision.Hereditary.ready": "DecisionStage",
+    "Flagship.Containers.Routing.Decision.LocalMaps": "DecisionLength",
+    "Flagship.Containers.Routing.Decision.LocalMaps.maps": "DecisionLength",
+    "Flagship.Containers.Routing.Decision.Partition": "DecisionCompose",
+    "Flagship.Containers.Routing.Decision.Pays": "DecisionRefine",
+    "Flagship.Containers.Routing.Decision.Ready": "DecisionStage",
+    "Flagship.Containers.Routing.Decision.build": "DecisionWorst",
+    "Flagship.Containers.Routing.Decision.charge": "DecisionIntervals",
+    "Flagship.Containers.Routing.Decision.clipped": "DecisionBarrier",
+    "Flagship.Containers.Routing.Decision.compose": "DecisionCompose",
+    "Flagship.Containers.Routing.Decision.excess": "DecisionCells",
+    "Flagship.Containers.Routing.Decision.family": "DecisionTogether",
+    "Flagship.Containers.Routing.Decision.fee": "DecisionLength",
+    "Flagship.Containers.Routing.Decision.finite_family": "DecisionFamilies",
+    "Flagship.Containers.Routing.Decision.from_intensity": "DecisionLength",
+    "Flagship.Containers.Routing.Decision.from_sections": "DecisionLength",
+    "Flagship.Containers.Routing.Decision.gaps": "DecisionLength",
+    "Flagship.Containers.Routing.Decision.hereditary": "DecisionLocal",
+    "Flagship.Containers.Routing.Decision.intervals": "DecisionCells",
+    "Flagship.Containers.Routing.Decision.iterate": "DecisionCompose",
+    "Flagship.Containers.Routing.Decision.length": "DecisionLength",
+    "Flagship.Containers.Routing.Decision.localBudget": "DecisionIntervals",
+    "Flagship.Containers.Routing.Decision.local_maps": "DecisionBarrier",
+    "Flagship.Containers.Routing.Decision.normalized_drop": "DecisionDrop",
+    "Flagship.Containers.Routing.Decision.priced": "DecisionCells",
+    "Flagship.Containers.Routing.Decision.progress": "DecisionStage",
+    "Flagship.Containers.Routing.Decision.refine_cell": "DecisionRefine",
+    "Flagship.Containers.Routing.Decision.together": "DecisionTogether",
     "Flagship.Containers.Routing.DualTime.actual": "TwoComparison",
     "Flagship.Containers.Routing.DualTime.affine": "TwoReserve",
     "Flagship.Containers.Routing.DualTime.compare": "TwoPrune",
@@ -36267,6 +36694,23 @@
     "Flagship.Containers.Routing.Universality.scale_eventually": "PowerSlack",
     "Flagship.Containers.Routing.Universality.spanning": "OneUniversal",
     "Flagship.Containers.Routing.Universality.tail_error": "SpanningEstimate",
+    "Flagship.Containers.Routing.Window.AllPrices": "WindowThin",
+    "Flagship.Containers.Routing.Window.Estimate": "WindowEquivalent",
+    "Flagship.Containers.Routing.Window.Thin": "WindowThin",
+    "Flagship.Containers.Routing.Window.bill_ratio": "WindowScale",
+    "Flagship.Containers.Routing.Window.boundary": "WindowThin",
+    "Flagship.Containers.Routing.Window.containers": "WindowFingerprint",
+    "Flagship.Containers.Routing.Window.endpoint": "WindowEndpoint",
+    "Flagship.Containers.Routing.Window.equivalence": "WindowEquivalent",
+    "Flagship.Containers.Routing.Window.extend": "WindowScale",
+    "Flagship.Containers.Routing.Window.hereditary": "WindowFingerprint",
+    "Flagship.Containers.Routing.Window.logarithmic": "WindowFingerprint",
+    "Flagship.Containers.Routing.Window.price_step": "WindowTrials",
+    "Flagship.Containers.Routing.Window.prices": "WindowAllPrices",
+    "Flagship.Containers.Routing.Window.raise": "WindowScale",
+    "Flagship.Containers.Routing.Window.thin": "WindowEquivalent",
+    "Flagship.Containers.Routing.Window.trials": "WindowTrials",
+    "Flagship.Containers.Routing.Window.unrestricted": "WindowEquivalent",
     "Flagship.Containers.Routing.accumulated": "RankExpense",
     "Flagship.Containers.Routing.advance_bound": "EditorMaps",
     "Flagship.Containers.Routing.advance_maps": "EditorMaps",
@@ -37650,7 +38094,19 @@
     "CutProduct",
     "CyclePools",
     "DamageControl",
+    "DecisionBarrier",
+    "DecisionCells",
+    "DecisionCompose",
+    "DecisionDrop",
+    "DecisionFamilies",
+    "DecisionIntervals",
+    "DecisionLength",
+    "DecisionLocal",
+    "DecisionRefine",
+    "DecisionStage",
+    "DecisionTogether",
     "DecisionTree",
+    "DecisionWorst",
     "DecoderEdges",
     "DegreeChoice",
     "DegreeClass",
@@ -39273,12 +39729,16 @@
     "WideGraph",
     "WidthK.Decode",
     "Window",
+    "WindowAllPrices",
     "WindowBarrier",
     "WindowBias",
     "WindowCeiling",
     "WindowCoins",
     "WindowConverse",
+    "WindowEndpoint",
+    "WindowEquivalent",
     "WindowFans",
+    "WindowFingerprint",
     "WindowGeometry",
     "WindowLaw",
     "WindowLimit",
@@ -39286,10 +39746,13 @@
     "WindowPoisson",
     "WindowPrices",
     "WindowRange",
+    "WindowScale",
     "WindowShadow",
     "WindowSieve",
     "WindowTail",
     "WindowTarget",
+    "WindowThin",
+    "WindowTrials",
     "WindowUpper",
     "WireRules",
     "WiredObstruction",
@@ -40004,6 +40467,25 @@
     "research/lean/containers/UnionPolynomial.lean": "2eac27cb9b4c92f7b8608b0ba66393e71f229fd9f37b884829304dee02314de1",
     "research/lean/containers/UniversalTail.lean": "b86fc764b10662382c662257cfe9a3b17e006c0d63b21065b107a729c4b13efa",
     "research/lean/containers/WeakDeletion.lean": "5b9cc38d5ec30c5e8f40571172bf0388881af8de1de02b126cbb0b42db0235aa",
+    "research/lean/intervals/DecisionBarrier.lean": "e939a00344db0fc9823defa1e36354ecd51a4f7af3cda1d52295f7316de98e60",
+    "research/lean/intervals/DecisionCells.lean": "448022b9befd89fcb41063e4509ab77e1f61b1d6ded37183dd831000a59a3e4f",
+    "research/lean/intervals/DecisionCompose.lean": "15e23f6298a119e794cf5c5d708ca0066aafce377a51ee9c12386f06c84844ec",
+    "research/lean/intervals/DecisionDrop.lean": "ed00354f42f9c79bc14cd0f96bfcd028412a0e570010a4346f8de27911732ebc",
+    "research/lean/intervals/DecisionFamilies.lean": "e8eaaa71490aa5e07a00319a4411c9df82d723b8a9b05cdd0b97a865e962491f",
+    "research/lean/intervals/DecisionIntervals.lean": "489de0bb00b0835b105eb0c55b8d218d2e68e17a656d40454ce81fbb227d1b8c",
+    "research/lean/intervals/DecisionLength.lean": "8718b5a8d5d86670acc988e2210f8a50dc133c21b09f7376a651f26963112240",
+    "research/lean/intervals/DecisionLocal.lean": "cfb59df44f26c93da249865b59be6f21a1162d67dc5b908a3cca6562fa26135c",
+    "research/lean/intervals/DecisionRefine.lean": "c6518fc279b555dee10236ff171bf83403abf10eb00a094eb3513993f6f79931",
+    "research/lean/intervals/DecisionStage.lean": "fd16e648cb9262bbce9421c8698070cd0f0ae2a2b300692a5f1dd2a7ffa7eb18",
+    "research/lean/intervals/DecisionTogether.lean": "cd54f15aeb00d80e1bb89012c655c260fd58490072fcfc3db3027fa5f15b5665",
+    "research/lean/intervals/DecisionWorst.lean": "9425df52502631a36755b7db584f603ff00719267c941f59e597cf9315f91359",
+    "research/lean/intervals/WindowAllPrices.lean": "e5707731f4176083be6040d70e9632e8a51e82ad57e4ebfb2a1c8f506be38d10",
+    "research/lean/intervals/WindowEndpoint.lean": "9b212b81524ee02fb47e10c6e2281990b82485d72ec0ff58e43db5dc81c21b08",
+    "research/lean/intervals/WindowEquivalent.lean": "2c22ac4ae91868d099071bdc1afe16c7ecfef4ff53834eb087019fe921268320",
+    "research/lean/intervals/WindowFingerprint.lean": "a8fc6d5272b4bb9dd73316896da7c5485f79a3c33c5295aeec14e168b0d4658f",
+    "research/lean/intervals/WindowScale.lean": "6149ce528539d5ffcae8bff30273e94f5a27af0780e3aefde389784a51b832dd",
+    "research/lean/intervals/WindowThin.lean": "93a3205d572ed87e238725513f6b2d5bfaf4d2fbc481bcb792df1ea7d19a07e3",
+    "research/lean/intervals/WindowTrials.lean": "2c4ddce784007e0f2af7f80993d70ef156bfd76bad324c818b5a6f9de90f31b4",
     "research/lean/methods/BarrierActual.lean": "ea4b81af453d203015cca593fe1853e2c10d291bdd5685caae7ce48f462f5a48",
     "research/lean/methods/BarrierAmplify.lean": "d535c80f14be65424bc417f59f674966d852d13b384cb5f0f91a47a8e4722e06",
     "research/lean/methods/BarrierAux.lean": "3d89b172debbbd6ed9df1ed4936eb978da90c1ab7ccb92d18508f76ae881c673",

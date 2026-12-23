@@ -21,6 +21,7 @@ tests = (
     "formulas",
     "twotime",
     "optimal",
+    "intervals",
     "barrier",
     "quota",
     "core_cases",

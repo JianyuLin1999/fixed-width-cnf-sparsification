@@ -10,7 +10,7 @@ python3 run.py --only confidence
 python3 run.py
 ~~~
 
-The driver reruns seventeen programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns eighteen programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -24,6 +24,7 @@ The driver reruns seventeen programs and compares their output with the [referen
 | [crossing](crossing.py) | Legal tests and crossing witnesses on four and five points |
 | [formulas](formulas.py) | Projection of covers to repeated variables, followed by examples with structured neighbourhoods |
 | [twotime](twotime.py) | Two sampling intensities and the fingerprint decoder |
+| [intervals](intervals.py) | Exact cells, the worst induced restriction on five points and a single decoder for all ordered pairs of nonempty downsets on four points |
 | [optimal](optimal.py) | Maximization over downsets, local changes, inherited bounds and the score decoder |
 | [barrier](barrier.py) | An exact six-point downset calculation, numerical estimates at larger scales and 108,455 finite schedule transitions |
 | [quota](quota.py) | Critical differences, suffix bounds and lifting tests from classes to vertices |
@@ -35,6 +36,8 @@ The driver reruns seventeen programs and compares their output with the [referen
 ## How to read the examples
 
 At $n=5$, $\Delta=2$ with no omissions, the [transcript](expected/universality.txt) gives 206 universal hosts among 1,024 graphs. For the criterion of at most one vertex outside all triangles there are 200 false positives and 60 false negatives. The first times agree on exactly $1/28$ of edge orderings. The process theorem is asymptotic.
+
+The [interval test](expected/intervals.txt) uses integer odds and reciprocal integer thresholds. It raises both sides of the exponential comparison to a common power, so equality is tested exactly. In the two-family test, the next step uses the first constraint that fails in the current interval. A positive stage adds at least one new point to the fingerprint. Each local cover price at $q=1/4$ is computed by minimizing over nonempty subsets of one uncovered edge.
 
 The [weighted transcript](expected/confidence.txt) includes 15,111 optimal covers and 1,317 family/weight instances with ties. The calculation checks private links and residual costs under rescaling. It does not test all possible weight vectors or the high-confidence limit.
 

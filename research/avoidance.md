@@ -42,11 +42,63 @@ Read the stronger [`route`](lean/methods/BarrierMaps.lean) statement for the cha
 
 For rank at most two there is also [an estimate with a sharp correction term at high sampling intensities](rank-two.md). Its time threshold is independent of the cost.
 
+## From probabilities to local covers
+
+For an intensity $a\gt 0$, let $D_H(a)=-\ln Z_H(1-e^{-a})$. Keep the rank bound $r$ and multiplier $\kappa\gt 0$ fixed. The [three equivalent estimates](lean/intervals/WindowEquivalent.lean) hold or fail together across all finite inputs.
+
+1. If $0\lt q\lt\delta\lt1/2$, $\kappa q\le p\le1$ and $\tau_q(H)\ge4\delta qN$, then $Z_H(p)\le e^{-\delta pN}$.
+2. The same implication holds at $p=\kappa q$ for each $0\lt\delta\le1/4$ and all sufficiently small positive $p$. The cutoff can depend on $\delta,r,\kappa$. It must be uniform over the hypergraphs.
+3. For every $q\gt0$ the untruncated integral price satisfies
+
+$$
+\kappa\tau_q(H)\le4D_H(\kappa q).
+$$
+
+To see why small prices suffice, replace every vertex by $m$ copies and every edge by all transversals. The [price](lean/methods/HalfCompression.lean) at $q/m$ and the [loss](lean/containers/CloneLoss.lean) at intensity $a/m$ agree with the original values at $q,a$. The price divided by $q$ is nondecreasing. These facts allow one to take $a\gt\kappa q$, apply the boundary estimate and [pass to equality](lean/intervals/WindowEndpoint.lean).
+
+**Conditional implication.** Suppose these estimates hold. For $q\gt0$ and $0\lt\delta\lt4$, there are [two maps](lean/intervals/WindowFingerprint.lean) with $S=f(I)\subseteq I\subseteq C=g(S)$ for every independent input. They satisfy
+
+$$
+|S|\le\frac{(4-\delta)\kappa q}{\delta(1+\kappa q)}(N-|C|),
+\qquad
+\tau_q(H[A])\le\delta q |A\setminus S|
+\quad (A\subseteq C).
+$$
+
+Tests for $A$ can be chosen inside $A\setminus S$. The cover may vary with $A$. In particular a uniform multiplier $B\ln r$ in [Conjecture 1.3](https://arxiv.org/pdf/2612.07914v1#page=3) would give $4B\ln r$ in [Conjecture 5.2](https://arxiv.org/pdf/2612.07914v1#page=18).
+
+## One fingerprint for many constraints
+
+The [partition theorem](lean/intervals/DecisionCells.lean) itself has no probability hypothesis. For $a\gt0$, $0\lt\beta\lt1$, write $H_S[B]$ for the edges inside $S\cup B$ with the forced points $S$ removed. The independent inputs with a given fingerprint are exactly the independent sets between $S$ and $C$. At the same time
+
+$$
+\begin{aligned}
+(\beta a-\ln(1-\beta))|S|+\max_{A\subseteq W}\bigl(D_{H[A]}(a)-\beta a|A|\bigr)
+&\le (1-\beta)a(N-|C|),\\
+D_{H_S[B]}(a)&\le\beta a |B|
+\quad (B\subseteq C\setminus S).
+\end{aligned}
+$$
+
+The maximum includes the empty set. For a triangle and an isolated point at $a=\ln2$, $\beta=1/4$, the full set has zero excess and the triangle has positive excess. The proof uses the entropy estimate of [Campos and Samotij, Proposition 2.2](https://arxiv.org/pdf/2408.06617v2#page=7). Section 18 of the [paper](../manuscripts/containers/bounds.pdf#page=21) explains the relation to their Theorem E.
+
+**An unconditional application.** Take $a=4096 C_{\ell,h}q$ with $r\le2^h$, $h\ge1$, $0\lt\delta\lt3$ and $3\delta qN\lt 2^\ell$. With $\beta=\delta/3$ we get [local covers](lean/intervals/DecisionBarrier.lean) satisfying
+
+$$
+\tau_q(H_S[B])\le\delta q |B|,\qquad
+|S|\le K(N-|C|),\qquad
+K=\frac{(3-\delta)a}{\delta(1+a)}.
+$$
+
+For [a collection of such problems](lean/intervals/DecisionFamilies.lean) on the same ground set, take independent sets common to them all. A single pair of maps works with any common upper bound on their coefficients $K$. Each problem can have its own rank, price and tolerance. The fingerprint recovers all earlier steps because it still lies in each preceding interval. The [composition lemma](lean/intervals/DecisionCompose.lean) requires strict shrinkage and charges each step against a single function of the container. See the [integer examples](finite/intervals.py).
+
 ## Open range
 
 [Campos and Cheng, Conjectures 1.3 and 5.2](https://arxiv.org/pdf/2612.07914v1#page=3) seek a multiplier of order $\log r$ for avoidance and [fingerprints](https://arxiv.org/pdf/2612.07914v1#page=18), with $0\lt q\lt \delta\lt 1/2$. Their probability hypothesis is $\tau_q(H)\ge4\delta qN$.
 
 **Scope of the avoidance claim.** [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a proof of Conjecture 1.3 and defer the argument to separate work. The announcement concerns the avoidance probability. Conjecture 5.2 asks for two maps that work for every independent set. Neither full statement is established by the proofs in this repository. The gap below refers to these proofs.
+
+[Le, Theorem 1.1](https://hexagonmath.org/pdf/2612.04122v6#page=3) also obtains a density-independent probability estimate. Its multiplier has logarithmic order at bounded degree and, more generally, at polynomial degree if each component contains at most $\exp(O(\ln^2(er)))$ minimal edges. [Proposition 6.1](https://hexagonmath.org/pdf/2612.04122v6#page=25) gives containers with tests outside the fingerprint. The estimates here use a bound on the requested cost scale $\delta qN$ without degree or component restrictions. The local formulation also gives exact cells, a bound for each restriction and a single fingerprint for a collection.
 
 - Choose the smallest valid $h,\ell$. Since $C_{\ell,h}\le h+\ell\min(\ell,h)$, both estimates have the requested order for $r\ge2$ if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, with a constant depending on fixed $A$. Density may tend to zero.
 - At $\delta qN=r$ with $r$ growing, this formula still costs order $(\ln r)^2$. This is a gap in the sufficient condition. It supplies no lower bound for the general conjectures.
@@ -56,7 +108,9 @@ For rank at most two there is also [an estimate with a sharp correction term at 
 
 The main improvement compares two sampling intensities on the **same** downward-closed continuation family. Maximizing that ratio makes every sufficiently costly one-point extension forbidden throughout an optimizer. The resulting loss controls all these forbidden points at once. See the [local ratio](lean/avoidance/RatioLocal.lean), [cost comparison](lean/avoidance/RatioGate.lean), [inductive bound](lean/avoidance/RatioTail.lean) and [finite checks of the maximizing score](finite/optimal.py). The argument uses the residual-edge method of [Park and Pham](https://arxiv.org/abs/2203.17207) and [Campos and Cheng](https://arxiv.org/pdf/2612.07914v1#page=8).
 
-One remaining expense comes from charging every large minimal residual separately after sampling. [`Barrier.repeated`](lean/methods/BarrierStatement.lean) gives instances where even a global cap on this charge fails to rescue the proposed mean estimate in its stated parameter range. The examples themselves satisfy a strong avoidance bound. A promising test for a new proof is to allow many residual edges to share an integral test, then bound the price of a cover chosen after observing the sample. A fractional relaxation would need a separate rounding argument.
+One remaining expense comes from charging every large minimal residual separately after sampling. [`Barrier.repeated`](lean/methods/BarrierStatement.lean) gives instances where even a global cap on this charge fails to rescue the proposed mean estimate in its stated parameter range. The examples themselves satisfy a strong avoidance bound. A promising test for a new proof is to allow many residual edges to share an integral test, then bound the price of a cover chosen after observing the sample. A fractional relaxation alone cannot give a uniform linear estimate at unbounded cost, even allowing a fixed change of price.
+
+To see the obstruction, take all $r$-sets on $n$ points. At price $Cq$, fractional weight $1/r$ on every singleton costs $Cqn/r$. For an integral cover at price $q$ with $0\lt q\le1$, remove the vertices bought as singletons and let $b$ points remain. If $b\ge r$, a test of size $k\ge2$ lies in a uniformly chosen remaining edge with probability at most $(r/b)^k$. For $qb\ge r$ this is at most $q^k(r/(qb))^2$. The union bound gives residual cost at least $(qb/r)^2$. Thus the total is at least $q(n-b)+(qb/r)^2\ge qn-r^2/4$. For $qb\lt r$ the singletons alone cost more than $qn-r$. With $qn\gg r^2$ the separation grows linearly in $r$ for fixed $C$. This calculation concerns unrestricted budgets. The [comparison of expectation thresholds](https://github.com/openai/math/blob/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/paper.pdf) concerns a fixed budget.
 
 ## An additional route
 

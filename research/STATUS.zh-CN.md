@@ -68,6 +68,25 @@ $$
 1. **概率。** 若 $\tau_q\ge4\delta qN$，希望 $p\ge Cq\log r$ 即可保证避开所有边的概率至多为 $e^{-\delta pN}$。
 2. **指纹。** 对每个独立集 $I$，用一对固定映射选出 $S\subseteq I$ 并仅由 $S$ 恢复容器 $A\supseteq I$。要求 $|S|\le C qN\log r/\delta$ 且 $\tau_q(H[A])\le\delta q|A|$。见[猜想 5.2](https://arxiv.org/pdf/2612.07914v1#page=18)。
 
+**两个问题的关系。** 固定秩上界 $r$ 和倍率 $\kappa\gt0$，记 $D_H(a)$ 为以概率 $1-e^{-a}$ 独立采样时避边概率的负对数。第一个问题在倍率 $\kappa$ 下的断言，与对所有有限超图和所有 $q\gt0$ 成立的下式[等价](lean/intervals/WindowEquivalent.lean)。
+
+$$
+\kappa\tau_q(H)\le4D_H(\kappa q).
+$$
+
+若这项概率估计成立，则存在[一对映射](lean/intervals/WindowFingerprint.lean)，对每个输入 $I$ 解出 $S\subseteq I\subseteq A$。它们满足
+
+$$
+|S|\le\frac{(4-\delta)\kappa q}{\delta(1+\kappa q)}(N-|A|),
+\qquad
+\tau_q(H[U])\le\delta q |U\setminus S|
+\quad (U\subseteq A).
+$$
+
+各个 $U$ 可以分别选择覆盖，测试集都可避开指纹 $S$。因此，若第一个猜想的倍率为 $B\ln r$，第二个猜想可用 $4B\ln r$。
+
+**无条件结果。** [局部划分定理](lean/intervals/DecisionCells.lean)对所有有限超图成立。结合已有的有限规模估计，[同一枚指纹](avoidance.md#one-fingerprint-for-many-constraints)可处理秩、价格和容许费用不同的多组约束。输入须对各组同时独立，长度系数只需取各组系数的共同上界。见[论文第 16–22 节](../manuscripts/containers/bounds.pdf#page=19)。
+
 [一般界](avoidance.md)在 $\ln(2+\delta qN)=O(\sqrt{\ln r})$ 时同时达到两项目标阶，允许密度趋零。取 $\delta qN=r$ 时，这里的充分倍率仍为对数平方阶。[逐条计算残余边费用的反例](../manuscripts/containers/barrier.pdf)说明该证明方法的局限。[局部选择引理](regular.md)把两项问题归约到一个充分条件，该条件在秩二成立。
 
 本组证明没有覆盖两项猜想的全部参数。[Han 与 Zhan 第 6.6 节](https://arxiv.org/pdf/2612.26620v1#page=33) 提到避边概率猜想的证明将另文给出。该节没有给出证明，也未声称解决指纹问题。

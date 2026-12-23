@@ -75,7 +75,7 @@ The [general bounds and their scope](../research/avoidance.md#open-range) addres
 
 ### [Integral Covers, Containers and Exponential Avoidance](containers/bounds.pdf)
 
-Exponential avoidance and small fingerprints from the ratio of two survival probabilities.
+Exponential avoidance, a fixed-rank equivalence and one fingerprint for local cover constraints. Theorems 3–6 separate the unconditional bounds from the implication between the two conjectures.
 
 [TeX](containers/bounds/main.tex) · [Details](../research/avoidance.md) · Lean [`RatioBound.clipped`](../research/lean/avoidance/RatioTail.lean)
 

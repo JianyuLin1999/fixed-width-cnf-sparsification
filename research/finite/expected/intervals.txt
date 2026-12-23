@@ -1,0 +1,14 @@
+five points
+  cells = 10271
+  inputs = 121296
+  instances = 7580
+  stronger correction = 1290
+  stronger without singletons = 745
+  subset tests = 204023
+ordered pairs on four points
+  cells = 81432
+  inputs = 159442
+  instances = 27889
+  multiple stages = 35313
+  subset tests = 320478
+  two positive stages = 934

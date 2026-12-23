@@ -122,10 +122,39 @@ In \cc, Theorem 1.2, the hypotheses include $0<q<\delta<1/2$ and $\tau_q(H)\ge4\
 \[
        \delta^{-1}\ln(1/\delta)(\ln N)(\ln r).
 \]
-For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted $\delta qN$ we obtain partial results for both questions. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. Their announcement concerns avoidance. Conjecture~5.2 asks for simultaneous fingerprint maps.
+For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted $\delta qN$ we obtain partial results for both questions. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. For bounds using component sizes or degrees, see \href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{Le, Theorem~1.1}, and Section~24 below.
 
 \parhead{Method.}
 For each prefix we optimize a ratio of two survival probabilities over all downsets of admissible continuations. Optimality forces every allowed insertion to preserve a definite fraction of this ratio. A single reference intensity works at every stage. The logarithmic loss then controls both the next target and the cost of the current step. The proof starts in Section~9.
+
+\newpage
+\section{One fingerprint for local constraints}
+
+There is a direct link between the two questions of \cc. The link also gives a way to impose many cover requirements with a single fingerprint. Sections~16--22 can be read independently of the rank reduction.
+
+\parhead{Fixed rank and multiplier.}
+Write $\rho(a)=1-\e^{-a}$ and
+\[
+ D_H(a)=-\ln\Prob(W_{\rho(a)}\in\Ind(H)).
+\]
+At each rank $r$ and multiplier $\kappa>0$, the probability assertion of Conjecture~1.3 is equivalent to the bound
+\[
+ \boxed{\qquad \kappa\,\tau_q(H)\le 4D_H(\kappa q)
+                \quad\text{for every } q>0.\qquad} \tag{C}
+\]
+It suffices to check the probability assertion at $p=\kappa q$ on a sufficiently short interval of positive $p$ for each fixed density. The interval must work for all finite hypergraphs of that rank.
+
+\parhead{Consequence of (C).}
+For $q>0$ and $0<\delta<4$, the same fingerprint and container work for all restrictions $A\subseteq C$. They satisfy
+\[
+ |S|\le \frac{(4-\delta)\kappa q}{\delta(1+\kappa q)}(N-|C|),
+ \qquad \tau_q(H[A])\le \delta q|A\setminus S|.
+ \tag{D}
+\]
+The tests can be chosen inside $A\setminus S$ and may depend on $A$. With $\kappa=B\ln r$ this implies Conjecture~5.2 with constant $4B$.
+
+\parhead{Unconditional conclusions.}
+Theorem~4 gives a partition with a probability guarantee on every restriction. Theorem~5 applies the finite-volume bound of Section~20 to obtain local integral covers. Theorem~6 combines different constraints with one fingerprint. Whether (C) holds here with an absolute $B$ across all ranks remains the missing probability estimate in our argument.
 
 \newpage
 \section{1. Scale and comparison}
@@ -586,33 +615,239 @@ Thus $F=A$ is an inclusion-minimal difference in $\mathcal A_{\varnothing}$. Eve
 It rules out a uniform one-label assertion for this particular optimization and encoding. Its small ground set also illustrates why it gives no lower bound of order $\ln^2 r$. It leaves open whether compatible label sets admit a cheaper description, or whether one can pay for different subsets of $F$ in (19). This illustrative calculation is separate from the formal proofs of the two theorems.
 
 \newpage
-\section{16. Reproducibility and references}
+\section{16. Three forms of the probability bound}
 
-The accompanying proof package uses Lean and Mathlib. The ground set is a finite subset of an arbitrary type. Within \lean{Flagship.Containers.Routing} the first four rows use \lean{Expansion}, the fifth uses \lean{DualTime} and the remainder use \lean{RatioBound}.
+Fix $r\ge2$ and $\kappa>0$. All statements below quantify over every finite $W$ and every $H$ on $W$ of rank at most $r$ without empty edges. A price test is always nonempty. Set
+\[
+  D_H(a)=-\ln\Prob(W_{\rho(a)}\in\Ind(H)),
+  \qquad \rho(a)=1-\e^{-a}.
+\]
+The empty sample has positive probability at every finite intensity.
 
-\begingroup\small\renewcommand{\arraystretch}{1.24}
+\parhead{Theorem 3.}
+The following three assertions are equivalent.
+\begin{enumerate}
+\item[(i)] If $0<q<\delta<1/2$, $\kappa q\le p\le1$ and $\tau_q(H)\ge4\delta qN$, then $\Prob(W_p\in\Ind(H))\le\e^{-\delta pN}$.
+\item[(ii)] For every $0<\delta\le 1/4$ there is an $\eta>0$ such that for $0<p<\eta$ and $q=p/\kappa$ the same implication from price to probability holds.
+\item[(iii)] For all $q>0$, $\kappa\tau_q(H)\le4D_H(\kappa q)$.
+\end{enumerate}
+Here $\eta$ may depend on $r,\kappa,\delta$. Equivalently one can ask for (ii) with $p=\rho(a)$ for all sufficiently small positive $a$.
+
+\parhead{Two elementary implications.}
+Taking $\eta=\min\{1,\kappa\delta\}$ gives (i)$\Rightarrow$(ii). For (iii)$\Rightarrow$(i), note that $\tau_q(H)/q$ is nondecreasing. Every cover has this property term by term and we may take the minimum. With $x=p/\kappa\ge q$,
+\[
+ D_H(p)\ge \frac{\kappa}{4}\tau_x(H)
+       \ge\frac{p}{4q}\tau_q(H)\ge\delta pN.
+\]
+Since $\rho(p)\le p$, coupling with the same uniform random variable at each point gives the desired upper bound for $W_p$, even at $p=1$. This direction in fact works without $q<\delta$ or $\delta<1/2$.
+
+\newpage
+\section{17. Recovering the price at the endpoint}
+
+Assume (ii). Fix $q>0$ and write $\tau=\tau_q(H)$. The case $\tau=0$ is immediate. Otherwise $N>0$ and covering by singletons gives
+\[
+        0<\delta:=\frac{\tau}{4qN}\le\frac14 .
+\]
+Replace each vertex by $m$ copies and each edge by all transversals of its classes. Call the resulting family $H_m$. It has the same rank bound on $mN$ points and satisfies
+\[
+  \tau_{q/m}(H_m)=\tau_q(H),\qquad D_{H_m}(a/m)=D_H(a).
+  \tag{25}
+\]
+Indeed, lifting each test by all its transversals preserves the sum. Conversely, choose one copy of each vertex uniformly and independently, keep the tests within the chosen transversal and project them down. They cover $H$ in every outcome. A test of size $j$ survives with probability $m^{-j}$ if it uses distinct classes, and otherwise never survives. Taking expectations proves the reverse bound. The second identity follows by retaining a class when at least one of its copies appears.
+
+Choose $a>\kappa q$ and take $m$ large. Then $p_m=\rho(a/m)$ is in the interval of (ii) and $mp_m\ge\kappa q$. For example, $\e^x\ge1+x$ gives $mp_m\ge ma/(m+a)$. At $x_m=p_m/\kappa\ge q/m$, monotonicity gives
+\[
+       \tau_{x_m}(H_m)\ge (mx_m/q)\tau
+                    =4\delta x_m(mN).
+\]
+Applying (ii) to $H_m$ yields
+\[
+       D_H(a)\ge\delta p_m mN\ge\kappa\tau/4.
+\]
+For $b\le a$, coupling by adding an independent sample of intensity $a-b$ gives $D_H(a)\le D_H(b)+(a-b)N$ by requiring the extra sample to be empty. Taking $b=\kappa q$ and letting $a$ decrease to $b$ proves (iii). \hfill$\square$
+
+\newpage
+\section{18. A partition with local probability bounds}
+
+For $a>0$ and $0<\beta<1$ put $b=(1-\beta)a$, $c=\beta a-\ln(1-\beta)$ and
+\[
+ E_H(a,\beta)=\max_{A\subseteq W}\bigl(D_{H[A]}(a)-\beta a|A|\bigr).
+\]
+The empty set gives zero. For disjoint $S,B$ with $S$ independent define the residual family
+\[
+    H_S[B]=\{F\setminus S:F\in H,\ F\subseteq S\cup B\}.
+\]
+In $D_{H_S[B]}$ only the points of $B$ are sampled.
+
+\parhead{Theorem 4.}
+For every $H,a,\beta$ as above there are maps $f,g$ such that each independent $I$ has $S=f(I)\subseteq I\subseteq C=g(S)\subseteq W$. Each attained $S$ satisfies
+\[
+\begin{aligned}
+   f^{-1}(S)\cap\Ind(H)&=\{J\in\Ind(H): S\subseteq J\subseteq C\},\\
+   c|S|+ E_H(a,\beta)&\le b(N-|C|),\\
+   D_{H_S[B]}(a)&\le\beta a |B| \qquad (B\subseteq C\setminus S).
+\end{aligned} \tag{26}
+\]
+These statements require no bound on the rank. If $H$ consists of singletons on a set $F$, the term $E_H(a,\beta)=b|F|$ accounts exactly for the $|F|$ forced exclusions. The empty fingerprint and $C=W\setminus F$ give equality. A triangle and an isolated vertex, at $a=\ln 2$ and $\beta=1/4$, have zero excess on the full set and positive excess on the triangle.
+
+\parhead{Relation to earlier results.}
+The partition uses the vertex questions and entropy inequality of \cs. Their Theorem~E also gives the local probability bound in its parameter range. Indeed, restrict the conditioned sample to $B$ and condition on the outside configuration. Its possible values form a downset of legal extensions in $B$. Proposition~2.2 of \cs\ bounds the conditional mean size by $\rho(a)/a$ times the log partition sum on those extensions. Averaging and using the singleton marginals gives (26)'s last line. Here we track the worst restriction throughout the tree to obtain the middle line.
+
+\newpage
+\section{19. Accounting for each question}
+
+At a node write $S$ for the confirmed points and $U$ for the undecided ones. Start with $(\varnothing,W)$. Put $t=\e^a-1$ and define
+\[
+ Z_S(A)=\sum_{\substack{Y\subseteq A\\S\cup Y\in\Ind(H)}}t^{|Y|},
+ \qquad
+ E(S,U)=\max_{A\subseteq U}\bigl(b|A|-\ln Z_S(A)\bigr).
+\]
+Thus $D_{H_S[A]}(a)=a|A|-\ln Z_S(A)$. Stop at zero excess. Otherwise choose a maximizing $A$, put $Z=Z_S(A)$ and for $v\in A$ put $Z_v=Z_{S\cup\{v\}}(A\setminus\{v\})$. By the entropy inequality for a downset \cs, Proposition~2.2,
+\[
+       (1+t)a\sum_{v\in A} Z_v\le Z\ln Z < Zb|A|.
+\]
+Indeed, the mean size under weights $t^{|Y|}$ is $t\sum_v Z_v/Z$. Choose a $v$ with $(1+t)Z_v\le(1-\beta)Z$ and ask whether $v\in I$. Fix all ties in advance. Both branches drop $v$ from $U$.
+
+On a yes answer adjoin $v$ to $S$. Testing $A\setminus\{v\}$ at the child shows that the excess increases by at least
+\[
+       -b+\ln(Z/Z_v)\ge a-b-\ln(1-\beta)=c.
+\]
+On a no answer $Z_S(A\setminus\{v\})\le Z$, so the excess falls by at most $b$. At the leaf $C=S\cup U$. The numbers of yes and no answers are $|S|$ and $N-|C|$, respectively. The terminal excess is zero, which proves both inequalities of (26).
+
+The final fingerprint contains exactly the points queried with a yes answer. Running the questions on that set reproduces the path, hence $C$ is determined by $S$. Every independent set between $S$ and $C$ gives the same answers and conversely. \hfill$\square$
+
+\newpage
+\section{20. Integral covers on every restriction}
+
+\parhead{Theorem 5.}
+Choose a row of the following table. In the second row let $h\ge1$, $\ell\ge0$, $r\le 2^h$ and $C_{\ell,h}=\sum_{j<h}\min\{2^j,\max(1,\ell-j)\}$. Assume $q>0$ and $0<\delta<d$.
+\[
+\begin{array}{@{}lcl@{}}
+ \text{Hypothesis} & d & a\\\hline
+ \text{(C) at rank }r\text{ and multiplier }\kappa &4&\kappa q\\
+ 3\delta q N<2^\ell &3&4096 C_{\ell,h} q
+\end{array}
+\]
+The partition of Theorem~4 with $\beta=\delta/d$ satisfies
+\[
+ \begin{aligned}
+    |S|&\le K(N-|C|),\qquad K=\frac{(d-\delta)a}{\delta(1+a)},\\
+    \tau_q(H_S[B])&\le \delta q |B|\qquad(B\subseteq C\setminus S).
+ \end{aligned} \tag{27}
+\]
+In particular for each $A\subseteq C$ we can cover $H[A]$ using tests in $A\setminus S$ of total price at most $\delta q|A\setminus S|$. Apply (27) with $B=A\setminus S$ and discard unused tests.
+
+\parhead{Proof.}
+The length follows from $c\ge\beta(1+a)$ in (26). Write $J=H_S[B]$. Under (C), $D_J(a)\le(\delta/4)a|B|$ gives (27) immediately. For the second row use the clipped estimate (A) with the refined schedule $C_{\ell,h}$ of the companion paper \emph{The Cost of Averaging Individual Differences}. Apply it to $J_m$ at price $q/m$ and inclusion probability $\rho(u/m)$, where $u>a$. For large $m$, $m\rho(u/m)\ge a$. Equation (25) gives
+\[
+  D_J(u)\ge\frac{a}{3q}\min\{2^\ell/3,\tau_q(J)\}.
+\]
+Let $u$ decrease to $a$. By (26) this minimum is at most $\delta q|B|<2^\ell/3$. Thus the actual price is at most $\delta q|B|$. \hfill$\square$
+
+\newpage
+\section{21. One code for adaptive decisions}
+
+Let $P$ be any downset on $W$. A state $[S,C]$ represents the members of $P$ between $S$ and $C$. A step maps each such $I$ to $[T,D]$ with
+\[
+     S\subseteq T\subseteq I\subseteq D\subseteq C .
+\]
+The value $T$ determines $D$. All members of $P$ in $[T,D]$ give the same $T$. Both maps can depend on the current state.
+
+\parhead{Composition lemma.}
+Fix a real function $\phi$ on subsets of $W$ and a stopping condition on states. Suppose that at every nonterminal state with $S\in P$ a step is available with
+\[
+       D\subsetneq C,\qquad |T|+\phi(D)\le |S|+\phi(C).
+       \tag{28}
+\]
+Then a single fingerprint $F$ determines a terminal interval $[F,A]$. Its inputs are exactly $P\cap[F,A]$ and
+\[
+               |F|+\phi(A)\le |S|+\phi(C).
+\]
+
+\parhead{Proof.}
+Fix one admissible step at each nonterminal state. Proceed by induction on $|C|$. At a terminal state take $F=S$ and $A=C$. Otherwise take the step and continue in $[T,D]$. The strict containment gives termination and (28) adds along the path.
+
+To decode, the only further datum needed would be $T$. But $F\subseteq I$ implies $F\in P$ and $T\subseteq F\subseteq D$. Applying the first encoder to $F$ therefore returns $T$. This also determines $D$ and the decoder for the next state. Each $J\in P$ between $F$ and $A$ reproduces the first step and then the same terminal interval by induction. The converse follows from containment. \hfill$\square$
+
+With $\phi(C)=K|C|$ the charge is $K$ times the number of discarded points. Other potentials allow the permitted cost of a deletion to depend on the current state. No list of intermediate fingerprints is needed.
+
+\newpage
+\section{22. Simultaneous local covers}
+
+\parhead{Theorem 6.}
+Let $(H_i)_{i\in J}$ be any collection on $W$. For each $i$ choose parameters from either row of Theorem~5 at its own rank, with prices $q_i$, tolerances $\delta_i$ and coefficients $K_i$ from (27). Assume $K_i\le K$ for all $i$. All finite-volume hypotheses are checked at $N=|W|$.
+
+There are maps $f,g$ on subsets of $W$ such that each common independent set $I$ lies in $[S,C]$, where $S=f(I)$ and $C=g(S)$. These intervals partition the common independent sets, with
+\[
+ \boxed{\begin{gathered}
+    |S|\le K(N-|C|),\\
+    \tau_{q_i}\bigl((H_i)_S[B]\bigr)\le\delta_i q_i |B|
+           \quad (i\in J,\ B\subseteq C\setminus S).
+ \end{gathered}} \tag{29}
+\]
+The cover can depend on $i$ and $B$. The length bound uses a common upper bound on the coefficients, even for an infinite index set.
+
+\parhead{Proof.}
+Start at $[\varnothing,W]$. If (29)'s price condition fails at $[S,C]$, fix a failing $i$. Set $U=C\setminus S$ and apply Theorem~5 to $(H_i)_S[U]$ with input $I\setminus S$. Rank and size do not increase. If the local output is $[T,D]$, take $[S\cup T,S\cup D]$ as the next state. The local code is recovered by deleting $S$ from $S\cup T$. Exactness persists on restricting the domain to common independent sets.
+
+If $D=U$, the length bound forces $T=\varnothing$. The local price conclusion on each $B\subseteq U$ would then hold for $(H_i)_S[B]$, contradicting the choice of $i$. Thus $D\subsetneq U$. Equation (27) gives (28) with $\phi(C)=K|C|$. Section~21 finishes the proof. \hfill$\square$
+
+The estimate applies to a common downset of inputs. If a step needs extra information beyond the interval or has no bound of the form (28), this argument gives no guarantee for that iteration.
+
+\newpage
+\section{23. Verification guide}
+
+The Lean declarations below are in \lean{Flagship.Containers.Routing}. The first four rows use \lean{Expansion}, the fifth uses \lean{DualTime} and the last four use \lean{RatioBound}.
+
+\begingroup\small\renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}p{.30\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
 \textbf{Result} & \textbf{Declarations}\\\hline
 Maps and shrinkage & \lean{Routes}, \lean{route}, \lean{maps}, \lean{fork}\\
 Boundary criterion & \lean{Sparse}, \lean{terminal}, \lean{quiet\_cost}\\
 Rank reduction & \lean{maximal}, \lean{dispatch}, \lean{lengths}, \lean{drop\_rank}\\
-Integer schedule & \lean{Plan}, \lean{block}, \lean{make\_plan}, \lean{steps\_le}, \lean{execute}\\
+Schedule & \lean{Plan}, \lean{block}, \lean{make\_plan}, \lean{steps\_le}, \lean{execute}\\
 Two intensities & \lean{deletion}, \lean{pressure}\\
-Score and insertions & \lean{Allows}, \lean{value}, \lean{local\_change}, \lean{local\_ratio}\\
-Labels and exposure & \lean{labelsAt}, \lean{price\_gate}, \lean{split}, \lean{aggregate}\\
-New target & \lean{low}, \lean{inherit\_debt}, \lean{cover}, \lean{maximal}\\
-Encoding and cost & \lean{paid}, \lean{dispatch}, \lean{fits}, \lean{invoice}, \lean{average}\\
-Induction & \lean{transfer}, \lean{clip\_add}, \lean{descend}, \lean{comparison}\\
+Score and insertions & \lean{local\_ratio}, \lean{price\_gate}, \lean{inherit\_debt}\\
+Counting & \lean{dispatch}, \lean{estimate}, \lean{average}\\
+Iteration & \lean{transfer}, \lean{descend}, \lean{comparison}\\
 Theorem 2 & \lean{full}, \lean{clipped}, \lean{density}
 \end{tabular}
 \endgroup
 
-Independent exact computations on all 7,580 antichains of nonempty edges on five points check 970,368 query paths and 98,410 score records. With retention probabilities $1/3,2/3$ the optimal ratio improves strictly on the original ratio in 1,855 cases. The computation uses the exact factor $\rho(u)/\rho(t)$ for (15). These tests concern finite instances.
+For the price transfer, use the namespaces shown explicitly below. The statements concerning clones quantify over finite ambient types. The theorem for a collection allows the local estimates to be supplied separately at each step.
 
-\textbf{\color{accent}References}\par
-\cc\ M. Campos and X. Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1, Theorems 1.1 and 1.2 and Section 5.2.
+\begingroup\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.30\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\textbf{Result} & \textbf{Declarations}\\\hline
+Theorem 3 & \lean{Window.equivalence}, \lean{Window.unrestricted}\\
+Theorem 4 & \lean{Decision.normalized\_drop}, \lean{Decision.intervals}\\
+Theorem 5, row 1 & \lean{Window.hereditary}, \lean{Window.logarithmic}\\
+Theorem 5, row 2 & \lean{Decision.clipped}, \lean{Decision.local\_maps}\\
+Section 21 & \lean{Decision.compose}, \lean{Decision.iterate}\\
+Theorem 6 & \lean{Decision.together}, \lean{Decision.family}, \lean{Decision.finite\_family}
+\end{tabular}
+\endgroup
 
-\pp\ J. Park and H. T. Pham, \emph{A proof of the Kahn--Kalai conjecture}, arXiv:2203.17207.
+An independent integer calculation in \lean{intervals.py} tests (26) at $a=\ln2$, $\beta=1/4$ on all 7,580 nonempty downsets on five points. In 745 cases without singleton edges the local correction strictly exceeds the one obtained from $W$ and $\varnothing$ alone. All 27,889 ordered pairs of nonempty downsets on four points are checked for decoding from a single final fingerprint. These computations test finite instances only.
 
-For related insertions and decisions see M. Campos and W. Samotij, \href{https://arxiv.org/abs/2408.06617}{\emph{Towards an optimal hypergraph container lemma}}, Section 6. The comparisons here concern stated bounds and hypotheses. Priority and literature coverage require independent review.
+\newpage
+\section{24. Sources and scope}
+
+\parhead{Probability and containers.}
+\cc\ M. Campos and X. Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1. Theorems~1.1 and 1.2 supply the comparison in the introduction. Conjectures~1.3 and 5.2 are the two statements related by (C) and (D).
+
+\cs\ M. Campos and W. Samotij, \href{https://arxiv.org/abs/2408.06617}{\emph{Towards an optimal hypergraph container lemma}}. See Theorems~B and E, Proposition~2.2 and the algorithms in Section~6. The entropy estimate and the use of fingerprint queries are due to this line of work.
+
+\pp\ J. Park and H. T. Pham, \emph{A proof of the Kahn--Kalai conjecture}, \href{https://arxiv.org/abs/2203.17207}{arXiv:2203.17207}. The rank reduction here uses their method of reducing edges by random samples.
+
+\parhead{Other probability estimates.}
+\href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{L.\,V.\,H. Le, Theorem~1.1}, gives a density-independent estimate with a multiplier depending on the minimal edges. It has logarithmic order at bounded degree, and also at polynomial degree if every component has at most $\exp(O(\ln^2(er)))$ minimal edges. \href{https://hexagonmath.org/pdf/2612.04122v6\#page=25}{Proposition~6.1} gives containers with tests outside the fingerprint. Our size parameter in (B) is the requested cost scale $\delta qN$. Theorems~4--6 address the excess over all restrictions, exact cells and one fingerprint for a collection.
+
+\href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3. Only the first row of Theorem~5 and applications using that row require the full probability hypothesis.
+
+\parhead{Companion results.}
+The companion paper on averaging individual differences proves the capped schedule in Section~20. Its logarithmic estimate \lean{RatioBound.Barrier.comparison} lets us use (25) directly in \lean{Decision.clipped}.
+
+\parhead{Checks for Sections 2--14.}
+Exact computations on five labelled points include 970,368 query paths and 98,410 score records. With retention probabilities $1/3,2/3$ the optimum ratio improves strictly on the original ratio in 1,855 cases. The computation uses the exact factor $\rho(u)/\rho(t)$ for (15).
 \end{document}
