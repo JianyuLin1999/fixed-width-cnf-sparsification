@@ -20,6 +20,7 @@ tests = (
     "transport",
     "stretch",
     "crossing",
+    "traces",
     "formulas",
     "twotime",
     "optimal",

@@ -10,7 +10,7 @@ python3 run.py --only confidence
 python3 run.py
 ~~~
 
-The driver reruns twenty-two programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns twenty-three programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -23,6 +23,7 @@ The driver reruns twenty-two programs and compares their output with the [refere
 | [centers](centers.py) | Joint exponential moments, optimal covers on small center families and a finite separation from the one-edge price |
 | [transport](transport.py) | Minimal differences and their transport on four points |
 | [stretch](stretch.py) | Variable-length decoding on five points |
+| [traces](traces.py) | Star costs, pivotal deletions, shallow traces and the exact polynomial on an odd-sized set |
 | [crossing](crossing.py) | Legal tests and crossing witnesses on four and five points |
 | [formulas](formulas.py) | Projection of covers to repeated variables, followed by examples with structured neighbourhoods |
 | [twotime](twotime.py) | Two sampling intensities and the fingerprint decoder |

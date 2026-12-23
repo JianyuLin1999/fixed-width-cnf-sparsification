@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact small set checks for Sections 2 and 3. No Lean library is used."""
+"""Small examples for crossing lists and marked pivotal deletions."""
 
 from collections import Counter
 from itertools import combinations

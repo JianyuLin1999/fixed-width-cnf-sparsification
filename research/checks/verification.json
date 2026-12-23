@@ -10980,6 +10980,396 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Traces.Example.exact_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Example.fan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Example.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Example.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Example.rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Example.required": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.avoidance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.check": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.fingerprints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Laminar.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.LinearPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Pass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Layout.floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Layout.small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Pattern": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Pattern.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Pattern.depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Pattern.laminar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.Width.row_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.Rows.linear_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.accurate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.all_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.assembly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.automatic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.avoidance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.by_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.carry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.choose_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.corrected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.derivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.example_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.fee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.fingerprints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.half_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.integrated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.interval_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.lin_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.local_maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.local_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.logarithmic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.of_lists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.one_view": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.petals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.precise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.quarter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.saving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.swap_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.tuned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.two_terms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Traces.view": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.density": [
       "Classical.choice",
       "Quot.sound",
@@ -20117,6 +20507,52 @@
     "ShadowLaw",
     "ShadowRoute",
     "ShadowWeights",
+    "ShallowBalance",
+    "ShallowBounds",
+    "ShallowBundles",
+    "ShallowCheap",
+    "ShallowCount",
+    "ShallowDegrees",
+    "ShallowDerivative",
+    "ShallowDraw",
+    "ShallowEnvelope",
+    "ShallowExpansion",
+    "ShallowExplicit",
+    "ShallowExposed",
+    "ShallowExtreme",
+    "ShallowFinite",
+    "ShallowGap",
+    "ShallowGrid",
+    "ShallowGroups",
+    "ShallowHeredity",
+    "ShallowIntegral",
+    "ShallowLaminar",
+    "ShallowLaminarCost",
+    "ShallowLaminarCurve",
+    "ShallowLaminarMaps",
+    "ShallowLaminarPrice",
+    "ShallowLayers",
+    "ShallowLocal",
+    "ShallowMaps",
+    "ShallowMass",
+    "ShallowMinimal",
+    "ShallowModel",
+    "ShallowObstruction",
+    "ShallowPairs",
+    "ShallowPattern",
+    "ShallowPetals",
+    "ShallowPrice",
+    "ShallowProject",
+    "ShallowRates",
+    "ShallowRelation",
+    "ShallowRemainder",
+    "ShallowRich",
+    "ShallowSeries",
+    "ShallowShadow",
+    "ShallowSingles",
+    "ShallowStars",
+    "ShallowSubset",
+    "ShallowTest",
     "Shape",
     "ShapeWhp",
     "SharedGate",
@@ -20602,7 +21038,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "a46f3628d87eba5c17664864ef87970ea97a6b52137793a12d0121ccc52e6a41",
+    "research/endpoints.txt": "4f52b4893dfc14ba401f33968b3cc75e716edbe566f445cee9b6920bafb9df53",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -26277,6 +26713,152 @@
     ],
     "ShadowWeights": [
       "ShadowRoute"
+    ],
+    "ShallowBalance": [
+      "ShallowCheap",
+      "ShallowProject"
+    ],
+    "ShallowBounds": [
+      "ShallowExpansion",
+      "ShallowMaps"
+    ],
+    "ShallowBundles": [
+      "GridTheorem",
+      "ShallowBounds"
+    ],
+    "ShallowCheap": [
+      "ShallowGroups"
+    ],
+    "ShallowCount": [
+      "ShallowDegrees"
+    ],
+    "ShallowDegrees": [
+      "ShallowShadow"
+    ],
+    "ShallowDerivative": [
+      "ShallowSeries"
+    ],
+    "ShallowDraw": [
+      "ShallowPairs"
+    ],
+    "ShallowEnvelope": [
+      "ShallowSubset"
+    ],
+    "ShallowExpansion": [
+      "ShallowCount"
+    ],
+    "ShallowExplicit": [
+      "ShallowIntegral"
+    ],
+    "ShallowExposed": [
+      "ShallowPattern"
+    ],
+    "ShallowExtreme": [
+      "ShallowFinite"
+    ],
+    "ShallowFinite": [
+      "ShallowMinimal"
+    ],
+    "ShallowGap": [
+      "ShallowGrid"
+    ],
+    "ShallowGrid": [
+      "ShallowBalance"
+    ],
+    "ShallowGroups": [
+      "ShallowExposed"
+    ],
+    "ShallowHeredity": [
+      "DegreeSections",
+      "ShallowPrice"
+    ],
+    "ShallowIntegral": [
+      "ShallowDerivative"
+    ],
+    "ShallowLaminar": [
+      "ShallowObstruction"
+    ],
+    "ShallowLaminarCost": [
+      "ShallowMass"
+    ],
+    "ShallowLaminarCurve": [
+      "ShallowLaminarCost"
+    ],
+    "ShallowLaminarMaps": [
+      "ShallowLaminarPrice"
+    ],
+    "ShallowLaminarPrice": [
+      "ShallowLaminarCurve"
+    ],
+    "ShallowLayers": [
+      "ShallowEnvelope"
+    ],
+    "ShallowLocal": [
+      "ShallowStars"
+    ],
+    "ShallowMaps": [
+      "ShallowHeredity"
+    ],
+    "ShallowMass": [
+      "ShallowLaminar"
+    ],
+    "ShallowMinimal": [
+      "ShallowModel"
+    ],
+    "ShallowModel": [
+      "ShallowPetals"
+    ],
+    "ShallowObstruction": [
+      "ShallowRates"
+    ],
+    "ShallowPairs": [
+      "ShallowLayers",
+      "SpanningMoment"
+    ],
+    "ShallowPattern": [
+      "ShallowBundles",
+      "ShallowLaminarMaps"
+    ],
+    "ShallowPetals": [
+      "ShallowExplicit"
+    ],
+    "ShallowPrice": [
+      "ShallowLayers"
+    ],
+    "ShallowProject": [
+      "ShallowRich"
+    ],
+    "ShallowRates": [
+      "ShallowTest"
+    ],
+    "ShallowRelation": [
+      "CrossGraph",
+      "ShallowBounds"
+    ],
+    "ShallowRemainder": [
+      "ShallowSingles"
+    ],
+    "ShallowRich": [
+      "ShallowBundles"
+    ],
+    "ShallowSeries": [
+      "ShallowRemainder"
+    ],
+    "ShallowShadow": [
+      "ShallowDraw"
+    ],
+    "ShallowSingles": [
+      "ShallowBounds"
+    ],
+    "ShallowStars": [
+      "HalfCost",
+      "PivotalTrade"
+    ],
+    "ShallowSubset": [
+      "ShallowLocal"
+    ],
+    "ShallowTest": [
+      "ShallowExtreme"
     ],
     "Shape": [
       "ExactLower"
@@ -34932,6 +35514,190 @@
       "declarations": 16,
       "theorems": 15
     },
+    "ShallowBalance": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "ShallowBounds": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "ShallowBundles": {
+      "declarations": 7,
+      "theorems": 5
+    },
+    "ShallowCheap": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "ShallowCount": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "ShallowDegrees": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "ShallowDerivative": {
+      "declarations": 12,
+      "theorems": 11
+    },
+    "ShallowDraw": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "ShallowEnvelope": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "ShallowExpansion": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "ShallowExplicit": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "ShallowExposed": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "ShallowExtreme": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "ShallowFinite": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "ShallowGap": {
+      "declarations": 19,
+      "theorems": 19
+    },
+    "ShallowGrid": {
+      "declarations": 13,
+      "theorems": 9
+    },
+    "ShallowGroups": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "ShallowHeredity": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "ShallowIntegral": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "ShallowLaminar": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "ShallowLaminarCost": {
+      "declarations": 13,
+      "theorems": 13
+    },
+    "ShallowLaminarCurve": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "ShallowLaminarMaps": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "ShallowLaminarPrice": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "ShallowLayers": {
+      "declarations": 11,
+      "theorems": 9
+    },
+    "ShallowLocal": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "ShallowMaps": {
+      "declarations": 11,
+      "theorems": 11
+    },
+    "ShallowMass": {
+      "declarations": 19,
+      "theorems": 18
+    },
+    "ShallowMinimal": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "ShallowModel": {
+      "declarations": 18,
+      "theorems": 13
+    },
+    "ShallowObstruction": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "ShallowPairs": {
+      "declarations": 7,
+      "theorems": 5
+    },
+    "ShallowPattern": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "ShallowPetals": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "ShallowPrice": {
+      "declarations": 11,
+      "theorems": 11
+    },
+    "ShallowProject": {
+      "declarations": 10,
+      "theorems": 7
+    },
+    "ShallowRates": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "ShallowRelation": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "ShallowRemainder": {
+      "declarations": 14,
+      "theorems": 13
+    },
+    "ShallowRich": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "ShallowSeries": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "ShallowShadow": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "ShallowSingles": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "ShallowStars": {
+      "declarations": 10,
+      "theorems": 7
+    },
+    "ShallowSubset": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "ShallowTest": {
+      "declarations": 5,
+      "theorems": 3
+    },
     "Shape": {
       "declarations": 36,
       "theorems": 33
@@ -39075,6 +39841,84 @@
     "Flagship.Containers.Routing.Swap.many": "MarkedSwap",
     "Flagship.Containers.Routing.Swap.released": "MarkedSwap",
     "Flagship.Containers.Routing.Swap.report": "MarkedReport",
+    "Flagship.Containers.Routing.Traces.Example.exact_cost": "ShallowExtreme",
+    "Flagship.Containers.Routing.Traces.Example.fan": "ShallowModel",
+    "Flagship.Containers.Routing.Traces.Example.full": "ShallowMinimal",
+    "Flagship.Containers.Routing.Traces.Example.minimal": "ShallowMinimal",
+    "Flagship.Containers.Routing.Traces.Example.rank": "ShallowModel",
+    "Flagship.Containers.Routing.Traces.Example.required": "ShallowExtreme",
+    "Flagship.Containers.Routing.Traces.Growth": "ShallowLayers",
+    "Flagship.Containers.Routing.Traces.Laminar": "ShallowLaminar",
+    "Flagship.Containers.Routing.Traces.Laminar.avoidance": "ShallowLaminarPrice",
+    "Flagship.Containers.Routing.Traces.Laminar.cells": "ShallowLaminarMaps",
+    "Flagship.Containers.Routing.Traces.Laminar.check": "ShallowLaminarCost",
+    "Flagship.Containers.Routing.Traces.Laminar.fingerprints": "ShallowLaminarMaps",
+    "Flagship.Containers.Routing.Traces.Laminar.integral": "ShallowLaminarPrice",
+    "Flagship.Containers.Routing.Traces.Laminar.level": "ShallowLaminar",
+    "Flagship.Containers.Routing.Traces.Laminar.price": "ShallowLaminarPrice",
+    "Flagship.Containers.Routing.Traces.Laminar.restrict": "ShallowLaminar",
+    "Flagship.Containers.Routing.Traces.LinearPairs": "ShallowPairs",
+    "Flagship.Containers.Routing.Traces.Pass": "ShallowTest",
+    "Flagship.Containers.Routing.Traces.Rows.Layout": "ShallowBundles",
+    "Flagship.Containers.Routing.Traces.Rows.Layout.floor": "ShallowBalance",
+    "Flagship.Containers.Routing.Traces.Rows.Layout.small": "ShallowCheap",
+    "Flagship.Containers.Routing.Traces.Rows.Pattern": "ShallowPattern",
+    "Flagship.Containers.Routing.Traces.Rows.Pattern.chain": "ShallowExposed",
+    "Flagship.Containers.Routing.Traces.Rows.Pattern.depth": "ShallowPattern",
+    "Flagship.Containers.Routing.Traces.Rows.Pattern.laminar": "ShallowPattern",
+    "Flagship.Containers.Routing.Traces.Rows.Width.row_price": "ShallowProject",
+    "Flagship.Containers.Routing.Traces.Rows.gap": "ShallowGap",
+    "Flagship.Containers.Routing.Traces.Rows.grid": "ShallowGrid",
+    "Flagship.Containers.Routing.Traces.Rows.linear_floor": "ShallowRich",
+    "Flagship.Containers.Routing.Traces.accurate": "ShallowExplicit",
+    "Flagship.Containers.Routing.Traces.admitted": "ShallowRates",
+    "Flagship.Containers.Routing.Traces.all_pairs": "ShallowShadow",
+    "Flagship.Containers.Routing.Traces.assembly": "ShallowStars",
+    "Flagship.Containers.Routing.Traces.automatic": "ShallowFinite",
+    "Flagship.Containers.Routing.Traces.avoidance": "ShallowBounds",
+    "Flagship.Containers.Routing.Traces.by_size": "ShallowLayers",
+    "Flagship.Containers.Routing.Traces.carry": "ShallowHeredity",
+    "Flagship.Containers.Routing.Traces.cells": "ShallowBounds",
+    "Flagship.Containers.Routing.Traces.choose_cap": "ShallowCount",
+    "Flagship.Containers.Routing.Traces.comparison": "ShallowRates",
+    "Flagship.Containers.Routing.Traces.corrected": "ShallowRemainder",
+    "Flagship.Containers.Routing.Traces.density": "ShallowMaps",
+    "Flagship.Containers.Routing.Traces.derivative": "ShallowDerivative",
+    "Flagship.Containers.Routing.Traces.envelope": "ShallowEnvelope",
+    "Flagship.Containers.Routing.Traces.example_exists": "ShallowObstruction",
+    "Flagship.Containers.Routing.Traces.excluded": "ShallowRates",
+    "Flagship.Containers.Routing.Traces.expansion": "ShallowExpansion",
+    "Flagship.Containers.Routing.Traces.fee": "ShallowStars",
+    "Flagship.Containers.Routing.Traces.fingerprints": "ShallowBounds",
+    "Flagship.Containers.Routing.Traces.half_square": "ShallowDraw",
+    "Flagship.Containers.Routing.Traces.identity": "ShallowLocal",
+    "Flagship.Containers.Routing.Traces.integrated": "ShallowIntegral",
+    "Flagship.Containers.Routing.Traces.interval_price": "ShallowLocal",
+    "Flagship.Containers.Routing.Traces.kernel": "ShallowLocal",
+    "Flagship.Containers.Routing.Traces.layer": "ShallowLayers",
+    "Flagship.Containers.Routing.Traces.lin_floor": "ShallowLaminarCurve",
+    "Flagship.Containers.Routing.Traces.local_maps": "ShallowMaps",
+    "Flagship.Containers.Routing.Traces.local_price": "ShallowLocal",
+    "Flagship.Containers.Routing.Traces.logarithmic": "ShallowExplicit",
+    "Flagship.Containers.Routing.Traces.low": "ShallowDegrees",
+    "Flagship.Containers.Routing.Traces.maps": "ShallowMaps",
+    "Flagship.Containers.Routing.Traces.obstruction": "ShallowObstruction",
+    "Flagship.Containers.Routing.Traces.of_lists": "ShallowRelation",
+    "Flagship.Containers.Routing.Traces.one_view": "ShallowSubset",
+    "Flagship.Containers.Routing.Traces.petals": "ShallowPetals",
+    "Flagship.Containers.Routing.Traces.precise": "ShallowDerivative",
+    "Flagship.Containers.Routing.Traces.price": "ShallowPrice",
+    "Flagship.Containers.Routing.Traces.quarter": "ShallowPrice",
+    "Flagship.Containers.Routing.Traces.restrict": "ShallowStars",
+    "Flagship.Containers.Routing.Traces.saving": "ShallowIntegral",
+    "Flagship.Containers.Routing.Traces.series": "ShallowLayers",
+    "Flagship.Containers.Routing.Traces.swap_pairs": "ShallowEnvelope",
+    "Flagship.Containers.Routing.Traces.tail": "ShallowMaps",
+    "Flagship.Containers.Routing.Traces.through": "ShallowStars",
+    "Flagship.Containers.Routing.Traces.total": "ShallowExpansion",
+    "Flagship.Containers.Routing.Traces.tuned": "ShallowBounds",
+    "Flagship.Containers.Routing.Traces.two_terms": "ShallowSeries",
+    "Flagship.Containers.Routing.Traces.view": "ShallowStars",
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.density": "AnchorMaps",
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.exclude": "AnchorMaps",
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.trace_count": "AnchorForest",
@@ -42318,6 +43162,52 @@
     "ShadowLaw",
     "ShadowRoute",
     "ShadowWeights",
+    "ShallowBalance",
+    "ShallowBounds",
+    "ShallowBundles",
+    "ShallowCheap",
+    "ShallowCount",
+    "ShallowDegrees",
+    "ShallowDerivative",
+    "ShallowDraw",
+    "ShallowEnvelope",
+    "ShallowExpansion",
+    "ShallowExplicit",
+    "ShallowExposed",
+    "ShallowExtreme",
+    "ShallowFinite",
+    "ShallowGap",
+    "ShallowGrid",
+    "ShallowGroups",
+    "ShallowHeredity",
+    "ShallowIntegral",
+    "ShallowLaminar",
+    "ShallowLaminarCost",
+    "ShallowLaminarCurve",
+    "ShallowLaminarMaps",
+    "ShallowLaminarPrice",
+    "ShallowLayers",
+    "ShallowLocal",
+    "ShallowMaps",
+    "ShallowMass",
+    "ShallowMinimal",
+    "ShallowModel",
+    "ShallowObstruction",
+    "ShallowPairs",
+    "ShallowPattern",
+    "ShallowPetals",
+    "ShallowPrice",
+    "ShallowProject",
+    "ShallowRates",
+    "ShallowRelation",
+    "ShallowRemainder",
+    "ShallowRich",
+    "ShallowSeries",
+    "ShallowShadow",
+    "ShallowSingles",
+    "ShallowStars",
+    "ShallowSubset",
+    "ShallowTest",
     "Shape",
     "ShapeWhp",
     "SharedGate",
@@ -44104,6 +44994,52 @@
     "research/lean/structure/ReuseTail.lean": "245aee419fa5511d59f814301ded29366a5659aeef712f494340154178d7bfd4",
     "research/lean/structure/ReuseTrace.lean": "00ec1149dcc66d54121f9c8726c9f6114f7857f932bdebbd3454c7308ac02452",
     "research/lean/structure/ReuseUpper.lean": "08652605439b4c69f58cb3813ff4af46f7a19ab1c10249e22b308fba5a8b7afb",
+    "research/lean/structure/ShallowBalance.lean": "2d1f869a390094ff9e7173c03db1a4ac29e0d393237b46d2676553a8b9bc258c",
+    "research/lean/structure/ShallowBounds.lean": "2eaed2337b0fbb6df2c9cf6ae6aff4eb3706e2b65e296d52631268ff574b7dff",
+    "research/lean/structure/ShallowBundles.lean": "fdbe926884953d7b46e7c1af7c4fd37a31f5e42e26fb51afd73f5b802f81249c",
+    "research/lean/structure/ShallowCheap.lean": "25aa738245b9084951282e3f3831d89538609766d63a2da370101399e1306035",
+    "research/lean/structure/ShallowCount.lean": "d2d7ad3b95c4b6bbfc7378365acca48025908441bc21f7401f3d33efd834d051",
+    "research/lean/structure/ShallowDegrees.lean": "07060b3a34b28fe831872876ef0207d669f721f4f7b5db3ba641f1c6bd08cb0f",
+    "research/lean/structure/ShallowDerivative.lean": "db2860db8f83665d281c21760d2b4c1feaa608605299a4736ccdff37c47b9c7e",
+    "research/lean/structure/ShallowDraw.lean": "034563afef24249ad254decc64ea56c9f688aaeadf4d7cd962019b39ce61c99e",
+    "research/lean/structure/ShallowEnvelope.lean": "0c637dec908a4007662d70973286388e5f9bb4eacf6ac4bf5af97c9bfe237f56",
+    "research/lean/structure/ShallowExpansion.lean": "17285de0e39a32082af9b1d5266b95baf2b3e6c4eb642ad03757d4d610668aec",
+    "research/lean/structure/ShallowExplicit.lean": "37d0d8cd58442c7f22e20670d2c7d1423a4efb137eb32bc2bb49afd342851abc",
+    "research/lean/structure/ShallowExposed.lean": "ab0ea1a273bc47d366a270a756c68168cb35f75962a79f425984402cc8cb7dc6",
+    "research/lean/structure/ShallowExtreme.lean": "0afd40e0f763529fae5d0db68a8a06671e95c72cfa4e8f788309b29a1de6fe8a",
+    "research/lean/structure/ShallowFinite.lean": "7858a8fda95f2f8dd92546f7330c55d7a6db4108a2ceb4fd23087b3d5ab75c8e",
+    "research/lean/structure/ShallowGap.lean": "f7d74dc46b6477a0848d5f37dab34653fd6814ede162a2030914b70dda8f2bb9",
+    "research/lean/structure/ShallowGrid.lean": "973b71cb719a4a105a3dd38e62a8e6f5e1d33d7d32492689a8bbf8d792ca95a2",
+    "research/lean/structure/ShallowGroups.lean": "5b1cfdcc46c2fef3dcd7131dd5d9a35291d521de1a9cf9a7ecc9090c914f9960",
+    "research/lean/structure/ShallowHeredity.lean": "96aafafa1dfd40dcb877abcd1731f0338ba24ec77decf46360a41d4684ab3bf1",
+    "research/lean/structure/ShallowIntegral.lean": "55a6b9a6d1d3259cd41d2cf685e8be7a78146627dea27236e51b944dbdbc8876",
+    "research/lean/structure/ShallowLaminar.lean": "faa39310c207a3820bed2c187c0837dbf6b54804a3e305f12b8f48d3bd18ae0b",
+    "research/lean/structure/ShallowLaminarCost.lean": "5f7001a287d6d66474a446b076718859dfc06b1133dcdb9176cccdff9fb299ca",
+    "research/lean/structure/ShallowLaminarCurve.lean": "67bf3c944537f6a988d015e206bb9f1797b1cd71aa2666d50edf57393641bfb0",
+    "research/lean/structure/ShallowLaminarMaps.lean": "384210a54c726cf0f0de3b8716b30a15cb35e9de48c6f51c034e919129f145b9",
+    "research/lean/structure/ShallowLaminarPrice.lean": "4225b7bcb210d2023172e973a34e3984c0f022196dcc6015f66cc74526c75355",
+    "research/lean/structure/ShallowLayers.lean": "cc54631bfcef1c43874412dce7cec201dd3f6aea5a05717024daeb7d2ef86695",
+    "research/lean/structure/ShallowLocal.lean": "11973a003d379efd3c9816c2081bb4c9b581d21658fb8606b29a1f56523de6f0",
+    "research/lean/structure/ShallowMaps.lean": "21db3fdce80c6cb9ad2d9353b8f02cfd78ef9a04eb461334494e926d226b7c16",
+    "research/lean/structure/ShallowMass.lean": "426274924ab6074a5cf865805e680469123cb2b5dcbe339ad26fea8a9225baa6",
+    "research/lean/structure/ShallowMinimal.lean": "36dce770bcf14a05b38b39088b37c965ee3df4cadbfb8e06920fe6101369abcf",
+    "research/lean/structure/ShallowModel.lean": "7ab7017fb398b7b0926d6d90fffde11f6f925e9641d7c4c43702771c785621b3",
+    "research/lean/structure/ShallowObstruction.lean": "035e76e9a501ece9cdfab8bdd4be95390fb1d6a6fb2165bebb1f8d20b019cbb4",
+    "research/lean/structure/ShallowPairs.lean": "b9a48797ae5a63b3ed0a48d25794ac65152fd10ab307ddb389fe5eaa25d0b844",
+    "research/lean/structure/ShallowPattern.lean": "b2cfa021218117814f7189e92eb80bf6be59476e03c6e1e2dd40a7832df6e34c",
+    "research/lean/structure/ShallowPetals.lean": "559f5d08abf4ebdea09eb44fb2862474a0faf1a0de3cd5d3d7c4e02db7379e10",
+    "research/lean/structure/ShallowPrice.lean": "98b98c183d10f15dcf9a83298683e6b0e129efd6289d3d3b2ed87b484ad55865",
+    "research/lean/structure/ShallowProject.lean": "6cba15108e184f4025e711d446557d5b6938d78da5c94d36e8e16dbd57b86e9d",
+    "research/lean/structure/ShallowRates.lean": "6aa9e26694c4493c732103705638d44292dd8450675c5ee9b39bb804194ec74f",
+    "research/lean/structure/ShallowRelation.lean": "12027c68029e08161b07eac8a4df1103fd8a881204db97f2b6a59adbeab5b6b7",
+    "research/lean/structure/ShallowRemainder.lean": "4d05d8d3cfbfe0e1f9e82b688c3c0e4ae1a931fb609c8143d1277e734ca46e6b",
+    "research/lean/structure/ShallowRich.lean": "041f65d1d50d90030ea84120fe72c1491eb5b323cca4feb3674fb934afe825eb",
+    "research/lean/structure/ShallowSeries.lean": "028ada52b04edfde0bb82d6e5828554810dd0a8c96a0a42fc1d2a3d9951a0aa2",
+    "research/lean/structure/ShallowShadow.lean": "19cda8aa8e36c565e8a29c3b21f2cca5b17588413adeb3c7bf7fc17671891684",
+    "research/lean/structure/ShallowSingles.lean": "0874d10aa7d4555bd8ab0cf8c11484a071459e43c31542a90c1d6fc1c82cd978",
+    "research/lean/structure/ShallowStars.lean": "c4c669daaaf025f59d945a1d130e9cf8777024f5140f9b234b3f669e2d1bc43d",
+    "research/lean/structure/ShallowSubset.lean": "d7d28f3360092d001278f3580341408fa06aa68dd5ae4240b3dabf0c5b31434b",
+    "research/lean/structure/ShallowTest.lean": "ab6710a54bda8234646473b6c5ee4c86716638badbfb9ca683b6303f65632cd2",
     "research/lean/typical/AbsoluteTail.lean": "93b7674312e377e11bf0ca5b324ff79a88480db94932b0358aaabed976eb4a65",
     "research/lean/typical/AdaptiveAvoidance.lean": "d7ede928c6be1b51f9c7fd8f58ba0e258f914399f5ff85257cb68b5760ac9307",
     "research/lean/typical/AdaptiveBudgets.lean": "0812e49d374c08c87a6f14f0b0546545a935197fdd6c8267057d45bde6e5c568",

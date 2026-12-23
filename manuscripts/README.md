@@ -103,11 +103,11 @@ After independent half sampling of rows of clones, the uniform reciprocal price 
 
 [TeX](containers/restriction/main.tex) · [Details](../research/restriction.md) · Lean [`Walk.moment`](../research/lean/methods/WalkMoment.lean) · [`Walk.transition`](../research/lean/methods/WalkTransition.lean) · [`Walk.critical_interval`](../research/lean/methods/WalkBoundary.lean)
 
-### [Exponential Avoidance for Hypergraphs with Sparse Crossing Traces](containers/crossings.pdf)
+### [Integral Covers and Avoidance from Local Traces](containers/crossings.pdf)
 
-Avoidance and fingerprint bounds controlled by the degeneracy of the marked pairs in each edge.
+A linear bound on the number of two-point traces inside each edge gives avoidance and fingerprint bounds at arbitrary rank. When the traces are laminar the multipliers are $4$ and $16$. Uniform examples separate laminarity from bounded degeneracy of the crossing graphs.
 
-[TeX](containers/crossings/main.tex) · [Details](../research/avoidance.md) · Lean [`Cross.sparse_tail`](../research/lean/structure/CrossMaps.lean)
+[TeX](containers/crossings/main.tex) · [Details](../research/avoidance.md) · Lean [`Traces.avoidance`](../research/lean/structure/ShallowBounds.lean) · [`Laminar.fingerprints`](../research/lean/structure/ShallowLaminarMaps.lean) · [`Rows.gap`](../research/lean/structure/ShallowGap.lean)
 
 ### [Exponential Avoidance for Formulas with Repeated Variables](containers/repetitions.pdf)
 

@@ -10,6 +10,35 @@ $$
 
 This is an integral cost, with no truncation at one. Tests contained in no edge can be discarded. [`Covers`](lean/containers/FragmentCover.lean) makes that convention explicit. Write $W_p$ for independent sampling at probability $p$, and $Z_H(p)$ for the probability that $W_p$ contains no edge.
 
+## Local traces
+
+Keep only the inclusion-minimal edges $H_0$. The traces on $C$ are the distinct sets $C\cap F$ for $F\in H_0$. For every $C$ contained in one edge, count how many **different pairs** occur as traces of size exactly two. Call this number $m_2(C)$. For instance, in the complete graph the global count is quadratic, but on an edge there is only one pair.
+
+[Theorem 1](../manuscripts/containers/crossings.pdf) gives two choices of a multiplier $B$.
+
+| Hypothesis on $H_0$ | $B$ | Lean |
+| --- | ---: | --- |
+| $m_2(C)\le d\lvert C\rvert$ whenever $C$ is contained in an edge, for an integer $d\ge1$ | $288d$ | [Two-point traces](lean/structure/ShallowBounds.lean) |
+| On each edge the traces are laminar, meaning any two are nested or disjoint | $4$ | [Laminar traces](lean/structure/ShallowLaminarPrice.lean) |
+
+For $Bq\le p\le1$ and any total cost,
+
+$$
+Z_H(p)\le\exp\left(-\frac{p}{4q}\tau_q(H)\right).
+$$
+
+For $0\lt\delta\lt4$ a single pair of maps takes every independent input $I$ to a fingerprint $S\subseteq I$ and decodes a container $C\supseteq I$ from $S$. They satisfy
+
+$$
+|S|\le4BqN/\delta,\qquad \tau_q(H[C])\le\delta q |C|.
+$$
+
+When $Bq\le1$ the [local form](../manuscripts/containers/crossings.pdf#page=10) gives exact cells and covers on every subset of the container. The hypotheses allow unbounded degrees and edge sizes. They give the conjectured order when $d=O(\ln r)$.
+
+**How the cost enters.** Given an independent set $X$, consider a minimal difference $F$ among the sets $E\setminus X$. For each such $F$, buy an optimal cover of **all** edges containing $F$. In the [weighted counting identity](lean/structure/ShallowLocal.lean) this cost can be bounded using only traces on one edge. The [count of larger traces](lean/structure/ShallowExpansion.lean) uses the argument of [Ackerman, Keszegh and Pálvölgyi](https://doi.org/10.1016/j.ejc.2023.103837), Lemmas 22–23. In particular the [coefficient](lean/structure/ShallowExplicit.lean) can approach one as $dq/p$ tends to zero. The logarithmic correction in that estimate is [necessary for the pointwise test](lean/structure/ShallowObstruction.lean). Its necessity for the probability itself is open.
+
+**What laminarity adds.** There are [uniform examples](lean/structure/ShallowGap.lean) with laminar traces and $\tau_q(H)\ge qN/(2s)$, for any fixed even $s\ge2$. At rank $sk$, keeping just a subfamily whose crossing graphs are $(s-2)$-degenerate retains at most $2b^s/k$ of this cost, even if the price parameter is increased from $q$ to $bq$ for any fixed $b\ge1$. See [Theorem 2 and its proof](../manuscripts/containers/crossings.pdf#page=3).
+
 ## Degree and total number of edges
 
 Keep only the inclusion-minimal edges $H_0$. Choose any integer $m\ge1$, let $\Delta$ be their maximum vertex degree, and let $L$ consist of the edges of $H_0$ larger than $m$. Write $M=|L|$. [Theorems 7–9](../manuscripts/containers/bounds.pdf#page=26) give two criteria with no bound on component sizes. The probability estimates use $4m q\le p\le1$.
@@ -181,7 +210,7 @@ To see the obstruction, take all $r$-sets on $n$ points. At price $Cq$, fraction
 
 ## Structural cases
 
-- **Sparse crossings.** The [probability and fingerprint bounds](lean/structure/CrossMaps.lean) allow large total cover cost under a condition on crossings.
+- **Sparse crossings.** If the marked pairs on every edge form a $d$-degenerate graph, the [crossing argument](lean/structure/CrossMaps.lean) gives $B=16+40d$. This condition implies the [two-point bound](lean/structure/ShallowRelation.lean) with parameter $\max(1,d)$.
 - **Repeated variables in a monotone formula.** The [probability bound](lean/structure/ReuseTail.lean) and [maps](lean/structure/ReuseMaps.lean) require simple witnesses and control the number of repetitions.
 - **Interchangeable vertices.** Suppose [vertices within each class are interchangeable](lean/weights/QuotaClasses.lean) and each edge meets at most $d$ classes. For $L\ge1$ and $p/q\ge1024dL^3$, the [avoidance exponent](lean/weights/QuotaTheorem.lean) is at least $(1-3/(4L))(p/q)\tau_q(H)$. The [fingerprint multiplier](lean/weights/QuotaMaps.lean) is $4096d$. This is useful when $d$ is small.
 - **Half-restriction inequality.** The [conditional transfer](lean/methods/HalfTransfer.lean) takes `Step` as a hypothesis. The [random restriction theorem](restriction.md) gives unconditional estimates on cloned families at base price at least one. The [small-price range](restriction.md#the-small-price-question) required by this transfer remains open.

@@ -6,12 +6,12 @@
 \definecolor{accent}{HTML}{116966}
 \definecolor{shade}{HTML}{577281}
 \definecolor{ruleline}{HTML}{BCCFD2}
-\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Sparse crossing traces}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Integral covers and avoidance from local traces}]{hyperref}
 \providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
 \providecommand{\pandocbounded}[1]{#1}
 \setcounter{secnumdepth}{-1}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Sparse crossing traces\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Integral covers and avoidance from local traces\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
 \def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
@@ -48,54 +48,317 @@
 \newcommand{\R}{\mathcal R}
 \newcommand{\J}{\mathcal J}
 \newcommand{\C}{\mathcal C}
-{\small\color{accent}\textsf{\textbf{INTEGRAL COVERS}\quad/\quad STRUCTURAL BOUNDS}}\par
-{\LARGE\bfseries\color{ink}\raggedright Exponential avoidance for hypergraphs\\with sparse crossing traces\par}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\akp}{\href{https://doi.org/10.1016/j.ejc.2023.103837}{[AKP]}}
+\newcommand{\kes}{\href{https://arxiv.org/pdf/1711.05473\#page=4}{[K]}}
+{\small\color{accent}\textsf{\textbf{HYPERGRAPHS}\quad/\quad STRUCTURAL BOUNDS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Integral covers and avoidance\\from local traces\par}
 \vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
 
-Let $H$ be a family of nonempty subsets of a set $W$ of $N$ points. A cover is a family of nonempty sets such that every edge contains at least one member of the family. Its cost at $q>0$ is $w_q(G)=\sum_{S\in G}q^{|S|}$. We write $\tau_q(H)$ for the minimum cost, with no truncation. Write $\Ind(H)$ for the sets containing no edge. Let $W_p$ include each point independently with probability $p$.
+How many distinct pairs can the edges of a hypergraph cut out of a set of points on one edge? A linear bound gives exponential avoidance and small fingerprints, independently of edge size, degree and total cost.
 
-\parhead{Crossing traces.}
-On an edge $E$, consider the traces $E\cap F$ for $F\in H$. Two traces cross if both have size at least two and neither contains the other. Mark every set of two or more points contained in either member of any crossing pair, on any edge of $H$. For each $C\in H$ form the ordinary graph on $C$ with edges the marked pairs contained in $C$. A pair can be marked by a crossing elsewhere.
+Let $H$ be a hypergraph on $W$, with $N=|W|$ and no empty edge. We can discard all edges containing another. A cover $G$ consists of nonempty sets, called tests, such that every edge contains a test. Write
+\[
+ w_q(G)=\sum_{S\in G}q^{|S|},\qquad
+ \tau_q(H)=\min_{G\text{ covers }H}w_q(G)\qquad(q>0).
+\]
+Let $\Ind(H)$ be the sets containing no edge, and let $W_p$ include each point independently with probability $p$. Put $\tr(C)=\{C\cap E:E\in H\}$ and let $m_j(C)$ count its distinct members of size $j$.
 
 \parhead{Theorem 1.}
-Suppose that each of these graphs is $d$-degenerate, meaning that each nonempty induced subgraph has some vertex of degree at most $d$. Put $B_d=16+40d$. If $B_d q\le p\le1$, then
+In either row of the following table, use the indicated multiplier $B$. Impose the hypothesis on the family of minimal edges.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{.83\linewidth}r@{}}
+\textbf{Hypothesis} & $B$\\\hline
+$m_2(C)\le d|C|$ for every $C\subseteq E\in H$, with $d\ge1$ an integer & $288d$\\
+$\tr(E)$ is laminar for every $E\in H$ & $4$\\\hline
+\end{tabular}
+\end{center}
+Laminar means that two members are disjoint or one contains the other. For $Bq\le p\le1$,
 \[
  \boxed{\displaystyle\Prob(W_p\in\Ind(H))
              \le\exp\!\left(-\frac{p}{4q}\tau_q(H)\right).} \tag{1}
 \]
-For $q>0$ and $0<\delta\le1$ there are two maps $f,g$ such that simultaneously for every $I\in\Ind(H)$, writing $S=f(I)$ and $C=g(S)$,
+For $0<\delta<4$ there are two maps $f,g$ working simultaneously for every $I\in\Ind(H)$. With $S=f(I)$ and $C=g(S)$,
 \[
  S\subseteq I\subseteq C\subseteq W,\qquad
- |S|\le 4B_d qN/\delta,\qquad \tau_q(H[C])\le\delta q |C|. \tag{2}
+ |S|\le4BqN/\delta,\qquad \tau_q(H[C])\le\delta q|C|. \tag{2}
 \]
+Here $H[C]$ consists of the original edges contained in $C$.
 
-For rank $r\ge2$ and $d=O(\log r)$ this gives both bounds requested in Conjectures 1.3 and 5.2 of Campos and Cheng \cc. In (1) their density hypothesis is $\tau_q(H)\ge4\delta qN$. There is no upper bound on this price. The general case of the conjectures remains open here.
 \newpage
-\section{1. What changes from nested intersections}
-If all traces of size at least two on each edge are nested, no set is marked and $d=0$ suffices. The earlier nested case gives a better constant, $6$ instead of $16$. It uses the following test. For a legal set $X\in\Ind(H)$ write $N(X)=\{v:X\cup\{v\}\notin\Ind(H)\}$. The test requires, for every legal $X$ and $E\in H$,
+\section{1. Consequences and examples}
+For rank $r\ge2$ and $d=O(\log r)$, Theorem 1 has the order of both bounds in Conjectures 1.3 and 5.2 of Campos and Cheng \cc. Put $\tau_q(H)\ge4\delta qN$ in (1) to get $\exp(-\delta pN)$. We make no restriction on the total cost. The theorem leaves the conjectures for arbitrary hypergraphs open. When $dq/p\to0$, Section 6 strengthens (1) by replacing $1/4$ with a factor tending to one.
+
+\parhead{Only subsets of an edge are tested.}
+Take all pairs of $N$ points as edges. The global count $m_2(W)$ is quadratic. Inside one edge there is at most one distinct pair, and the traces are laminar. More generally in a linear hypergraph two different edges meet in at most one point, so the laminar conclusion applies at every rank.
+
+\parhead{Geometry.}
+Take the members of a finite family of planar pseudo-disks as vertices. Each member of a second pseudo-disk family gives the set of vertices that intersect it. Discard empty sets. Keszegh's planarity theorem \kes, Theorem 16, bounds $m_2(C)$ by $3|C|$ on every restriction. Indeed these pairs form the Delaunay graph on the chosen subfamily of vertices. Thus $B=864$ works. The geometric theorem supplies just the hypothesis.
+
+For intervals of a linearly ordered ground set, $m_j(C)\le|C|$ for $j\ge1$, since the first point determines a consecutive $j$-set. The more general estimate in Section 4 gives $B=12$ directly.
+
+\parhead{Why the dependence on $d$ matters.}
+For rank $2d+1$ the pair hypothesis is automatic. Put $r=2d+1$, take $r$ disjoint rows of $m$ points each and all transversals as edges. At $q=1/m$ the price is one. A uniformly random transversal contains each test $S$ with probability at most $q^{|S|}$, and one row supplies a cover. At $p=cq\ln r$, $0<c<1$, as $m\to\infty$ the hit probability tends to $(1-r^{-c})^r$. It tends to zero as $r\to\infty$. Thus a logarithmic dependence on $d$ is necessary for (1) in general. We do not know its optimal order.
+
+\newpage
+\section{2. What the trace conditions distinguish}
+For a legal $X$ let $N(X)=\{v:X\cup\{v\}\notin\Ind(H)\}$. One useful condition asks for every such $X$ and every edge $E$ that
 \[
-       \exists v\in E:\quad v\in N(X)\quad\text{or}\quad
-           X\cup(E\setminus\{v\})\in\Ind(H). \tag{3}
+  \exists v\in E:\quad v\in N(X)\quad\text{or}\quad X\cup(E\setminus\{v\})\in\Ind(H). \tag{3}
 \]
-Indeed, if the first option fails, every edge in $X\cup E$ meets $E\setminus X$ in at least two points. A point outside $X$ in a smallest such trace works by nesting. The four triples on four points fail (3). Take $X$ to be one point and $E$ the opposite triple. Theorem 1 applies with $d=2$.
+This holds if all traces of size at least two on each edge are nested. Indeed if no point is blocked, every edge inside $X\cup E$ meets $E\setminus X$ in at least two points. Take any point outside $X$ in a smallest such trace on $E$.
+
+\parhead{Crossing graphs.}
+Two traces on an edge cross if both have size at least two and neither contains the other. They may be disjoint. Mark every set of size at least two contained in either trace of any crossing pair. On each edge $E$ take the graph of marked pairs contained in $E$, including marks made elsewhere. If each graph is $d$-degenerate, Appendix A gives (1) and (2) with $B=16+40d$. This condition implies $m_2(C)\le\max(1,d)|C|$ for $C\subseteq E$. Indeed if there are at least two distinct pairs, their traces before restriction to $C$ are incomparable, so all these pairs are marked.
 
 \parhead{Theorem 2.}
-For every even $r\ge6$ and integer $m>3584$, put $q=1/m$. There are finite nonempty ground sets and $r$-uniform families $H$ on them such that the graph of marked pairs on each edge has maximum degree at most one and
+Fix an even $s\ge2$, $k\ge3$ and $m\ge1$. Put $q=1/m$. There are finite $sk$-uniform hypergraphs with laminar traces, $N>0$, such that
 \[
- \tau_q(H)\ge qN/4,\qquad
- \tau_{bq}(A)\le \frac{b^2q N}{r}
-      \quad\text{for all } b>0\text{ and all }A\subseteq H
-       \text{ passing (3)}. \tag{4}
+ \tau_q(H)\ge\frac{qN}{2s},\qquad
+ \tau_{bq}(A)\le\frac{b^s qN}{sk}\qquad(b>0) \tag{4}
 \]
-The second inequality also holds under the nested condition on $A$. The test is evaluated in $A$ itself. In (1) and (2) one can set $\delta=1/16$. The threshold for $m$ makes even the fingerprint bound smaller than $N$.
+for every subfamily $A\subseteq H$ satisfying (3) or whose crossing graphs are all $(s-2)$-degenerate. Each condition is evaluated in $A$ itself.
 
-Thus for fixed $b$ the cost of every one such subfamily is at most a $4b^2/r$ fraction of $\tau_q(H)$. Extracting a single subfamily and increasing $q$ by a constant cannot preserve a positive fraction uniformly in $r$. Other ways of exploiting the nested theorem are not excluded.
+Thus at fixed $s,b$, the ratio is at most $2b^s/k$. Taking $s$ larger than any fixed degeneracy bound plus one rules out a reduction that retains just one such subfamily at a fixed increase in price. The gap holds at $\delta=1/(8s)$, fixed as $k$ grows. Taking $m>128s$ makes $q<\delta$ and the length bound in (2) with $B=4$ smaller than $N$.
 
-\parhead{Proof plan.}
-A failed test produces a marked minimal difference. We count these differences on the intersection of the edges of a second sample. A common factor measuring the loss of independence lets us pay for these differences and the edges passing (3) together. Sections 7--9 prove (4). Section 10 gives a second construction with an exact price.
 \newpage
-\section{2. The precise sets requiring an extra payment}
-We use a slightly weaker list hypothesis. For each $C\in H$ suppose there are lists $L_C(v)$ of at most $d$ points such that
+\section{3. Paying for the entire star of a difference}
+Write $R_a=W_{\ch(a)}$, $\ch(a)=1-\e^{-a}$, $Z(a)=\Prob(R_a\in\Ind(H))$, $D(a)=-\ln Z(a)$ and $\rho_a=\e^a-1$. For a legal set $X$ let $\M_X$ be the distinct inclusion-minimal differences $E\setminus X$, $E\in H$. Every edge contains at least one member of $\M_X$.
+
+For each nonempty $F$ put $H^F=\{E\in H:F\subseteq E\}$ and $c_q(F)=\tau_q(H^F)$. Buying optimal covers of these stars gives
+\[
+        \tau_q(H)\le\sum_{F\in\M_X}c_q(F),
+        \qquad c_q(F)\le q^{|F|}.
+\]
+The first inequality allows a test to include points of $X$. They must be justified on all edges in the star. For example, with edges $ab,acd$ and $X=\{b\}$, only $\{a\}$ is minimal. The test $ab$ alone would miss $acd$.
+
+\parhead{Pivotal deletions.}
+Let $J(Y)$ be the intersection of all edges contained in $Y$, or $\varnothing$ if $Y$ is legal. For $a>0$ put
+\[
+ K_a(C)=\sum_{\varnothing\ne F\subseteq C}\rho_a^{1-|F|}c_q(F).
+\]
+The following two identities imply a sufficient differential estimate.
+\[
+ \begin{aligned}
+ \rho_a Z(a)\Exp\left[\sum_{F\in\M_{R_a}}c_q(F)\ \middle|\ R_a\in\Ind(H)\right]
+       &=\Exp K_a(J(R_a)),\\
+ \rho_a Z(a)D'(a)&=\Exp |J(R_a)|.
+ \end{aligned}
+\]
+In the first, send $(X,F)$ to $(Y,F)$ with $Y=X\cup F$. Every edge inside $Y$ contains $F$ by minimality. Conversely any nonempty $F\subseteq J(Y)$ gives legal $X=Y\setminus F$ and $F\in\M_X$. The probability ratio is $\rho_a^{-|F|}$. In the second, each coordinate contributes to $-Z'(a)$ its probability of being absent and blocked in a legal sample. Changing it to present multiplies this probability by $\rho_a$ and makes it pivotal.
+
+Consequently, if $K_a(C)\le Lq|C|$ for every $C=J(Y)$, then
+\[
+                         \tau_q(H)\le LqD'(a). \tag{A}
+\]
+
+\newpage
+\section{4. Projecting a star to one edge}
+Each nonempty $C=J(Y)$ lies in some edge. For $F\subseteq C$ nonempty we can cover $H^F$ by the distinct traces $T\in\tr(C)$ containing $F$. In particular,
+\[
+ K_a(C)\le\sum_{\substack{T\in\tr(C)\\T\ne\varnothing}}
+              q^{|T|}\sum_{\varnothing\ne F\subseteq T}\rho_a^{1-|F|}.
+\]
+For $0<u\le a\le1$ we have $\rho_a\ge a$. If $|T|=j$ and $1\le |F|\le j$, the individual term is at most $q(q/u)^{j-1}$. Since $2^j-1\le 3^{j-1}$ by induction,
+\[
+              K_a(C)\le q\sum_{j\ge1}m_j(C)(3q/u)^{j-1}. \tag{B}
+\]
+Alternatively pay $q$ for each singleton $F$ first, using the projection only for the other sets. This gives
+\[
+ K_a(C)\le q|C|+ q\sum_{j\ge2}m_j(C)(2^j-j-1)(q/a)^{j-1}. \tag{C}
+\]
+Both estimates hold also for $C=\varnothing$. The switch with the unmodified price $q^{|F|}$ instead gives $\rho_a[(1+q/\rho_a)^{|C|}-1]$, potentially exponential in $|C|$.
+
+\parhead{An estimate for all sizes.}
+Assume $m_j(C)\le |C|D_0^{j-1}$ for $j\ge1$, for every $C$ contained in an edge, where $D_0>0$. Choose $0<x<1$ and $3D_0 q\le x^2t$ with $0<t\le1$. Put $u=xt$. By (B), $K_a(C)\le q|C|/(1-x)$ on $[u,t]$. Integrate (A) and use $D(u)\ge0$ to obtain
+\[
+          D(t)\ge (1-x)^2\,\frac tq\,\tau_q(H). \tag{D}
+\]
+Taking $x=1/2$ and $t=p$ proves (1) with $B=12D_0$, since $\ch(p)\le p$. All estimates above use integral covers, even when the price is larger than one.
+
+\newpage
+\section{5. From two-point traces to all sizes}
+Assume the first hypothesis of Theorem 1. We give the counting argument of Ackerman, Keszegh and Pálvölgyi \akp, Lemmas 22--23, with elementary constants. We use it separately inside each edge.
+
+Fix $C\subseteq E\in H$ and $k\ge1$. Draw a graph on $C$ joining each pair lying in some trace of size at most $k+1$. Keep each point of $C$ with probability $p_0=1/(2k)$ to get $X$. Each joined pair has probability at least $p_0^2/2$ of being a two-point trace on $X$. Choose one witnessing trace, keep the pair and exclude its other points. Conditional on keeping the pair, the union bound on these other points is at most $(k-1)p_0$.
+
+The expected number of distinct two-point traces is at most $dp_0|C|$. Thus the graph has at most $4dk|C|$ edges. This argument also bounds the number of edges in every induced subgraph, since a witnessing trace still has size at most $k+1$ after restriction and retains the given pair.
+
+Repeatedly remove a vertex of degree at most $8dk$. Each trace of size $k+1$ is a clique in the graph, so at the first removal from that trace, its other $k$ points lie among the remaining neighbors. Consequently
+\[
+ m_{k+1}(C)\le |C|\binom{8dk}{k}\le |C|(24d)^k.
+\]
+The last inequality follows by taking the $k$-th term of $(1+1/(8d))^{8dk}\le\e^k$ and using $\e<3$. Since $m_1(C)\le|C|$, (D) gives the first assertion of (1).
+
+\parhead{Scope.}
+The combinatorial input is the graph of pairs occurring as exact two-point traces on a restriction. A bound on the number of edges of $H$ containing a fixed pair is a different condition. Even for two intersecting edges with a large common part, all pairs in this part belong to both edges, although a restriction of the two edges has at most two distinct traces in total.
+
+\newpage
+\section{6. A sharper coefficient and a limit of the test}
+Keep the two-point hypothesis. For $144dq\le a\le1$ write $z=dq/a$. The $j=2$ term in (C) costs at most $zq|C|$. For $j\ge3$ apply the count in Section 5 and $2^j-j-1\le3^{j-1}$. This gives
+\[
+ K_a(C)\le q|C|\left(1+z+\sum_{i\ge2}(72z)^i\right)
+          \le q|C|(1+z+10368z^2).
+\]
+Thus $D'(a)\ge(1-z-10368z^2)\tau_q(H)/q$. Put $b=dq$. Integrating from $144b$ to $t\le1$ gives, whenever $144b\le t$,
+\[
+ D(t)\ge\frac{\tau_q(H)}q
+  \left(t-216b-b\ln\frac{t}{144b}+\frac{10368b^2}t\right). \tag{E}
+\]
+In particular the coefficient of $t\tau_q(H)/q$ is at least $1-(b/t)\ln(t/b)-O(b/t)$ as $b/t\to0$.
+
+\parhead{A precise limitation.}
+A rate $c(a)$ passes the pointwise test at intensity $a$ when for every pivotal intersection $C=J(Y)$,
+\[
+                         c(a) K_a(C)\le q|C|. \tag{F}
+\]
+A positive rate then gives $D'(a)\ge c(a)\tau_q(H)/q$ by (A). The proof of (E) uses a rate satisfying (F). For the example on the next page, every continuous $f$ on $[0,t]$ whose derivative passes (F) on $(0,t)$ satisfies
+\[
+        f(t)-f(0)\le (1+b)t-b\ln(1+t/b).
+\]
+For $t\le1$ this is $t-b\ln(t/b)+O(b)$ as $b/t\to0$. The cost of the logarithmic term is therefore sharp to first order for this test. Setting the rate to zero below $144b$ makes the lower comparison piecewise smooth. The upper argument works on each interval and adds across the junctions. It gives no analogous obstruction to using the average in Section 3 or to the true avoidance probability.
+
+\newpage
+\section{7. A family attaining the linear correction}
+Fix $d\ge1$ and $0<q\le1$. Let $A$ have $n=2d+1$ points. For $1\le i<n$ take disjoint sets $U_i$ of $m$ additional points, with $mq\ge1$. Use the edge $A$ and all the edges
+\[
+     F\cup\{v\},\qquad
+     \varnothing\ne F\subsetneq A,\quad v\in U_{|F|}.
+\]
+The edges form an antichain since the extra point identifies the size of the part inside $A$. Their sizes are at most $n$. The bound $m_2(C)\le d|C|$ follows from $\binom{|C|}2\le d|C|$ whenever $|C|\le n$.
+
+We have $J(A)=A$ and $c_q(F)=q^{|F|}$ for every nonempty $F\subseteq A$. For $F=A$ this is the cost of covering a single edge. For $F\subsetneq A$, any cover of the star either buys a test inside $F$, costing at least $q^{|F|}$, or uses distinct tests on the $m$ displayed edges with this $F$. They cost at least $mq^{|F|+1}\ge q^{|F|}$. Buying $F$ realizes the bound. Thus
+\[
+ K_a(A)=\rho_a\left[\left(1+\frac q{\rho_a}\right)^n-1\right]
+          \ge nq\left(1+\frac{dq}{\rho_a}\right).
+\]
+Use just the terms of orders one and two. With $b=dq$, (F) forces
+\[
+             c(a)\le\frac{\rho_a}{\rho_a+b}
+                    \le 1+b-\frac b{a+b}.
+\]
+Indeed $(1-a)\rho_a\le a$ follows from $\e^{-a}\ge1-a$. It implies $b/(\rho_a+b)\ge b(1-a)/(a+b)\ge b/(a+b)-b$. Subtract $(1+b)a-b\ln(a+b)$ from $f(a)$ and apply the mean value theorem to get the assertion on the preceding page.
+
+This example makes one pivotal intersection expensive. The probability of seeing precisely that set is immaterial to (F), but it matters for the exact average in Section 3.
+
+\newpage
+\section{8. Laminar traces}
+Suppose that on each edge the traces are laminar. Projecting onto any subset $C$ of that edge preserves both disjointness and inclusion. Distinct traces of the same positive size are disjoint, hence
+\[
+                            j\,m_j(C)\le |C|.
+\]
+This extra factor and the removal of singletons in (C) give a short proof of the second multiplier in Theorem 1.
+
+For every $j\ge2$,
+\[
+              2^j-j-1\le \tfrac38\,j\,2^{j-1}.
+\]
+It suffices to check $j=2,3,4,5$ directly. For $j\ge6$ the right side exceeds $2^j$. For $2q<a\le1$ it follows from (C) that
+\[
+ K_a(C)\le q|C|\left(1+\tfrac38\sum_{i\ge1}(2q/a)^i\right)
+    =q|C|\frac{a-5q/4}{a-2q}.
+\]
+By (A) the lower bound on $D'(a)$ is $(\tau_q(H)/q)$ times $(a-2q)/(a-5q/4)$. Integration gives
+\[
+ D(t)\ge\frac{\tau_q(H)}q
+    \left[t-2q-\frac{3q}4\ln\frac{t-5q/4}{3q/4}\right]\qquad(2q<t\le1).
+\]
+At $t=4q$ the bracket is at least $q$ because $\ln(11/3)\le4/3$. For example $(11/3)^3<(27/10)^4<\e^4$. Beyond $4q$ its derivative is at least $8/11>1/4$. Thus $D(t)\ge t\tau_q(H)/(4q)$ throughout $4q\le t\le1$. Taking $t=p$ proves (1).
+
+The hypothesis includes nested intersections. It also allows a single edge to meet several others in disjoint sets of arbitrarily many points. This distinction is essential in the high-density examples of Sections 10--12.
+
+\newpage
+\section{9. Fingerprints and restrictions}
+We give the argument for both rows of Theorem 1. The numerical condition of (D) with the factor $1/4$ works in the same way.
+
+\parhead{Heredity.}
+Start with the minimal family. Discarding edges and deleting the same set of points $S$ from every remaining edge preserves laminarity. For any $C$ inside a surviving edge, all new traces on $C$ were already traces on $C$ before either operation, since $S\cap C=\varnothing$. Thus each upper bound on $m_j(C)$ is preserved. Passing to the minimal family commutes with forcing and restriction if minima are taken at the end. Any edge contained in $S\cup U$ contains an original minimal edge there, and the inclusion survives deletion of $S$.
+
+\parhead{The decision rule.}
+Put $t=Bq$, $\beta=\delta/4$. If $t\ge\beta$, return $S=C=I$. Otherwise start with accepted points $S=\varnothing$ and undecided points $U=W$. At each step let $A$ consist of the edges in $S\cup U$ with $S$ removed. Legality of $S$ excludes the empty edge. If $D_A(t)\le\beta t|U|$, stop with $C=S\cup U$. The proved intensity estimate covers $A$ for cost at most $\delta q|U|$, hence also covers $H[C]$.
+
+Otherwise take $P=\sum_{Y\in\Ind(A),\,Y\subseteq U}\rho_t^{|Y|}$ and sample $Y$ proportionally to these weights. Every conditional inclusion probability when exposing coordinates is at most $\ch(t)$ by downward closure. For binary entropy $h$ in nats, concavity gives $h(x)+x\ln\rho_t\ge xt/\ch(t)$ for $0\le x\le\ch(t)$. By the chain rule,
+\[
+   t\Exp|Y|/\ch(t)\le\ln P=t|U|-D_A(t)<(1-\beta)t|U|.
+\]
+Query a point with inclusion probability less than $(1-\beta)\ch(t)$, and remove it from $U$. A positive answer adds it to $S$ and multiplies $P$ by at most $(1-\beta)\ch(t)/\rho_t\le\e^{-\beta}$. A negative answer can only decrease $P$ or leave it unchanged. Since $1\le P\le\e^{tN}$, at most $tN/\beta$ yes answers occur. With fixed choices, the final $S$ reconstructs every answer. This proves (2).
+
+\parhead{Local form.}
+When $t\le1$ the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/bounds.pdf\#page=19}{interval theorem} strengthens this conclusion. Its hypothesis on all sections follows by heredity and $D_A(t)\le\beta t|U|\Rightarrow\tau_q(A)\le\delta q|U|$. The independent sets between $S$ and $C$ form one cell, and
+\[
+ |S|\le\frac{(4-\delta)t}{\delta(1+t)}(N-|C|),\qquad
+ \tau_q(H[L])\le\delta q|L\setminus S|\quad(L\subseteq C).
+\]
+
+\newpage
+\section{10. A linear system for Theorem 2}
+We use the following elementary existence argument. For each $k\ge3$ and positive integer $L$ there is a $k$-uniform linear system $F$ on a set $U$ of $n>0$ points such that
+\[
+     Z\subseteq U,\quad |Z|\ge n/2
+       \quad\Longrightarrow\quad |F[Z]|\ge Ln. \tag{G}
+\]
+Linearity means that distinct edges meet in at most one point.
+
+Put $D=4^k k!$, $T=4D(L+1)$ and $n=4k+2DTk^2$. Start with the empty family. At each of $Tn$ steps only consider $k$-sets meeting every previous edge in at most one point. Each $Z$ of size at least $n/2$ contains at least $n^k/D$ candidates before this restriction, by expanding the binomial coefficient. A previous edge excludes at most $k^2 n^{k-2}$ candidates, by choosing two places of intersection. At most $Tn$ previous edges thus exclude at most $n^k/(2D)$. At least a $1/(2D)$ fraction of the allowed choices lie in $Z$, since there are at most $n^k$ choices in total.
+
+For the current family $A$ assign weight $\exp(-|A[Z]|)$ to each such $Z$. Some allowed edge lies in sets $Z$ with at least $1/(2D)$ of the weight, by averaging. Add it. The new edge differs from all previous ones since $k\ge2$. The total weight falls by a factor at most
+\[
+         1-(1-\e^{-1})/(2D)\le\exp(-1/(4D)).
+\]
+Its initial value is at most $2^n\le\e^n$. At the end it is at most $\exp(n-Tn/(4D))=\exp(-Ln)$. This bounds every summand, proving (G).
+
+\parhead{Parameters for the construction.}
+Take even $s\ge2$, $k\ge3$, $m\ge1$ and put
+\[
+ q=1/m,\qquad M=m^{s-1},\qquad L=m^{sk}.
+\]
+Choose a system $F$ as in (G). Our ground set consists of the $N=(sn)^M$ words of length $M$ over $U\times[s]$. A row consists of the words varying one coordinate while fixing all others. Each row has $n$ bundles of size $s$, one per first label $x\in U$ in the varying coordinate. For every $G\in F$, include the union of the $k$ bundles indexed by $G$. Do this in each row.
+
+Equivalently write $[s]=[s/2]\times\{0,1\}$ and group the $s/2$ pairs for each label together. This is the representation used in the formal proof.
+
+\newpage
+\section{11. The full cost}
+Two different rows meet in at most one point. Two distinct edges in a single row are disjoint or share precisely one whole bundle, by linearity of $F$. On any edge of $H$, each proper trace of size at least two is therefore one of its disjoint bundles. These traces together with the smaller traces and the edge itself form a laminar family.
+
+\parhead{Summing over rows.}
+Fix any cover of $H$. In each row charge every test $S$ contained in the row a local cost of
+\[
+                         q^{\max(s,|S|)}.
+\]
+A singleton occurs in $M$ rows and its total charge is $Mq^s=q$. Every larger test is charged in at most one row, for at most its cost. Thus all the charges together are bounded above by the original cost.
+
+In a fixed row project each test to the set of labels whose bundles it meets. If it meets $j$ bundles then $sj\ge|S|$ and $j\ge1$. The price $(q^s)^j$ is at most its local charge. The projections cover the linear system $F$ on $U$ since a test inside a lifted edge projects into its label set.
+
+\parhead{Price on the labels.}
+The projected price is at least $nq^s/2$ if at least $n/2$ distinct singleton labels are bought. Otherwise retain all labels not bought as singletons. By (G) at least $Ln$ edges use only such labels. They require tests of size at least two, and by linearity no such test lies in two of these edges. This costs at least $Ln(q^s)^k=n$.
+
+Counting incidences of points and rows gives $NM/(sn)$ rows. We conclude
+\[
+             \tau_q(H)\ge\frac{NM}{sn}\,\frac{nq^s}{2}=\frac{qN}{2s}.
+\]
+Theorem 1 now gives $\Prob(W_p\in\Ind(H))\le \exp(-pN/(8s))$ whenever $4/m\le p\le1$. The bound uses the untruncated price even though the number of rows can be extremely large.
+
+\newpage
+\section{12. The cost of a restricted subfamily}
+Take $A\subseteq H$ as in Theorem 2. We first show that all traces of size at least two on each edge of $A$ are nested. Otherwise some $E\in A$ meets $F_1,F_2\in A$ in distinct disjoint bundles. The crossing graph on $E$ contains the complete graph on either bundle, which has minimum degree $s-1$. This rules out $(s-2)$-degeneracy.
+
+\parhead{The single-vertex condition.}
+Put $X=(F_1\cup F_2)\setminus E$. For any $v\in E$, the set $X\cup\{v\}$ contains neither $F_1$ nor $F_2$. Every other edge meets each $F_i$ in at most $s$ points, so it has at most $2s+1<sk$ points in $X\cup\{v\}$. Thus $X$ is legal and no point of $E$ is blocked. But after deleting any $v$ from $E$, at least one whole bundle remains. Hence $X\cup(E\setminus\{v\})$ contains $F_1$ or $F_2$. This rules out (3) as well.
+
+\parhead{Covering a row.}
+Choose a maximal disjoint subfamily of the edges of $A$ belonging to the row. There are at most $n/k$ chosen edges. At each, all nonempty traces from edges of $A$ belonging to this row have size at least $s$ and are nested. Each such trace is a union of whole bundles. Choose a single bundle in a smallest nonempty trace. This test covers the chosen edge and every edge in the row meeting it. By maximality these tests cover the row.
+
+Even allowing separate tests in different rows, we obtain
+\[
+        \tau_{bq}(A)\le\frac{NM}{sn}\,\frac{n}{k}(bq)^s
+                         =\frac{b^s qN}{sk}.
+\]
+This proves (4). The construction separates methods that keep a single subfamily. A proof that combines many subfamilies and accounts for the overlap of their costs is outside this comparison.
+
+\newpage
+\section{A.1. Crossing lists}
+For the crossing graphs of Section 2 we prove (1) and (2) with $B=B_d=16+40d$. We use a slightly weaker hypothesis. For each $C\in H$ suppose there are lists $L_C(v)$ of at most $d$ points such that
 \[
        S\subseteq C,\quad S\text{ marked}
        \quad\Longrightarrow\quad
@@ -116,9 +379,10 @@ To see this choose $S=F\setminus X\in\M_X$ contained in $E$. No point in $E$ is 
 contrary to minimality. The two traces cross and $S$ is marked.
 
 Consequently we may pay for the sets in $\bad_X$ directly. For each other edge it suffices to cover a star at any vertex passing (3). We allow an edge to belong to several such stars.
+
 \newpage
-\section{3. The marked part of the pivotal identity}
-Use intensity $a>0$ and inclusion probability $\ch(a)=1-\e^{-a}$. Put $R_a=W_{\ch(a)}$, $\rho_a=\e^a-1$, $Z(a)=\Prob(R_a\in\Ind(H))$ and $D(a)=-\log Z(a)$. For $Y\subseteq W$ let $J(Y)$ be the intersection of all edges contained in $Y$, or the empty set for legal $Y$. Differentiating the finite product measure gives
+\section{A.2. The marked part of the pivotal identity}
+Recall the intensity $a>0$ and inclusion probability $\ch(a)=1-\e^{-a}$. Put $R_a=W_{\ch(a)}$, $\rho_a=\e^a-1$, $Z(a)=\Prob(R_a\in\Ind(H))$ and $D(a)=-\log Z(a)$. For $Y\subseteq W$ let $J(Y)$ be the intersection of all edges contained in $Y$, or the empty set for legal $Y$. Differentiating the finite product measure gives
 \[
  \Exp |J(R_a)|=\rho_a Z(a)D'(a),\qquad
  \Exp[|N(R_a)|\mid R_a\in\Ind(H)]=D'(a). \tag{6}
@@ -140,8 +404,9 @@ The subtraction of one uses the fact that a mark has size at least two. For $a\g
  \Exp[w_q(\bad_{R_a})\mid R_a\in\Ind(H)]\le(q/3)D'(a). \tag{8}
 \]
 The unrestricted identity would sum over every subset of a possibly very large $J$. The lists are essential for this estimate.
+
 \newpage
-\section{4. Charging the other edges at the same sample}
+\section{A.3. Charging the other edges at the same sample}
 For a legal $X$ and point $v$ let $K_v(X)$ consist of $E\setminus\{v\}$ from all edges $E\ni v$ for which $v$ passes (3). Write
 \[
        P(X)=\sum_v\Prob(\exists T\in K_v(X):T\subseteq R_a)
@@ -169,11 +434,12 @@ By (8) and (9), at every $a\ge4dq$ with $a>0$ there is a legal $X$ such that
               \le\tfrac94 q D'(a). \tag{10}
 \]
 Using unrelated legal samples for the two terms would not ensure coverage.
-\newpage
-\section{5. Induction on the maximum size of a mark}
-Say a family $K$ pays at $a$ if it has no empty edge and $D_K(a)\ge2\tau_q(K)$. Then the probability of hitting $K$ is at least $\ch(2)\min(1,\tau_q(K))$ by concavity, and $\ch(2)\ge3/4$. Each star in Section 4 can be covered with cost at most $q\min(1,\tau_q(K_v(X)))$ by taking the center or appending it to a cover. For an empty edge in the link take just the center, with hit probability one.
 
-If all links without empty edges pay, (10) and Section 2 give
+\newpage
+\section{A.4. Induction on the maximum size of a mark}
+Say a family $K$ pays at $a$ if it has no empty edge and $D_K(a)\ge2\tau_q(K)$. Then the probability of hitting $K$ is at least $\ch(2)\min(1,\tau_q(K))$ by concavity, and $\ch(2)\ge3/4$. Each star in Section A.3 can be covered with cost at most $q\min(1,\tau_q(K_v(X)))$ by taking the center or appending it to a cover. For an empty edge in the link take just the center, with hit probability one.
+
+If all links without empty edges pay, (10) and Section A.1 give
 \[
         \tfrac34\tau_q(H)\le\tfrac34w_q(\bad_X)+qP(X),
               \qquad \tau_q(H)\le3q D'_H(a). \tag{11}
@@ -189,8 +455,9 @@ Consequently for the unmarked $H$, (9) alone gives $\tau_q(H)\le(8/3)qD'_H(a)$ w
     D_H(t)\ge \tfrac38(t/q-4)\tau_q(H)\ge 2\tau_q(H).
 \]
 This also implies $t\tau_q(H)\le4qD_H(t)$ when $t\ge16q$.
+
 \newpage
-\section{6. Time budget and the two maps}
+\section{A.5. Time budget and the two maps}
 Suppose (5) holds and every marked set has size at most $m+1$. We claim the family pays at every
 \[
        (10+4d+6m)q\le t\le1.
@@ -202,63 +469,15 @@ The preceding page proves this for $m=0$. In the step from $m$ to $m+1$ put $s=(
 If $t\ge s+6q$ this gives the claim. For $d\ge1$ use $m=d-1$ in this last integral, since marks have size at most $d+1$. Then $4s=B_dq$. So for $B_dq\le t\le1$ we have $t\tau_q(H)\le4qD_H(t)$. The case $d=0$ is on the preceding page. Take $t=p$ and use $\ch(p)\le p$ for (1).
 
 \parhead{Maps.}
-Set $t=B_d q$ and $\beta=\delta/4$. If $t\ge\beta$, return $S=C=I$. Otherwise maintain accepted points $S$ and undecided points $U$ starting with $\varnothing,W$. Let $A$ consist of $E\setminus S$ over $E\in H$ with $E\subseteq S\cup U$. By Section 2 it satisfies (5). If $D_A(t)\le\beta t|U|$, return $S$ and $C=S\cup U$. Its induced edges are covered for cost at most $\delta q|U|$.
+Apply Section 9 with $t=B_dq$. The list hypothesis (5) persists at all decision nodes by Section A.1.
 
-Otherwise write $\rho=\e^t-1$ and $P=\sum_{Y\in\Ind(A),\,Y\subseteq U}\rho^{|Y|}$. On this down-set take probabilities proportional to $\rho^{|Y|}$. Exposing the coordinates gives conditional inclusion probabilities in $[0,\ch(t)]$. By concavity $h(x)+x\log\rho\ge xt/\ch(t)$ on this interval for binary entropy $h$ in nats. The entropy chain rule gives $\log P\ge t\Exp |Y|/\ch(t)$. Yet $\log P=t|U|-D_A(t)<(1-\beta)t|U|$. Hence some point has inclusion probability below $(1-\beta)\ch(t)$. Query its membership in $I$ and remove it from $U$. A yes also adds it to $S$ and multiplies $P$ by at most $(1-\beta)\ch(t)/\rho\le\e^{-\beta}$. A no never increases $P$. Since $1\le P\le\e^{tN}$, at most $tN/\beta$ yes answers occur. With fixed choices the final $S$ reconstructs the path. This proves (2).
+\parhead{Comparing the criteria.}
+If $C$ is contained in an edge and has at least two distinct two-point traces, each such pair belongs to some crossing, as in Section 2. By (5), one member of each pair has the other on its list. Counting list entries over $C$ gives at most $d|C|$ distinct pairs. With at most one pair, $|C|$ is an upper bound. The first hypothesis of Theorem 1 therefore holds with parameter $\max(1,d)$.
+
+The list bound can give the smaller multiplier when it applies. For the reverse direction, the families in Theorem 2 have laminar traces. On every restriction inside an edge their two-point traces are disjoint. At fixed $s$ and sufficiently large $k$, (4) excludes even a large-price subfamily with lists of length $s-2$. Indeed the list condition alone would force every mark to have size at most $s-1$. A crossed bundle has size $s$.
+
 \newpage
-\section{7. An auxiliary linear system}
-We prove Theorem 2 with $r=2k$. We need only the following elementary existence argument. For each $k\ge3$ and positive integer $L$ there is a $k$-uniform linear system $F$ on a set $U$ of $n>0$ points such that
-\[
-     Z\subseteq U,\quad |Z|\ge n/2
-       \quad\Longrightarrow\quad |F[Z]|\ge Ln. \tag{12}
-\]
-Linearity means that distinct edges meet in at most one point.
-
-Put $D=4^k k!$, $T=4D(L+1)$ and $n=4k+2DTk^2$. Start with the empty family. At each of $Tn$ steps only consider $k$-sets meeting every previous edge in at most one point. Each $Z$ of size at least $n/2$ contains at least $n^k/D$ candidates before this restriction, by expanding the binomial coefficient. A previous edge excludes at most $k^2 n^{k-2}$ candidates, by choosing two places of intersection. At most $Tn$ previous edges thus exclude at most $n^k/(2D)$. At least a $1/(2D)$ fraction of the allowed choices lie in $Z$, since there are at most $n^k$ choices in total.
-
-For the current family $A$ assign weight $\exp(-|A[Z]|)$ to each such $Z$. Some allowed edge lies in sets $Z$ with at least $1/(2D)$ of the weight, by averaging. Add it. The new edge differs from all previous ones since $k\ge2$. The total weight falls by a factor at most
-\[
-         1-(1-\e^{-1})/(2D)\le\exp(-1/(4D)).
-\]
-Its initial value is at most $2^n\le\e^n$. At the end it is at most $\exp(n-Tn/(4D))=\exp(-Ln)$. This bounds every summand, proving (12).
-
-\parhead{Parameters for the construction.}
-Take $q=1/m$, $L=m^{2k}$, and $F$ as above. The ground set consists of all words of length $m$ over $U\times\{0,1\}$, so $N=(2n)^m$. Each coordinate line, called a row, has $2n$ points and has one pair of points for each letter $x\in U$. For each $G\in F$, take the union of the $k$ pairs indexed by $G$ as one edge in this row. Do this in every row to form $H$.
-\newpage
-\section{8. Why the price is high}
-Each point belongs to $m$ rows, one per direction. Different rows meet in at most a point. In one row, distinct edges are disjoint or meet in exactly one whole pair. Thus if two points of a fixed edge occur together in another edge, they must be partners in its row. Any marked pair occurs together in two distinct edges. If the marking arose on other edges, at least one of them differs from the fixed edge. The graph of marked pairs therefore has maximum degree at most one.
-
-\parhead{A local charge.}
-Consider any cover $C$. In a row charge each test $S\in C$ contained there at price $q^{\max(2,|S|)}$. A singleton gets charged $m$ times, with total $mq^2=q$. Every other test is charged at most once, so the total is at most $w_q(C)$.
-
-We claim that each row is charged at least $nq^2/2$. This holds if there are at least $n/2$ tests of size one or two there. Otherwise, for each such test delete the label of one point of the test from $U$. The remaining labels include at least half of $U$. By (12) at least $Ln$ edges of the row use only these labels. None contains a test of size one or two. Each must contain a test of size at least three, and these tests must be distinct since two edges meet in at most two points. The charge is at least $Ln q^{2k}\ge nq^2$.
-
-The number of rows is $Nm/(2n)$ by counting incidences. Hence
-\[
-                  w_q(C)\ge \frac{Nm}{2n}\cdot\frac{nq^2}2
-                              =\frac{qN}4. \tag{13}
-\]
-In particular (1) gives $\Prob(W_p\in\Ind(H))\le\e^{-pN/16}$ for $56/m\le p\le1$. The example permits fixed $q$ and fixed $\delta=1/16$ while $r$ tends to infinity. Both $\delta q N$ and the size of the union of edges through points of high degree can be large. This is an asymptotic construction. Its size makes it unsuitable as a computational benchmark.
-\newpage
-\section{9. The loss from keeping a single old subfamily}
-Fix any $A\subseteq H$ passing (3) when the test is performed on $A$. We first show that all its traces of size at least two are nested. If not, some $E\in A$ meets $F,G\in A$ in different pairs. The pairs must be disjoint, since each point has only one possible partner on its edge.
-
-Let $X=(F\cup G)\setminus E$. For any $v\in E$ the set $X\cup\{v\}$ contains neither $F$ nor $G$. Any other edge meets $F$ and $G$ each in at most two points, so it has at most five points in this set and cannot fit, since $r\ge6$. Thus $X$ is legal and no point of $E$ is blocked. On the other hand deleting any $v$ from $E$ leaves at least one of the two pairs intact. The set $X\cup(E\setminus\{v\})$ therefore contains $F$ or $G$, contradicting (3).
-
-\parhead{Cost in one row.}
-Among edges of $A$ belonging to a particular row choose a maximal disjoint subfamily. It has at most $2n/r$ edges. At each chosen edge all nonempty traces from this row have size at least two, and by nesting a smallest such trace is contained in every other one. Take any two points of this smallest trace. They cover the chosen edge and every edge of $A$ in the row meeting it. By maximality these tests cover the entire row.
-
-Summing at price parameter $bq$, even allowing separate covers for different rows, gives
-\[
-       \tau_{bq}(A)\le \frac{Nm}{2n}\cdot\frac{2n}{r}(bq)^2
-                      =\frac{b^2q N}{r}.
-\]
-This proves (4). For any fixed $b>0$ the normalized price $\tau_{bq}(A)/(bqN)$ tends to zero, while (13) gives normalized price at least $1/4$ for $H$ at $q$.
-
-\parhead{Scope of the separation.}
-The argument bounds the price that can be certified by extracting one subfamily to which (3) applies. It gives no lower bound for other proof techniques or for the true avoidance probability. It is compatible with tighter sampling constants than the ones here.
-\newpage
-\section{10. An explicit example with an exact price}
+\section{B. An explicit example with an exact price}
 Here is a separate calculation at density $\delta=1/(4r)$, using an explicit alphabet and no auxiliary existence result. Let $r=2k\ge4$, let $m>\max(4r,56)$ be even and put $q=1/m$. Use all words of length $D=m^{r-1}/2$ over the ordered pairs of distinct elements of $[k+1]$. A row again consists of all words varying just one coordinate. For each label $a\in[k+1]$, include the $r$-set in the row whose varying ordered pair contains $a$. Denote the resulting family by $H$ and the number of points by $N$.
 
 Two distinct edges in a row meet in the two orders of one pair. Different rows meet in at most one point, so again the marked graphs have maximum degree at most one. The test (3) fails. For the edge $E$ of label $a$, take $X$ to be the complement of $E$ in its row. Every other edge there needs two points of $E$ and no edge of another row can fit. No one point of $E$ obstructs all other labels since its ordered pair uses just two labels. Hence $X$ is legal, no point of $E$ is blocked, and every one-point deletion fails.
@@ -271,29 +490,47 @@ Indeed $2q^r\le q^2$ for a pair, and for $|S|>r$ the left side vanishes. Summing
 \[
                  \tau_q(H)=q^r|H|=qN/r .
 \]
-On any three distinct edges in a row the two traces on the first edge are disjoint pairs. A nested subfamily has at most two edges per row, hence costs at most $2\tau_q(H)/(k+1)$ at the same parameter. The fixed-density example in Theorem 2 additionally allows the parameter to be inflated by any fixed factor.
+On any three distinct edges in a row the two traces on the first edge are disjoint pairs. A nested subfamily has at most two edges per row, hence costs at most $2\tau_q(H)/(k+1)$ at the same parameter. The example of Theorem 2 at $s=2$ additionally allows the parameter to be inflated by any fixed factor.
+
 \newpage
-\section{11. Attribution and verification}
+\section{C. Sources and scope}
 \parhead{Relation to earlier arguments.}
 For the minimum-difference method see J. Park and H. T. Pham, \href{https://arxiv.org/abs/2203.17207}{\emph{A proof of the Kahn--Kalai conjecture}}. For the common intersection of the edges in a sample and the questions treated here see M. Campos and X. Cheng, \href{https://arxiv.org/pdf/2612.07914v1}{\emph{Containers meets Park--Pham}}, Lemma 3.3 and Conjectures 1.3 and 5.2. We use the statement of the conjectures in version 1.
 
-Sections 4 and 5 reuse the coordinate comparison and star argument of Appendix~C of \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/structure.pdf}{\emph{Exact hypergraph containers}}. The pivotal identity in Section 3 has an unmarked version in Appendix D. The added steps isolate the marked differences, bound their contribution using lists on a single edge and pass to links with a smaller bound on the size of the marks. Theorem 2 tests whether these steps can be avoided by selecting a subfamily of the previous kind. Both density constructions and the estimates in Sections 7--10 are included in the formal proof.
+\parhead{Counting shallow traces.}
+\akp\ E. Ackerman, B. Keszegh and D. Pálvölgyi, \href{https://doi.org/10.1016/j.ejc.2023.103837}{\emph{On tangencies among planar curves with an application to coloring L-shapes}}, European Journal of Combinatorics 121 (2024), 103837. See Lemmas 22 and 23 and the ensuing clique count. Section 5 uses this argument with explicit estimates. For the application to geometry, \kes\ is B. Keszegh, \href{https://arxiv.org/abs/1711.05473}{\emph{Coloring intersection hypergraphs of pseudo-disks}}, Theorem 16 in the arXiv text.
 
-\parhead{Reading the Lean sources.}
-Use the common prefix \lean{Flagship.Containers.Routing.Cross}. The predicates \lean{Clash}, \lean{Degenerate}, \lean{Sparse} and \lean{Depth} mean marking, graph degeneracy, (5) and the bound $m+1$ on marked sizes. The code proves (1) with any certified lower bound on the price. The hypothesis \lean{Heavy} ranges over all integral covers, including the minimum. Unused tests can be discarded. The code for the unmarked base uses equivalent sufficient intervals.
+\parhead{The price argument.}
+Appendices C and D of \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/structure.pdf}{\emph{Exact hypergraph containers}} give the star comparison under (3) and the unweighted pivotal enumeration. Appendix A uses these results with marked differences. Sections 3--4 use the minimum integral price of the entire star in the pivotal sum and bound it by projecting to a single intersection. The laminar estimate and the two-point criterion both follow from this step.
+
+\parhead{Decision rule.}
+The entropy argument in Section 9 uses the method of M. Campos and W. Samotij, \cs\ \emph{Towards an optimal hypergraph container lemma}, in particular Proposition 2.2 and the fingerprint algorithms. The formal statement imposes a cost bound on all subsets of an output container when the sampling parameter $Bq$ is at most one.
+
+The geometric input, discussion of prior work and assessments of scope are separate from the formal results. All the hypergraph bounds used in Theorems 1 and 2 are finite and have Lean proofs.
+
+\newpage
+\section{D. Formal statements and finite checks}
+We work in \lean{Flagship.Containers.Routing.Traces}. Files in \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/main/research/lean/structure}{\lean{research/lean/structure}} prove the bounds for any certified lower bound on the price. The definition \lean{Heavy} quantifies over all integral covers and includes the true minimum. Tests lying in no edge can always be removed.
 
 \begingroup\small
-\renewcommand{\arraystretch}{1.27}
-\begin{tabular}{@{}p{.21\linewidth}>{\raggedright\arraybackslash}p{.73\linewidth}@{}}
-\textbf{Result} & \textbf{Declarations after the common prefix}\\\hline
-Theorem 1 & \lean{Degenerate.sparse}, \lean{price}, \lean{sparse\_tail}, \lean{sparse\_maps}\\
-Sections 2--3 & \lean{unavoidable}, \lean{special}, \lean{count}, \lean{mean\_extra}\\
-Sections 4--6 & \lean{two\_costs}, \lean{at\_time}, \lean{inductive\_bound}, \lean{Sparse.rest}\\
-Theorem 2 & \lean{Dense.Cells.Grid.gap}, \lean{Dense.Cells.partners}\\
-Sections 7--9 & \lean{Dense.boards}, \lean{Dense.Paired.chain}, \lean{Dense.Cells.full\_floor}, \lean{Dense.Cells.inflated}\\
-Section 10 & \lean{Axis.separation}, \lean{Axis.applies}\\
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{.24\linewidth}>{\raggedright\arraybackslash}p{.71\linewidth}@{}}
+\textbf{Result} & \textbf{Declarations in Traces}\\\hline
+Two-point criterion & \lean{LinearPairs}, \lean{avoidance}, \lean{cells}, \lean{fingerprints}\\
+Laminar case & \lean{Laminar.avoidance}, \lean{Laminar.cells}, \lean{Laminar.fingerprints}\\
+Star cost, (A) & \lean{fee}, \lean{assembly}, \lean{identity}, \lean{local\_price}\\
+(B)--(D) & \lean{envelope}, \lean{by\_coeff}, \lean{price}, \lean{maps}\\
+Two-point count & \lean{half\_square}, \lean{all\_pairs}, \lean{low}, \lean{expansion}\\
+(E)--(F) & \lean{precise}, \lean{accurate}, \lean{Pass}, \lean{admitted}, \lean{comparison}\\
+Limitation & \lean{Example.exact\_cost}, \lean{excluded}, \lean{obstruction}\\
+Laminar integral & \lean{Laminar.level}, \lean{Laminar.check}, \lean{Laminar.integral}\\
+Theorem 2 & \lean{Rows.Pattern.laminar}, \lean{Rows.Layout.floor}, \lean{Rows.Layout.small}, \lean{Rows.gap}\\
+List implication & \lean{of\_lists}\\
 \end{tabular}
 \endgroup
 
-The finite theorems have no additional mathematical premises outside Mathlib. The judgments about usefulness, prior work and possible extensions are separate from the formal statements.
+The crossing results use \lean{Cross}. For Appendix A see \lean{Degenerate.sparse}, \lean{unavoidable}, \lean{mean\_extra}, \lean{at\_time}, \lean{inductive\_bound}, \lean{sparse\_tail} and \lean{sparse\_maps}. Theorem 2 uses \lean{Cross.Dense.boards}. Appendix B uses \lean{Cross.Axis.separation} and \lean{Cross.Axis.applies}.
+
+\parhead{Finite calculations.}
+The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/traces.py}{exact price calculation} checks the weighted pivotal identity over the 7,580 antichains on five labelled points excluding the empty edge. Of these, 4,611 have laminar traces. It also evaluates the example in Section 7 on three and five core points. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/crossing.py}{marked calculation} tests Appendix A on all families without an empty edge on four points and on the five-point antichains.
 \end{document}

@@ -76,6 +76,13 @@ $$
 1. **概率。** 若 $\tau_q\ge4\delta qN$，希望 $p\ge Cq\log r$ 即可保证避开所有边的概率至多为 $e^{-\delta pN}$。
 2. **指纹。** 对每个独立集 $I$，用一对固定映射选出 $S\subseteq I$ 并仅由 $S$ 恢复容器 $A\supseteq I$。要求 $|S|\le C qN\log r/\delta$ 且 $\tau_q(H[A])\le\delta q|A|$。见[猜想 5.2](https://arxiv.org/pdf/2612.07914v1#page=18)。
 
+**只看一条边内部的交集。** 保留所有极小边。对一条极小边的任意子集 $C$，把它与各极小边相交，记不同的二元交集数为 $m_2(C)$。例如完全图在整个点集上给出二次量级的二元交集，在一条边上只有一对。
+
+- 若对所有这样的 $C$ 都有 $m_2(C)\le d|C|$，其中 $d\ge1$ 为整数，则[避边与指纹定理](lean/structure/ShallowBounds.lean)可取 $B=288d$。
+- 若每条极小边上的交集两两嵌套或不交，则[概率估计](lean/structure/ShallowLaminarPrice.lean)和[指纹定理](lean/structure/ShallowLaminarMaps.lean)可取 $B=4$。
+
+两种情形下，当 $Bq\le p\le1$ 时避边概率均至多为 $\exp(-p\tau_q/(4q))$。指纹长度至多为 $4BqN/\delta$。边长、最大度和总费用都可以任意大。[证明](../manuscripts/containers/crossings.pdf#page=4)给每个极小差集计价时，允许购买覆盖所有含它的边的最便宜方案。[等长边构造](lean/structure/ShallowGap.lean)表明，即使费用密度固定，也可能找不到能保留正比例费用且交叉图退化度有给定常数上界的子族。
+
 **按最大度或长边总数控制。** 只保留包含关系下极小的边。任选整数 $m\ge1$，记最大度为 $\Delta$，大小超过 $m$ 的极小边数为 $M$。当 $4m q\le p\le1$ 时，有以下[两项估计](../manuscripts/containers/bounds.pdf#page=26)。
 
 - 若 $\Delta\le m^m$，则[避边概率](lean/degree/DegreeTail.lean)至多为 $\exp(-p\tau_q/(4q))$，不要求费用达到给定密度。

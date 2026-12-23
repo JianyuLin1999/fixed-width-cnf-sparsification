@@ -1,0 +1,7 @@
+Antichains on five points, excluding the empty edge 7580
+Laminar families, including the empty family 4611
+Laminar families with disjoint incomparable traces of size at least two 15
+Legal configurations and minimal differences 121296 316056
+Strict savings from star prices 112630
+Exact kernel for n, m, q, odds and kernel 3 4 1/4 2/3 273/256
+Exact kernel for n, m, q, odds and kernel 5 2 1/2 2/3 5261/512
