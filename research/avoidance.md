@@ -10,6 +10,69 @@ $$
 
 This is an integral cost, with no truncation at one. Tests contained in no edge can be discarded. [`Covers`](lean/containers/FragmentCover.lean) makes that convention explicit. Write $W_p$ for independent sampling at probability $p$, and $Z_H(p)$ for the probability that $W_p$ contains no edge.
 
+## Degree and total number of edges
+
+Keep only the inclusion-minimal edges $H_0$. Choose any integer $m\ge1$, let $\Delta$ be their maximum vertex degree, and let $L$ consist of the edges of $H_0$ larger than $m$. Write $M=|L|$. [Theorems 7–9](../manuscripts/containers/bounds.pdf#page=26) give two criteria with no bound on component sizes. The probability estimates use $4m q\le p\le1$.
+
+**Maximum degree.** If $\Delta\le m^m$, the [untruncated bound](lean/degree/DegreeTail.lean) is
+
+$$
+Z_H(p)\le\exp\left(-\frac{p}{4q}\tau_q(H)\right).
+$$
+
+The factor $1/4$ can be [replaced](lean/degree/DegreeAccuracy.lean) by $1/(1+2x+2x^2)$ when $0\lt x\le1$ and $4m q\le p x^2$. The proof combines a [switching estimate](lean/degree/DegreeJoin.lean) on short edges with a [fractional matching estimate](lean/degree/DegreePacking.lean) on long ones. The latter is a consequence of [Finner's inequality](https://doi.org/10.1214/aop/1176989534).
+
+**Total number of long edges.** If $M\le (4m)^{m-1}N$, the [density conclusion](lean/degree/DegreeDensity.lean) holds under
+
+$$
+q\le\delta,\qquad \tau_q(H)\ge4\delta qN
+\quad\Longrightarrow\quad
+Z_H(p)\le e^{-\delta pN}.
+$$
+
+One cannot simply drop $q\le\delta$. In the [transversal example](../manuscripts/containers/bounds.pdf#page=32) adding isolated vertices gives $M=N$ and $\tau_q=1$, yet the probability of avoidance at $p=4q$ tends to one.
+
+**Fingerprints under either criterion.** For $q\gt0$ and $0\lt\delta\lt4$, a single pair of maps assigns each independent input $I$ a fingerprint $S\subseteq I$ and recovers a container $C\supseteq I$ from $S$. Each cell consists of exactly the independent sets between $S$ and $C$. For every $A\subseteq C$,
+
+$$
+|S|\le16m qN/\delta,\qquad \tau_q(H[A])\le\delta q |A\setminus S|.
+$$
+
+The [degree proof](lean/degree/DegreeSections.lean) uses the fact that the maximum degree of the minimal edges is preserved as an upper bound after forcing points. The [count proof](lean/degree/DegreeAllowance.lean) has to accommodate restrictions with many edges on few points. For $0\lt q\le1$ it gives a [length estimate valid for every hypergraph](lean/degree/DegreeTotal.lean), even without either size hypothesis.
+
+$$
+|S|\le\frac{12m q}{\delta}(N-|C|)+\frac{4q^m}{\delta}(M-|L[C]|).
+$$
+
+When a dense restriction must be queried in full, every original edge in it disappears from the container. This pays for the accepted points. In [simultaneous constraints](lean/degree/DegreeRoute.lean) a shared edge is charged once at its largest required weight. See the [integer checks](finite/degree.py).
+
+If $\Delta$ or $|H_0|/N$ grows at most polynomially in $r$, both conclusions of Campos and Cheng follow with multipliers $O(\ln r/\ln\ln r)$ as $r$ grows. Even $\exp(O(\ln r\ln\ln r))$ permits $m=O(\ln r)$.
+
+## Why a density condition matters
+
+A bound on the total number of edges does not by itself give the maximum-degree estimate above. For any $0\lt\gamma\lt1$, $c\gt0$ and integer $d\ge1$, there are [connected uniform examples](lean/degree/DegreeFanSharp.lean) of arbitrarily large rank $r$ with $(r-1)|H|\le(1+1/d)N$, $q=1/(r-1)$ and $\tau_q(H)=1$ for which some $p\ge\gamma q\ln r$ satisfies
+
+$$
+Z_H(p)\gt\exp\left(-c(p/q)\tau_q(H)\right).
+$$
+
+Every point lies in an edge. The [construction](../manuscripts/containers/bounds.pdf#page=33) augments a complete transversal family by edges through one common point. Here $4q^2N\gt1$, so the density hypothesis above fails at $\delta\ge q$.
+
+**An equivalence at fixed parameters.** Fix $r\ge2$, $q\gt0$, intensity $a\ge0$, $c\ge0$ and any integer $d\ge1$. Write $D_H(a)=-\ln Z_H(1-e^{-a})$. The estimate
+
+$$
+c\tau_q(H)\le D_H(a)
+$$
+
+holds for all families of rank at most $r$ [if and only if](lean/degree/HubEquivalent.lean) it holds on the following class.
+
+- All edges have size $r$ and $(r-1)|H|\le(1+1/d)(N-1)$.
+- A vertex $z$ shares exactly one edge with each other vertex.
+
+The [proof](../manuscripts/containers/bounds.pdf#page=34) first extends short edges to size $r$ in disjoint groups of new points. It adds a central vertex, then removes the additive cost by applying the bound to arbitrarily many disjoint copies. This transformation can increase the number of vertices by an arbitrarily large factor. It does not preserve the density premise of the preceding section.
+
+The [small-price criterion](lean/degree/HubCriterion.lean) lets one test $a=\kappa q$, $c=\kappa/4$ on this class for all sufficiently small $q$. One may prescribe $d$ separately at each price. This test is equivalent to the probability assertion below on arbitrary inputs.
+
 ## General estimates
 
 For integers $h\ge1$, $\ell\ge0$ with $r\le 2^h$, define
@@ -98,10 +161,10 @@ For [a collection of such problems](lean/intervals/DecisionFamilies.lean) on the
 
 **Scope of the avoidance claim.** [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a proof of Conjecture 1.3 and defer the argument to separate work. The announcement concerns the avoidance probability. Conjecture 5.2 asks for two maps that work for every independent set. Neither full statement is established by the proofs in this repository. The gap below refers to these proofs.
 
-[Le, Theorem 1.1](https://hexagonmath.org/pdf/2612.04122v6#page=3) also obtains a density-independent probability estimate. Its multiplier has logarithmic order at bounded degree and, more generally, at polynomial degree if each component contains at most $\exp(O(\ln^2(er)))$ minimal edges. [Proposition 6.1](https://hexagonmath.org/pdf/2612.04122v6#page=25) gives containers with tests outside the fingerprint. The estimates here use a bound on the requested cost scale $\delta qN$ without degree or component restrictions. The local formulation also gives exact cells, a bound for each restriction and a single fingerprint for a collection.
+[Le, Theorem 1.1](https://hexagonmath.org/pdf/2612.04122v6#page=3) also obtains a density-independent probability estimate. Its multiplier has logarithmic order at bounded degree and, more generally, at polynomial degree if each component contains at most $\exp(O(\ln^2(er)))$ minimal edges. [Proposition 6.1](https://hexagonmath.org/pdf/2612.04122v6#page=25) gives containers with tests outside the fingerprint. Theorem 7 here gives a multiplier depending only on degree with a smaller leading coefficient in the basic bound. Theorem 8 uses the total number of long edges. The [general estimates](#general-estimates) instead use the requested cost scale $\delta qN$. The local formulation also gives exact cells, a bound for each restriction and a single fingerprint for a collection.
 
 - Choose the smallest valid $h,\ell$. Since $C_{\ell,h}\le h+\ell\min(\ell,h)$, both estimates have the requested order for $r\ge2$ if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, with a constant depending on fixed $A$. Density may tend to zero.
-- At $\delta qN=r$ with $r$ growing, this formula still costs order $(\ln r)^2$. This is a gap in the sufficient condition. It supplies no lower bound for the general conjectures.
+- At $\delta qN=r$ with $r$ growing, the general formula still costs order $(\ln r)^2$. This is a gap in the sufficient condition. It supplies no lower bound for the general conjectures.
 - The [other Conjecture 5.2](https://arxiv.org/pdf/2612.11595v2#page=33) is a separate avoidance question in the universality paper by Campos, P. Morris, R. Morris and Riordan.
 
 ## What the proof changes

@@ -75,9 +75,9 @@ The [general bounds and their scope](../research/avoidance.md#open-range) addres
 
 ### [Integral Covers, Containers and Exponential Avoidance](containers/bounds.pdf)
 
-Exponential avoidance, a fixed-rank equivalence and one fingerprint for local cover constraints. Theorems 3–6 separate the unconditional bounds from the implication between the two conjectures.
+Exponential avoidance, a fixed-rank equivalence and one fingerprint for local cover constraints. Theorems 3–6 link the two conjectures. [Theorems 7–9](containers/bounds.pdf#page=26) give bounds in terms of the maximum degree or the total number of long edges. [Theorem 10](containers/bounds.pdf#page=34) reduces the untruncated inequality at fixed rank to a sparse uniform class.
 
-[TeX](containers/bounds/main.tex) · [Details](../research/avoidance.md) · Lean [`RatioBound.clipped`](../research/lean/avoidance/RatioTail.lean)
+[TeX](containers/bounds/main.tex) · [Details](../research/avoidance.md) · Lean [`RatioBound.clipped`](../research/lean/avoidance/RatioTail.lean) · [`Degree.tail`](../research/lean/degree/DegreeTail.lean) · [`Degree.few_maps`](../research/lean/degree/DegreeAllowance.lean) · [`Hub.equivalent`](../research/lean/degree/HubEquivalent.lean)
 
 ### [The Cost of Averaging Individual Differences in a Rank Reduction](containers/barrier.pdf)
 

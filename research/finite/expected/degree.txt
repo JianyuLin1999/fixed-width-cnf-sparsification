@@ -1,0 +1,17 @@
+weighted packing inequalities 15160
+five vertices
+  both kinds = 8858
+  cells = 59379
+  constraints combined = 0
+  inputs = 242592
+  instances = 15160
+  positive long answers = 25068
+  terminal costs = 300532
+ordered pairs on four vertices
+  both kinds = 35482
+  cells = 86479
+  constraints combined = 19540
+  inputs = 159442
+  instances = 27889
+  positive long answers = 44064
+  terminal costs = 336034

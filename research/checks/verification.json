@@ -2851,6 +2851,211 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Degree.Accounts.partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.Accounts.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.Bounded.section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.Few.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.additive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.allowance_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.count_transversals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.counted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.density_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.direct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.done_of_few": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_few": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_heavy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_reach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fan_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.few_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.few_maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.fund_pays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.large_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.local_maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.local_short": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.pad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.reveal_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Degree.tuned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.DualTime.actual": [
       "Classical.choice",
       "Quot.sound",
@@ -3821,6 +4026,66 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Heavy.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.centered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.equivalent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.extend_heavy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.general": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.local_maps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.make_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.pay_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.pay_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.pay_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Hub.smaller": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17797,8 +18062,38 @@
     "DecisionTree",
     "DecisionWorst",
     "DecoderEdges",
+    "DegreeAccuracy",
+    "DegreeAllowance",
+    "DegreeBound",
+    "DegreeCells",
     "DegreeChoice",
     "DegreeClass",
+    "DegreeCount",
+    "DegreeDensity",
+    "DegreeFan",
+    "DegreeFanExample",
+    "DegreeFanLaw",
+    "DegreeFanLog",
+    "DegreeFanReach",
+    "DegreeFanScale",
+    "DegreeFanSharp",
+    "DegreeFanTime",
+    "DegreeFew",
+    "DegreeIsolates",
+    "DegreeJoin",
+    "DegreeLedger",
+    "DegreeLong",
+    "DegreePacking",
+    "DegreePotential",
+    "DegreeProject",
+    "DegreeReveal",
+    "DegreeRoute",
+    "DegreeScalar",
+    "DegreeSections",
+    "DegreeSizes",
+    "DegreeTail",
+    "DegreeTotal",
+    "DegreeTune",
     "DegreeUniversal",
     "DeletionLaw",
     "DeletionPrice",
@@ -18165,6 +18460,16 @@
     "HitTwoCuts",
     "HitWitness",
     "HostRestriction",
+    "HubBlocks",
+    "HubCenter",
+    "HubCriterion",
+    "HubEquivalent",
+    "HubLift",
+    "HubLoss",
+    "HubPetals",
+    "HubPrice",
+    "HubTest",
+    "HubUniform",
     "HullCases",
     "HullCost",
     "HullDichotomy",
@@ -19506,7 +19811,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "5ffd8dec430e673b0872f9538ab1cd6342d417cecd5f898af9f243f7cfa0a800",
+    "research/endpoints.txt": "a1a37a0db98e92995d1e66c15b64261f86097dd7054d88acbadfc4c2a29e0f06",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -20801,11 +21106,108 @@
     "DecoderEdges": [
       "LiveRemainders"
     ],
+    "DegreeAccuracy": [
+      "DegreeTune"
+    ],
+    "DegreeAllowance": [
+      "DegreeTotal"
+    ],
+    "DegreeBound": [
+      "DegreeJoin"
+    ],
+    "DegreeCells": [
+      "DegreeSizes"
+    ],
     "DegreeChoice": [
       "MaxDegreePrice"
     ],
     "DegreeClass": [
       "OneUniversal"
+    ],
+    "DegreeCount": [
+      "DegreeScalar"
+    ],
+    "DegreeDensity": [
+      "DegreeFew"
+    ],
+    "DegreeFan": [
+      "DegreeIsolates"
+    ],
+    "DegreeFanExample": [
+      "DegreeFanLaw",
+      "DegreeFanReach"
+    ],
+    "DegreeFanLaw": [
+      "DegreeFan",
+      "ResponseLaw"
+    ],
+    "DegreeFanLog": [
+      "DegreeFanTime"
+    ],
+    "DegreeFanReach": [
+      "DegreeFan"
+    ],
+    "DegreeFanScale": [
+      "DegreeFanLog"
+    ],
+    "DegreeFanSharp": [
+      "DegreeFanScale"
+    ],
+    "DegreeFanTime": [
+      "DegreeFanExample"
+    ],
+    "DegreeFew": [
+      "DegreeAllowance"
+    ],
+    "DegreeIsolates": [
+      "DegreeDensity",
+      "TreeWindow"
+    ],
+    "DegreeJoin": [
+      "DegreeLong",
+      "PivotalTrade"
+    ],
+    "DegreeLedger": [
+      "DegreeReveal"
+    ],
+    "DegreeLong": [
+      "DegreePacking"
+    ],
+    "DegreePacking": [
+      "DegreeProject"
+    ],
+    "DegreePotential": [
+      "DegreeRoute"
+    ],
+    "DegreeProject": [
+      "DegreeCount"
+    ],
+    "DegreeReveal": [
+      "DegreeCells"
+    ],
+    "DegreeRoute": [
+      "DegreeLedger"
+    ],
+    "DegreeScalar": [
+      "HeadTransfer",
+      "RootLoss"
+    ],
+    "DegreeSections": [
+      "DecisionLength",
+      "DegreeBound"
+    ],
+    "DegreeSizes": [
+      "DecisionTogether",
+      "DegreeSections"
+    ],
+    "DegreeTail": [
+      "DegreeBound"
+    ],
+    "DegreeTotal": [
+      "DegreePotential"
+    ],
+    "DegreeTune": [
+      "DegreeBound"
     ],
     "DegreeUniversal": [
       "SpanningExponent"
@@ -21976,6 +22378,38 @@
     ],
     "HostRestriction": [
       "PositiveHost"
+    ],
+    "HubBlocks": [
+      "HubUniform"
+    ],
+    "HubCenter": [
+      "HubPetals"
+    ],
+    "HubCriterion": [
+      "HubEquivalent",
+      "WindowFingerprint"
+    ],
+    "HubEquivalent": [
+      "HubLift"
+    ],
+    "HubLift": [
+      "HubTest"
+    ],
+    "HubLoss": [
+      "HubPrice"
+    ],
+    "HubPetals": [
+      "HubBlocks"
+    ],
+    "HubPrice": [
+      "DegreeIsolates",
+      "RobustTensor"
+    ],
+    "HubTest": [
+      "HubCenter"
+    ],
+    "HubUniform": [
+      "HubLoss"
     ],
     "HullCases": [
       "HullLeaves",
@@ -27910,6 +28344,22 @@
       "declarations": 7,
       "theorems": 5
     },
+    "DegreeAccuracy": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "DegreeAllowance": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "DegreeBound": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "DegreeCells": {
+      "declarations": 2,
+      "theorems": 2
+    },
     "DegreeChoice": {
       "declarations": 2,
       "theorems": 2
@@ -27917,6 +28367,110 @@
     "DegreeClass": {
       "declarations": 6,
       "theorems": 6
+    },
+    "DegreeCount": {
+      "declarations": 7,
+      "theorems": 5
+    },
+    "DegreeDensity": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "DegreeFan": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "DegreeFanExample": {
+      "declarations": 19,
+      "theorems": 13
+    },
+    "DegreeFanLaw": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "DegreeFanLog": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "DegreeFanReach": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "DegreeFanScale": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "DegreeFanSharp": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "DegreeFanTime": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "DegreeFew": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "DegreeIsolates": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "DegreeJoin": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "DegreeLedger": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "DegreeLong": {
+      "declarations": 16,
+      "theorems": 14
+    },
+    "DegreePacking": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "DegreePotential": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "DegreeProject": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "DegreeReveal": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "DegreeRoute": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "DegreeScalar": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "DegreeSections": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "DegreeSizes": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "DegreeTail": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "DegreeTotal": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "DegreeTune": {
+      "declarations": 9,
+      "theorems": 9
     },
     "DegreeUniversal": {
       "declarations": 2,
@@ -29381,6 +29935,46 @@
     "HostRestriction": {
       "declarations": 8,
       "theorems": 6
+    },
+    "HubBlocks": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "HubCenter": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "HubCriterion": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "HubEquivalent": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "HubLift": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "HubLoss": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "HubPetals": {
+      "declarations": 20,
+      "theorems": 11
+    },
+    "HubPrice": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "HubTest": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "HubUniform": {
+      "declarations": 1,
+      "theorems": 1
     },
     "HullCases": {
       "declarations": 13,
@@ -35313,6 +35907,47 @@
     "Flagship.Containers.Routing.Decision.progress": "DecisionStage",
     "Flagship.Containers.Routing.Decision.refine_cell": "DecisionRefine",
     "Flagship.Containers.Routing.Decision.together": "DecisionTogether",
+    "Flagship.Containers.Routing.Degree.Accounts.partition": "DegreeRoute",
+    "Flagship.Containers.Routing.Degree.Accounts.step": "DegreeRoute",
+    "Flagship.Containers.Routing.Degree.Bounded.section": "DegreeSections",
+    "Flagship.Containers.Routing.Degree.Few.budget": "DegreeAllowance",
+    "Flagship.Containers.Routing.Degree.additive": "DegreeFew",
+    "Flagship.Containers.Routing.Degree.allowance_eq": "DegreeTotal",
+    "Flagship.Containers.Routing.Degree.change": "DegreePotential",
+    "Flagship.Containers.Routing.Degree.close": "DegreeAccuracy",
+    "Flagship.Containers.Routing.Degree.common": "DegreeRoute",
+    "Flagship.Containers.Routing.Degree.count_transversals": "DegreeIsolates",
+    "Flagship.Containers.Routing.Degree.counted": "DegreeReveal",
+    "Flagship.Containers.Routing.Degree.density": "DegreeTail",
+    "Flagship.Containers.Routing.Degree.density_budget": "DegreeDensity",
+    "Flagship.Containers.Routing.Degree.direct": "DegreeLong",
+    "Flagship.Containers.Routing.Degree.done_of_few": "DegreeCells",
+    "Flagship.Containers.Routing.Degree.fan_avoid": "DegreeFanLaw",
+    "Flagship.Containers.Routing.Degree.fan_example": "DegreeFanExample",
+    "Flagship.Containers.Routing.Degree.fan_few": "DegreeFan",
+    "Flagship.Containers.Routing.Degree.fan_heavy": "DegreeFanLaw",
+    "Flagship.Containers.Routing.Degree.fan_log": "DegreeFanLog",
+    "Flagship.Containers.Routing.Degree.fan_ratio": "DegreeFanTime",
+    "Flagship.Containers.Routing.Degree.fan_reach": "DegreeFanReach",
+    "Flagship.Containers.Routing.Degree.fan_row": "DegreeFanReach",
+    "Flagship.Containers.Routing.Degree.fan_uniform": "DegreeFan",
+    "Flagship.Containers.Routing.Degree.few_density": "DegreeDensity",
+    "Flagship.Containers.Routing.Degree.few_maps": "DegreeAllowance",
+    "Flagship.Containers.Routing.Degree.fund_pays": "DegreePotential",
+    "Flagship.Containers.Routing.Degree.large_cost": "DegreeSizes",
+    "Flagship.Containers.Routing.Degree.local_maps": "DegreeSections",
+    "Flagship.Containers.Routing.Degree.local_short": "DegreeCells",
+    "Flagship.Containers.Routing.Degree.maps": "DegreeSections",
+    "Flagship.Containers.Routing.Degree.minimal": "DegreeBound",
+    "Flagship.Containers.Routing.Degree.mixed": "DegreeBound",
+    "Flagship.Containers.Routing.Degree.obstruction": "DegreeFanSharp",
+    "Flagship.Containers.Routing.Degree.packing": "DegreePacking",
+    "Flagship.Containers.Routing.Degree.pad": "DegreeIsolates",
+    "Flagship.Containers.Routing.Degree.price": "DegreeBound",
+    "Flagship.Containers.Routing.Degree.reveal_cell": "DegreeReveal",
+    "Flagship.Containers.Routing.Degree.tail": "DegreeTail",
+    "Flagship.Containers.Routing.Degree.total": "DegreeTotal",
+    "Flagship.Containers.Routing.Degree.tuned": "DegreeAccuracy",
     "Flagship.Containers.Routing.DualTime.actual": "TwoComparison",
     "Flagship.Containers.Routing.DualTime.affine": "TwoReserve",
     "Flagship.Containers.Routing.DualTime.compare": "TwoPrune",
@@ -35509,6 +36144,18 @@
     "Flagship.Containers.Routing.Half.universal": "HalfSandwich",
     "Flagship.Containers.Routing.Heavy": "RobustStep",
     "Flagship.Containers.Routing.Heavy.add": "RobustOptimum",
+    "Flagship.Containers.Routing.Hub.centered": "HubCenter",
+    "Flagship.Containers.Routing.Hub.criterion": "HubCriterion",
+    "Flagship.Containers.Routing.Hub.equivalent": "HubEquivalent",
+    "Flagship.Containers.Routing.Hub.extend": "HubBlocks",
+    "Flagship.Containers.Routing.Hub.extend_heavy": "HubPrice",
+    "Flagship.Containers.Routing.Hub.general": "HubEquivalent",
+    "Flagship.Containers.Routing.Hub.local_maps": "HubCriterion",
+    "Flagship.Containers.Routing.Hub.make_uniform": "HubUniform",
+    "Flagship.Containers.Routing.Hub.pay_center": "HubTest",
+    "Flagship.Containers.Routing.Hub.pay_rank": "HubLift",
+    "Flagship.Containers.Routing.Hub.pay_uniform": "HubLift",
+    "Flagship.Containers.Routing.Hub.smaller": "HubLoss",
     "Flagship.Containers.Routing.Leaves.batch_sum": "LeafMatching",
     "Flagship.Containers.Routing.Leaves.batches_heavy": "LeafMatching",
     "Flagship.Containers.Routing.Leaves.batches_level": "LeafMatching",
@@ -38636,8 +39283,38 @@
     "DecisionTree",
     "DecisionWorst",
     "DecoderEdges",
+    "DegreeAccuracy",
+    "DegreeAllowance",
+    "DegreeBound",
+    "DegreeCells",
     "DegreeChoice",
     "DegreeClass",
+    "DegreeCount",
+    "DegreeDensity",
+    "DegreeFan",
+    "DegreeFanExample",
+    "DegreeFanLaw",
+    "DegreeFanLog",
+    "DegreeFanReach",
+    "DegreeFanScale",
+    "DegreeFanSharp",
+    "DegreeFanTime",
+    "DegreeFew",
+    "DegreeIsolates",
+    "DegreeJoin",
+    "DegreeLedger",
+    "DegreeLong",
+    "DegreePacking",
+    "DegreePotential",
+    "DegreeProject",
+    "DegreeReveal",
+    "DegreeRoute",
+    "DegreeScalar",
+    "DegreeSections",
+    "DegreeSizes",
+    "DegreeTail",
+    "DegreeTotal",
+    "DegreeTune",
     "DegreeUniversal",
     "DeletionLaw",
     "DeletionPrice",
@@ -39004,6 +39681,16 @@
     "HitTwoCuts",
     "HitWitness",
     "HostRestriction",
+    "HubBlocks",
+    "HubCenter",
+    "HubCriterion",
+    "HubEquivalent",
+    "HubLift",
+    "HubLoss",
+    "HubPetals",
+    "HubPrice",
+    "HubTest",
+    "HubUniform",
     "HullCases",
     "HullCost",
     "HullDichotomy",
@@ -41020,6 +41707,46 @@
     "research/lean/containers/UnionPolynomial.lean": "2eac27cb9b4c92f7b8608b0ba66393e71f229fd9f37b884829304dee02314de1",
     "research/lean/containers/UniversalTail.lean": "b86fc764b10662382c662257cfe9a3b17e006c0d63b21065b107a729c4b13efa",
     "research/lean/containers/WeakDeletion.lean": "5b9cc38d5ec30c5e8f40571172bf0388881af8de1de02b126cbb0b42db0235aa",
+    "research/lean/degree/DegreeAccuracy.lean": "a1af203d63707fbdaaff1559a9c29cd29aa93780b151328227cb6d57bea41467",
+    "research/lean/degree/DegreeAllowance.lean": "e2d0cc0d21df5861def96b2584a36bc59684f3bd0574377f397d4ca8a49a7443",
+    "research/lean/degree/DegreeBound.lean": "c454ed9c369be4b2742ed5d7cbfbaf1c2f76a9667cc45f9d96145c97dbf8c06b",
+    "research/lean/degree/DegreeCells.lean": "e23f868c6cd425dfb826489786791d26048e65ea12920156390c7dc090422c07",
+    "research/lean/degree/DegreeCount.lean": "40670a98e950fcaffd25445cd78d85d06c675e834c24dfb54b13d720cb243e5a",
+    "research/lean/degree/DegreeDensity.lean": "c42316736d249f6fe17bfb4acb23299f234876913a5eb08740197fe486c4a2a1",
+    "research/lean/degree/DegreeFan.lean": "ee8b090efb8524847b41c68de9f9a48fdd19e55ccd1081f873db6b13620c9fe4",
+    "research/lean/degree/DegreeFanExample.lean": "441c0e30df62d0840d9a7dc19cae1efd42041fdd456b1d3749121123dc5f4a88",
+    "research/lean/degree/DegreeFanLaw.lean": "9f55323f30b76131975943a2d71f47ae5d65deda645c7a1019602e010d0e46b5",
+    "research/lean/degree/DegreeFanLog.lean": "39ba8ccf850579f0116cf34e3275a9304c36f10423c803cd7c80b8ba6276f9f4",
+    "research/lean/degree/DegreeFanReach.lean": "4fc800d5c32a340671fb8316e6f7dd116162545083dd4af07b90a1e9f225c880",
+    "research/lean/degree/DegreeFanScale.lean": "207c5b0142dff4812f896995d0e5df6315a4565c871c737fb5b02b171a6df787",
+    "research/lean/degree/DegreeFanSharp.lean": "69578748f0c4b1ce54381b4a7ec09fc1db831d8c34d68f5a09575e1b49d49883",
+    "research/lean/degree/DegreeFanTime.lean": "0120ec427d8bf8cda5a6cf4cf6369995b1e69fe87f8796f8712d1ca2121d8f6e",
+    "research/lean/degree/DegreeFew.lean": "1b036fa0883673b0ad380be59ed12d779724045147d21df25babf5b4ee529e2f",
+    "research/lean/degree/DegreeIsolates.lean": "ad197cd2ac813705e441fea762389703f6c5496b1b83ad10020532d1db2da42b",
+    "research/lean/degree/DegreeJoin.lean": "3b9bb9567d5bf86b49df68c7cb3e38546376275b9446b9aa8a0684ac94b964a9",
+    "research/lean/degree/DegreeLedger.lean": "9d8d3d91974f7ab555da237b2754bda35c4974697cf0bc96b71a92f1fbfc4693",
+    "research/lean/degree/DegreeLong.lean": "7198e64e1793f75ab58931b29f7581b49b668ade13f8d24bc8c3de0903c1b9b2",
+    "research/lean/degree/DegreePacking.lean": "fcbb09b6dcb188248b0361525b93c8ff154bf848ad79c2669aae53bf12766f6d",
+    "research/lean/degree/DegreePotential.lean": "10133641a4dcb17cc8789f4fe522ea871620e394d98ddcf9072240b18798eab2",
+    "research/lean/degree/DegreeProject.lean": "f7883965f75ffb9e929057fe05e204858a45d2ae465d15b50d1b1c8e5441d376",
+    "research/lean/degree/DegreeReveal.lean": "4ee539d7457052e98d27fb61af5bb33eafb868fb017c409e9e7e51c268af4294",
+    "research/lean/degree/DegreeRoute.lean": "6f03134f2ce51edbba93360f307d795fc8a284bb55707564952934694fb7506a",
+    "research/lean/degree/DegreeScalar.lean": "af11fa668b4a56e4cc96cf416ea540c845281bb7cd8d1e2b657b48e02923c9c3",
+    "research/lean/degree/DegreeSections.lean": "caa95817e5da73a2ae43ed5c22c11b121febdbe31c0349f65a3732bdf9d98987",
+    "research/lean/degree/DegreeSizes.lean": "1043a5ca24d37c70fbec52fa74a03248c5bdacdd2ec4f669adf4f2ea133a2484",
+    "research/lean/degree/DegreeTail.lean": "35cd1e98a4c19d306d7717ad88e7ef55be59e6f86946ea69b169d321befef1ce",
+    "research/lean/degree/DegreeTotal.lean": "bd7b2e18bc79ee8dd7f21383aec88a69b90fd920494ec0fdec58f447c0cfbd15",
+    "research/lean/degree/DegreeTune.lean": "c63a0340fca6361f6de3dd1c683266a58e6a96e5da8cc114a9605aceaadd7f26",
+    "research/lean/degree/HubBlocks.lean": "4f67de379c6eae8807767378c63a287b3064bbe6d4bb8bd904da5e50f018bfd5",
+    "research/lean/degree/HubCenter.lean": "3fd1acf4ffa66c3708adfd125bd88c9c5a5984a37d8ebe2f73f6d23b5d81ef10",
+    "research/lean/degree/HubCriterion.lean": "3a0af80f907681d1ceabc860d38d53651e89e5e7f467b5bc02d8a0b725ac16a5",
+    "research/lean/degree/HubEquivalent.lean": "08dd790b82b501dabd7dab2f75aa6c87c80c5280cd6309e5f9dca6f125c29a38",
+    "research/lean/degree/HubLift.lean": "ca4ecc4b23aff4ba9d5b17ab1503fbf6809084fa837b10c838fb025d65ce6c45",
+    "research/lean/degree/HubLoss.lean": "63085d05d0b0cb42e4abee98da793d77268bc60ed0e90d769f268c0c3273af14",
+    "research/lean/degree/HubPetals.lean": "cdd4aa88e6838d817528886864b196908a9ff4ab34eb8c204bf1e9c21dac0112",
+    "research/lean/degree/HubPrice.lean": "4349921a0912cd1a34fedbb440e1e12cb2e19e36a0f671170d96a8000ba292d2",
+    "research/lean/degree/HubTest.lean": "b868422c407d809871db052db81be70c93667966f2a007802dd44699af444f41",
+    "research/lean/degree/HubUniform.lean": "7151a6c4bde3c96a10d42555558482fda3e5f43868e5ac7558551bb323636ed3",
     "research/lean/intervals/DecisionBarrier.lean": "e939a00344db0fc9823defa1e36354ecd51a4f7af3cda1d52295f7316de98e60",
     "research/lean/intervals/DecisionCells.lean": "448022b9befd89fcb41063e4509ab77e1f61b1d6ded37183dd831000a59a3e4f",
     "research/lean/intervals/DecisionCompose.lean": "15e23f6298a119e794cf5c5d708ca0066aafce377a51ee9c12386f06c84844ec",

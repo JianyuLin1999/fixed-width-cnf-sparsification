@@ -93,7 +93,7 @@ The same maps work simultaneously for all independent sets. In particular
       \left[\ln r+\ln^2(2+\delta qN)\right]\right). \tag{2}
 \]
 
-This gives the logarithmic order in Campos and Cheng \cc, Conjecture 5.2, whenever $\ln(2+\delta qN)=O(\sqrt{\ln r})$. The constant may depend on the constant in that growth condition. Theorem 2 treats exponential avoidance in the same range, including for vanishing $\delta$.
+This gives the logarithmic order in Campos and Cheng \cc, Conjecture 5.2, whenever $\ln(2+\delta qN)=O(\sqrt{\ln r})$. The constant may depend on the constant in that growth condition. Theorem 2 treats exponential avoidance in the same range. Section~23 gives separate bounds using maximum degree or the total number of long edges.
 
 \newpage
 \section{Avoidance under independent sampling}
@@ -122,7 +122,7 @@ In \cc, Theorem 1.2, the hypotheses include $0<q<\delta<1/2$ and $\tau_q(H)\ge4\
 \[
        \delta^{-1}\ln(1/\delta)(\ln N)(\ln r).
 \]
-For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted $\delta qN$ we obtain partial results for both questions. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. For bounds using component sizes or degrees, see \href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{Le, Theorem~1.1}, and Section~24 below.
+For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted $\delta qN$ we obtain partial results for both questions. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. For bounds using component sizes or degrees, see \href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{Le, Theorem~1.1}, and Section~35 below.
 
 \parhead{Method.}
 For each prefix we optimize a ratio of two survival probabilities over all downsets of admissible continuations. Optimality forces every allowed insertion to preserve a definite fraction of this ratio. A single reference intensity works at every stage. The logarithmic loss then controls both the next target and the cost of the current step. The proof starts in Section~9.
@@ -154,7 +154,7 @@ For $q>0$ and $0<\delta<4$, the same fingerprint and container work for all rest
 The tests can be chosen inside $A\setminus S$ and may depend on $A$. With $\kappa=B\ln r$ this implies Conjecture~5.2 with constant $4B$.
 
 \parhead{Unconditional conclusions.}
-Theorem~4 gives a partition with a probability guarantee on every restriction. Theorem~5 applies the finite-volume bound of Section~20 to obtain local integral covers. Theorem~6 combines different constraints with one fingerprint. Whether (C) holds here with an absolute $B$ across all ranks remains the missing probability estimate in our argument.
+Theorem~4 gives a partition with a probability guarantee on every restriction. Theorem~5 applies the finite-volume bound of Section~20 to obtain local integral covers. Theorem~6 combines different constraints with one fingerprint. For either polynomial maximum degree or polynomially many minimal edges per vertex on average, Theorems~7--9 give both conclusions of \cc\ with multipliers $O(\ln r/\ln\ln r)$, without a component bound. Theorem~10 reduces (C) to a class of sparse uniform systems. Our argument leaves the unrestricted logarithmic bound open.
 
 \newpage
 \section{1. Scale and comparison}
@@ -795,7 +795,291 @@ If $D=U$, the length bound forces $T=\varnothing$. The local price conclusion on
 The estimate applies to a common downset of inputs. If a step needs extra information beyond the interval or has no bound of the form (28), this argument gives no guarantee for that iteration.
 
 \newpage
-\section{23. Verification guide}
+\section{23. Maximum degree and the number of long edges}
+
+Keep only the inclusion-minimal edges, forming $H_0$. This preserves both independence and price. Fix an integer $m\ge1$ and put
+\[
+  L=\{E\in H_0:|E|>m\},\quad M=|L|,\quad
+  \Delta=\max_{v\in W}|\{E\in H_0:v\in E\}|
+\]
+with maximum zero for $W=\varnothing$. The following two bounds have no component-size or rank hypothesis.
+
+\parhead{Theorem 7.}
+Assume $\Delta\le m^m$. For $q>0$ and $4m q\le p\le1$,
+\[
+  \boxed{\qquad Z_H(p):=\Prob(W_p\in\Ind(H))
+     \le \exp\!\left[-\frac{p}{4q}\tau_q(H)\right].\qquad} \tag{30}
+\]
+For $0<\delta<4$ and $4m q\le1$, use (26) at $a=4m q$, $\beta=\delta/4$. It satisfies (27) with $d=4$. Section~26 gives a coefficient tending to one in (30) when $m q/p$ tends to zero.
+
+\parhead{Theorem 8.}
+Assume $M\le(4m)^{m-1}N$. Then
+\[
+   q\le\delta,\quad 4m q\le p\le1,\quad \tau_q(H)\ge4\delta qN
+   \quad\Longrightarrow\quad Z_H(p)\le\e^{-\delta pN}.
+   \tag{31}
+\]
+Here and below $q>0$. Under either theorem's size hypothesis the independent sets admit a partition into exact cells $[S,C]\cap\Ind(H)$ with
+\[
+    |S|\le 16m qN/\delta,\qquad
+    \tau_q(H_S[B])\le\delta q |B|\quad(B\subseteq C\setminus S)
+    \tag{32}
+\]
+for $0<\delta<4$. This assertion holds even for $q>\delta$.
+
+For example, for $N>0$, if $\Delta$ or $|H_0|/N$ is bounded by a fixed power of $r$, one may take $m=O(\ln r/\ln\ln r)$ as $r\to\infty$. Indeed $m\ln m$ and $(m-1)\ln(4m)$ are then asymptotic to $A\ln r$ for $m=\lceil A\ln r/\ln\ln r\rceil$ and fixed $A>0$. Even $\exp(O(\ln r\ln\ln r))$ allows $m=O(\ln r)$.
+
+\newpage
+\section{24. The cost of covering short edges}
+
+We recall the switching estimate of the companion paper on exact containers, Appendix~D.3. Let $J$ have rank at most $m$. For $q,x,c>0$,
+\[
+    [m+c(\e^x-1)]q\le xa
+      \quad\Longrightarrow\quad c\tau_q(J)\le D_J(a).
+    \tag{33}
+\]
+In particular $a\ge3m q$ gives $\tau_q(J)\le(3q/a)D_J(a)$ by taking $x=1$, $c=a/(3q)$ and using $\e<3$.
+
+\parhead{Proof.}
+At intensity $s>0$ let $Y=W_{\rho(s)}$, $w=\e^s-1$, $Z=\e^{-D_J(s)}$. For illegal $Y$ let $k(Y)$ be the size of the intersection of the edges in $Y$, and set $k=0$ on legal sets. For legal $X$ the inclusion-minimal differences $E\setminus X$, $E\in J$, form a cover $\mathcal F(X)$. We have
+\[
+\begin{aligned}
+ Z\Exp[w_q(\mathcal F(Y))\mid Y\in\Ind(J)]
+     &=\Exp[(1+q/w)^{k(Y)}-1],\\
+ \Exp k(Y)&=w Z D'_J(s).
+\end{aligned}
+\]
+Indeed, adding $F\in\mathcal F(X)$ gives an illegal set in which every edge contains $F$. Conversely deleting any nonempty subset $F$ of the intersection gives a legal $X$ with $F\in\mathcal F(X)$. The probability ratio for the deletion is $w^{-|F|}$. For singleton deletions the reverse count is the number of points whose addition makes a legal set illegal. Its mean on legal sets, counting zero elsewhere, is $-Z'(s)$ by differentiating the product measure, since $\rho'(s)=1-\rho(s)$.
+
+Set $u=m q/x<a$. For $s\ge u$ we have $k u/(m w)\le1$. Convexity gives
+\[
+  (1+q/w)^k-1\le\frac{k u}{m w}(\e^{m q/u}-1),
+  \qquad \tau_q(J)\le\frac{u}{m}(\e^x-1)D'_J(s).
+\]
+Integrate from $u$ to $a$ and use $a-u\ge c q(\e^x-1)/x$. \hfill$\square$
+
+\newpage
+\section{25. An estimate for the long edges}
+
+Let $f(E)\ge0$ with $\sum_{E\ni v}f(E)\le1$ at each vertex of $J$. For $a>0$ write $j(b)=-\ln(1-\rho(a)\rho(b))$. For $0\le u\le1$ with $u a\le j(a)$ we use
+\[
+         D_J(a)\ge a\sum_{E\in J}f(E)u^{|E|-1}.      \tag{34}
+\]
+This fractional matching estimate follows from \href{https://doi.org/10.1214/aop/1176989534}{Finner's inequality} applied to the edge avoidance indicators and a scalar bound. Here is a direct proof that also explains the treatment of projections in Lean.
+
+\parhead{Proof.}
+Allow forced inclusions by replacing each edge by its projection onto the undecided coordinates. Keep the original labels and weights even when projections coincide. Assume all projections are nonempty. Induct on the number of undecided coordinates. With none left there are no edges.
+
+Expose a vertex $v$. Write $A$ for the right side of (34) from projections missing $v$. If a singleton $\{v\}$ occurs, the probability of survival is at most $\e^{-a-A}$ by induction on the branch omitting $v$. The contribution through $v$ is at most $a$, as required.
+
+Otherwise let $b$ be the contribution through $v$ after deleting $v$ from those projections. Thus $0\le b\le a$ and the desired loss is $A+u b$. On omitting $v$ we can discard the incident edges. On including it we keep their shortened projections. By induction the probability is at most
+\[
+  \e^{-A}(1-\rho(a)+\rho(a)\e^{-b})=\e^{-A-j(b)}.
+\]
+Concavity gives $j(b)\ge b j(a)/a\ge u b$. \hfill$\square$
+
+For $0<a\le1$ we have $\rho(a)\ge a/2$ and $j(a)\ge\rho(a)^2$. Thus we may take $u=a/4$. If the weights $f(E)=b(4q/a)^{|E|-1}$, $b>0$, satisfy the vertex constraints on $L$, buying every edge in $L$ costs
+\[
+               \sum_{E\in L}q^{|E|}\le \frac{q}{a b}D_L(a).
+               \tag{35}
+\]
+
+\newpage
+\section{26. From degree to local covers}
+
+\parhead{Proof of Theorem 7.}
+Take $4m q\le a\le1$. At each point,
+\[
+  \sum_{E\in L:\,v\in E}(4q/a)^{|E|-1}
+          \le \Delta(4q/a)^m\le1.
+\]
+Apply (33) to the short edges and (35) with $b=1$ to the long ones. The loss of either family is at most $D_H(a)$. Taking the union of the covers gives
+\[
+   \tau_q(H)\le (3q/a+q/a)D_H(a).
+\]
+Here the degree hypothesis is needed only to verify the displayed sum. Taking $a=p$ and using $\rho(p)\le p$ gives (30).
+
+For local covers, a minimal edge of $H_S[B]$ is the projection of a member of $H_0$. Indeed, take an original edge that projects to it and shrink to an inclusion-minimal original edge. Its projection must be the same. Each incidence at $v\in B$ therefore comes from a distinct original incidence there. The degree bound survives every such restriction.
+
+Use (26) with $a=4m q\le1$ and $\beta=\delta/4$. The intensity estimate on $H_S[B]$ gives (27) with $d=4$, hence (32). If $4m q>1$, use the singleton cells $S=C=I$ for (32). \hfill$\square$
+
+\parhead{A coefficient near one.}
+For $0<x\le1$ and $4m q\le a x^2$, $a\le1$, the same degree condition gives
+\[
+    \tau_q(H)\le(1+2x+2x^2)\frac q a D_H(a).       \tag{36}
+\]
+Indeed use (33) with parameter $x/2$ and $c=a/((1+x)^2q)$. Its hypothesis follows from $\e^{x/2}-1\le (x/2)/(1-x/2)$ and $(1+x)(1-x/2)\ge1$. In (35) take $b=1/x^2$, since $\Delta(4q/a)^m\le x^{2m}\le x^2$. Adding proves (36). A single singleton gives $\tau_q=q$, $D_H(a)=a$ and shows that the limiting coefficient is sharp.
+
+\newpage
+\section{27. An allowance for all long edges}
+
+\parhead{Proof of (31).}
+For $0<q\le1$ and $a\ge3m q$, (33) and the price of the long edges give
+\[
+       \tau_q(H)\le (3q/a)D_H(a)+q^{m+1}M.         \tag{37}
+\]
+Thus $q^m M\le\delta N$ and $\tau_q(H)\ge4\delta qN$ imply $D_H(a)\ge\delta aN$. Take $a=p\le1$. Under the hypotheses of Theorem~8,
+\[
+   q^m M\le q(4m q)^{m-1}N\le qN\le\delta N .
+\]
+This proves (31). \hfill$\square$
+
+\parhead{Why this proof does not give the maps.}
+A small ratio $M/N$ on $W$ gives no comparable bound on the ratio inside a small $B$. Also an original long edge may become short after accepting some of its vertices. At each state we classify edges by their remaining size and pay for questions using the original edges that disappear.
+
+\parhead{Theorem 9.}
+For every $H$, $0<q\le1$, $0<\delta<4$ and integer $m\ge1$, there is an exact partition as in (32), with its local price guarantee and with the following length estimate in place of the one in (32).
+\[
+  \boxed{\quad
+   |S|\le \frac{12m q}{\delta}(N-|C|)
+         +\frac{4q^m}{\delta}\big(M-|L[C]|\big).
+  \quad}                                                \tag{38}
+\]
+In particular, if $M\le(4m)^{m-1}N$ and $4m q\le1$ then $q^m M\le qN$. The right side of (38) is at most $(12m+4)qN/\delta$. For $4m q>1$, including $q>1$, the cells $S=C=I$ suffice for (32). Thus Theorem~9 completes Theorem~8.
+
+One can use any $m$ in (38). For instance, if $q^{m-1}M\le m N$, (32) still follows. The second term of (38) vanishes on a cell retaining all original long edges.
+
+\newpage
+\section{28. Paying for dense restrictions}
+
+\parhead{Proof of Theorem 9.}
+Work with $H_0$ and the function
+\[
+   \phi(C)=(12m q/\delta)|C|+(4q^m/\delta)|L[C]|.
+\]
+Stop at $[S,C]$ if all local prices in (32) hold. Otherwise put $U=C\setminus S$ and take the edges of $H_0$ inside $C$ with $|E\setminus S|\le m$. Their projections onto $U$ form a rank-$m$ family $J$.
+
+\parhead{A short-edge violation.}
+Suppose some $B\subseteq U$ satisfies $\tau_q(J[B])>(3\delta/4)q|B|$. Apply (26) to $J$ with $a=3m q$ and $\beta=\delta/4$. By (33), every local residual has price at most $(3\delta/4)q$ times its number of vertices. For input $I\setminus S$ and output $[T,D]$, move to $[S\cup T,S\cup D]$. We have
+\[
+     |T|\le\frac{(4-\delta)a}{\delta(1+a)}(|U|-|D|)
+            \le (12m q/\delta)(|U|-|D|).
+\]
+If $D=U$ then $T=\varnothing$, contradicting the violation. The edge term cannot increase. Thus (28) holds.
+
+\parhead{A long-edge violation.}
+Otherwise choose $B\subseteq U$ witnessing failure of (32). Let $\mathcal E$ consist of the $E\in H_0$ contained in $S\cup B$ with $|E\setminus S|>m$. Adding all their projections to the short cover costs at most $q^{m+1}|\mathcal E|$ extra. Failure implies
+\[
+                   |B|<(4q^m/\delta)|\mathcal E|.
+\]
+Ask about all of $B$. For $T=I\cap B$ move to $[S\cup T,(C\setminus B)\cup T]$. Every $E\in\mathcal E$ disappears, since otherwise $E\subseteq S\cup T\subseteq I$. At least one disappears and the drop pays for $|T|$.
+
+Both steps give exact cells among the legal inputs. Fixing all choices in advance, Section~21 gives (38). Any test covering a projected minimal edge also covers the projection of each edge containing it. This restores $H$. \hfill$\square$
+
+\newpage
+\section{29. Shared edges and the role of density}
+
+\parhead{One payment per edge.}
+For a collection $H_i$ with parameters $q_i,\delta_i,m_i$ as in Theorem~9 form the corresponding long families $L_i$. Suppose we have finite nonnegative bounds
+\[
+     K\ge12m_i q_i/\delta_i,\qquad
+     w_E\ge 4q_i^{m_i}/\delta_i\quad(E\in L_i)
+\]
+for every $i$. Put $L_*=\bigcup_i L_i$. The common independent sets admit an exact partition satisfying the local price bound of (29) and
+\[
+    |S|\le K(N-|C|)
+             +\sum_{E\in L_*:\ E\nsubseteq C} w_E .
+    \tag{39}
+\]
+Indeed use $\phi(C)=K|C|+\sum_{E\in L_*:\ E\subseteq C}w_E$. Whenever a constraint fails, apply Section~28 to that family. Each question still satisfies (28), so Section~21 applies. In a finite collection one may take the largest requested weight on each edge. Repeating a constraint leaves this bound unchanged.
+
+\parhead{Why the density hypothesis matters.}
+The size condition of Theorem~8 alone cannot imply (30). Take $k\ge2$ disjoint classes of eight vertices each. Use all $8^k$ transversals as edges and add isolated vertices up to $N=8^k$. For $m=1$ we have $M=N$. At $q=1/8$ the price is exactly one. All singletons from one class cost one, while a test $F$ occurs in a uniform transversal with probability at most $8^{-|F|}$. A union bound proves the reverse inequality.
+
+For $p=4q=1/2$ we obtain
+\[
+      Z_H(p)=1-(1-2^{-8})^k\longrightarrow1,
+      \qquad \exp[-p\tau_q(H)/(4q)]=\e^{-1}.
+\]
+Taking $\delta=1/(4qN)$ gives equality in the price premise of (31) while violating $q\le\delta$. Thus deleting that last condition without any replacement also fails. The example concerns an absolute multiplier at $m=1$. The general conjecture allows the multiplier to grow with rank.
+
+\newpage
+\section{30. A connected uniform obstruction}
+
+Even among connected uniform systems, nearly the fewest possible edges do not suffice for a sublogarithmic untruncated bound.
+
+\parhead{Proposition.}
+Fix $c>0$, $0<\gamma<1$ and an integer $d\ge1$. For arbitrarily large ranks $r$ there is a connected $r$-uniform family $H$ on $N$ points with $q=1/(r-1)$, $\tau_q(H)=1$ and
+\[
+     |H|\le N,\qquad (r-1)|H|\le(1+1/d)N.
+\]
+For some $p$ it satisfies
+\[
+    \gamma q\ln r\le p\le1/2,\qquad
+    Z_H(p)>\exp[-c(p/q)\tau_q(H)].
+    \tag{40}
+\]
+For comparison, a connected $r$-uniform family covering all vertices needs $(r-1)|H|\ge N-1$. Start with one edge and order the rest so each meets the preceding union.
+
+\parhead{Construction.}
+For integers $k>b\ge2$ take $k$ rows of $b$ points and all $b^k$ transversals. Fix a transversal and a set $T$ of $k-b$ points in it. Introduce $d b^k$ further rows of size $b$ and for each such row $U$ include the edge $T\cup U$. Every point lies in an edge meeting the fixed transversal. A row meeting $T$ gives a singleton cover at price one when $q=1/b$. A uniform transversal gives the reverse bound as in Section~29. Every added edge requires $T$, so
+\[
+    Z_H(p)\ge 1-\big(1-(1-p)^b\big)^k-p^{k-b}.       \tag{41}
+\]
+
+\parhead{Logarithmic scale.}
+Put $k=r=b+1$. There are $(d+1)b^k$ edges and $N=b(k+d b^k)$ points. Put $u=(\ln r)/b$ and $p=1-\e^{-u}$. Then $p\le1/2$ since $b+1\le2^b$. The right side of (41) is at least $1-\e^{-1}-1/2>1/8$. By $\e^u\ge1+u$ we have
+\[
+     (\ln r)/(1+u)\le p/q\le\ln r.
+\]
+As $b$ grows this proves (40). Here $4q^2N>1$, so (31)'s price premise fails whenever $\delta\ge q$. \hfill$\square$
+
+\newpage
+\section{31. A restricted class giving the full price problem}
+
+There is a second way to see why Section~23 distinguishes two probability conclusions. It applies to each fixed rank, even before asking how the multiplier depends on the rank.
+
+\parhead{Theorem 10.}
+Fix integers $r\ge2$, $d\ge1$ and reals $q>0$, $a,c\ge0$. The following statements are equivalent.
+\begin{enumerate}
+\item For every finite $H$ of rank at most $r$,
+\[
+                    c\,\tau_q(H)\le D_H(a).
+                    \tag{42}
+\]
+\item Equation (42) holds for all $r$-uniform $H$ on $N$ vertices with a vertex $z$ such that each $v\ne z$ belongs to exactly one edge containing $z$, and
+\[
+                    (r-1)|H|\le(1+1/d)(N-1).       \tag{43}
+\]
+\end{enumerate}
+The edges through $z$ partition the other vertices into sets of size $r-1$. There are at most $1/d$ as many additional edges as edges through $z$. The parameter $d$ can be chosen arbitrarily large. The constants $q,a,c$ are identical in the two statements.
+
+\parhead{Consequence for the two conjectures.}
+Fix $r,\kappa$ as in Section~16 and any $\varepsilon>0$. For each $0<q<\varepsilon$ prescribe an integer $d(q)\ge1$. The probability assertion of \cc, Conjecture~1.3 at rank $r$ and multiplier $\kappa$, is equivalent to (42) on the restricted class with
+\[
+       0<q<\varepsilon,\qquad d=d(q),\qquad
+       a=\kappa q,\qquad c=\kappa/4 .
+\]
+Indeed, Theorem~10 gives (C) at those prices. Cloning as in Section~17 recovers every positive price, and Theorem~3 applies in both directions. Under this restricted test, (D) holds on all finite hypergraphs of rank at most $r$.
+
+It is crucial that (42) has no density premise. The reduction on the next page can greatly increase $N$ in relation to $\tau_q(H)$.
+
+\newpage
+\section{32. Proof of Theorem 10}
+
+Only the implication from the second statement to the first needs proof. Write $x=\tau_q(H)$, and assume $x>0$. We first prove $cx\le D_H(a)+a$.
+
+\parhead{Uniform edges.}
+Choose an integer $m\ge1$ such that $m\min(q,1)^r\ge x$. Introduce $m$ pairwise disjoint sets $B_i$ of $r$ new points each. For each original edge $E$ and each $i$ take one edge
+\[
+       E\cup T_{E,i},\qquad T_{E,i}\subseteq B_i,\quad
+       |T_{E,i}|=r-|E|.
+\]
+Call the resulting family $J$. An original cover covers $J$. Conversely, a cover of $J$ either covers every original edge or misses some $E$. In the latter case each extension of that $E$ needs a test meeting its own $B_i$. The tests are distinct and each costs at least $\min(q,1)^r$. Thus $\tau_q(J)=x$. Also $D_J(a)\le D_H(a)$, since avoiding the original edges suffices.
+
+\parhead{One central vertex.}
+Add unused points until the ground set of $J$ has size $n\ge d|J|$. Replace each point by a group of $r-1$ points, retaining the original point in the group. Keep the edges of $J$ on the originals. Add $z$ and one edge consisting of $z$ and each group. Call the result $A$. It has $(r-1)n+1$ vertices and $|J|+n$ edges. It meets (43) and the uniqueness condition. Since $J\subseteq A$, the restricted estimate yields
+\[
+       cx\le c\tau_q(A)\le D_A(a)\le D_J(a)+a\le D_H(a)+a .
+\]
+The third inequality uses the independent event of missing $z$.
+
+\parhead{Removing the additive term.}
+Apply this argument to $t$ disjoint copies of $H$. Prices add since no nonempty test serves two copies. Losses add by independence. Thus $tcx\le t D_H(a)+a$ for every $t\ge1$. Division and passage to the limit give (42). \hfill$\square$
+
+The argument uses only the lower bound on $\tau_q(J)$ and applies unchanged if a certified lower bound is supplied in place of $x$.
+\newpage
+\section{33. Verification guide}
 
 The Lean declarations below are in \lean{Flagship.Containers.Routing}. The first four rows use \lean{Expansion}, the fifth uses \lean{DualTime} and the last four use \lean{RatioBound}.
 
@@ -831,7 +1115,45 @@ Theorem 6 & \lean{Decision.together}, \lean{Decision.family}, \lean{Decision.fin
 An independent integer calculation in \lean{intervals.py} tests (26) at $a=\ln2$, $\beta=1/4$ on all 7,580 nonempty downsets on five points. In 745 cases without singleton edges the local correction strictly exceeds the one obtained from $W$ and $\varnothing$ alone. All 27,889 ordered pairs of nonempty downsets on four points are checked for decoding from a single final fingerprint. These computations test finite instances only.
 
 \newpage
-\section{24. Sources and scope}
+\section{34. Checking the structural bounds}
+
+Within \lean{Flagship.Containers.Routing}, look under \lean{Degree} for the first table and under \lean{Pivotal} for the switching estimate \lean{trade}.
+
+\begingroup\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.37\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\textbf{Result} & \textbf{Declarations}\\\hline
+Switching and packing & \lean{Pivotal.trade}, \lean{short}, \lean{packing}\\
+Theorem 7 & \lean{mixed}, \lean{minimal}, \lean{tail}, \lean{density}\\
+Local restrictions & \lean{Bounded.section}, \lean{local\_maps}, \lean{maps}\\
+Equation (36) & \lean{close}, \lean{tuned}\\
+Equation (37) and (31) & \lean{additive}, \lean{density\_budget}, \lean{few\_density}\\
+Two kinds of steps & \lean{local\_short}, \lean{reveal\_cell}, \lean{Accounts.step}\\
+Theorem 9 & \lean{total}, \lean{allowance\_eq}\\
+Theorem 8, length & \lean{Few.budget}, \lean{few\_maps}\\
+Common potential & \lean{fund\_pays}, \lean{common}\\
+Equations (40)--(41) & \lean{obstruction}, \lean{fan\_log}, \lean{fan\_example}
+\end{tabular}
+\endgroup
+
+Theorem~10 uses \lean{Flagship.Containers.Routing.Hub}. The exact finite inequalities are formalized. Section~23 evaluates the asymptotic orders in the text.
+
+\begingroup\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.37\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\textbf{Result} & \textbf{Declarations}\\\hline
+Uniform extension & \lean{extend\_heavy}, \lean{make\_uniform}, \lean{extend}\\
+Adding a common vertex & \lean{centered}, \lean{pay\_center}, \lean{pay\_uniform}\\
+Amplification & \lean{pay\_rank}, \lean{general}, \lean{equivalent}\\
+Small-price criterion & \lean{criterion}, \lean{local\_maps}
+\end{tabular}
+\endgroup
+
+\parhead{Reading the statements.}
+\lean{Thin} denotes the vertex constraint for (35). The predicate \lean{Few} counts long minimal edges. The function \lean{coin} uses inclusion probability, while \lean{loss (odds a)} uses intensity $a$. For the tests in (42), \lean{Heavy} says that every integral cover costs at least the indicated amount.
+
+\parhead{Independent finite checks.}
+The script \lean{degree.py} tests Finner's bound on five points at two weight choices. It recomputes prices on every terminal restriction for the examples in Sections~28--29, including ordered pairs of constraints on four points. In 19,540 cells both constraints are used on the path.
+\newpage
+\section{35. Sources and scope}
 
 \parhead{Probability and containers.}
 \cc\ M. Campos and X. Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1. Theorems~1.1 and 1.2 supply the comparison in the introduction. Conjectures~1.3 and 5.2 are the two statements related by (C) and (D).
@@ -841,7 +1163,7 @@ An independent integer calculation in \lean{intervals.py} tests (26) at $a=\ln2$
 \pp\ J. Park and H. T. Pham, \emph{A proof of the Kahn--Kalai conjecture}, \href{https://arxiv.org/abs/2203.17207}{arXiv:2203.17207}. The rank reduction here uses their method of reducing edges by random samples.
 
 \parhead{Other probability estimates.}
-\href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{L.\,V.\,H. Le, Theorem~1.1}, gives a density-independent estimate with a multiplier depending on the minimal edges. It has logarithmic order at bounded degree, and also at polynomial degree if every component has at most $\exp(O(\ln^2(er)))$ minimal edges. \href{https://hexagonmath.org/pdf/2612.04122v6\#page=25}{Proposition~6.1} gives containers with tests outside the fingerprint. Our size parameter in (B) is the requested cost scale $\delta qN$. Theorems~4--6 address the excess over all restrictions, exact cells and one fingerprint for a collection.
+\href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{L.\,V.\,H. Le, Theorem~1.1}, gives a density-independent estimate with a multiplier depending on the minimal edges. It has logarithmic order at bounded degree, and also at polynomial degree if every component has at most $\exp(O(\ln^2(er)))$ minimal edges. \href{https://hexagonmath.org/pdf/2612.04122v6\#page=25}{Proposition~6.1} gives containers with tests outside the fingerprint. Our size parameter in (B) is the requested cost scale $\delta qN$. Theorem~7 uses only the maximum degree and has coefficient $1/4$ in (30). Theorem~8 permits unbounded maximum degree but needs density for (31). Theorem~10 explains the distinction.
 
 \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3. Only the first row of Theorem~5 and applications using that row require the full probability hypothesis.
 

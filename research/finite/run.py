@@ -22,6 +22,7 @@ tests = (
     "twotime",
     "optimal",
     "intervals",
+    "degree",
     "barrier",
     "quota",
     "core_cases",

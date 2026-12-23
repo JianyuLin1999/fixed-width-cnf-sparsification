@@ -68,6 +68,19 @@ $$
 1. **概率。** 若 $\tau_q\ge4\delta qN$，希望 $p\ge Cq\log r$ 即可保证避开所有边的概率至多为 $e^{-\delta pN}$。
 2. **指纹。** 对每个独立集 $I$，用一对固定映射选出 $S\subseteq I$ 并仅由 $S$ 恢复容器 $A\supseteq I$。要求 $|S|\le C qN\log r/\delta$ 且 $\tau_q(H[A])\le\delta q|A|$。见[猜想 5.2](https://arxiv.org/pdf/2612.07914v1#page=18)。
 
+**按最大度或长边总数控制。** 只保留包含关系下极小的边。任选整数 $m\ge1$，记最大度为 $\Delta$，大小超过 $m$ 的极小边数为 $M$。当 $4m q\le p\le1$ 时，有以下[两项估计](../manuscripts/containers/bounds.pdf#page=26)。
+
+- 若 $\Delta\le m^m$，则[避边概率](lean/degree/DegreeTail.lean)至多为 $\exp(-p\tau_q/(4q))$，不要求费用达到给定密度。
+- 若 $M\le(4m)^{m-1}N$，则在 $q\le\delta$ 且 $\tau_q\ge4\delta qN$ 时，[避边概率](lean/degree/DegreeDensity.lean)至多为 $e^{-\delta pN}$。[横截集例子](../manuscripts/containers/bounds.pdf#page=32)说明这里不能直接删掉 $q\le\delta$。
+
+任一规模条件都给出长度至多 $16m qN/\delta$ 的[指纹](lean/degree/DegreeAllowance.lean)，并保证容器内每个子集均有避开指纹的局部覆盖。总量条件允许少数顶点集中大量长边。[证明](lean/degree/DegreeTotal.lean)按容器实际失去的顶点和原始长边计费，多组约束共享的边按最高费用计一次。
+
+若最大度或极小边总数与点数之比至多是 $r$ 的固定次幂，则两项倍率均可取 $O(\ln r/\ln\ln r)$，无须限制连通分量的大小。
+
+**总边数条件的边界。** 即使每个点都有边经过、全图连通、边长均为 $r$，而且边数几乎是连通所需的最少数量，[无截断估计](lean/degree/DegreeFanSharp.lean)仍需要至少对数阶的采样倍率。这个例子不满足猜想的费用密度前提。
+
+更一般地，固定 $q,a,c$ 后，要让 $c\tau_q(H)\le D_H(a)$ 对秩至多 $r$ 的所有超图成立，等价于要求它对[一个受限的等秩类](lean/degree/HubEquivalent.lean)成立。类中存在一点，与每个其他点恰好共处一条边。对任意预先指定的整数 $d\ge1$，还可要求 $(r-1)|H|\le(1+1/d)(N-1)$。归约保持概率估计的常数，但会改变费用相对于点数的比例。见[论文第 30–32 节](../manuscripts/containers/bounds.pdf#page=33)。
+
 **两个问题的关系。** 固定秩上界 $r$ 和倍率 $\kappa\gt0$，记 $D_H(a)$ 为以概率 $1-e^{-a}$ 独立采样时避边概率的负对数。第一个问题在倍率 $\kappa$ 下的断言，与对所有有限超图和所有 $q\gt0$ 成立的下式[等价](lean/intervals/WindowEquivalent.lean)。
 
 $$

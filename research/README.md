@@ -35,6 +35,7 @@ A separate [adaptive deletion problem](representations.md#typical-inputs) estima
 
 A test is a nonempty set of vertices. A cover supplies a test inside every edge. Write $\tau_q$ for its least possible total cost when a test of size $j$ costs $q^j$. How does this cost control the probability that a sample contains no complete edge?
 
+- [Degree and edge counts](avoidance.md#degree-and-total-number-of-edges) give multipliers $O(\ln r/\ln\ln r)$ for avoidance and fingerprints when the maximum degree or the number of minimal edges per vertex on average is polynomial in the rank $r$. No component bound is required. [The density requirement](avoidance.md#why-a-density-condition-matters) matters even for connected uniform hypergraphs.
 - [General bounds](avoidance.md) give exponential avoidance probabilities and short encodings of independent sets. For rank at most $r$, both estimates achieve logarithmic order in $r$ when $\ln(2+\delta qN)=O(\sqrt{\ln r})$. See the [parameter range and literature](avoidance.md#open-range) and [conditional reduction](regular.md).
 - [One fingerprint for many constraints](avoidance.md#one-fingerprint-for-many-constraints) gives local covers on every subset of a decoded container. The [conditional implication](avoidance.md#from-probabilities-to-local-covers) takes a multiplier $B\ln r$ for avoidance to $4B\ln r$ for fingerprints.
 - [High confidence](confidence.md) gives a sharp coefficient for the failure probability at cost at least $1/2$, and a two-term extremal estimate for fixed $r$ and cost threshold $0\lt T\le1$.
