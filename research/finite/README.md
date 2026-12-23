@@ -10,11 +10,12 @@ python3 run.py --only confidence
 python3 run.py
 ~~~
 
-The driver reruns twenty programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns twenty-one programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
 | [test_folded](test_folded.py) | Direct enumeration vs the [generator](folded.py), local equations and DIMACS formatting on four toy blocks |
+| [lifts](lifts.py) | All binary clauses on four coordinates, the two marginal bounds for a section, and whole-packet grouping on a cycle |
 | [confidence](confidence.py) | All 167 antichains without an empty edge on four points and 81 weight profiles, including every optimal cover at the rescaled weights |
 | [correction](correction.py) | Residual switching identities at unequal sampling probabilities and every discounted optimum for three singleton discounts |
 | [universality](universality.py) | Hosts on up to seven vertices, target types, exceptional vertices, and an exact recurrence over edge orders |
@@ -52,5 +53,7 @@ The [multiplicity transcript](expected/multiplicity.txt) counts labelled graphs 
 The [second width-two test](expected/stars.txt) compares the Hall condition to direct representability. First, compute disjoint covers from all signed relations at budget three. Second, count unions of two such covers by subset inversion. All remaining targets have a point missed by every sound piece, even with unbounded load. On twenty variables the program checks the given boxes by packed truth tables. The [Lean checker for the boxes](../lean/multiplicity/TilingCertificate.lean) uses a recursive partition test independent of the Python calculation.
 
 The [rank-two calculation](expected/dyad.txt) uses one representative of each unlabelled simple graph and tries every assignment of the listed weights on that representative. It uses integer arithmetic throughout. The all-time inequality with integral price remains open here on arbitrary graphs. The [bipartite calculation](expected/transport_pairs.txt) compares an augmenting-path algorithm with direct enumeration of all sets of singleton purchases. It checks exact powers for both the total flow and individual column loads. See [the rank-two note](../rank-two.md).
+
+**Projected binary pieces.** The [lift check](expected/lifts.txt) tests all 3,600 possible supports on four coordinates with both single-zero events nonempty and the joint zero forbidden. It removes the positive pair and intersects every remaining common clause of width at most two. It also checks both types of prescribed coordinates at every maximizer of score above one in 624 small lift tables. A separate calculation checks all 65,536 trigger sets on a cycle of packets. These small sets test the logic of the argument. The numerical hypotheses for the large folded construction are much stronger.
 
 Most programs use integers or fractions. The large instances in [the method test](expected/barrier.txt) include decimal calculations. Finite enumeration and numerical estimates cannot prove the asymptotic statements. The Python programs themselves have no end-to-end Lean proof.

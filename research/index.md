@@ -7,6 +7,8 @@ Start with the [directory map](#directory-map) or search the [selected names](en
 ~~~sh
 cd research
 python3 lookup.py Paper.constants
+python3 lookup.py Binary.Lift.constants
+python3 lookup.py Folded.field_curve
 ~~~
 
 [`lookup.py`](lookup.py) accepts a full name, suffix or substring. It reads the compiler's inventory and suggests a line number if a declaration is unambiguous. Add `--imports` to list direct imports or `--paths` to display tested proof dependencies. The lookup works without Lean.
@@ -15,7 +17,7 @@ python3 lookup.py Paper.constants
 
 | Directory | Subject and formal statements |
 | --- | --- |
-| [binary](lean/binary) | Width two, folded construction and joint degree profiles. [Formal model](lean/binary/PrintedModel.lean) and [four limits](lean/binary/PrintedLimits.lean) |
+| [binary](lean/binary) | Width two, folded construction and joint degree profiles. [Formal model](lean/binary/PrintedModel.lean), [four limits](lean/binary/PrintedLimits.lean), [projected limits](lean/binary/LiftLimits.lean) and [weighted lower bound](lean/binary/LiftExplicit.lean) |
 | [multiplicity](lean/multiplicity) | Load of signed covers, [structure of pieces](partition.md) and partitions. [Weighted inequality](lean/multiplicity/OverlapLower.lean), [limit](lean/multiplicity/OverlapLimit.lean), [refinement](lean/multiplicity/BistarRefine.lean), [one-clause test](lean/multiplicity/BistarCriterion.lean) and [partition limit](lean/multiplicity/BistarLimit.lean) |
 | [width](lean/width) | Growing width and uniform rate intervals. [Obstruction](lean/width/TunedBarrier.lean) and [sufficiency](lean/width/TunedCutoffs.lean) |
 | [projection](lean/projection) | Worst-case projection and witness budgets. [Two-sided bounds](lean/projection/AllScales.lean) and [closing the tree input](lean/projection/LinkedSharp.lean) |

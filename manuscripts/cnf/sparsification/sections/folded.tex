@@ -17,10 +17,11 @@ including the projections of that theorem.
 \end{theorem}
 
 \subsection{Points, rows and letters}
-Set $\delta=(\alpha/4)^2$ and fix integers $K\ge 10$, $t\ge1$ with
-$\delta(K+1)\ge22$ and $\delta t\ge16$. Choose $N$ so that
+Set $\eta=\alpha/2$, $\delta=\eta^2$ and $K=\lceil44/\eta\rceil$.
+Choose an integer $\ell$ with
 \[
-   x(1-\delta)S\le h=N^{K+1}<x(1-\delta/2)S.
+   x(1-\eta)S\le h=N^{K+1}<x(1-\eta/2)S,\qquad
+   N=\ell^{19},\quad t=\ell^9 .
 \]
 As in \eqref{eq:binary-mesh}, the first such power above the lower
 endpoint works for all sufficiently small rates. Take any prime
@@ -43,12 +44,12 @@ The $L$ symbols of $f$ are the points
  \qquad(0\le i<L).
 \]
 The evaluation windows are disjoint. We enlarge the symbols using
-the following fixed numbers of directions
+the following set of directions
 \[
  J=1+2bK\,2^{K+1}(2t),\quad C=2J,\quad
  D=\{0,\ldots,C-1\}\subset\mathbb F_p .
 \]
-With $a_j=(1,j,\ldots,j^K)$ define the packet of lines
+Thus $C=O_K(t)$ and $C^2=o(p)$. With $a_j=(1,j,\ldots,j^K)$ define the packet of lines
 $\mathcal N(z)=\bigcup_{j\in D}(z+\mathbb F_p a_j)$.
 For each polynomial, the letter $Y_f$ consists of the block points
 in $\bigcup_{i<L}\mathcal N(z_i(f))$. Use all separated pairs
@@ -129,7 +130,7 @@ Since $|U_j|\ge |A'|$ and $P\le 2^{K+1}h$, it follows that
  \frac{|E|}{P}\le \frac{JC}{p}+\frac{2^{K+1}(2t)K}{J}
       <\frac1b\le \frac{u^{K+1}}P
 \]
-once $p\ge2bJC$. A letter missing $A$ has all its centers in $E$,
+once $p\ge2bJC$, which holds for all large $\ell$. A letter missing $A$ has all its centers in $E$,
 for any such $g$. Apply Lemma~\ref{lem:folded-list}.
 \end{proof}
 
@@ -153,17 +154,19 @@ use one of at most $Cp$ centers covering $w_z$. This second center
 is distinct from $z$. The two centers determine at most one polynomial.
 \end{proof}
 
-We claim \eqref{eq:two-retain} for the new blocks with
+We claim \eqref{eq:two-retain} for these blocks with
 \[
-       B=p^{K-10},\qquad q=B/M=p^{-K-6}.
+   B=p^{K-10},\qquad q=B/M=p^{-K-6},\qquad
+   \rho=1/t,\quad r=\ell^8,\quad D_*=\exp(1/\ell^7).
 \]
-Suppose it fails. Choose the section $Z$ of accepted words, the free
-indices $I$ and the deficient block $i\in I$ as in the proof of
-Lemma~\ref{lem:two-retain}. Under the uniform law on $Z$ a prescription
-of $s$ letters at distinct free indices has probability at most $q^s$.
-Since $2aq<1$, the all-one test still succeeds, and each exceptional
-point in block $i$ has a prescribed target as in \eqref{eq:binary-query}.
-Use $g(v)$ for its target, including the target block index.
+Here the exponent of $D_*$ in \eqref{eq:two-retain} counts the
+auxiliary bits, independently of the geometric constant $b$ above.
+Suppose the bound fails. Choose the same maximizing section $Z$,
+free indices $I,A$ and deficient block $i$ as in the proof of
+Lemma~\ref{lem:two-retain}. A prescription of $s$ letters in distinct
+free blocks has probability at most $q^s$. For each exceptional point
+choose a target as in \eqref{eq:binary-query}. Use $g(v)$ for that
+target, including its block index, and set $c=Cp$.
 
 \paragraph{Internal targets.}
 Suppose that $h/t$ or more exceptional sources have targets in block $i$.
@@ -176,72 +179,73 @@ must cover the target. For each $v$, at most $(Cp)^2$ pairs of centers
 are possible and each determines at most one letter index. Hence
 $1\le q(p^K+h(Cp)^2)=o(1)$, a contradiction.
 
-\paragraph{External targets.}
-Suppose instead that a set $A$ of at least $3h/t$ exceptional sources
-has targets outside block $i$. A line in a target block includes the
-name of that block. For each such line of a permitted direction let
-$S_\ell$ be the set of sources in $A$ whose targets lie on it.
-Then $\sum_\ell |S_\ell|\le Ch$. Fix $R=1+2tKC^2$. At most $R$
-lines have $|S_\ell|\ge Ch/R$. If the union of their source sets has
-size at least $h/t$, the source letter either misses this union or
-a point on one of these lines is forced to zero. There are at most
-$Rp$ such target points, so $1\le q(p^K+Rp\,a)=o(1)$.
-
-Put the remaining lines into $R$ classes, always assigning the next
-line to a class of smallest total source count. Its previous count
-is at most $Ch/R$ and each addition costs at most $Ch/R$. Thus each
-class accounts for at most $2Ch/R$ sources. A union of $K$ packets
-uses at most $KC$ lines. Remove the sources of all heavy lines and
-of all classes represented by the other lines of these packets.
-At least
+\paragraph{Many targets in one other block.}
+Suppose a set $A_0$ of at least $3h/t$ sources has targets in a
+single free block $j\ne i$. For every center $z\in V$ put
 \[
-       |A|-h/t-(KC)\,2Ch/R\ \ge\ h/t
+ E_z=\{v\in A_0:g(v)\text{ lies in }\mathcal N(z)\text{ in block }j\}.
 \]
-sources remain. Their targets all avoid the union. As the packets
-vary, there are at most $2^R$ possibilities for this remaining
-set, one for each subset of classes.
-By Lemma~\ref{lem:folded-mix}, apart from at most $2^R p^K$ source
-letters, the targets triggered by a source letter cannot fit in
-$K$ packets across the external blocks.
+If $|E_z|\ge h/t$, the letter in block $i$ misses $E_z$ or the one in
+block $j$ meets this packet. This gives $1\le q(p^K+ca)=o(1)$.
+Thus all sets have size below $h/t$. Since every target belongs to at
+most $c$ packets, $\sum_z |E_z|\le hc$. Distribute the sets among
+$tc$ classes, each time choosing a class of smallest total size.
+Before adding a set the chosen total is at most $h/t$, so each final
+union has size at most $2h/t$.
 
-Fix any other source letter. If the triggered targets meet at least
-$K$ blocks, select one target in each of $K$ such blocks. The joint
-probability, including the fixed source letter, is at most $q(aq)^K$.
-Otherwise there is some block whose triggered targets do not fit in
-a single packet. Lemma~\ref{lem:folded-common} bounds its letter
-choices by $(Cp)^2$. The joint probability is at most $q^2(Cp)^2$.
-Adding the three costs gives the contradiction
+For each class the complement of its union in $A_0$ has at least
+$h/t$ points. At most $tc\,p^K$ source letters miss any one of
+these complements, by Lemma~\ref{lem:folded-mix}. Every other source
+letter triggers a set of targets which cannot lie in a single packet.
+Indeed, the class containing $E_z$ supplies a triggered source
+outside $E_z$ for every candidate center $z$. By
+Lemma~\ref{lem:folded-common} at most $c^2$ target letters can realize
+this set. The two-block probability estimate now gives
 \[
-       1\le 2^R p^K q+M\big(q^2(Cp)^2+q(aq)^K\big)=o(1).
+       1\le tc\,p^K q + M q^2 c^2=o(1).
 \]
-All constants here precede $p$. In particular $R$ does not grow with
-the number of blocks. The estimates also hold if one forms the line
-classes using the entire domain of a fixed extension of $g$, then
-intersects with $A$.
+Here $tC=o(p)$, so the number of complements is polynomial in $p$.
+
+\paragraph{Targets spread among blocks.}
+Each external block receives fewer than $3h/t$ sources. If at least
+$6Kh/t$ sources have external targets, group them by target block.
+Accumulate whole groups until their size reaches $3h/t$, stopping
+below $6h/t$. Repeat to get $K$ classes with disjoint sets of target
+blocks. At most $Kp^K$ source letters miss at least one class.
+For each other source letter select a triggered target in each class.
+These targets prescribe a point in each of $K$ distinct free blocks,
+giving at most $a$ choices in each. Hence
+\[
+       1\le Kp^K q + Mq(aq)^K=o(1).
+\]
+Indeed $aq=Cp^{-9}$ and $Mq=p^{K-10}$.
 
 \paragraph{Conclusion.}
-There are fewer than $4h/t$ exceptional sources. By the two-zero test,
-\[
-  2e_i\ge h^2-h\big(8h/t+aCp^2+1\big)\ge (1-\delta)h^2
-\]
-for large $p$, which proves \eqref{eq:two-retain}. Now
+The total number of exceptional sources is below $(6K+1)h/t$.
+We have $p^K\le 4h$ eventually, so the miss bound applies at $\rho=1/t$.
+Also $4hq=O(p^{-5})$, $D_*^r=e^\ell$, and \eqref{eq:bit-fees} holds.
+The auxiliary-bit and compatibility arguments in the proof of
+Lemma~\ref{lem:two-retain} now apply verbatim. In \eqref{eq:restore}
+we may use $e<(6K+2)h/t$, $c_0=aCp^2+1=o(h)$ and $r\rho=1/\ell$.
+This contradicts deficiency, proving \eqref{eq:two-retain}.
+Since $h\ge\eps^{-1}$ eventually,
 \[
     \ln B\ge \frac{K-10}{K+1}\ln h
-       \ge(1-\delta/2)\ln(1/\eps),\qquad
-    \eps h\ln 2<x\ln B .
+       \ge(1-\eta/4)\ln(1/\eps),\qquad
+    \ln D_* = h^{-7/(19(K+1))}\le\eps^{\alpha/256}
 \]
-The passage to the profile, including projections, is identical to
-Section~\ref{sec:binary}. This proves the mathematical bounds in
-Theorem~\ref{thm:folded}.
+by $19(K+1)\alpha\le1710<7\cdot256$. Thus \eqref{eq:paid-gap}
+and the deductions from it apply without change. This proves the
+profile in Theorem~\ref{thm:folded}.
 
 \subsection{Generating the clauses}
 
 To generate the whole block, enumerate the polynomials. For each one
 compute its symbol packets, retaining the points of the chosen grid.
 Mark every pair in the resulting letter. The unmarked distinct pairs
-are precisely the positive clauses to emit. For fixed $K,t$, generating
+are precisely the positive clauses to emit. For fixed $K$, generating
 all symbols and enumerating the points of their packets costs
-$O_{K,t}(Mp^2)$ operations. The work of marking pairs is bounded by
+$O_K(MCp^2)$ operations. The work of marking pairs is bounded by
 \[
            \sum_f |Y_f|^2\le M(Cp^2)^2=C^2p^{2K}=o(h^2).
 \]
@@ -262,7 +266,8 @@ satisfy the $K$ linear equations
 \]
 For two distinct points test all $(CL)^2$ pairs of direction and row
 choices, allowing the same row. A common solution means that the pair
-is absent. This gives $O_{K,t}(p^2)$ field operations per query after
-selecting the prime and generator. The reference implementation also
+is absent. This takes $O_K(C^2p^2)$ field operations per query after
+selecting the prime and generator. There are at most $p^3$ systems
+for all large $\ell$ since $C^2\le p$. The reference implementation also
 includes small tests with reduced parameters, outside the asymptotic
 guarantee.

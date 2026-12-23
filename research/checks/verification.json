@@ -185,6 +185,211 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Binary.Lift.Against": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Compatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Family.dense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Family.point_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.FeasibleAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Prices.curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Prices.many": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Prices.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Prices.retention": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.Subpower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.aggregate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.calibrate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.capped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.choiceAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.compatible_lifts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.constants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.designs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.few_cold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.few_implications": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.few_locks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.few_opponents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.few_sources": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.linear_constants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.meanCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.polylog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.positivePair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.present": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.quantile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.quantitative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.trimmed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.variational": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Binary.Lift.weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Binary.Multiplicity.Bounded.debit": [
       "Classical.choice",
       "Quot.sound",
@@ -13729,12 +13934,22 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Folded.Base.diffuse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Folded.Base.external": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "Flagship.Folded.Base.few": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.Base.few_targets": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -13764,6 +13979,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Folded.Base.one_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.Base.packet_rare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Folded.Base.point": [
       "Classical.choice",
       "Quot.sound",
@@ -13784,6 +14009,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Folded.Base.single_packet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.Base.sparse_queries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Folded.Base.support": [
       "Classical.choice",
       "Quot.sound",
@@ -13795,6 +14030,21 @@
       "propext"
     ],
     "Flagship.Folded.Closed.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.FieldCurve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.FieldCurve.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.FieldTest": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -13825,6 +14075,21 @@
       "propext"
     ],
     "Flagship.Folded.Frame.single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.LargeField.marks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.LargeField.prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.LargeField.tests": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -13869,6 +14134,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Folded.ScalePoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.ScalePoint.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Folded.Threshold.base": [
       "Classical.choice",
       "Quot.sound",
@@ -13899,6 +14174,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Folded.dimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Folded.equation_test": [
       "Classical.choice",
       "Quot.sound",
@@ -13909,7 +14189,22 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Folded.explicit_projected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Folded.fees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.field_curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.field_subpower": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -13925,6 +14220,11 @@
       "propext"
     ],
     "Flagship.Folded.interpolate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.large_fields": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -14005,6 +14305,11 @@
       "propext"
     ],
     "Flagship.Folded.through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Folded.tolls": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -18581,20 +18886,60 @@
     "LetterRestore",
     "LetterSections",
     "LibrarySizes",
+    "LiftAllowances",
+    "LiftAlphabet",
     "LiftAverage",
     "LiftBarrier",
+    "LiftBins",
+    "LiftBounds",
+    "LiftBudget",
+    "LiftCalibration",
+    "LiftChoices",
+    "LiftClause",
+    "LiftConflicts",
+    "LiftCosts",
+    "LiftCurve",
+    "LiftDesign",
+    "LiftDirections",
+    "LiftEmbedding",
+    "LiftExplicit",
+    "LiftField",
+    "LiftFieldCap",
+    "LiftFieldMesh",
+    "LiftFieldPower",
+    "LiftFieldPrice",
+    "LiftFieldSize",
+    "LiftGeneration",
+    "LiftImplications",
     "LiftInduce",
     "LiftInput",
+    "LiftLimits",
+    "LiftLoad",
+    "LiftMeters",
+    "LiftModel",
+    "LiftMoments",
+    "LiftOneBlock",
+    "LiftOriginal",
     "LiftPacking",
     "LiftPlan",
     "LiftPower",
+    "LiftPrices",
+    "LiftProfile",
+    "LiftQuantiles",
     "LiftReserve",
+    "LiftRetention",
+    "LiftSections",
+    "LiftSeparatedBlocks",
     "LiftSharp",
     "LiftShuffle",
+    "LiftSinglePacket",
     "LiftStock",
     "LiftTiles",
+    "LiftTolls",
     "LiftTransfer",
     "LiftTrials",
+    "LiftUnion",
+    "LiftZeros",
     "LiftingAlerts",
     "LightReserve",
     "LineSpectrum",
@@ -19811,7 +20156,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "a1a37a0db98e92995d1e66c15b64261f86097dd7054d88acbadfc4c2a29e0f06",
+    "research/endpoints.txt": "c7691db423949000cd97f0e6a75bbb28e50144fa23b4bb01e79b8c2cebc480b2",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -22778,17 +23123,123 @@
     "LibrarySizes": [
       "PatternBound"
     ],
+    "LiftAllowances": [
+      "LiftLimits"
+    ],
+    "LiftAlphabet": [
+      "LargeAlphabet",
+      "LiftRetention"
+    ],
     "LiftAverage": [
       "LiftTiles"
     ],
     "LiftBarrier": [
       "LiftTrials"
     ],
+    "LiftBins": [
+      "PacketShared"
+    ],
+    "LiftBounds": [
+      "LiftModel"
+    ],
+    "LiftBudget": [
+      "LiftCurve",
+      "PrintedLimits"
+    ],
+    "LiftCalibration": [
+      "LiftDesign"
+    ],
+    "LiftChoices": [
+      "Existential"
+    ],
+    "LiftClause": [
+      "LiftChoices"
+    ],
+    "LiftConflicts": [
+      "LiftZeros"
+    ],
+    "LiftCosts": [
+      "LiftEmbedding"
+    ],
+    "LiftCurve": [
+      "LiftCalibration",
+      "LiftUnion"
+    ],
+    "LiftDesign": [
+      "BinaryCalibration",
+      "LiftPrices"
+    ],
+    "LiftDirections": [
+      "PacketSystem"
+    ],
+    "LiftEmbedding": [
+      "LiftProfile"
+    ],
+    "LiftExplicit": [
+      "LiftCurve",
+      "LiftFieldMesh",
+      "PacketOutput"
+    ],
+    "LiftField": [
+      "LiftFieldSize",
+      "LiftImplications",
+      "LiftRetention"
+    ],
+    "LiftFieldCap": [
+      "LiftExplicit",
+      "LiftProfile"
+    ],
+    "LiftFieldMesh": [
+      "LiftField",
+      "LiftFieldPower",
+      "PacketMesh"
+    ],
+    "LiftFieldPower": [
+      "LiftCalibration",
+      "LiftFieldPrice"
+    ],
+    "LiftFieldPrice": [
+      "LargeAlphabet",
+      "LiftDirections"
+    ],
+    "LiftFieldSize": [
+      "LiftFieldPrice"
+    ],
+    "LiftGeneration": [
+      "LiftExplicit"
+    ],
+    "LiftImplications": [
+      "LiftSeparatedBlocks",
+      "LiftZeros"
+    ],
     "LiftInduce": [
       "LiftTransfer"
     ],
     "LiftInput": [
       "LiftInduce"
+    ],
+    "LiftLimits": [
+      "LiftBounds"
+    ],
+    "LiftLoad": [
+      "LiftOriginal"
+    ],
+    "LiftMeters": [
+      "LiftModel",
+      "OccurrenceMoments"
+    ],
+    "LiftModel": [
+      "LiftCosts"
+    ],
+    "LiftMoments": [
+      "LiftMeters"
+    ],
+    "LiftOneBlock": [
+      "LiftSinglePacket"
+    ],
+    "LiftOriginal": [
+      "LiftClause",
+      "LiftConflicts"
     ],
     "LiftPacking": [
       "LiftBarrier"
@@ -22799,8 +23250,29 @@
     "LiftPower": [
       "LiftPacking"
     ],
+    "LiftPrices": [
+      "LiftAlphabet",
+      "PricedAlphabet"
+    ],
+    "LiftProfile": [
+      "LiftBudget"
+    ],
+    "LiftQuantiles": [
+      "LiftMeters"
+    ],
     "LiftReserve": [
       "LiftPower"
+    ],
+    "LiftRetention": [
+      "BinaryLaw",
+      "LiftLoad"
+    ],
+    "LiftSections": [
+      "LetterRestore",
+      "LiftChoices"
+    ],
+    "LiftSeparatedBlocks": [
+      "LiftOneBlock"
     ],
     "LiftSharp": [
       "LiftPlan"
@@ -22809,17 +23281,32 @@
       "PivotSharp",
       "PivotSupply"
     ],
+    "LiftSinglePacket": [
+      "LiftTolls"
+    ],
     "LiftStock": [
       "LiftInput"
     ],
     "LiftTiles": [
       "LiftShuffle"
     ],
+    "LiftTolls": [
+      "LiftBins",
+      "PacketRates"
+    ],
     "LiftTransfer": [
       "LiftReserve"
     ],
     "LiftTrials": [
       "LiftAverage"
+    ],
+    "LiftUnion": [
+      "EnvelopeLower",
+      "LiftRetention"
+    ],
+    "LiftZeros": [
+      "BinaryRetention",
+      "LiftSections"
     ],
     "LiftingAlerts": [
       "CountingAlerts"
@@ -30420,6 +30907,14 @@
       "declarations": 19,
       "theorems": 16
     },
+    "LiftAllowances": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "LiftAlphabet": {
+      "declarations": 2,
+      "theorems": 2
+    },
     "LiftAverage": {
       "declarations": 6,
       "theorems": 5
@@ -30428,6 +30923,90 @@
       "declarations": 5,
       "theorems": 5
     },
+    "LiftBins": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "LiftBounds": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "LiftBudget": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "LiftCalibration": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "LiftChoices": {
+      "declarations": 5,
+      "theorems": 2
+    },
+    "LiftClause": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "LiftConflicts": {
+      "declarations": 6,
+      "theorems": 3
+    },
+    "LiftCosts": {
+      "declarations": 22,
+      "theorems": 11
+    },
+    "LiftCurve": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "LiftDesign": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "LiftDirections": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "LiftEmbedding": {
+      "declarations": 16,
+      "theorems": 14
+    },
+    "LiftExplicit": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "LiftField": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "LiftFieldCap": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "LiftFieldMesh": {
+      "declarations": 16,
+      "theorems": 10
+    },
+    "LiftFieldPower": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "LiftFieldPrice": {
+      "declarations": 13,
+      "theorems": 12
+    },
+    "LiftFieldSize": {
+      "declarations": 26,
+      "theorems": 20
+    },
+    "LiftGeneration": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "LiftImplications": {
+      "declarations": 2,
+      "theorems": 2
+    },
     "LiftInduce": {
       "declarations": 7,
       "theorems": 5
@@ -30435,6 +31014,34 @@
     "LiftInput": {
       "declarations": 13,
       "theorems": 13
+    },
+    "LiftLimits": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "LiftLoad": {
+      "declarations": 18,
+      "theorems": 12
+    },
+    "LiftMeters": {
+      "declarations": 10,
+      "theorems": 6
+    },
+    "LiftModel": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "LiftMoments": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "LiftOneBlock": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "LiftOriginal": {
+      "declarations": 11,
+      "theorems": 8
     },
     "LiftPacking": {
       "declarations": 11,
@@ -30448,9 +31055,33 @@
       "declarations": 21,
       "theorems": 18
     },
+    "LiftPrices": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "LiftProfile": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "LiftQuantiles": {
+      "declarations": 1,
+      "theorems": 1
+    },
     "LiftReserve": {
       "declarations": 7,
       "theorems": 7
+    },
+    "LiftRetention": {
+      "declarations": 15,
+      "theorems": 9
+    },
+    "LiftSections": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "LiftSeparatedBlocks": {
+      "declarations": 2,
+      "theorems": 2
     },
     "LiftSharp": {
       "declarations": 3,
@@ -30460,12 +31091,20 @@
       "declarations": 8,
       "theorems": 7
     },
+    "LiftSinglePacket": {
+      "declarations": 1,
+      "theorems": 1
+    },
     "LiftStock": {
       "declarations": 6,
       "theorems": 6
     },
     "LiftTiles": {
       "declarations": 8,
+      "theorems": 7
+    },
+    "LiftTolls": {
+      "declarations": 13,
       "theorems": 7
     },
     "LiftTransfer": {
@@ -30475,6 +31114,14 @@
     "LiftTrials": {
       "declarations": 9,
       "theorems": 7
+    },
+    "LiftUnion": {
+      "declarations": 15,
+      "theorems": 8
+    },
+    "LiftZeros": {
+      "declarations": 9,
+      "theorems": 6
     },
     "LiftingAlerts": {
       "declarations": 6,
@@ -35360,6 +36007,47 @@
     "Flagship.Binary.Flat.source": "LetterProjection",
     "Flagship.Binary.Flat.targets": "QueryPrices",
     "Flagship.Binary.JointAt.all": "TwoResources",
+    "Flagship.Binary.Lift.Against": "LiftProfile",
+    "Flagship.Binary.Lift.Compatible": "LiftChoices",
+    "Flagship.Binary.Lift.Curve": "LiftUnion",
+    "Flagship.Binary.Lift.Family.dense": "LiftRetention",
+    "Flagship.Binary.Lift.Family.point_degree": "LiftLoad",
+    "Flagship.Binary.Lift.FeasibleAt": "LiftModel",
+    "Flagship.Binary.Lift.Hard": "LiftProfile",
+    "Flagship.Binary.Lift.Prices.curve": "LiftCurve",
+    "Flagship.Binary.Lift.Prices.many": "LiftUnion",
+    "Flagship.Binary.Lift.Prices.one": "LiftRetention",
+    "Flagship.Binary.Lift.Prices.retention": "LiftRetention",
+    "Flagship.Binary.Lift.Subpower": "LiftBudget",
+    "Flagship.Binary.Lift.aggregate": "LiftMeters",
+    "Flagship.Binary.Lift.bill": "LiftEmbedding",
+    "Flagship.Binary.Lift.calibrate": "LiftCalibration",
+    "Flagship.Binary.Lift.capped": "LiftProfile",
+    "Flagship.Binary.Lift.choiceAt": "LiftChoices",
+    "Flagship.Binary.Lift.compatible_lifts": "LiftOriginal",
+    "Flagship.Binary.Lift.constants": "LiftLimits",
+    "Flagship.Binary.Lift.designs": "LiftDesign",
+    "Flagship.Binary.Lift.few_cold": "LiftZeros",
+    "Flagship.Binary.Lift.few_implications": "LiftZeros",
+    "Flagship.Binary.Lift.few_locks": "LiftConflicts",
+    "Flagship.Binary.Lift.few_opponents": "LiftConflicts",
+    "Flagship.Binary.Lift.few_sources": "LiftConflicts",
+    "Flagship.Binary.Lift.linear": "LiftAllowances",
+    "Flagship.Binary.Lift.linear_constants": "LiftAllowances",
+    "Flagship.Binary.Lift.meanCost": "LiftMoments",
+    "Flagship.Binary.Lift.moments": "LiftMoments",
+    "Flagship.Binary.Lift.paid": "LiftUnion",
+    "Flagship.Binary.Lift.polylog": "LiftAllowances",
+    "Flagship.Binary.Lift.positivePair": "LiftClause",
+    "Flagship.Binary.Lift.present": "LiftOriginal",
+    "Flagship.Binary.Lift.profile": "LiftProfile",
+    "Flagship.Binary.Lift.quantile": "LiftQuantiles",
+    "Flagship.Binary.Lift.quantitative": "LiftBounds",
+    "Flagship.Binary.Lift.restore": "LiftSections",
+    "Flagship.Binary.Lift.threshold": "LiftCurve",
+    "Flagship.Binary.Lift.trimmed": "LiftMeters",
+    "Flagship.Binary.Lift.variational": "LiftMoments",
+    "Flagship.Binary.Lift.weighted": "LiftCurve",
     "Flagship.Binary.Multiplicity.Bounded.debit": "OverlapBalance",
     "Flagship.Binary.Multiplicity.Boxes.Cell.budget": "TilingCell",
     "Flagship.Binary.Multiplicity.Boxes.Cell.narrow": "TilingCell",
@@ -38093,26 +38781,38 @@
     "Flagship.Folded.Base.avoid_two": "PacketQueries",
     "Flagship.Folded.Base.covers": "PacketForcing",
     "Flagship.Folded.Base.cross": "PacketCounts",
+    "Flagship.Folded.Base.diffuse": "LiftSeparatedBlocks",
     "Flagship.Folded.Base.external": "PacketAlternatives",
     "Flagship.Folded.Base.few": "PacketClean",
+    "Flagship.Folded.Base.few_targets": "LiftImplications",
     "Flagship.Folded.Base.fit": "PacketInternal",
     "Flagship.Folded.Base.internal": "PacketInternal",
     "Flagship.Folded.Base.letter_size": "PacketCounts",
     "Flagship.Folded.Base.marking": "PacketOutput",
     "Flagship.Folded.Base.no_internal": "PacketShared",
+    "Flagship.Folded.Base.one_block": "LiftOneBlock",
+    "Flagship.Folded.Base.packet_rare": "LiftBins",
     "Flagship.Folded.Base.point": "PacketCounts",
     "Flagship.Folded.Base.ready": "PacketPrice",
     "Flagship.Folded.Base.scarce": "PacketQueries",
     "Flagship.Folded.Base.shared": "PacketShared",
+    "Flagship.Folded.Base.single_packet": "LiftSinglePacket",
+    "Flagship.Folded.Base.sparse_queries": "LiftImplications",
     "Flagship.Folded.Base.support": "PacketFees",
     "Flagship.Folded.Certified.lower": "PacketDeterministic",
     "Flagship.Folded.Closed.estimate": "AxisLoss",
+    "Flagship.Folded.FieldCurve": "LiftExplicit",
+    "Flagship.Folded.FieldCurve.choose": "LiftExplicit",
+    "Flagship.Folded.FieldTest": "LiftFieldCap",
     "Flagship.Folded.Frame.base": "PacketLetters",
     "Flagship.Folded.Frame.pair": "FoldedFibres",
     "Flagship.Folded.Frame.polynomial": "FoldedInterpolate",
     "Flagship.Folded.Frame.resolve": "FoldedSymbols",
     "Flagship.Folded.Frame.short_list": "FoldedList",
     "Flagship.Folded.Frame.single": "FoldedFibres",
+    "Flagship.Folded.LargeField.marks": "LiftGeneration",
+    "Flagship.Folded.LargeField.prices": "LiftField",
+    "Flagship.Folded.LargeField.tests": "LiftGeneration",
     "Flagship.Folded.MeshPoint.budget": "PacketMesh",
     "Flagship.Folded.MeshPoint.certified": "PacketCertificate",
     "Flagship.Folded.Mix.missing": "AxisSampling",
@@ -38121,18 +38821,25 @@
     "Flagship.Folded.Ready.many": "PacketCurve",
     "Flagship.Folded.Ready.one_piece": "PacketCurve",
     "Flagship.Folded.Ready.retention": "PacketPrice",
+    "Flagship.Folded.ScalePoint": "LiftFieldMesh",
+    "Flagship.Folded.ScalePoint.uniform": "LiftExplicit",
     "Flagship.Folded.Threshold.base": "PacketThreshold",
     "Flagship.Folded.Threshold.ready": "PacketSystem",
     "Flagship.Folded.available": "PacketMesh",
     "Flagship.Folded.clause_test": "PacketOutput",
     "Flagship.Folded.concrete_mix": "PacketDirections",
     "Flagship.Folded.deterministic_lower": "PacketDeterministic",
+    "Flagship.Folded.dimension": "LiftFieldPower",
     "Flagship.Folded.equation_test": "PacketAccess",
     "Flagship.Folded.explicit_curve": "PacketDeterministic",
+    "Flagship.Folded.explicit_projected": "LiftFieldCap",
     "Flagship.Folded.fees": "PacketRates",
+    "Flagship.Folded.field_curve": "LiftExplicit",
+    "Flagship.Folded.field_subpower": "LiftFieldCap",
     "Flagship.Folded.fold_to_root": "FoldedLocator",
     "Flagship.Folded.generator": "FoldedMessage",
     "Flagship.Folded.interpolate": "FoldedInterpolate",
+    "Flagship.Folded.large_fields": "LiftFieldSize",
     "Flagship.Folded.line_congestion": "AxisPacket",
     "Flagship.Folded.line_size": "AxisLine",
     "Flagship.Folded.local_access": "PacketOutput",
@@ -38149,6 +38856,7 @@
     "Flagship.Folded.slot_inj": "FoldedMessage",
     "Flagship.Folded.threshold_top": "PacketThreshold",
     "Flagship.Folded.through": "AxisPacket",
+    "Flagship.Folded.tolls": "LiftTolls",
     "Flagship.Folded.unique_axis": "AxisLine",
     "Flagship.Geometry.containment": "Geometry",
     "Flagship.Geometry.specified": "Geometry",
@@ -39802,20 +40510,60 @@
     "LetterRestore",
     "LetterSections",
     "LibrarySizes",
+    "LiftAllowances",
+    "LiftAlphabet",
     "LiftAverage",
     "LiftBarrier",
+    "LiftBins",
+    "LiftBounds",
+    "LiftBudget",
+    "LiftCalibration",
+    "LiftChoices",
+    "LiftClause",
+    "LiftConflicts",
+    "LiftCosts",
+    "LiftCurve",
+    "LiftDesign",
+    "LiftDirections",
+    "LiftEmbedding",
+    "LiftExplicit",
+    "LiftField",
+    "LiftFieldCap",
+    "LiftFieldMesh",
+    "LiftFieldPower",
+    "LiftFieldPrice",
+    "LiftFieldSize",
+    "LiftGeneration",
+    "LiftImplications",
     "LiftInduce",
     "LiftInput",
+    "LiftLimits",
+    "LiftLoad",
+    "LiftMeters",
+    "LiftModel",
+    "LiftMoments",
+    "LiftOneBlock",
+    "LiftOriginal",
     "LiftPacking",
     "LiftPlan",
     "LiftPower",
+    "LiftPrices",
+    "LiftProfile",
+    "LiftQuantiles",
     "LiftReserve",
+    "LiftRetention",
+    "LiftSections",
+    "LiftSeparatedBlocks",
     "LiftSharp",
     "LiftShuffle",
+    "LiftSinglePacket",
     "LiftStock",
     "LiftTiles",
+    "LiftTolls",
     "LiftTransfer",
     "LiftTrials",
+    "LiftUnion",
+    "LiftZeros",
     "LiftingAlerts",
     "LightReserve",
     "LineSpectrum",
@@ -41251,6 +41999,46 @@
     "research/lean/binary/LetterProjection.lean": "1f8a97d59d5dfdc9623a7d8dde811ef341b9cd3112bcbfdcac5d1fa06065423c",
     "research/lean/binary/LetterRestore.lean": "b7c64a4d753cd3714b50357ff37597ae18e1665bb485248d1f923bd98254def1",
     "research/lean/binary/LetterSections.lean": "7b00fd45b32b5b2bddad4268a6cf58d32341a4162e0217e33bc9351c09a5a7ff",
+    "research/lean/binary/LiftAllowances.lean": "bfc78f257844d46aac12f1315cf9887a982cf895f004e0b997067328d02ffd35",
+    "research/lean/binary/LiftAlphabet.lean": "7d1b54a1f53bc234794571a76a656f69dad1ea80dc739b163606aa8f18885ed9",
+    "research/lean/binary/LiftBins.lean": "990a0ab038858c6fb8bb0c4f66e03e9ae30710a8025516a21bf3ef59016090f6",
+    "research/lean/binary/LiftBounds.lean": "5f60b43dee5ec6501b76b90a266f58a1ed675545e033589706f844a27400d506",
+    "research/lean/binary/LiftBudget.lean": "ec619bbe20171399168867110cd50d215a2869bf817792612676543f06cce521",
+    "research/lean/binary/LiftCalibration.lean": "c6649cfb0f105165aa285cae45aada647f50d1b59779ee916c7e5c2c8eb391f6",
+    "research/lean/binary/LiftChoices.lean": "f24e9737bc3891970ad42dcf3738b625cb1d1ac61aa1bc70193141f95528cfbd",
+    "research/lean/binary/LiftClause.lean": "d36e810d199f28298669d6509fb96412a437136a1fc244eb01fc11b8a39f7207",
+    "research/lean/binary/LiftConflicts.lean": "dc2535f79e7767e7e388c35a7b8680d866084bcdd16cd9e4fb72f03709198df9",
+    "research/lean/binary/LiftCosts.lean": "449cba988dc62fa4b4a40c8b358e6210e9f2c59de21954e9d27c2742336fe72a",
+    "research/lean/binary/LiftCurve.lean": "68812885a1d6107a3ce9ee0c7d713b4cee8283080263ab8ef2a34c9aa5beef03",
+    "research/lean/binary/LiftDesign.lean": "f752c2429da712c51a1f9c8ba00de6dd182879b1640678b809be4568429b86f4",
+    "research/lean/binary/LiftDirections.lean": "d630fb799f10038a6353da2336928b1ff5849c2d0ba8112e697eb8613169ac14",
+    "research/lean/binary/LiftEmbedding.lean": "2453772b78e5875ed5c3f152b436e9635dc423a76e3750f4d1159f315661ea6f",
+    "research/lean/binary/LiftExplicit.lean": "edff9aeb099ff214407849490f20c832deeafd11691bc85faf842052ef8bc6b1",
+    "research/lean/binary/LiftField.lean": "7659492332fce10a0114f21b003708501747e332c747b891a740954f7d162f5c",
+    "research/lean/binary/LiftFieldCap.lean": "bf02d6a64b725d227980a46473fab624d9621d122b4e476c65eae5105bc5314f",
+    "research/lean/binary/LiftFieldMesh.lean": "a2663322464296b0a929ac4957b5d74c02816a1046fde523998e90f146bdd129",
+    "research/lean/binary/LiftFieldPower.lean": "3f867e027b7f856928db2b91f08470076fd2cd62638207045a1d2124e5e74227",
+    "research/lean/binary/LiftFieldPrice.lean": "f941cd5e6deffe9149ba52417e68469748112a84d7391a99205d005d0297510d",
+    "research/lean/binary/LiftFieldSize.lean": "2be1f7e499b66890c12a7bbb40eb69bb73db1d0b7ff7778556c4b9c3c80c9e0f",
+    "research/lean/binary/LiftGeneration.lean": "a11b0a76003b46f4fd56444c1b236ad2c4702dee17684f0be02af03d8e870c55",
+    "research/lean/binary/LiftImplications.lean": "45add06c6c261b3423d6c5b8e2a108bea19051d15af55abf4673f3fed63d0395",
+    "research/lean/binary/LiftLimits.lean": "887b963678f8479e9f52e2e4a871a3308a37b316b82ea816f1d95b36a3b4a315",
+    "research/lean/binary/LiftLoad.lean": "9883381e42f4e3ee4540b0fd8ad1540213a4b27a619ed46c5c001ba232e1bc9f",
+    "research/lean/binary/LiftMeters.lean": "a35533e8d1c36eaa218ced4d7067157a5703a147de9f42ec2748515958b27d54",
+    "research/lean/binary/LiftModel.lean": "6b513d843c3466947c73f60a068126dcc95906b7916e9c24281dd0f7eb2c2a13",
+    "research/lean/binary/LiftMoments.lean": "024bc4d05d5fb7bf7079e8c3d7e50bfa816e58b0869e565c56fd95c8b70bb3af",
+    "research/lean/binary/LiftOneBlock.lean": "9f53cb31e1c2730dfd11583954711ba054ec56805933526fa1eda646e4968461",
+    "research/lean/binary/LiftOriginal.lean": "d4143161b27f931acde9f449e47755f9e1d63c5deea0476cb99d08d058aa7bfd",
+    "research/lean/binary/LiftPrices.lean": "3ddfd776b4f3cc6fe6ad793fc4fe47d24b78cbb2ec237c5c761b8bd7a6b6cb36",
+    "research/lean/binary/LiftProfile.lean": "b1a7a395b0271403fb38d14cc98ed841f1331f270fe6545f084cdd6536210fa7",
+    "research/lean/binary/LiftQuantiles.lean": "fb868e0d192e0835484b1b389dc5183ba91de9c5a743a3f10e52e042e5c95769",
+    "research/lean/binary/LiftRetention.lean": "801631aebb02ca0befda6429236b3c76af09bb15e3d01b88fb5858d1827438cc",
+    "research/lean/binary/LiftSections.lean": "6683980d0dd9deb39c60f723e64f8a5835d946b9116547f15f5c9c1d4e0862ae",
+    "research/lean/binary/LiftSeparatedBlocks.lean": "2d5420dc076eb5d2563b93a5f5ad612cdc59731f4a3bc24703b45e7311e7d3d1",
+    "research/lean/binary/LiftSinglePacket.lean": "589f4123d478cf3313a29d0229dfe3d2e54ee27e42f834a9895f94e397c25d64",
+    "research/lean/binary/LiftTolls.lean": "c9bc4e6a099c577c9011109bd1304d424897377f2b89f92a21830dcf8efe8a96",
+    "research/lean/binary/LiftUnion.lean": "bb676914e9e0e35868e429f718ea7ad9d3b08b3dfdbbbbf77a525f2ac38b7d8f",
+    "research/lean/binary/LiftZeros.lean": "1cfd286f214de26e5a18b80412c05412949016d435f2c97b6ccaf29eb487dcd5",
     "research/lean/binary/LiveFraction.lean": "ec81015bfc75637086d9f4a2cecbb900797af62f49265d5747d4175e3433a7ed",
     "research/lean/binary/MaxDegreePrice.lean": "f078aaf9f3477f4255b6ad5fb419e2349743847431fde58bf4c23cf1c313220c",
     "research/lean/binary/OccurrenceEnvelope.lean": "eeedf59b0184f18a08d73c2d56d8064fd3fc6e954ee945ea8ce15705ac38d57f",

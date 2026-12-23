@@ -10,9 +10,9 @@ Each title opens a PDF. Follow the links below it for the TeX source, hypotheses
 
 ### [Exact CNF Sparsification at Fixed and Growing Width](cnf/sparsification.pdf)
 
-Sharp clause and occurrence constants at width two, explicit lower bounds for every fixed width and an obstruction to a uniform budget.
+Sharp constants for exact covers at width two, including projections with a bound on auxiliary bits. Explicit hard inputs for every fixed width and an obstruction to a uniform budget.
 
-[TeX](cnf/sparsification/main.tex) · [Details](../research/cnf.md) · Lean [`Paper.constants`](../research/lean/binary/PrintedLimits.lean)
+[TeX](cnf/sparsification/main.tex) · [Details](../research/cnf.md) · Lean [`Paper.constants`](../research/lean/binary/PrintedLimits.lean) · [`Lift.constants`](../research/lean/binary/LiftLimits.lean)
 
 ### [Clause Savings and Overlap in Exact Covers by Binary CNFs](cnf/multiplicity.pdf)
 

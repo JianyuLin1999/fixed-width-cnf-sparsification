@@ -1,0 +1,6 @@
+Lifted supports without a joint zero, both sides nonempty: 3600
+Compatible supports and successful default-word tests: 3088 20128
+Supports requiring the opposite-forcing exception: 512
+Nonempty partial lift tables and maximizing sections tested: 624 2128
+Table and block-set pairs detected only by the smaller charge: 1024
+All trigger sets, single-packet sets, sets missing one complement: 65536 33 82

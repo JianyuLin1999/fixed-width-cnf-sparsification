@@ -11,6 +11,7 @@ if sys.version_info < (3, 10) or not __debug__:
 root = Path(__file__).resolve().parent
 tests = (
     "test_folded",
+    "lifts",
     "confidence",
     "correction",
     "universality",

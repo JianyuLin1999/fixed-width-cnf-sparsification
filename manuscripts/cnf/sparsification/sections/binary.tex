@@ -1,7 +1,6 @@
 \section{The occurrence profile at width two}\label{sec:binary}
 
-We prove Theorems~\ref{thm:two} and~\ref{thm:profile} and Corollary~\ref{cor:curvecost} in the common
-signed model. We use $\ln$ for natural logarithms throughout this
+We prove Theorems~\ref{thm:two} and~\ref{thm:profile} and Corollary~\ref{cor:curvecost} for signed covers, allowing projections in the lower bounds. We use $\ln$ for natural logarithms throughout this
 section. All degrees count clauses, so the two signs of a variable
 can have different degrees. This section gives a short probabilistic
 construction for the lower bound. Appendix~\ref{sec:folded} gives
@@ -105,11 +104,11 @@ A binary clause uses at most two literal slots.
 
 \subsection{A block and its test distribution}
 
-Fix $0<\delta<1$ and an integer $K>5$. The integer $N$ tends to infinity
-with $\delta,K$ fixed. Use the parameters
+Fix $0<\delta<1$ and an integer $K>5$. For an integer $\ell$ tending
+to infinity put $N=\ell^4$ and use
 \begin{equation}\label{eq:letter-parameters}
  h=N^{K+2},\quad a=N^K,\quad M=a^2,\quad B=N^{K-5},\quad
- q=B/M,\quad \rho=\frac{\delta}{4(2K+1)} .
+ q=B/M,\quad \rho=\ell^{-3}.
 \end{equation}
 Here $q$ is a bound on the relative size of a section after prescribing
 one letter. A letter is a subset $Y_b$ of $[h]$ indexed by $b\in[M]$.
@@ -150,64 +149,61 @@ the assignment whose zeros in block $i$ are exactly $Y_{w_i}$.
 This satisfies $F$. Push the uniform distribution on words forward to
 a law $\mu_m$ on assignments, retaining all multiplicities.
 
-For a signed sound $2$-CNF $G$, let $e_i$ count the original pairs
-of block $i$ that actually occur in $G$. Define
+Let $G$ be a signed $2$-CNF with $b$ auxiliary bits such that
+$\Pi G\subseteq\Sol(F)$. Let $e_i$ count the original pairs
+of block $i$ present in $G$. Define
 \[
       J(G)=\{i:2e_i<(1-\delta)h^2\}.
 \]
 We will prove the following estimate for every repetition count, with
 no condition on the total number of clauses.
 \begin{lemma}[Retention of original pairs]\label{lem:two-retain}
-For the parameters in \eqref{eq:letter-parameters}, once $N$ is
-sufficiently large, every sound signed $G$ of width at most two satisfies
+For the parameters in \eqref{eq:letter-parameters}, put
+$D_*=\exp(1/\ell)$. Once $\ell$ is sufficiently large, every such $G$
+satisfies
 \begin{equation}\label{eq:two-retain}
-          \mu_m(\Sol(G))\le B^{-|J(G)|}.
+          \mu_m(\Pi G)\le D_*^b B^{-|J(G)|}.
 \end{equation}
 \end{lemma}
 
 
-\subsection{Why signed implications cannot replace many pairs}
+\subsection{How much can one existential bit replace?}
 
 \begin{proof}[Proof of Lemma~\ref{lem:two-retain}]
-Write $W$ for the accepted words and $J=J(G)$. Assume
-$|W|B^{|J|}>M^m$. We first pass to a subset on which several prescribed
-letters have low joint probability, even when $G$ couples the blocks.
+We give the argument so it applies to the explicit construction as
+well. A word is accepted when its assignment belongs to $\Pi G$.
+Choose one satisfying extension for every accepted word, arbitrarily.
+Write $W$ for the set of these words and $J=J(G)$. Suppose that
+$|W|B^{|J|}>M^m D_*^b$.
 
 \paragraph{Choose a section.}
-Among $I\subseteq[m]$ and nonempty $Z\subseteq W$ on which all
-coordinates outside $I$ are constant, maximize
+Take $I\subseteq[m]$, $A\subseteq[b]$ and nonempty $Z\subseteq W$
+such that the letters outside $I$ and the chosen auxiliary bits
+outside $A$ are constant on $Z$. Maximize
 \[
-          \frac{|Z|}{M^{|I|}}B^{|I\cap J|}.
+         \frac{|Z| B^{|I\cap J|}}{M^{|I|} D_*^{|A|}} .
 \]
-The initial choice $I=[m]$, $Z=W$ shows that the maximum exceeds one.
-Hence $I\cap J$ is nonempty, since $|Z|\le M^{|I|}$. Under the uniform
-law on $Z$, any prescription of letters on $s$ distinct coordinates
-of $I$ has probability at most $q^s$. Indeed, compare with the section
-obtained by fixing these coordinates and removing them from $I$. The
-decrease in the exponent of $B$ is at most $s$. This argument uses
-no independence within $Z$.
+It exceeds one by taking all words and all indices initially.
+Since $|Z|\le M^{|I|}$ we get $I\cap J\ne\varnothing$.
+Call the blocks in $I$ and the bits in $A$ free. Under the uniform
+law on $Z$ we have
+\begin{align*}
+ \Pr(\text{prescribed letters in $s$ distinct free blocks})&\le q^s,\\
+ \Pr(\text{prescribed values of $t$ distinct free bits})&\le D_*^{-t}.
+\end{align*}
+Indeed, restrict to the indicated words and remove the prescribed
+indices from $I$ or $A$. Maximality gives both estimates since the
+loss in the exponent of $B$ is at most $s$ in the first case and zero
+in the second. We do not assume independence of the selected bits.
 
-Keep the assignments outside $I$ fixed at their common values. We call
-points in blocks indexed by $I$ free. Setting every free point to one
-satisfies $G$. Otherwise some failed clause would require a zero at
-one of at most two specified free points in every word of $Z$. Each
-specified point is zero with probability at most $aq$, and $2aq<1$.
-
-\paragraph{Test one zero.}
-Fix $i\in I\cap J$. Call $v\in[h]$ exceptional if setting just the
-free point $(i,v)$ to zero, with all other free points one, fails $G$.
-A clause witnessing failure must contain the positive literal of $(i,v)$
-since the all-one test succeeded. There is room for at most one other
-literal. Thus we may associate to each exceptional $v$ a fixed free
-point $f(v)\ne(i,v)$ such that, for every word of $Z$,
+\paragraph{Implications among original variables.}
+Fix $i\in I\cap J$. Call $v\in[h]$ exceptional if its zero in block $i$
+forces a zero at some other original point in a free block, on every
+word in $Z$. Choose one such point $f(v)\ne(i,v)$. Thus
 \begin{equation}\label{eq:binary-query}
          v\in Y_{w_i}\quad\Longrightarrow\quad f(v)
-         \text{ is zero}.
+         \text{ is zero}\qquad(w\in Z).
 \end{equation}
-The second literal, when it can rescue the clause, is the negation of
-the indicated point. If no word of $Z$ makes the source zero, any
-different free point suffices.
-
 We claim that the number $d$ of exceptional points is below
 $(2K+1)\rho h$. First, fewer than $\rho h$ of the targets, counted
 with source multiplicity, can lie in block $i$. Otherwise, apart from
@@ -242,49 +238,91 @@ Summing over the possible source letters would give
 \]
 This is impossible for large $N$, proving the claim on $d$.
 
-\paragraph{Test two zeros.}
-If $v,u$ are nonexceptional and separated, setting exactly these two
-free points to zero violates $F$, hence fails $G$. Take a failed
-clause. Restoring either one of the points makes that same clause true,
-since both single-zero tests succeeded. It therefore contains both
-positive literals. Width two forces the original pair itself to occur
-in $G$.
+\paragraph{Conflicts on auxiliary bits.}
+Only the miss bound of Lemma~\ref{lem:two-design} is needed here.
+Take $r=\ell^2$. We have
+\begin{equation}\label{eq:bit-fees}
+     4hq<1/2,\qquad 1-4hq>D_*^{-1},\qquad D_*^r\ge 2h
+\end{equation}
+for large $\ell$, since $hq=N^{-3}$ and $D_*^r=e^\ell$.
+Write $Z_v$ for the words in $Z$ setting $(i,v)$ to zero.
+Fewer than $\rho h$ points have $\Pr(Z_v)\le 1/(2h)$. Indeed,
+a union bound gives probability at least $1/2$ of missing all those
+points, whereas missing $\rho h$ points has probability at most $4hq$.
+Discard them together with the exceptional points, for a total of
+$e<(2K+2)\rho h$ discarded points.
 
-Each of the $h-d$ nonexceptional points has at least $h-d-aN-1$
-such neighbours. Consequently
-\[
-  2e_i\ge (h-d)(h-d-aN-1)
-       \ge h^2-h(2d+aN+1)
-       \ge(1-\delta)h^2
-\]
-for large $N$, by the choice of $\rho$. This contradicts $i\in J$.
+For each remaining $v$, fewer than $r$ free bits are constant on $Z_v$.
+Otherwise the corresponding pattern has probability at most
+$D_*^{-r}\le 1/(2h)$. Conversely, a given free bit cannot be fixed
+to a given value by $\rho h$ or more of the supports $Z_v$.
+It would then have that value with probability at least $1-4hq$,
+contradicting the one-bit bound. Hence, for each remaining $v$,
+fewer than $r\rho h$ other remaining points can force the opposite
+value on any of its fixed free bits. This count does not depend on $b$.
+
+\paragraph{A pair that must occur.}
+Take two remaining separated points $v,u$ with no such conflict.
+Consider the satisfying extensions of $Z_v$ and $Z_u$. Outside the
+two distinguished positions, no coordinate is fixed oppositely
+by these two sets of extensions. For auxiliary bits this holds by
+construction. For original variables this follows from the common
+values outside $I$ and the exclusion of \eqref{eq:binary-query}
+inside $I$.
+
+Form a test assignment with both distinguished points zero.
+Elsewhere take the fixed value whenever either set fixes the
+coordinate, using a single default extension from $Z_v$ in all
+other positions. This test agrees with a satisfying extension on
+every set of at most two coordinates except possibly the distinguished
+pair. Indeed, for a pair containing $v$ use an extension from $Z_v$,
+where the other chosen value occurs by compatibility and Booleanity.
+The case of $u$ is symmetric. For two other positions, if one is fixed
+by either set, choose within that set to match the other value.
+If neither is fixed, use the default. The same argument covers single
+positions.
+
+Separation makes this test violate $F$ on the original variables.
+By soundness it must violate some clause of $G$. Width at most two
+forces the failed clause to be exactly the original positive pair.
+If $c_0$ bounds the number of points not separated from any point,
+including itself, summing the degrees gives
+\begin{equation}\label{eq:restore}
+    2e_i\ge h^2-h(2e+c_0+r\rho h).
+\end{equation}
+Here $c_0=aN+1=o(h)$ and $(4K+4+r)\rho=o(1)$. This contradicts
+$i\in J$ for all sufficiently large $\ell$.
 \end{proof}
 
 \subsection{Selecting the block size for every small rate}
 
 \begin{proof}[Probabilistic lower bound in Theorem~\ref{thm:profile}]
-Put $\eta=\alpha/4$ and $\delta=\eta^2$, so $(1-\eta)(1-\delta)>1-\alpha$.
-Fix $K>5$ so large that $\delta(K+2)\ge14$. For every sufficiently
-small $\eps>0$ there is an integer $N$ large enough for the preceding
-lemmas with
+Set $\eta=\alpha/2$, $\delta=\eta^2$ and $K=\lceil28/\eta\rceil$.
+For every sufficiently small $\eps>0$ there is an integer $\ell$
+large enough for the preceding lemmas with
 \begin{equation}\label{eq:binary-mesh}
-       x(1-\delta)S\le h=N^{K+2}<x(1-\delta/2)S .
+       x(1-\eta)S\le h=\ell^{4(K+2)}<x(1-\eta/2)S .
 \end{equation}
-Indeed, take the first power of this form reaching the left endpoint.
-The ratio of consecutive powers tends to one. Since $x$ is fixed,
-$h\ge\eps^{-1}$ eventually. It follows that
+Take the first power reaching the left endpoint. The ratio of
+consecutive powers tends to one. As $x$ is fixed, $h\ge\eps^{-1}$
+eventually. Then
 \[
    \ln B=\frac{K-5}{K+2}\ln h
-        \ge(1-\delta/2)\ln(1/\eps),\qquad
-   \eps h\ln 2<x\ln B .
+        \ge(1-\eta/4)\ln(1/\eps),\qquad
+   \ln D_* = h^{-1/(4(K+2))}\le \eps^{\alpha/256}.
 \]
-Fix this block and its law. If every piece had at least $xm$ deficient
-blocks, the union of the pieces would have mass at most
+Indeed $4(K+2)\alpha\le236$. Since
+$(1+\eta/4)(1-\eta/2)<1-\eta/4$, we have
+\begin{equation}\label{eq:paid-gap}
+    (1+\alpha/8)\eps h\ln2 < x\ln B.
+\end{equation}
+If all members have at least $xm$ deficient blocks,
+Lemma~\ref{lem:two-retain} gives
 \[
-   P(mh)\exp\big(-m(x\ln B-\eps h\ln2)\big)=o(1)
-   \qquad(m\longrightarrow\infty)
+  \mu_m(U)\le B^{-xm}\sum_i D_*^{b_i}
+       \le 2^{-(1+\alpha/8)\eps n}\sum_i \exp(\eps^{\alpha/256} b_i).
 \]
-by Lemma~\ref{lem:two-retain}. Some piece therefore has more than
+Under \eqref{eq:paid} some member therefore has more than
 $(1-x)m$ blocks with $2e_i\ge(1-\delta)h^2$. In particular there is
 at least one such block, even at $x=1$. The retained clause count therefore exceeds
 $n(1-x)(1-\delta)h/2$. In each such block the sum of the retained
@@ -295,12 +333,16 @@ Thus more than $(1-\eta)(1-x)n$ variables have retained positive
 degree greater than $(1-\eta)h$. The choice of $\eta,\delta$ and
 \eqref{eq:binary-mesh} give both inequalities in \eqref{eq:profile}.
 
-For a projection, fix all auxiliary values in turn and simplify each
-clause by that substitution. This gives at most $2^{b_i}$ ordinary
-sound pieces per parent. A surviving pair of observed literals must
-already have been present verbatim in the parent, since the original
-width was at most two. The two lower bounds for the selected slice
-pass to the same parent.
+Finally, if $b_i\le\eps^{1-\alpha/512}n$, the logarithm of the left
+side of \eqref{eq:paid} for a nonempty family of at most
+$P(n)2^{\eps n}$ members is bounded by
+\[
+       \ln P(n)+\eps n\ln 2+\eps^{1+\alpha/512} n .
+\]
+For small enough $\eps$ the last term is less than
+$(\alpha/8)\eps n\ln 2$. At each such rate the strict gap absorbs
+$\ln P(n)-\ln\lambda$ for sufficiently large $m$ when
+$\mu_m(U)\ge\lambda>0$.
 \end{proof}
 
 \begin{proof}[Conclusion of Theorem~\ref{thm:two}]
@@ -308,6 +350,9 @@ Apply Theorem~\ref{thm:profile} with covered mass one. At $x=1/2$ each
 counted pair contributes two literal occurrences, forcing the first
 two lower bounds. At $x=1$ the positive occurrence cap forces both
 maximum-degree lower bounds. An exact union makes each piece sound.
+For any fixed $\alpha$ in $(0,1)$, \eqref{eq:aux-rate} implies the
+stated bit cap eventually. Both conventions charge every retained pair.
+The upper partition uses zero auxiliary bits.
 Together with Lemma~\ref{lem:binary-upper} and its calibration this
 squeezes all four normalized infima to the claimed limits.
 \end{proof}
@@ -315,6 +360,8 @@ squeezes all four normalized infima to the claimed limits.
 
 \subsection{Reading the costs from the curve}
 \begin{proof}[Proof of Corollary~\ref{cor:curvecost}]
+Every lower estimate below uses only observed variables in retained
+clauses. The upper construction needs no auxiliary bits.
 For the first part use the upper profile with error $\alpha$.
 If $x\le 1-\beta$, all variables obey the cap $(1-\beta+\alpha)S$.
 Otherwise the set of variables above $\alpha S$ has size below

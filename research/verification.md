@@ -41,10 +41,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 1,900 | 2,142 |
-| Declarations | 5,891 | 18,465 | 24,356 |
-| Theorems | 3,942 | 14,485 | 18,427 |
-| Selected names | 27 | 3,532 | 3,559 |
+| Modules | 242 | 1,940 | 2,182 |
+| Declarations | 5,891 | 18,768 | 24,659 |
+| Theorems | 3,942 | 14,710 | 18,652 |
+| Selected names | 27 | 3,593 | 3,620 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -61,7 +61,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 20 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 21 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

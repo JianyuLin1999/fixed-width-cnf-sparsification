@@ -27,6 +27,24 @@ The optimization in $x$ is elementary. Two substantive steps are controlling mix
 
 The explicit construction uses a folded polynomial evaluation argument related to [Guruswami, Umans and Vadhan, Section 6.1](https://salil.seas.harvard.edu/sites/g/files/omnuum4266/files/salil/files/acm2009.pdf#page=26). Repeated occurrences of a pair require additional counting. The [finite generator check](finite/test_folded.py) compares three descriptions at toy parameters. It makes no claim about practical instance sizes.
 
+## How much can auxiliary variables save at width two?
+
+A projected piece $G_i$ may use $b_i$ extra bits. An assignment is accepted when it has at least one satisfying extension. The witnesses can be nonunique and private to that piece. The [projected model](lean/binary/LiftModel.lean) still measures density per **original** variable. One can charge all clauses, or count only clauses entirely on the original variables.
+
+**The four leading constants above hold under either convention** when $b_i\le\gamma(\varepsilon)n$ and, for every fixed $\sigma\gt 0$, the nonnegative allowance satisfies $\gamma(\varepsilon)\le\varepsilon^{1-\sigma}$ for all sufficiently small rates. This includes $C\varepsilon\ln^c(1/\varepsilon)$ for any fixed $C\ge0$ and real $c$. The [four limits](lean/binary/LiftLimits.lean), [exception budgets](lean/binary/LiftQuantiles.lean) and [continuous costs](lean/binary/LiftMoments.lean) follow from a single lower profile. The largest possible allowance is open.
+
+**Why projection matters.** The conjunction of all positive pairs on $h$ variables permits at most one zero. Give each variable a different binary string and require that its zero force that string on $\lceil\log_2 h\rceil$ bits. All clauses are binary and every one mentions an auxiliary bit. The exact projection thus costs nothing under the second convention. At $h\sim xS$ this uses about $\varepsilon n/x$ auxiliary bits across a product of blocks.
+
+**What the hard inputs force.** Fix $0\lt x\le1$ and $0\lt\alpha\lt1$. For each sufficiently small rate there is an [explicit positive block](lean/binary/LiftExplicit.lean) on $h$ variables. Take any $m\ge1$ copies, put $n=mh$ and use their prescribed product law $\mu_m$ on solutions. If the projected union $U$ contains only solutions and
+
+$$
+\sum_i\exp(\varepsilon^{\alpha/256}b_i) \lt \mu_m(U) 2^{(1+\alpha/8)\varepsilon n},
+$$
+
+one member retains more than $(1-\alpha)x(1-x)nS/2$ original pairs. In **that same member**, more than $(1-\alpha)(1-x)n$ original variables each occur in more than $(1-\alpha)xS$ of those pairs. At $x=1$ strictness still forces one such variable. The [weighted inequality](lean/binary/LiftCurve.lean) allows arbitrary overlap. With the usual piece count and any fixed positive covered mass, [the bit cap](lean/binary/LiftFieldCap.lean) $b_i\le\varepsilon^{1-\alpha/512}n$ suffices for large $m$. The exponents are sufficient bounds.
+
+Fixing all witnesses separately would count $2^{b_i}$ pieces. Instead choose one witness per accepted word and [restrict letters and witness bits together](lean/binary/LiftSections.lean). Few original zeros force many bits, and a bit cannot be forced to one value by too many points. For most forbidden pairs, the two sets of extensions at zero thus have no conflicting coordinates elsewhere. A [width-two clause argument](lean/binary/LiftClause.lean) forces the pair to occur literally. See [the finite examples](finite/lifts.py) or [the proof, Section 3](../manuscripts/cnf/sparsification.pdf#page=12).
+
 ## Fixed-width construction
 
 For each fixed $k\ge2$, positive clause blocks over a prime field with $p\gt s^k$ give the following lower bound on the required clause density at sufficiently small $\varepsilon$.

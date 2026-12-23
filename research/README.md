@@ -9,6 +9,7 @@ Three choices determine the problem. Which assignments must be preserved? Can a 
 | Model | Result and formal statements |
 | --- | --- |
 | [Exact union on the input variables](cnf.md) | The optimal worst-case clause density has order $\Theta_k((\log(1/\varepsilon)/\varepsilon)^{k-1})$ for each fixed width. At width two, the same partition attains the sharp density and occurrence bounds. [Fixed width](../explicit/ExplicitRelease.lean) · [Width two](lean/binary/PrintedLimits.lean) |
+| [Exact projection at width two](cnf.md#how-much-can-auxiliary-variables-save-at-width-two) | The four leading constants persist with $\varepsilon n\ln^c(1/\varepsilon)$ auxiliary bits per piece for every fixed $c\ge0$. [Limits](lean/binary/LiftLimits.lean) · [Explicit weighted bound](lean/binary/LiftExplicit.lean) |
 | [Width-dependent rates](cnf.md#growing-width) | A budget $(C/\varepsilon)^k$ forces $C=\Omega(\ln k)$ at $\varepsilon=k^{-k}$. [Necessary rates](lean/width/TunedBarrier.lean) · [Sufficient rates](lean/width/TunedCutoffs.lean) |
 | [Multiplicity](multiplicity.md) | With no limit on the number of pieces, saving clauses can force exponentially many pieces to accept the same assignment. [Load exponent](lean/multiplicity/OverlapLimit.lean) |
 | [Partitions](partition.md) | A structural theorem for signed binary formulas yields a necessary and sufficient test for a one-clause saving at a given load. [Refinement](lean/multiplicity/BistarRefine.lean) · [Criterion](lean/multiplicity/BistarCriterion.lean) |

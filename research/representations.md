@@ -6,6 +6,8 @@ A projected piece accepts an assignment of the original variables if **some** wi
 
 ## Worst-case projection
 
+For **exact width-two covers** with $\operatorname{poly}(n)2^{\varepsilon n}$ pieces, the sharp clause coefficient $1/8$ and peak coefficient $1$ persist even with $\varepsilon n\ln^c(1/\varepsilon)$ auxiliary bits per piece for each fixed $c\ge0$. See the [full allowance and weighted lower bound](cnf.md#how-much-can-auxiliary-variables-save-at-width-two) and the [Lean statement](lean/binary/LiftLimits.lean). These bounds use sound pieces. The more general estimates below allow two-sided error and control orders of growth.
+
 Fix $k\ge2$. A union of at most $\lfloor e^s\rfloor$ pieces represents the target solution set $S$ with symmetric difference at most $\delta_* |S|$, where $0\le\delta_*\lt 1-1/n$. Witness multiplicities do not count. The cost of a union is its maximum piece cost. Put
 
 $$

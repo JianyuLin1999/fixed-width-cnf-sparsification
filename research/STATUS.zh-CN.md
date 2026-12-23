@@ -2,7 +2,7 @@
 
 [英文首页](../README.md) · [主论文 PDF](../manuscripts/cnf/sparsification.pdf) · [全部论文与 TeX](../manuscripts/README.md) · [Lean 定理索引](index.md) · [复现方法](verification.md)
 
-把一个 CNF 的解集写成若干个较稀疏 CNF 的解集之并，要求所有原解都保留，也不能引入新解。允许的片数越多，每片所需的子句可以越少。**如果每片都只能使用原变量，最多能稀疏到什么程度？**
+把一个 CNF 的解集写成若干个较稀疏 CNF 的解集之并，要求所有原解都保留，也不能引入新解。允许的片数越多，每片所需的子句可以越少。**每片最少需要多少子句？允许增加辅助变量能省下多少？**
 
 ## 宽度二的精确首项
 
@@ -18,6 +18,14 @@
 **同一套不相交分割同时达到四个上界。** 即使各片解集允许重叠，子句允许任意使用正负号和跨块变量，下界依然成立。不同成本可以有不同的最坏输入。见[形式化模型](lean/binary/PrintedModel.lean)、[四个极限](lean/binary/PrintedLimits.lean)和[证明概览](cnf.md)。
 
 为什么子句密度的系数是 $1/8$，峰值的系数却是 $1$？对任意固定的 $0\lt x\lt 1$，可以构造输入，迫使某一片有约 $(1-x)n$ 个变量各自出现至少约 $xS$ 次。每条二元子句至多贡献两次出现。求和后得到 $x(1-x)/2$，在 $x=1/2$ 处最大。若只关心出现次数最多的变量，就让 $x$ 逼近一。证明的关键是[在任意合法改写下保住这个下界](lean/binary/EnvelopeLower.lean)，并[构造达到上界的分割](lean/binary/EnvelopeTree.lean)。
+
+## 允许辅助变量后，四个首项仍然成立的范围
+
+每片可使用 $b_i$ 个自己的辅助位。原赋值只要有一个满足该片的扩展就会被接受，扩展可以不唯一。若 $b_i\le\gamma(\varepsilon)n$，且对每个固定的 $\sigma\gt0$，充分小的速率都满足 $0\le\gamma(\varepsilon)\le\varepsilon^{1-\sigma}$，则[四个首项保持不变](lean/binary/LiftLimits.lean)。例如，每片可用 $\varepsilon n\ln^c(1/\varepsilon)$ 位，其中 $c\ge0$ 任意固定。即使只对完全由原变量构成的子句收费，下界也成立。最大允许预算仍未知。
+
+这个限制有实质作用。一个含全部正二元子句的 $h$ 元块至多允许一个零。给每个变量分配不同的二进制编号，用二元子句要求它取零时辅助位等于该编号。只用 $\lceil\log_2 h\rceil$ 位，就能让所有子句都含辅助变量。
+
+[显式困难输入](lean/binary/LiftExplicit.lean)可以抵抗这种替换。固定误差 $0\lt\alpha\lt1$，即使只覆盖指定分布下固定正比例的解，只要不引入错误解，证明给每片计入的权重也只需 $\exp(\varepsilon^{\alpha/256} b_i)$。同一片必须同时保留足够多的原始子句和高频变量。见[完整不等式及适用条件](cnf.md#how-much-can-auxiliary-variables-save-at-width-two)。这里的指数是充分条件。
 
 ## 固定宽度和增长宽度
 

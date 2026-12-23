@@ -107,6 +107,19 @@ The lower bound here allows overlapping pieces, so it applies as well to
 disjoint covers used in counting sparsification~\cite[Appendix~A]{dell},
 including the width-three setting discussed by Majdoddin~\cite[Section~3.10]{maj}.
 
+\paragraph{CNF encodings.}
+Ku\v{c}era, Savick\'y and Vorel~\cite{ksv} study the clause cost
+of encoding the at-most-one constraint, including the case of
+$2$-CNF encodings. Krapivin, Przybocki and Subercaseaux~\cite{kps}
+give general encoding bounds allowing unbounded clause width.
+Here each member of a union must have width at most two, and we
+bound what can be saved by a given number of private auxiliary
+bits. Enumerating their values would charge $2^{b_i}$ per member.
+The factor in \eqref{eq:paid} has logarithm $o(b_i)$ as the rate
+vanishes, uniformly for $b_i\ge1$ at fixed slack. Its exponent is a
+sufficient bound. The largest allowance preserving the four limits
+remains open.
+
 \paragraph{Hypergraph containers.}
 For a positive input, the coordinates set to false form an independent set
 of its clause hypergraph. Saxton and Thomason~\cite[Theorem~3.8]{st}

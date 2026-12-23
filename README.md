@@ -15,6 +15,8 @@ Count only variables occurring after tautologies are removed. Each piece may use
 
 One **disjoint partition** attains both upper bounds, even when both signs of a variable count together. The lower bounds hold for **overlapping covers** and already use positive inputs. The two costs may have different worst inputs. See the [model and proof idea](research/cnf.md), [formal definitions](research/lean/binary/PrintedModel.lean) and [limit theorem](research/lean/binary/PrintedLimits.lean).
 
+**Allowing auxiliary variables.** Both leading constants persist if each piece can use up to $\varepsilon n\ln^c(1/\varepsilon)$ existential bits for any fixed $c\ge0$. The lower bounds count only input clauses still present on the original variables. [Why this survives projection](research/cnf.md#how-much-can-auxiliary-variables-save-at-width-two) · [Lean theorem](research/lean/binary/LiftLimits.lean)
+
 ## How the width changes the answer
 
 For each fixed $k\ge2$, the optimal clause density has order $\Theta_k(S^{k-1})$. [Explicit finite-field instances](explicit/ExplicitRelease.lean) attain the lower bound. The matching upper estimate uses [Calabro's branching argument](https://cseweb.ucsd.edu/~ccalabro/thesis.pdf#page=57).
