@@ -2,7 +2,7 @@
 
 [Extremal problem](confidence.md) · [Proof index](index.md) · [Independent calculations](finite/dyad.py) · [PDF](../manuscripts/probability/rank-two.pdf) · [TeX](../manuscripts/probability/rank-two/main.tex)
 
-For hypergraphs of rank at most two the avoidance estimate holds at arbitrarily large cover cost. The estimate and the matching examples use different sampling conventions. The two sections below give their precise scopes.
+For general graphs the correction in the exponent tends to a sharp constant at large times. For bipartite graphs the [exact finite-time bound](#the-exact-bipartite-coefficient) holds for all positive vertex weights. The choice of sampling law matters for the matching examples.
 
 ## An upper bound for all prices
 
@@ -38,7 +38,45 @@ Take $q=1/n$, $p=t/n$, $m$ disjoint copies of the complete bipartite graph with 
 
 The second row controls a logarithm. It does not give a uniform multiplicative error tending to one in the first row for unrestricted $m$. For fixed noninteger $T\gt 1$ the gap between $2^{\lfloor T\rfloor}$ and $2^T$ remains.
 
-## Proof of the upper estimate
+## The exact bipartite coefficient
+
+Suppose the pairs remaining after removing all vertices forbidden by singleton edges form a bipartite graph. Put $g(t)=-\ln(2e^{-t}-e^{-2t})$. For all weights and all $t\ge0$,
+
+$$
+Z_H(t)\le e^{-g(t)\tau_w}.
+$$
+
+This is [Theorem C](../manuscripts/probability/rank-two.pdf#page=8), formalized as [`Pair.weighted`](lean/ranktwo/PairWeighted.lean). Disjoint pairs of unit weights give equality at every nonnegative integer price.
+
+**Ordinary sampling.** Write $A_{\rm bip}(T,t)$ for the supremum over finite bipartite graphs with pair edges only, allowing $q$ to vary with $p=tq\le1$. Use either price condition $\tau_q\ge T$ or $\tau_q\gt T$. For every nonnegative integer $m$ and every $t\gt0$,
+
+$$
+A_{\rm bip}(m,t)=(2e^{-t}-e^{-2t})^m.
+$$
+
+The lower examples for the [exact value](lean/ranktwo/PairExact.lean) are complete bipartite components on $n+n$ vertices with $q=1/n$ and $p=t/n$. One can add a star on fresh vertices to exceed the threshold strictly. The displayed value is a supremum over graphs and prices. It need not be attained with fixed $q$.
+
+**A noninteger test.** For $T=m+x$ with $0\le x\lt1$, define $F(a,b)=-\ln(1-(1-e^{-a})(1-e^{-b}))$. The [rectangular examples](lean/ranktwo/PairBoxes.lean) give
+
+$$
+e^{-mg(t)-F(tx,t)}\le A_{\rm bip}(m+x,t)\le e^{-(m+x)g(t)}.
+$$
+
+At $T=3/2$ a six-cycle with all weights $1/2$ has price $3/2$. Its avoidance probability exceeds the left side by exactly $u^4(1-u)^3$, with $u=e^{-t/2}$. [Cloning](lean/ranktwo/PairUniform.lean) transfers this example to ordinary sampling even for the strict price condition. The [strict improvement](lean/ranktwo/PairSixLaw.lean) holds for every $t\gt0$. The optimum at this threshold remains undetermined here.
+
+## Flow and product estimate
+
+Let the two parts have weights $a_i$ and $b_j$. Assign nonnegative flow $f_{ij}$ along the edges, with row capacities $a_i$, column capacities $b_j$ and edge capacities $a_i b_j$. A [minimum cut](lean/ranktwo/CapacityCut.lean) pays for selected vertices and all remaining edges. This identifies the maximum flow with the [integral price](lean/ranktwo/PairPacking.lean). For column sums $s_j=\sum_i f_{ij}$ the product estimate gives
+
+$$
+-\ln Z_H(t)\ge\sum_j b_j F(ts_j/b_j,t)\ge g(t)\sum_j s_j .
+$$
+
+The proof integrates one row at a time. The [one-row inequality](lean/ranktwo/PairRow.lean) allows unequal column costs. The [induction](lean/ranktwo/PairAverage.lean) and [flow substitution](lean/ranktwo/PairProduct.lean) give the first bound, then concavity gives the second. A second argument on [page 13](../manuscripts/probability/rank-two.pdf#page=13) uses [Finner's inequality](https://doi.org/10.1214/aop/1176989534). The direct argument is the one verified in Lean.
+
+For any simple graph, give edges nonnegative weights $f_e\le w_iw_j$ with $\sum_{e\ni i}f_e\le w_i$. [Zhao's swapping argument](https://arxiv.org/abs/0909.3354) transfers the product estimate to a [bound in terms of the packing](lean/ranktwo/PairFractional.lean). The exponent is $g(t)\sum_e f_e$. When each weighted degree is at most one, taking the product price on every edge [saturates the integral price](lean/ranktwo/PairSaturation.lean) and gives the [same bound](lean/ranktwo/PairSparse.lean) as for bipartite graphs.
+
+## Proof of the large-time upper estimate
 
 1. Let $D(u)=-\ln Z_H(u)$. For a legal sample $X$ at time $u$ let $C$ consist of vertices whose insertion creates an edge. Buy $C$ and all remaining pairs. Write $W$ for the conditional mean weight of $C$ and $A$ for the conditional mean price of this cover. By [switching](lean/ranktwo/DyadExpect.lean), $D'(u)=W\ge(1-1/u)A$ and $A\ge T$.
 2. Set $t=M^4$ and compare $D(u)$ on $[t/2,t]$ with $(u-b(u))T$, where $b(u)=\ln 2+4z+(t-u)/M^2$. The [initial bound](lean/ranktwo/DyadFee.lean) holds by integration. A failure gives a [point below the line with smaller derivative](lean/ranktwo/DyadLast.lean). At that point $G=A-T\le4W/M^2$. By [induction on the ground set](lean/ranktwo/DyadExpose.lean), the conditional probability of missing any $S$ is at most $e^{-b(u)w(S)}$, where $w(S)$ is the sum of its weights.
@@ -50,4 +88,4 @@ The second row controls a logarithm. It does not give a uniform multiplicative e
 
 The independent-set polynomial bounds of [Sah, Sawhney, Stoner and Zhao](https://arxiv.org/pdf/1805.04021) involve the degrees at the ends of each edge. On a triangle of unit weights the regular-graph bound has exponential rate $3/2$, while the integral cover price is $2$. This comparison explains why the price requires further work.
 
-The [small calculations](finite/expected/dyad.txt) also test $Z_H(t)\le(2e^{-t}-e^{-2t})^{\tau_w}$ at specific times. A proof at every finite time is open here. Neither the rank-two result nor those calculations settle [the logarithmic multipliers in general rank](avoidance.md#open-range).
+The [small calculations](finite/expected/dyad.txt) also test $Z_H(t)\le(2e^{-t}-e^{-2t})^{\tau_w}$ at specific times. The [flow calculation](finite/transport_pairs.py) checks the two bounds on 51,200 systems and the exact six-cycle polynomial. The finite-time inequality with integral price on arbitrary graphs remains open here. Neither the rank-two result nor those calculations settle [the logarithmic multipliers in general rank](avoidance.md#open-range).

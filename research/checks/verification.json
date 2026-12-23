@@ -1671,6 +1671,26 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Capacity.close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Capacity.cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Capacity.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Capacity.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Costs": [
       "Classical.choice",
       "Quot.sound",
@@ -4036,6 +4056,216 @@
       "propext"
     ],
     "Flagship.Containers.Routing.MatTree.response": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.Bip.clone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.Bip.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.Six.bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.Six.improves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.Six.left_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.bipartite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.charges_of_flow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.clone_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.column_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.compatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.copies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.cross_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.cross_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.cut_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.diagonal_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.double": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.embed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.fractional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.inflate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.integer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.involution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.pair_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.preserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.sampled_boxes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.sampling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.saturated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.scaled_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.second_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.sparse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.universal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Pair.weighted": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17402,6 +17632,10 @@
     "Calibrated",
     "CanonicalStates",
     "CapEntropy",
+    "CapacityBest",
+    "CapacityCut",
+    "CapacityExchange",
+    "CapacityFill",
     "CappedGraph",
     "CappedSwitch",
     "CatalogueRate",
@@ -18255,7 +18489,32 @@
     "Padding",
     "PaidCover",
     "PaidDescent",
+    "PairAverage",
+    "PairBipartite",
+    "PairBoxes",
     "PairBudget",
+    "PairCharges",
+    "PairDiagonal",
+    "PairDouble",
+    "PairExact",
+    "PairFractional",
+    "PairKernel",
+    "PairLift",
+    "PairLimit",
+    "PairMixture",
+    "PairPacking",
+    "PairParts",
+    "PairProduct",
+    "PairRow",
+    "PairSaturation",
+    "PairSix",
+    "PairSixLaw",
+    "PairSparse",
+    "PairSupport",
+    "PairSwitch",
+    "PairTests",
+    "PairUniform",
+    "PairWeighted",
     "PairedFaces",
     "PairedInputs",
     "PaletteAttack",
@@ -19247,7 +19506,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "6a8167d052bad24846cda51f892962454b78580d3e2dca417739eead670c328e",
+    "research/endpoints.txt": "5ffd8dec430e673b0872f9538ab1cd6342d417cecd5f898af9f243f7cfa0a800",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -19980,6 +20239,18 @@
     ],
     "CapEntropy": [
       "TensorCover"
+    ],
+    "CapacityBest": [
+      "Containers"
+    ],
+    "CapacityCut": [
+      "CapacityExchange"
+    ],
+    "CapacityExchange": [
+      "CapacityFill"
+    ],
+    "CapacityFill": [
+      "CapacityBest"
     ],
     "CappedGraph": [
       "RectRows"
@@ -22781,8 +23052,99 @@
     "PaidDescent": [
       "QuadraticSample"
     ],
+    "PairAverage": [
+      "PairCharges",
+      "QuotaProductLaw"
+    ],
+    "PairBipartite": [
+      "ConfidenceBudget",
+      "PairPacking",
+      "PairProduct"
+    ],
+    "PairBoxes": [
+      "PairParts"
+    ],
     "PairBudget": [
       "WindowGeometry"
+    ],
+    "PairCharges": [
+      "PairMixture"
+    ],
+    "PairDiagonal": [
+      "CapacityBest",
+      "PairCharges"
+    ],
+    "PairDouble": [
+      "PairSwitch",
+      "ProfileDifferential"
+    ],
+    "PairExact": [
+      "PairLimit"
+    ],
+    "PairFractional": [
+      "PairDouble",
+      "PairPacking"
+    ],
+    "PairKernel": [
+      "GateCurve"
+    ],
+    "PairLift": [
+      "PairExact",
+      "WindowScale"
+    ],
+    "PairLimit": [
+      "DyadBracket",
+      "PairBoxes"
+    ],
+    "PairMixture": [
+      "PairRow"
+    ],
+    "PairPacking": [
+      "PairTests"
+    ],
+    "PairParts": [
+      "ConfidenceSum",
+      "PairWeighted",
+      "PeakBoxes"
+    ],
+    "PairProduct": [
+      "PairAverage",
+      "PairDiagonal",
+      "ProfileBlocks"
+    ],
+    "PairRow": [
+      "PairSupport"
+    ],
+    "PairSaturation": [
+      "PairSparse"
+    ],
+    "PairSix": [
+      "PairSaturation",
+      "PairUniform"
+    ],
+    "PairSixLaw": [
+      "PairSix"
+    ],
+    "PairSparse": [
+      "DyadGround",
+      "PairFractional"
+    ],
+    "PairSupport": [
+      "PairKernel"
+    ],
+    "PairSwitch": [
+      "PairProduct"
+    ],
+    "PairTests": [
+      "CapacityCut",
+      "FragmentCover"
+    ],
+    "PairUniform": [
+      "PairLift"
+    ],
+    "PairWeighted": [
+      "ConfidenceSites",
+      "PairBipartite"
     ],
     "PairedFaces": [
       "CheapestShadow"
@@ -26888,6 +27250,22 @@
       "declarations": 3,
       "theorems": 3
     },
+    "CapacityBest": {
+      "declarations": 7,
+      "theorems": 4
+    },
+    "CapacityCut": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "CapacityExchange": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "CapacityFill": {
+      "declarations": 7,
+      "theorems": 6
+    },
     "CappedGraph": {
       "declarations": 28,
       "theorems": 18
@@ -30300,9 +30678,109 @@
       "declarations": 4,
       "theorems": 4
     },
+    "PairAverage": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "PairBipartite": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "PairBoxes": {
+      "declarations": 2,
+      "theorems": 2
+    },
     "PairBudget": {
       "declarations": 7,
       "theorems": 7
+    },
+    "PairCharges": {
+      "declarations": 6,
+      "theorems": 3
+    },
+    "PairDiagonal": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "PairDouble": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "PairExact": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "PairFractional": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "PairKernel": {
+      "declarations": 18,
+      "theorems": 17
+    },
+    "PairLift": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "PairLimit": {
+      "declarations": 3,
+      "theorems": 1
+    },
+    "PairMixture": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "PairPacking": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "PairParts": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "PairProduct": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "PairRow": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "PairSaturation": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "PairSix": {
+      "declarations": 9,
+      "theorems": 5
+    },
+    "PairSixLaw": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "PairSparse": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "PairSupport": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "PairSwitch": {
+      "declarations": 20,
+      "theorems": 17
+    },
+    "PairTests": {
+      "declarations": 7,
+      "theorems": 4
+    },
+    "PairUniform": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "PairWeighted": {
+      "declarations": 3,
+      "theorems": 3
     },
     "PairedFaces": {
       "declarations": 9,
@@ -34587,6 +35065,10 @@
     "Flagship.Containers.Fragments.weighted_switch": "LiveWeight",
     "Flagship.Containers.Graph": "Containers",
     "Flagship.Containers.Legal": "Containers",
+    "Flagship.Containers.Routing.Capacity.close": "CapacityExchange",
+    "Flagship.Containers.Routing.Capacity.cut": "CapacityCut",
+    "Flagship.Containers.Routing.Capacity.maximum": "CapacityBest",
+    "Flagship.Containers.Routing.Capacity.row": "CapacityFill",
     "Flagship.Containers.Routing.Costs": "RoutingMaps",
     "Flagship.Containers.Routing.Cross.Axis.Board": "AxisLetter",
     "Flagship.Containers.Routing.Cross.Axis.Ground": "AxisExample",
@@ -35074,6 +35556,48 @@
     "Flagship.Containers.Routing.Maps": "RoutingTail",
     "Flagship.Containers.Routing.MatModel.branch": "MatSection",
     "Flagship.Containers.Routing.MatTree.response": "MatTree",
+    "Flagship.Containers.Routing.Pair.Bip.clone": "PairLift",
+    "Flagship.Containers.Routing.Pair.Bip.join": "PairParts",
+    "Flagship.Containers.Routing.Pair.Six.bill": "PairSix",
+    "Flagship.Containers.Routing.Pair.Six.improves": "PairSixLaw",
+    "Flagship.Containers.Routing.Pair.Six.left_law": "PairSixLaw",
+    "Flagship.Containers.Routing.Pair.add": "PairKernel",
+    "Flagship.Containers.Routing.Pair.average": "PairAverage",
+    "Flagship.Containers.Routing.Pair.bipartite": "PairBipartite",
+    "Flagship.Containers.Routing.Pair.bracket": "PairExact",
+    "Flagship.Containers.Routing.Pair.charges_of_flow": "PairCharges",
+    "Flagship.Containers.Routing.Pair.clone_law": "PairLift",
+    "Flagship.Containers.Routing.Pair.column_loss": "PairDiagonal",
+    "Flagship.Containers.Routing.Pair.compatible": "PairDouble",
+    "Flagship.Containers.Routing.Pair.copies": "PairBoxes",
+    "Flagship.Containers.Routing.Pair.cross_cost": "PairTests",
+    "Flagship.Containers.Routing.Pair.cross_law": "PairBipartite",
+    "Flagship.Containers.Routing.Pair.cut_cover": "PairTests",
+    "Flagship.Containers.Routing.Pair.diagonal_sum": "PairDiagonal",
+    "Flagship.Containers.Routing.Pair.double": "PairFractional",
+    "Flagship.Containers.Routing.Pair.embed": "PairUniform",
+    "Flagship.Containers.Routing.Pair.forced": "PairWeighted",
+    "Flagship.Containers.Routing.Pair.fractional": "PairFractional",
+    "Flagship.Containers.Routing.Pair.inflate": "PairUniform",
+    "Flagship.Containers.Routing.Pair.integer": "PairExact",
+    "Flagship.Containers.Routing.Pair.involution": "PairSwitch",
+    "Flagship.Containers.Routing.Pair.mixture": "PairMixture",
+    "Flagship.Containers.Routing.Pair.packing": "PairPacking",
+    "Flagship.Containers.Routing.Pair.pair_sum": "PairDouble",
+    "Flagship.Containers.Routing.Pair.preserve": "PairSwitch",
+    "Flagship.Containers.Routing.Pair.product_bound": "PairProduct",
+    "Flagship.Containers.Routing.Pair.ray": "PairKernel",
+    "Flagship.Containers.Routing.Pair.row": "PairRow",
+    "Flagship.Containers.Routing.Pair.sampled_boxes": "PairLimit",
+    "Flagship.Containers.Routing.Pair.sampling": "PairParts",
+    "Flagship.Containers.Routing.Pair.saturated": "PairSaturation",
+    "Flagship.Containers.Routing.Pair.scaled_cost": "PairLift",
+    "Flagship.Containers.Routing.Pair.second_side": "PairProduct",
+    "Flagship.Containers.Routing.Pair.sparse": "PairSparse",
+    "Flagship.Containers.Routing.Pair.step": "PairRow",
+    "Flagship.Containers.Routing.Pair.support": "PairSupport",
+    "Flagship.Containers.Routing.Pair.universal": "PairExact",
+    "Flagship.Containers.Routing.Pair.weighted": "PairWeighted",
     "Flagship.Containers.Routing.Pivotal.MeanBound": "PivotalBarrier",
     "Flagship.Containers.Routing.Pivotal.avg": "PivotalComplete",
     "Flagship.Containers.Routing.Pivotal.avg_rate": "PivotalAverage",
@@ -37947,6 +38471,10 @@
     "Calibrated",
     "CanonicalStates",
     "CapEntropy",
+    "CapacityBest",
+    "CapacityCut",
+    "CapacityExchange",
+    "CapacityFill",
     "CappedGraph",
     "CappedSwitch",
     "CatalogueRate",
@@ -38800,7 +39328,32 @@
     "Padding",
     "PaidCover",
     "PaidDescent",
+    "PairAverage",
+    "PairBipartite",
+    "PairBoxes",
     "PairBudget",
+    "PairCharges",
+    "PairDiagonal",
+    "PairDouble",
+    "PairExact",
+    "PairFractional",
+    "PairKernel",
+    "PairLift",
+    "PairLimit",
+    "PairMixture",
+    "PairPacking",
+    "PairParts",
+    "PairProduct",
+    "PairRow",
+    "PairSaturation",
+    "PairSix",
+    "PairSixLaw",
+    "PairSparse",
+    "PairSupport",
+    "PairSwitch",
+    "PairTests",
+    "PairUniform",
+    "PairWeighted",
     "PairedFaces",
     "PairedInputs",
     "PaletteAttack",
@@ -40819,6 +41372,10 @@
     "research/lean/projection/WitnessBook.lean": "7b61b958e96165a072aff4d810c1e5513f4c3a72d472afb85df1c4eb5a19ce63",
     "research/lean/projection/WitnessSlices.lean": "760fcf406417f2951afd18c54a530efca1a47f710599db916b309fca09484080",
     "research/lean/projection/WordTables.lean": "622666064409c090b0ed1b4644bc4a1a44b66b23133b0d8060fd7ff596367f61",
+    "research/lean/ranktwo/CapacityBest.lean": "6f47ea2a3904f81a0731c4e2af33770192e7347f96f51a7988d01f80edbcbecc",
+    "research/lean/ranktwo/CapacityCut.lean": "3251bc20210a3830ca1fc1630e9459b7ce9011951e9dceb850a05a891cb81433",
+    "research/lean/ranktwo/CapacityExchange.lean": "113207dba6a3bc0c42ee169959a24d5d916d4b08c66bed10a849f69c4df9bfe5",
+    "research/lean/ranktwo/CapacityFill.lean": "ac6dad97c049650f740d37ce7a133c86df308a27f9547414b14fa0bc1c90f048",
     "research/lean/ranktwo/DyadBoxes.lean": "64aeca1fb00b67636c1505cc7833d784f507042021404c1031f86876a277d8fe",
     "research/lean/ranktwo/DyadBracket.lean": "fa0b64f15312bc4d72d4174e42730067fd2ca8ab98f067e71043511195f8f246",
     "research/lean/ranktwo/DyadCopies.lean": "a3bd35d061d0df732edc811a091b685751f0e9aec1377a742df667a994cd1cd1",
@@ -40843,6 +41400,31 @@
     "research/lean/ranktwo/DyadThin.lean": "15000332b27589da56977b97e91f710d71726a49fbef90913fbd07dd741eb3ba",
     "research/lean/ranktwo/DyadUniform.lean": "7e42f42a93aaa78337ca9a5947a55e84905367e415b8dd6483287be94336080d",
     "research/lean/ranktwo/DyadUnion.lean": "900f273a7f0a0a5a552a4423a24dab5c2144110a2e7dfbe111f0f7a9b7e8cd24",
+    "research/lean/ranktwo/PairAverage.lean": "ddc4bf122833ab3877a2369611ce1cb58708c1ec8d49c71c0006c20d798ed4bf",
+    "research/lean/ranktwo/PairBipartite.lean": "9889e0915a2d00497628f4ba6b267dab17d75bd7697ab808e6c1796d8e9314c1",
+    "research/lean/ranktwo/PairBoxes.lean": "aae53d6e1852de39bb57ffe1c3ada7f0b6fe7e0d12a45125d3efb35fc5baf0b9",
+    "research/lean/ranktwo/PairCharges.lean": "b77d74744f67e4a812988dca662c3abcc39a7886dfba1eaa7d18146c8546abbb",
+    "research/lean/ranktwo/PairDiagonal.lean": "db14fc2947003faed86d88e6661848cade1e8c0ec5176a080ba58b6df001d803",
+    "research/lean/ranktwo/PairDouble.lean": "9219eee202d27611fcce967bcca22591474c97c7a06390441361b388d0ff0b9d",
+    "research/lean/ranktwo/PairExact.lean": "18ca552a8b9ccfa9ad843eeeba26d723901bed32952a41a3f6f30bd6b47b2807",
+    "research/lean/ranktwo/PairFractional.lean": "09f1a2c04b0d585906c5858d9acc72ce4820d5e17898bb099edc4b2babfb2782",
+    "research/lean/ranktwo/PairKernel.lean": "fb151c56cfe9c007a8beb66f4a722e3b6355cd6f46fedd49e4b691336cf76898",
+    "research/lean/ranktwo/PairLift.lean": "21ca8846b4ca9aa68a49daba16323a1396f675b388de99a828e4de2b3f5d3798",
+    "research/lean/ranktwo/PairLimit.lean": "b0c97cf6c55babe6f8ade1b610f55360b3dcca57f2cbec4b9e0743778764e297",
+    "research/lean/ranktwo/PairMixture.lean": "0b1b61e6eec29675b51ef3f07777d6f84c77398ff14e50d50f66d0e08e7dca93",
+    "research/lean/ranktwo/PairPacking.lean": "33d68a814131c1507d053a6adf852aa173885d312c72d6d34beb651bb77fbf61",
+    "research/lean/ranktwo/PairParts.lean": "eea1542d4cf378cd97256402a7a889601cf42ef768b3a039710134c8a7487256",
+    "research/lean/ranktwo/PairProduct.lean": "6f818ad66ad12d5eba8a353a4460ee09f39ffac4f5384977f5cc483c3c20d165",
+    "research/lean/ranktwo/PairRow.lean": "8af4e54b9b8c067ff8a06b12b5801efa3b41fdc16799605889b3caa2d746528d",
+    "research/lean/ranktwo/PairSaturation.lean": "458248d44a8d269a7a279a26c7ae84342d5f3d52c5027586d2fb901349285349",
+    "research/lean/ranktwo/PairSix.lean": "c7bb416cf9b4b5a75d64deca5f3be84e3aa85d3df17ee675cc9aeead838d9acb",
+    "research/lean/ranktwo/PairSixLaw.lean": "9a347de2c0fd4d559c86a7ce487c889e5432db6d5fb4366c178019087b81e6ed",
+    "research/lean/ranktwo/PairSparse.lean": "83c3ecdcd6d045af363b069d9ddd9e1e3f9fa96fcdad0f8803ce32ddbca043d6",
+    "research/lean/ranktwo/PairSupport.lean": "996b703897397a036ef1cd6b00abebe20f05e609b81ae511fd713c1f667530e8",
+    "research/lean/ranktwo/PairSwitch.lean": "8ffb8896d34868ad842c98566aeecea7aa0d378f9786153ec39468257006b75e",
+    "research/lean/ranktwo/PairTests.lean": "d2b92a984df2a9552f0034c58b8cddbd8b559d35dc6b8e12c591d118cded6097",
+    "research/lean/ranktwo/PairUniform.lean": "16d3b1906fe316d7c6b84bc00918f6598d94c1f21de824a6ec75e58f9a69646a",
+    "research/lean/ranktwo/PairWeighted.lean": "634df3ccd67517f823dca0cfe0eb9e5fd19e6f7beb83cda9755fc8a829371fd7",
     "research/lean/regular/CoreBinary.lean": "a54a54c928f5510e044d814ce94bc8f93d36db71a6335a730a194be4a9c8ecf9",
     "research/lean/regular/CoreBoundary.lean": "7b3abbfec779f12612381217a6d2f1e703b8f7765a69affdf8bc3730984fd87b",
     "research/lean/regular/CoreComparison.lean": "7e787dae06795024ef5e94ff5ce0e266549525122e311845950a96baf0edcddf",

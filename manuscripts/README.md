@@ -64,9 +64,9 @@ An optimal coefficient for the failure probability and a two-term expansion at f
 
 ### [A Sharp Cost Correction for Avoiding Edges in Rank Two](probability/rank-two.pdf)
 
-An estimate at arbitrarily large cost and the leading coefficient at fixed positive integer cost.
+The sharp large-time correction for all graphs and the exact supremum at every positive time for bipartite graphs with integer price threshold.
 
-[TeX](probability/rank-two/main.tex) · [Details](../research/rank-two.md) · Lean [`Dyad.fixed_integer`](../research/lean/ranktwo/DyadLimits.lean)
+[TeX](probability/rank-two/main.tex) · [Details](../research/rank-two.md) · Lean [`Pair.integer`](../research/lean/ranktwo/PairExact.lean) · [`Dyad.fixed_integer`](../research/lean/ranktwo/DyadLimits.lean)
 
 
 ## Integral covers and containers

@@ -27,7 +27,7 @@ python3 lookup.py Paper.constants
 | [structure](lean/structure) | Crossings and repetition of variables. [Crossings](lean/structure/CrossMaps.lean) and [formula trees](lean/structure/ReuseTail.lean) |
 | [weights](lean/weights) | Product measures, derivatives and interchangeable classes. [Differential inequality](lean/weights/ProfileDifferential.lean), [model](lean/weights/QuotaClasses.lean) and [result](lean/weights/QuotaTheorem.lean) |
 | [confidence](lean/confidence) | Confidence coefficient, extremal expansion and near equality. [Threshold](lean/confidence/ConfidenceFinal.lean), [lower bound](lean/confidence/ConfidenceSharp.lean) and [extremal limit](lean/confidence/PeakLimit.lean) |
-| [ranktwo](lean/ranktwo) | Avoidance at arbitrary cost in rank two. [Changes to a cover](lean/ranktwo/DyadSwap.lean), [uniform estimate](lean/ranktwo/DyadSampling.lean) and [limits](lean/ranktwo/DyadLimits.lean) |
+| [ranktwo](lean/ranktwo) | Avoidance at arbitrary cost in rank two. [Changes to a cover](lean/ranktwo/DyadSwap.lean), [uniform estimate](lean/ranktwo/DyadSampling.lean), [limits](lean/ranktwo/DyadLimits.lean), [flow bound](lean/ranktwo/PairWeighted.lean), [integer thresholds](lean/ranktwo/PairExact.lean) and [six-cycle](lean/ranktwo/PairSixLaw.lean) |
 | [regular](lean/regular) | Selection, a sufficient condition on links and the rank-two check. [Main lemma](lean/regular/CoreStatement.lean), [hypothesis](lean/regular/CoreStars.lean) and [implications](lean/regular/CoreTransfer.lean) |
 | [universality](lean/universality) | One-density, prescribed vertices, random orders and the Poisson window. [One-density](lean/universality/AnchorTheorem.lean), [external input](lean/universality/OrdersFactor.lean) and [process](lean/universality/OrdersGraph.lean) |
 

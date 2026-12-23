@@ -76,7 +76,13 @@ Thus the error beyond $\log 2$ is $O(t^{-1/8})$, uniformly in the instance and t
 
 \parhead{Why the scale matters.} At bounded costs up to one, a separate two-term estimate already gives the correct asymptotics for every fixed rank. An additive error of order $e^{-t}$ in a probability estimate can exceed its leading term by an arbitrarily large factor at higher cost. Here the bound controls the logarithm divided by the cost, all the way to unbounded cost.
 
-The numerical threshold in (1) is very large. The argument gives an asymptotic statement and uses specific properties of pairs. It does not establish the conjectured logarithmic sampling rate uniformly in the rank.
+\parhead{Theorem C, page~\pageref{finite}.} For bipartite graphs and every $t>0$, the exact coefficient is $t-\log(2-e^{-t})$. For general graphs (1) is asymptotic and its numerical threshold is very large.
+
+For ordinary sampling with probability $p$ and a common weight $q$, fix $p/q=t$. Among all bipartite graphs of price at least the positive integer $m$, the supremum over the graph and $q$ is
+\[
+                  (2e^{-t}-e^{-2t})^m.
+\]
+The value stays the same for price strictly greater than $m$. At noninteger prices a six-cycle separates two natural constructions.
 
 \ep{Formal namespace \lean{Flagship.Containers.Routing.Precision.Dyad}. Theorem A is \lean{large\_time}, with a general lower bound $T\le\tau_w$.}
 
@@ -258,6 +264,154 @@ First take $t$ large, then $z$ arbitrarily small. For integer $T$ we have $m/T=1
 
 \ep{See \lean{obstruction}, \lean{line\_bound}, \lean{attach}, \lean{box\_lower} and \lean{deficit\_bounds}.}
 
+
+\newpage
+\section{A finite-time theorem for bipartite graphs}\label{finite}
+Write
+\[
+ F(x,y)=-\log(1-(1-e^{-x})(1-e^{-y})),\qquad
+ g(t)=F(t,t)=t-\log(2-e^{-t}).
+\]
+The function $F$ is the loss for one pair whose endpoints have intensities $x,y$.
+
+\parhead{Theorem C.} Suppose the pairs left after deleting all vertices forbidden by singletons form a bipartite graph. For all $t\ge0$,
+\[
+                   \boxed{\quad Z(t)\le e^{-g(t)\tau_w}.\quad}       \tag{17}
+\]
+No upper bound on the weights or on $\tau_w$ is required. Independent unit-weight edges attain equality at every integer price.
+
+\parhead{Ordinary sampling.} Define $A_{\rm bip}(T,t)$ as in (2) with the additional restriction that all edges are pairs joining two disjoint parts. Optimize over $q>0$ as well as the finite graph, with $p=tq\le1$. Either the strict or the weak price restriction may be used. For $m\ge0$ an integer, $0\le x<1$ and $t>0$,
+\[
+ e^{-mg(t)-F(tx,t)}\le A_{\rm bip}(m+x,t)\le e^{-(m+x)g(t)}.         \tag{18}
+\]
+In particular $A_{\rm bip}(m,t)=(2e^{-t}-e^{-2t})^m$. The lower bound in (18) can be strict. The six-cycle gives a larger value at $m+x=3/2$ for every $t>0$.
+
+\parhead{The integral step.} Let $L,R$ be the parts, with weights $a_i,b_j$. Send flow from the source to $i\in L$ with capacity $a_i$, then across edges $ij$ with capacity $a_i b_j$, then from $j\in R$ to the sink with capacity $b_j$. A cut buys the vertices on the wrong side and the remaining crossing edges. Conversely, a cover can first buy its singleton tests and then all uncovered edges. Its cost dominates the corresponding cut. Thus the maximum flow is $\tau_w$.
+
+\ep{In \lean{Flagship.Containers.Routing}, the cut is \lean{Capacity.cut}. The bound, the bracket and its integer case are \lean{Pair.weighted}, \lean{Pair.bracket} and \lean{Pair.integer}.}
+
+\newpage
+\section{A row inequality for the pair loss}
+
+The proof below uses a direct estimate on a product measure. It keeps the individual column loads and allows different costs for hitting different columns.
+
+\parhead{Lemma.} If $a>0$, $b_j,c_j\ge0$, $0\le u_j\le a$ and $\sum_j b_j u_j\le a$, then
+\[
+             \sum_j b_j F(u_j,c_j)\le F\Big(a,\sum_j b_j c_j\Big).
+                                                                  \tag{19}
+\]
+\parhead{Proof.} First, $F(a,y)=-\log(e^{-a}+(1-e^{-a})e^{-y})$ is increasing and concave in $y$. It vanishes at $0$. The same properties hold in the other coordinate. On a ray one has
+\[
+                    F(zx,zy)\ge zF(x,y),\qquad z\ge1.               \tag{20}
+\]
+Indeed, write $A=e^{-x}$ and $B=e^{-y}$. The increment of the convex function $s^z$ over a distance $B-AB$ starting at $A$ is at least the increment starting at $AB$. This gives
+\[
+       (A+B-AB)^z\ge A^z+B^z-(AB)^z,
+\]
+as required.
+
+Take the tangent $r+ky$ to $F(a,y)$ at $y=\sum_j b_jc_j$. Both $r$ and $k$ are nonnegative. For $0<u\le a$, apply (20) with $z=a/u$ and then the tangent bound to get
+\[
+              F(u,c)\le (u/a)F(a,ac/u)\le (r/a)u+kc.
+\]
+The last estimate holds also at $u=0$. Summing proves (19).
+
+\parhead{Adding one row.} We will use the identity
+\[
+       F(v+u,c)=F(v,c)+F\big(u,c-F(v,c)\big).                      \tag{21}
+\]
+Exponentiating the two sides verifies it. Since $F(v,c)\le c$, the new cost in (21) stays nonnegative.
+
+\ep{See \lean{Pair.ray}, \lean{Pair.tangent}, \lean{Pair.support}, \lean{Pair.row} and \lean{Pair.add}.}
+
+\newpage
+\section{Integrating a weighted system of hits}
+
+Choose each row $i$ independently with probability $1-e^{-A_i}$ for $A_i>0$. A column $j$ is hit if it has a chosen neighbour. Denote this event by $B_j$. Take $b_j,c_j\ge0$ and nonnegative numbers $u_{ij}$ supported on the edges with
+\[
+                u_{ij}\le A_i,\qquad \sum_j b_j u_{ij}\le A_i .
+\]
+There is no constraint on the column sums. We claim
+\[
+ \Exp\,\exp\Big(-\sum_j b_jc_j\mathbf 1_{B_j}\Big)
+       \le \exp\Big(-\sum_j b_j F\Big(\sum_i u_{ij},c_j\Big)\Big).  \tag{22}
+\]
+
+\parhead{Proof.} Use induction on the number of rows, starting with both sides equal to one. Separate a row $i$. Put $v_j=\sum_{k\ne i}u_{kj}$, $D=\sum_j b_jF(v_j,c_j)$ and
+\[
+ d_j=\begin{cases}c_j-F(v_j,c_j)&ij\ \text{an edge},\\
+                    0&\text{otherwise}.\end{cases}
+\]
+If $i$ is absent, the induction bound is $e^{-D}$. If $i$ is chosen, pay $b_jc_j$ for each neighbour $j$ and then apply induction with cost zero at those columns. Writing $d=\sum_j b_jd_j$, the bound becomes $e^{-D-d}$. The average of the two bounds is
+\[
+                 e^{-D-F(A_i,d)}.
+\]
+Apply (19) to the second term in the loss, then (21). The loss is at least $\sum_j b_j F(v_j+u_{ij},c_j)$, proving (22).
+
+\parhead{Application to a flow.} In the network on page~\pageref{finite}, write $f_{ij}$ for the flow across $ij$ and $s_j=\sum_i f_{ij}$. In (22) take $A_i=ta_i$, $c_j=t$ and $u_{ij}=tf_{ij}/b_j$. Each row constraint follows from the corresponding capacity. Conditional on the chosen rows, the left side averages the probability that all hit columns are absent.
+
+\ep{The induction is \lean{Pair.average}. The identification of the left side uses \lean{Pair.second\_side} and \lean{Pair.cross\_law}.}
+
+\newpage
+\section{The integral and fractional conclusions}
+
+For $t>0$, the substitution in (22) gives
+\[
+ -\log Z(t)\ \ge\ \sum_{j\in R} b_j F(ts_j/b_j,t)
+              \ \ge\ g(t)\sum_{j\in R}s_j.                         \tag{23}
+\]
+Indeed $s_j\le b_j$, so the second bound follows by concavity in the first coordinate. Take a maximum flow. If a set $S$ of vertices is forbidden by singletons, its tests are mandatory. Its contribution to the loss is $t w(S)\ge g(t) w(S)$. Apply (23) to the remaining graph to finish (17). At $t=0$ the assertion is immediate.
+
+\parhead{General simple graphs.} Write $P_w$ for the largest total mass of nonnegative edge weights $f_{ij}$ with $f_{ij}\le w_iw_j$ and $\sum_{j\sim i} f_{ij}\le w_i$ at every vertex. Each test pays at least the mass it covers, so $P_w\le\tau_w$. For every such graph
+\[
+                         Z(t)\le e^{-g(t)P_w}.                     \tag{24}
+\]
+When every weighted degree is at most one, use $f_{ij}=w_iw_j$ on every edge. Buying all the edges attains the same cost, so (17) follows in this case too.
+
+\parhead{Proof of (24).} Use \href{https://arxiv.org/abs/0909.3354}{Zhao's swapping argument}. Draw independent copies $X,Y$ of our sample. If both are legal, their union splits into two legal parts. Choose a split using only the union and exchange membership in $X$ and $Y$ on one part. No edge now joins the two samples. Indeed a crossing edge would have both endpoints in one legal part or both in the same original sample. This map preserves the union and the intersection. It is an involution on pairs if we use the identity on unsplittable unions, and it preserves probability.
+
+Thus $Z(t)^2$ is at most the probability of no edge across the two copies. Send each $f_{ij}$ in both directions between the copies. The resulting flow has value $2P_w$ and (23) proves the claim.
+
+\ep{See \lean{Pair.product\_bound}, \lean{Pair.bipartite}, \lean{Pair.double}, \lean{Pair.fractional} for a supplied flow, and \lean{Pair.sparse} and \lean{Pair.saturated} for the degree condition.}
+
+\newpage
+\section{Sharp sampling bounds and a noninteger test}
+
+\parhead{Proof of (18).} The upper bound follows from (17) and $1-e^{-p}\le p$. Take $q=1/n$, $p=t/n$ for $n>t$. Use $m$ disjoint copies of $K_{n,n}$ and one $K_{j,n}$, where $j=\lfloor nx\rfloor+1$. Each full rectangle costs one. The last rectangle costs $j/n$, since buying its first part attains this value and assigning mass $1/n^2$ to every edge certifies it. Thus the price is strictly above $m+x$. With $u_n=(1-p)^n$ and $v_n=(1-p)^j$, the probability is
+\[
+           (2u_n-u_n^2)^m (u_n+v_n-u_nv_n).
+\]
+Letting $n$ tend to infinity gives the lower bound.
+
+\parhead{Passing an example to ordinary sampling.} Any bipartite graph with common weight $q>0$ and price at least $T>0$ gives $A_{\rm bip}(T,t)\ge Z(t)$, even for the strict price cut. Replace each vertex by $k$ copies and each edge by all pairs between its two classes. At weight $q/k$ the price is at least $T$. A uniformly random transversal projects a cover to one of the original graph, with expected cost at most that of the given cover. For $a>tq$ use $p_k=1-e^{-a/k}$ and price $p_k/t$. For large $k$ this price exceeds $q/k$, so every cover has cost strictly above $T$. The sampled classes occur independently with probability $1-e^{-a}$. Let $a\downarrow tq$.
+
+\parhead{A strict improvement.} Give every vertex of a six-cycle weight $1/2$. All weighted degrees equal one, so (24) certifies price $3/2$. Put $u=e^{-t/2}$. There are $1,6,9,2$ independent sets of sizes $0,1,2,3$ respectively. Expanding their total probability gives
+\[
+ Z(t)=(2u^2-u^4)(u+u^2-u^3)+u^4(1-u)^3 .
+\]
+The first term is the lower bound in (18) at $m=1,x=1/2$. The second is positive for every $t>0$. This comparison leaves the optimum undetermined.
+
+\ep{See \lean{Pair.copies}, \lean{Pair.sampled\_boxes}, \lean{Pair.embed}, \lean{Pair.Six.bill}, \lean{Pair.Six.left\_law} and \lean{Pair.Six.improves}.}
+
+\newpage
+\section{Comparison with product inequalities}
+
+\parhead{A second proof of (22).} The column estimate also follows from \href{https://doi.org/10.1214/aop/1176989534}{Finner's inequality}. This explains its relation to the usual estimates for a product of functions that read overlapping sets of independent variables.
+
+First take $b_j=n_j/D$ with $n_j\ge0$ integral and $D$ a positive integer. Create $n_j$ copies of column $j$. For row $i$, lay out on a line one interval of length $u_{ij}$ for each copy of each column, consecutively without overlap. Their total length is at most $D A_i$. Project the intervals modulo $A_i$ onto a circle of circumference $A_i$. Each has length at most $A_i$ and the resulting arcs cover any point at most $D$ times, using half-open intervals.
+
+Partition the circle at their endpoints. Activate the resulting pieces independently, with probability $1-e^{-\ell}$ for a piece of length $\ell$. Use independent experiments for the different rows. A row is chosen if any of its pieces activates. A column copy registers a hit if an activated piece belongs to one of its arcs. Such a hit implies the original event $B_j$.
+
+Each piece affects at most $D$ copies. Apply Finner's inequality with exponent $D$ to the factors $\exp(-c_j/D)$ on a registered hit and $1$ otherwise. Their product dominates the original integrand. For a copy of column $j$, the chance of no hit is $\exp(-\sum_i u_{ij})$. Its $D$-norm is therefore
+\[
+                  \exp\Big(-F\Big(\sum_i u_{ij},c_j\Big)/D\Big).
+\]
+Multiplication gives (22). Approximate real $b_j$ from below and use continuity. The direct proof on the preceding pages avoids subdivision.
+
+\parhead{Other bounds.} Kahn and Zhao obtained sharp independent-set bounds on regular graphs. For irregular graphs, \href{https://arxiv.org/pdf/1805.04021\#page=3}{Sah, Sawhney, Stoner and Zhao, Theorem~1.5}, use the degrees at the ends of each edge. For a unit-weight triangle the regular bound has exponential rate $3/2$, also the value of $P_w$. The integral price is $2$.
+
+\ep{The argument using Finner's inequality is for comparison. The Lean proof of (22) uses (19)--(21) and integration over one row at a time.}
+
 \newpage
 \section{Scope and tests}
 
@@ -267,13 +421,11 @@ First take $t$ large, then $z$ arbitrarily small. For integer $T$ we have $m/T=1
 \]
 When $\sigma=\tau_w$, (1) yields $N\le2^{\tau_w}$. This observation for fixed instances does not give a uniform estimate over graphs or weights changing with $t$. This paragraph is an elementary consequence outside the formal statements.
 
-\parhead{Related estimates.} Kahn and Zhao obtained sharp independent-set bounds on regular graphs. The upper bounds of Sah, Sawhney, Stoner and Zhao \href{https://arxiv.org/pdf/1805.04021}{[SSSZ]} for irregular graphs use the degrees at the ends of an edge. For example, a unit-weight triangle has integral price $2$. Replacing it in the regular bound by the corresponding power of a complete bipartite graph gives an exponential rate of only $3/2$. Controlling the price requires an additional argument. For the general avoidance and fingerprint questions see Campos and Cheng \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{[Conjecture 1.3]} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{[Conjecture 5.2]}.
+\parhead{A remaining question.} Does (17) hold for every graph and all $t>0$? Neither the large-time estimate (1) nor the fractional estimate (24) implies this. The triangle above has no price-preserving packing. Noninteger prices also allow more extremal shapes than a disjoint union of the two sizes of rectangles used in (18).
 
-\parhead{Finite tests and an open comparison.} The accompanying integer calculation checks every simple graph on four and five vertices up to relabelling, with several weight grids and intensities. It evaluates the price, the derivative and a stronger candidate inequality
-\[
-                  Z(t)\ \le\ \bigl(2e^{-t}-e^{-2t}\bigr)^{\tau_w}. \tag{17}
-\]
-The checks use $w_i=a_i/d$, $t=d\log b$ and integer powers after clearing denominators. Equation (17) is open here. The examples have no role in the proof.
+\parhead{Finite checks.} The accompanying integer calculation \lean{dyad.py} checks simple graphs on four and five vertices up to relabelling, with several weight grids and intensities. It evaluates the price and derivative and tests (17). The separate calculation \lean{transport\_pairs.py} uses all $3$ by $3$ incidence matrices with weights from $\{1/2,1,3/2\}$, sorted within each part. It compares the minimum integral price with the maximum flow on $51{,}200$ systems. It tests the combined bound in (23) at $t=2\log 2$ and the first at $t=12\log 2$, and computes the six-cycle difference as a polynomial. All numerical comparisons clear denominators before using integer powers.
 
-\ep{The formal scope ends at Theorems A and B and the intermediate estimates used for them. The example in this section and the finite comparisons are independent checks.}
+\parhead{Further questions.} For ranks above two, see Campos and Cheng \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{[Conjecture 1.3]} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{[Conjecture 5.2]}. The special structure of the pair capacities enters directly in (23).
+
+\ep{Theorems A--C and the strict improvement at price $3/2$ have Lean proofs. The finite tests give independent checks on the stated grids.}
 \end{document}

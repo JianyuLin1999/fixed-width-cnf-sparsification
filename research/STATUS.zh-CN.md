@@ -111,4 +111,6 @@ $$
 
 [秩二的任意费用界](rank-two.md)表明，固定正整数 $m$ 时有 $A_2(m,t)=(2^m+o(1))e^{-tm}$。当 $T$ 和 $t$ 同时趋于无穷时，每单位费用的对数修正趋于 $\ln 2$。固定非整数 $T\gt 1$ 的精确首项仍有缺口。
 
+[双部图的精确界](rank-two.md#the-exact-bipartite-coefficient)适用于所有 $t\gt0$。普通采样取 $p=tq$，对有限双部图和公共价格 $q$ 一起取上确界。无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，正整数门槛 $m$ 对应的值都是 $(2e^{-t}-e^{-2t})^m$。在门槛 $3/2$ 处，[六环](lean/ranktwo/PairSixLaw.lean)对每个正时间都严格优于把费用拆成两个完全双部图的构造。一般图上，分数打包值可以低于整数覆盖费用，有限时间的整数费用界仍有缺口。
+
 [查找对应声明](index.md) · [检验小规模实例](finite/README.md) · [复核 Lean 证明及外部前提](verification.md)

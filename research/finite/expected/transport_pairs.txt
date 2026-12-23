@@ -1,0 +1,5 @@
+All 512 incidence matrices, weights in {1/2, 1, 3/2} on both parts
+Price, maximum flow, diagonal and column bounds: 51200
+Flows with a partially filled column: 26455
+Equality at positive price for t = 2 log(2): 303
+Six-cycle minus two rectangular blocks at price 3/2: u^4 (1-u)^3
