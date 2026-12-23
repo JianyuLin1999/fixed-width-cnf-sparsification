@@ -99,9 +99,9 @@ Exact cells, insertion tests, structural bounds and counterexamples to candidate
 
 ### [Integral Covers after a Random Restriction](containers/restriction.pdf)
 
-A sufficient condition for both logarithmic bounds and examples that constrain the condition.
+After independent half sampling of rows of clones, the uniform reciprocal price has a continuous limit where the one-edge limit is a staircase. At the onset of empty rows the required prices differ by a factor of order $\ln m$ for $m$ clones per row.
 
-[TeX](containers/restriction/main.tex) · [Details](../research/avoidance.md) · Lean [`Half.compression`](../research/lean/methods/HalfCompression.lean)
+[TeX](containers/restriction/main.tex) · [Details](../research/restriction.md) · Lean [`Walk.moment`](../research/lean/methods/WalkMoment.lean) · [`Walk.transition`](../research/lean/methods/WalkTransition.lean) · [`Walk.critical_interval`](../research/lean/methods/WalkBoundary.lean)
 
 ### [Exponential Avoidance for Hypergraphs with Sparse Crossing Traces](containers/crossings.pdf)
 

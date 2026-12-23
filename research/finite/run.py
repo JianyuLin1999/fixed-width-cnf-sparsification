@@ -16,6 +16,7 @@ tests = (
     "correction",
     "universality",
     "restriction",
+    "centers",
     "transport",
     "stretch",
     "crossing",

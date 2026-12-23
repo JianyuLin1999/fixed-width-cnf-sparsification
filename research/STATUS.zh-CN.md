@@ -112,6 +112,23 @@ $$
 
 本组证明没有覆盖两项猜想的全部参数。[Han 与 Zhan 第 6.6 节](https://arxiv.org/pdf/2612.26620v1#page=33) 提到避边概率猜想的证明将另文给出。该节没有给出证明，也未声称解决指纹问题。
 
+## 随机删点后重新选择覆盖
+
+[随机限制论文](../manuscripts/containers/restriction.pdf)研究一个单独的问题。把每个点复制成一行 $m$ 个副本。每条边替换成从它的每行各取一个副本的所有方式。每个副本独立保留，概率为 $1/2$。保留结果公开后，允许重新选择最便宜的覆盖。
+
+起价为每个副本 $q/m$，其中 $q\ge1$。删点后每个副本收费 $q/x$，要求期望最优费用不低于原值。参数 $x$ 越大，收费越低。令 $A_\ast$ 为对秩至多 $r$ 的所有超图和所有 $q\ge1$ 都可行的 $x$ 的上确界，令 $A$ 为只检验一条大小为 $r$ 的边、取 $q=1$ 时的上确界。令 $m,r\to\infty$。
+
+- 当 $r=2^m/m^{\gamma+o(1)}$ 且 $\gamma\ge0$ 时，[一致阈值](lean/methods/WalkTransition.lean)趋于 $\gamma$。若 $j\lt\gamma\lt j+1$，其中 $j$ 为非负整数，[单边阈值](lean/methods/WalkStairs.lean)趋于 $j+1$。例如 $\gamma=1/2$ 时，一致要求下的收费约为单边所需的两倍。
+- 当 $r/2^m\to c\in(0,\infty)$ 时，[两个极限](lean/methods/WalkCritical.lean)分别为 $A_\ast\to0$ 和 $A\to e^{-c}$。低估的倍数为 $\ln m$ 量级。写 $J(c)=-\ln(1-e^{-c})$，则[临界系数的界](lean/methods/WalkBoundary.lean)为
+
+$$
+J(c)\le\liminf A_\ast\ln m\le\limsup A_\ast\ln m\le J(c)+1.
+$$
+
+这个区间还有一单位的间隙。令 $g=m\ln2-\ln r$。若 $g\to\infty$ 且 $g=o(m)$，则[一致阈值的首项](lean/methods/WalkUnified.lean)为 $g/\ln(m/g)$。
+
+原因在于[多条边可以同时失效](../manuscripts/containers/restriction.pdf#page=6)。原来要买 $k+1$ 个点，抽样后可能只需买一个中心点的 $j$ 个副本。每个中心配有大小依次为 $n,2n,\ldots,kn$ 的私有块。边上用到的编号之和受限，从而控制了边长。[递增的块长](../manuscripts/containers/restriction.pdf#page=7)则让抽样后同时出现空行的概率足够大。另一方向的[指数矩估计](lean/methods/WalkMoment.lean)允许各行价格相关，且不依赖总点数。这里用到基准价格至少为一。要据此处理一般避边问题，还需解决[低价格情形](restriction.md#the-small-price-question)。
+
 ## 高置信度和秩二极值
 
 令 $t=p/q$，给定允许的失败概率 $0\lt \eta\lt 1$。若 $\tau_q\ge1/2$，[高置信度上界](confidence.md)为

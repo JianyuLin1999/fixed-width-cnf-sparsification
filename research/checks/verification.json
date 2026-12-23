@@ -3915,6 +3915,391 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.barrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.exact_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.expected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.no_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.reduced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.rounding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.tax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.untouched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Gates.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Joint.next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Middle.bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Middle.continuous_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Middle.squeeze": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Middle.width_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Middle.width_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Single.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Single.lower_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Single.separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Single.stairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.Single.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.critical_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.damage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.entropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.equal_edits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.expectation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.global_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.level_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.log_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.lower_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.lower_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.near_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.premium_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.price_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.ratio_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.reserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.restoring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.salvage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.sample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.squeeze": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.thinning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.transition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.upper_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Half.Walk.vacancy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Half.allowed": [
       "Classical.choice",
       "Quot.sound",
@@ -20085,6 +20470,67 @@
     "Visible",
     "Volume",
     "VolumesFit",
+    "WalkAtoms",
+    "WalkBound",
+    "WalkBoundary",
+    "WalkBoundaryCost",
+    "WalkBracket",
+    "WalkBranch",
+    "WalkBridge",
+    "WalkCandidate",
+    "WalkChoice",
+    "WalkCombination",
+    "WalkCost",
+    "WalkCritical",
+    "WalkCurve",
+    "WalkDeletion",
+    "WalkDiscount",
+    "WalkEdge",
+    "WalkEnvelope",
+    "WalkEvents",
+    "WalkFactor",
+    "WalkFunctions",
+    "WalkGates",
+    "WalkGroups",
+    "WalkGrowth",
+    "WalkHeight",
+    "WalkIntermediate",
+    "WalkJump",
+    "WalkLarge",
+    "WalkLate",
+    "WalkLimits",
+    "WalkLogs",
+    "WalkMany",
+    "WalkMax",
+    "WalkMoment",
+    "WalkOne",
+    "WalkPacking",
+    "WalkPassage",
+    "WalkPenalty",
+    "WalkPhase",
+    "WalkPoint",
+    "WalkPower",
+    "WalkPrices",
+    "WalkReveal",
+    "WalkRounding",
+    "WalkRows",
+    "WalkScale",
+    "WalkScaled",
+    "WalkSecond",
+    "WalkSingle",
+    "WalkSlice",
+    "WalkStairs",
+    "WalkStep",
+    "WalkSurvival",
+    "WalkTail",
+    "WalkTilt",
+    "WalkTransition",
+    "WalkUnified",
+    "WalkUniform",
+    "WalkUniformBound",
+    "WalkUntouched",
+    "WalkWindow",
+    "WalkZero",
     "WeakDeletion",
     "WeightedCut",
     "WeightedPrefix",
@@ -20156,7 +20602,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "c7691db423949000cd97f0e6a75bbb28e50144fa23b4bb01e79b8c2cebc480b2",
+    "research/endpoints.txt": "a46f3628d87eba5c17664864ef87970ea97a6b52137793a12d0121ccc52e6a41",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -27028,6 +27474,201 @@
     ],
     "VolumesFit": [
       "Volume"
+    ],
+    "WalkAtoms": [
+      "WalkMax"
+    ],
+    "WalkBound": [
+      "WalkCost"
+    ],
+    "WalkBoundary": [
+      "WalkBoundaryCost"
+    ],
+    "WalkBoundaryCost": [
+      "WalkCritical",
+      "WalkLate"
+    ],
+    "WalkBracket": [
+      "WalkDiscount"
+    ],
+    "WalkBranch": [
+      "WalkTilt"
+    ],
+    "WalkBridge": [
+      "WalkHeight"
+    ],
+    "WalkCandidate": [
+      "WalkEvents"
+    ],
+    "WalkChoice": [
+      "HalfCompression"
+    ],
+    "WalkCombination": [
+      "WalkFactor",
+      "WalkScale"
+    ],
+    "WalkCost": [
+      "WalkMany"
+    ],
+    "WalkCritical": [
+      "WalkBracket"
+    ],
+    "WalkCurve": [
+      "WalkUniform"
+    ],
+    "WalkDeletion": [
+      "HalfCost",
+      "WalkChoice"
+    ],
+    "WalkDiscount": [
+      "WalkSurvival"
+    ],
+    "WalkEdge": [
+      "WalkPhase"
+    ],
+    "WalkEnvelope": [
+      "WalkPenalty"
+    ],
+    "WalkEvents": [
+      "WalkGroups",
+      "WalkOne"
+    ],
+    "WalkFactor": [
+      "WalkPower"
+    ],
+    "WalkFunctions": [
+      "WalkZero"
+    ],
+    "WalkGates": [
+      "WalkZero"
+    ],
+    "WalkGroups": [
+      "WalkFunctions"
+    ],
+    "WalkGrowth": [
+      "WalkEnvelope"
+    ],
+    "WalkHeight": [
+      "WalkIntermediate"
+    ],
+    "WalkIntermediate": [
+      "WalkLarge"
+    ],
+    "WalkJump": [
+      "WalkAtoms"
+    ],
+    "WalkLarge": [
+      "WalkLogs"
+    ],
+    "WalkLate": [
+      "WalkZero"
+    ],
+    "WalkLimits": [
+      "WalkUniform"
+    ],
+    "WalkLogs": [
+      "WalkCritical"
+    ],
+    "WalkMany": [
+      "WalkCandidate"
+    ],
+    "WalkMax": [
+      "WalkSingle"
+    ],
+    "WalkMoment": [
+      "WalkBranch"
+    ],
+    "WalkOne": [
+      "WalkUntouched"
+    ],
+    "WalkPacking": [
+      "WalkReveal"
+    ],
+    "WalkPassage": [
+      "WalkBoundary",
+      "WalkBridge"
+    ],
+    "WalkPenalty": [
+      "WalkUniformBound"
+    ],
+    "WalkPhase": [
+      "WalkWindow"
+    ],
+    "WalkPoint": [
+      "WalkBound"
+    ],
+    "WalkPower": [
+      "WalkPoint"
+    ],
+    "WalkPrices": [
+      "WalkRows"
+    ],
+    "WalkReveal": [
+      "CloneLoss",
+      "ReverseDistance",
+      "WalkChoice"
+    ],
+    "WalkRounding": [
+      "WalkSlice"
+    ],
+    "WalkRows": [
+      "HalfAsymptotic",
+      "WalkTail"
+    ],
+    "WalkScale": [
+      "WalkEdge",
+      "WalkPower"
+    ],
+    "WalkScaled": [
+      "WalkGrowth"
+    ],
+    "WalkSecond": [
+      "HalfStep",
+      "WalkCurve",
+      "WalkDeletion",
+      "WalkPacking"
+    ],
+    "WalkSingle": [
+      "WalkTransition"
+    ],
+    "WalkSlice": [
+      "WalkCombination"
+    ],
+    "WalkStairs": [
+      "WalkJump"
+    ],
+    "WalkStep": [
+      "WalkChoice"
+    ],
+    "WalkSurvival": [
+      "WalkStairs"
+    ],
+    "WalkTail": [
+      "WalkMoment"
+    ],
+    "WalkTilt": [
+      "WalkStep"
+    ],
+    "WalkTransition": [
+      "WalkScaled"
+    ],
+    "WalkUnified": [
+      "WalkPassage"
+    ],
+    "WalkUniform": [
+      "WalkPrices"
+    ],
+    "WalkUniformBound": [
+      "WalkRounding"
+    ],
+    "WalkUntouched": [
+      "WalkGates"
+    ],
+    "WalkWindow": [
+      "WalkCurve"
+    ],
+    "WalkZero": [
+      "WalkSecond"
     ],
     "WeakDeletion": [
       "GapTest"
@@ -35703,6 +36344,250 @@
       "declarations": 7,
       "theorems": 7
     },
+    "WalkAtoms": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "WalkBound": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "WalkBoundary": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "WalkBoundaryCost": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "WalkBracket": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "WalkBranch": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "WalkBridge": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "WalkCandidate": {
+      "declarations": 10,
+      "theorems": 7
+    },
+    "WalkChoice": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "WalkCombination": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "WalkCost": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "WalkCritical": {
+      "declarations": 12,
+      "theorems": 12
+    },
+    "WalkCurve": {
+      "declarations": 10,
+      "theorems": 9
+    },
+    "WalkDeletion": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "WalkDiscount": {
+      "declarations": 17,
+      "theorems": 15
+    },
+    "WalkEdge": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "WalkEnvelope": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "WalkEvents": {
+      "declarations": 10,
+      "theorems": 6
+    },
+    "WalkFactor": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "WalkFunctions": {
+      "declarations": 7,
+      "theorems": 4
+    },
+    "WalkGates": {
+      "declarations": 17,
+      "theorems": 11
+    },
+    "WalkGroups": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "WalkGrowth": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "WalkHeight": {
+      "declarations": 10,
+      "theorems": 9
+    },
+    "WalkIntermediate": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "WalkJump": {
+      "declarations": 11,
+      "theorems": 11
+    },
+    "WalkLarge": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "WalkLate": {
+      "declarations": 15,
+      "theorems": 11
+    },
+    "WalkLimits": {
+      "declarations": 11,
+      "theorems": 11
+    },
+    "WalkLogs": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "WalkMany": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "WalkMax": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "WalkMoment": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "WalkOne": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "WalkPacking": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "WalkPassage": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "WalkPenalty": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "WalkPhase": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "WalkPoint": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "WalkPower": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "WalkPrices": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "WalkReveal": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "WalkRounding": {
+      "declarations": 9,
+      "theorems": 5
+    },
+    "WalkRows": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "WalkScale": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "WalkScaled": {
+      "declarations": 12,
+      "theorems": 11
+    },
+    "WalkSecond": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "WalkSingle": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "WalkSlice": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "WalkStairs": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "WalkStep": {
+      "declarations": 10,
+      "theorems": 5
+    },
+    "WalkSurvival": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "WalkTail": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "WalkTilt": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "WalkTransition": {
+      "declarations": 11,
+      "theorems": 10
+    },
+    "WalkUnified": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "WalkUniform": {
+      "declarations": 12,
+      "theorems": 8
+    },
+    "WalkUniformBound": {
+      "declarations": 4,
+      "theorems": 2
+    },
+    "WalkUntouched": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "WalkWindow": {
+      "declarations": 13,
+      "theorems": 13
+    },
+    "WalkZero": {
+      "declarations": 10,
+      "theorems": 8
+    },
     "WeakDeletion": {
       "declarations": 7,
       "theorems": 5
@@ -36768,6 +37653,83 @@
     "Flagship.Containers.Routing.Expansion.window": "ExpandCode",
     "Flagship.Containers.Routing.Expansion.yes_legal": "ExpandQuery",
     "Flagship.Containers.Routing.Half.Step": "HalfStep",
+    "Flagship.Containers.Routing.Half.Walk.Gates.barrier": "WalkBound",
+    "Flagship.Containers.Routing.Half.Walk.Gates.bound": "WalkBound",
+    "Flagship.Containers.Routing.Half.Walk.Gates.budget": "WalkScaled",
+    "Flagship.Containers.Routing.Half.Walk.Gates.estimate": "WalkPenalty",
+    "Flagship.Containers.Routing.Half.Walk.Gates.exact_price": "WalkOne",
+    "Flagship.Containers.Routing.Half.Walk.Gates.expected": "WalkCost",
+    "Flagship.Containers.Routing.Half.Walk.Gates.family": "WalkGates",
+    "Flagship.Containers.Routing.Half.Walk.Gates.finite": "WalkSlice",
+    "Flagship.Containers.Routing.Half.Walk.Gates.joint": "WalkFactor",
+    "Flagship.Containers.Routing.Half.Walk.Gates.load": "WalkSlice",
+    "Flagship.Containers.Routing.Half.Walk.Gates.no_center": "WalkMany",
+    "Flagship.Containers.Routing.Half.Walk.Gates.product_bound": "WalkFactor",
+    "Flagship.Containers.Routing.Half.Walk.Gates.rank": "WalkGates",
+    "Flagship.Containers.Routing.Half.Walk.Gates.reduced": "WalkOne",
+    "Flagship.Containers.Routing.Half.Walk.Gates.rounding": "WalkRounding",
+    "Flagship.Containers.Routing.Half.Walk.Gates.scale": "WalkCombination",
+    "Flagship.Containers.Routing.Half.Walk.Gates.success": "WalkCandidate",
+    "Flagship.Containers.Routing.Half.Walk.Gates.tax": "WalkSlice",
+    "Flagship.Containers.Routing.Half.Walk.Gates.untouched": "WalkUntouched",
+    "Flagship.Containers.Routing.Half.Walk.Gates.upper": "WalkEnvelope",
+    "Flagship.Containers.Routing.Half.Walk.Gates.valid": "WalkUniformBound",
+    "Flagship.Containers.Routing.Half.Walk.Gates.window": "WalkEnvelope",
+    "Flagship.Containers.Routing.Half.Walk.Joint": "WalkTilt",
+    "Flagship.Containers.Routing.Half.Walk.Joint.next": "WalkBranch",
+    "Flagship.Containers.Routing.Half.Walk.Middle.bridge": "WalkBridge",
+    "Flagship.Containers.Routing.Half.Walk.Middle.continuous_scale": "WalkUnified",
+    "Flagship.Containers.Routing.Half.Walk.Middle.squeeze": "WalkHeight",
+    "Flagship.Containers.Routing.Half.Walk.Middle.width_lower": "WalkIntermediate",
+    "Flagship.Containers.Routing.Half.Walk.Middle.width_upper": "WalkHeight",
+    "Flagship.Containers.Routing.Half.Walk.Single.lower": "WalkSingle",
+    "Flagship.Containers.Routing.Half.Walk.Single.lower_mass": "WalkAtoms",
+    "Flagship.Containers.Routing.Half.Walk.Single.separation": "WalkStairs",
+    "Flagship.Containers.Routing.Half.Walk.Single.stairs": "WalkStairs",
+    "Flagship.Containers.Routing.Half.Walk.Single.upper": "WalkMax",
+    "Flagship.Containers.Routing.Half.Walk.available": "WalkCurve",
+    "Flagship.Containers.Routing.Half.Walk.avoid": "WalkPacking",
+    "Flagship.Containers.Routing.Half.Walk.below": "WalkUniform",
+    "Flagship.Containers.Routing.Half.Walk.bound": "WalkUniform",
+    "Flagship.Containers.Routing.Half.Walk.bracket": "WalkBracket",
+    "Flagship.Containers.Routing.Half.Walk.critical": "WalkCritical",
+    "Flagship.Containers.Routing.Half.Walk.critical_interval": "WalkBoundary",
+    "Flagship.Containers.Routing.Half.Walk.damage": "WalkPacking",
+    "Flagship.Containers.Routing.Half.Walk.entropy": "WalkPrices",
+    "Flagship.Containers.Routing.Half.Walk.equal_edits": "WalkDeletion",
+    "Flagship.Containers.Routing.Half.Walk.expectation": "WalkMoment",
+    "Flagship.Containers.Routing.Half.Walk.gap": "WalkScale",
+    "Flagship.Containers.Routing.Half.Walk.global_floor": "WalkBracket",
+    "Flagship.Containers.Routing.Half.Walk.good": "WalkUniform",
+    "Flagship.Containers.Routing.Half.Walk.high": "WalkEdge",
+    "Flagship.Containers.Routing.Half.Walk.level": "WalkScale",
+    "Flagship.Containers.Routing.Half.Walk.level_floor": "WalkScale",
+    "Flagship.Containers.Routing.Half.Walk.lift": "WalkUniform",
+    "Flagship.Containers.Routing.Half.Walk.limit": "WalkPhase",
+    "Flagship.Containers.Routing.Half.Walk.log_limit": "WalkLarge",
+    "Flagship.Containers.Routing.Half.Walk.lower_boundary": "WalkLate",
+    "Flagship.Containers.Routing.Half.Walk.lower_rate": "WalkBoundaryCost",
+    "Flagship.Containers.Routing.Half.Walk.moment": "WalkMoment",
+    "Flagship.Containers.Routing.Half.Walk.near_single": "WalkSurvival",
+    "Flagship.Containers.Routing.Half.Walk.polynomial": "WalkTransition",
+    "Flagship.Containers.Routing.Half.Walk.positive": "WalkBracket",
+    "Flagship.Containers.Routing.Half.Walk.premium_limit": "WalkLimits",
+    "Flagship.Containers.Routing.Half.Walk.price_floor": "WalkScale",
+    "Flagship.Containers.Routing.Half.Walk.quadratic": "WalkPrices",
+    "Flagship.Containers.Routing.Half.Walk.ratio_limit": "WalkLimits",
+    "Flagship.Containers.Routing.Half.Walk.reserve": "WalkLate",
+    "Flagship.Containers.Routing.Half.Walk.restoring": "WalkPrices",
+    "Flagship.Containers.Routing.Half.Walk.salvage": "WalkSecond",
+    "Flagship.Containers.Routing.Half.Walk.sample": "WalkRows",
+    "Flagship.Containers.Routing.Half.Walk.squeeze": "WalkUniform",
+    "Flagship.Containers.Routing.Half.Walk.step": "WalkStep",
+    "Flagship.Containers.Routing.Half.Walk.tail": "WalkTail",
+    "Flagship.Containers.Routing.Half.Walk.test": "WalkUniform",
+    "Flagship.Containers.Routing.Half.Walk.thinning": "WalkSecond",
+    "Flagship.Containers.Routing.Half.Walk.threshold": "WalkUniform",
+    "Flagship.Containers.Routing.Half.Walk.transition": "WalkTransition",
+    "Flagship.Containers.Routing.Half.Walk.upper_rate": "WalkBoundary",
+    "Flagship.Containers.Routing.Half.Walk.vacancy": "WalkSurvival",
     "Flagship.Containers.Routing.Half.allowed": "HalfThreshold",
     "Flagship.Containers.Routing.Half.attained": "HalfEnvelope",
     "Flagship.Containers.Routing.Half.average_cost": "HalfAverage",
@@ -41709,6 +42671,67 @@
     "Visible",
     "Volume",
     "VolumesFit",
+    "WalkAtoms",
+    "WalkBound",
+    "WalkBoundary",
+    "WalkBoundaryCost",
+    "WalkBracket",
+    "WalkBranch",
+    "WalkBridge",
+    "WalkCandidate",
+    "WalkChoice",
+    "WalkCombination",
+    "WalkCost",
+    "WalkCritical",
+    "WalkCurve",
+    "WalkDeletion",
+    "WalkDiscount",
+    "WalkEdge",
+    "WalkEnvelope",
+    "WalkEvents",
+    "WalkFactor",
+    "WalkFunctions",
+    "WalkGates",
+    "WalkGroups",
+    "WalkGrowth",
+    "WalkHeight",
+    "WalkIntermediate",
+    "WalkJump",
+    "WalkLarge",
+    "WalkLate",
+    "WalkLimits",
+    "WalkLogs",
+    "WalkMany",
+    "WalkMax",
+    "WalkMoment",
+    "WalkOne",
+    "WalkPacking",
+    "WalkPassage",
+    "WalkPenalty",
+    "WalkPhase",
+    "WalkPoint",
+    "WalkPower",
+    "WalkPrices",
+    "WalkReveal",
+    "WalkRounding",
+    "WalkRows",
+    "WalkScale",
+    "WalkScaled",
+    "WalkSecond",
+    "WalkSingle",
+    "WalkSlice",
+    "WalkStairs",
+    "WalkStep",
+    "WalkSurvival",
+    "WalkTail",
+    "WalkTilt",
+    "WalkTransition",
+    "WalkUnified",
+    "WalkUniform",
+    "WalkUniformBound",
+    "WalkUntouched",
+    "WalkWindow",
+    "WalkZero",
     "WeakDeletion",
     "WeightedCut",
     "WeightedPrefix",
@@ -42630,6 +43653,67 @@
     "research/lean/methods/HalfTilt.lean": "e482435c5c2d74bb8674fc66315a0b9c10ddc80ae2b87cdeb871279de14228c5",
     "research/lean/methods/HalfTransfer.lean": "b343fd633a12e8eda926ed7cea32e81cab24a3ccc04e66258783098e6e55668e",
     "research/lean/methods/HalfUniform.lean": "095950d3e5ca8108ff310c1131fbb9a4b291543b52798653a38189b1608f2b80",
+    "research/lean/methods/WalkAtoms.lean": "5292443354d00b65501701f7ef229e1546f91eff17f80e4f75544a94dd52375c",
+    "research/lean/methods/WalkBound.lean": "aca5658340df9d059fdb04a45c58cb538cfbbfe681d8ce0b503f7ed637ea8848",
+    "research/lean/methods/WalkBoundary.lean": "556331e9c3695ce33d6a6381e62287e9c58c14f97aa2c7a81aa8f9a4ed6eb5c9",
+    "research/lean/methods/WalkBoundaryCost.lean": "a7828fd4faeecf294a89a0bff45014f6701f63702781795716a6082a8f278b06",
+    "research/lean/methods/WalkBracket.lean": "44059feb979f5f17fb17fc1549e9967b330b2cb4131cc10aef93cad492910cce",
+    "research/lean/methods/WalkBranch.lean": "edf76341fbb0ed0fbce462a0c95e449d5b4697a43def937ddbf8a00675fc457b",
+    "research/lean/methods/WalkBridge.lean": "0c00afdb0d9e971a88c375412353ae3270a8ebc056ec4a56e0063fb3d5d3520e",
+    "research/lean/methods/WalkCandidate.lean": "506be70ca636f902ea47464dd1ffabd0e173fdcbb8a808ec1919560f9fe9885b",
+    "research/lean/methods/WalkChoice.lean": "a04cb75e9fe0c030f816c75edf2e13633c090e27f1cb0b6e66765efe00d1f8ef",
+    "research/lean/methods/WalkCombination.lean": "27c1b6d6a0b22d03a38e0fb984672632bf0dd361f23b01b1ecce77dd48713c28",
+    "research/lean/methods/WalkCost.lean": "8479ef5f163c6b8fac7fa21adc858ab0a01ddbd6cff9a16320cb544d64cc9c87",
+    "research/lean/methods/WalkCritical.lean": "7f19f9832ba6173eb4d6aeac7fc9c9df4f0e135f2613345f6a6a059c93297487",
+    "research/lean/methods/WalkCurve.lean": "f9564f2cd07289bda2f9819ebeda09a9fb8c3062234d7b1d8aa411ce6bdb14e4",
+    "research/lean/methods/WalkDeletion.lean": "def913f3698700ff74c37ef35b3d61c115d8b14dea5906df86ac6a35153dad1a",
+    "research/lean/methods/WalkDiscount.lean": "300668a2ef1904e3883dbffb7291c82a4f77892ed5d3725711859488a16615a0",
+    "research/lean/methods/WalkEdge.lean": "1fce5a636db2f05a401457fb92648f551440d21cf52d0dc5e004625ebe414495",
+    "research/lean/methods/WalkEnvelope.lean": "a2fd2e38ef84f8d49f577eb54d959c37ebe446e23f622f5771a9edd002a6f74f",
+    "research/lean/methods/WalkEvents.lean": "8935ecd413e23eed4aa4e02ede84d016220ada7a5d4a78d8ae0928e7cb687dc1",
+    "research/lean/methods/WalkFactor.lean": "65387ad34facacc4faf11b031a9dd14ef20775e672e83920af42658166d89386",
+    "research/lean/methods/WalkFunctions.lean": "75608e667ecdab0875d94bf7b11c0a0a1d4daa4252ea84b24cab45e941584b11",
+    "research/lean/methods/WalkGates.lean": "9a7ad124eb463a1643bb4c6d617d79caaf6432aab5425e8ff9c428f1ac0c2259",
+    "research/lean/methods/WalkGroups.lean": "7a25ca285b6e4a52d71337a9205b64ceb45b2aa049d1517a5609a0b58edd431a",
+    "research/lean/methods/WalkGrowth.lean": "132a5ba9009e8e9f8ec6910260941b935ba165a56fc32050629ecd50708f8602",
+    "research/lean/methods/WalkHeight.lean": "7bb7507895b95d7c1723d290d1d7291e7d17937a298b277f5c2f77886a32cd30",
+    "research/lean/methods/WalkIntermediate.lean": "601f7e31af5bd11e95d3b001ae20577beb2274b13debc7dea6d2e5435f1b7046",
+    "research/lean/methods/WalkJump.lean": "17193a6efe3e93d98396ccd0b857f582fc533fb9e4f4154db222a6211932be83",
+    "research/lean/methods/WalkLarge.lean": "50b4c7b4702443a6396db543145e65f650594dffec74b09fffe50b69e5eac9ba",
+    "research/lean/methods/WalkLate.lean": "e73b5bc229c9734bad768a83809af3618a8e25e212e7a50cdae4ac195e97df53",
+    "research/lean/methods/WalkLimits.lean": "9222deea1de87022699be44d3ce846bd1b42ffb2d9710eabd160da08219834f5",
+    "research/lean/methods/WalkLogs.lean": "4c3a8109761101de6fbc7ff6d4be1a909fe266c281d57e3abec3db2db215a1ed",
+    "research/lean/methods/WalkMany.lean": "bb73a9f99bdd43e30c1211ac4df8a5608d1f8490981e8ad00b67c9a488fee209",
+    "research/lean/methods/WalkMax.lean": "85a1f013e1b7f0fb300bc62da144ec7f7a3e1eae4d12a828c2272c6e1a1b9881",
+    "research/lean/methods/WalkMoment.lean": "9e49ae9146807c016e6c92bcfd4108864d4dd3f7ce016edba4c140feb3cbbabd",
+    "research/lean/methods/WalkOne.lean": "77e38522d2d3fcce803e10c77c4926bd43ccf048a2bd824f4bac36c7bad9db40",
+    "research/lean/methods/WalkPacking.lean": "bb5f7e8aebf537d286f2a9e7622ee76163fd0ea1f3c8634ec23b465028a2ad93",
+    "research/lean/methods/WalkPassage.lean": "61610f24cac489af139d9f3917cc36ee070cead7e43b48992b939f6ab035dd22",
+    "research/lean/methods/WalkPenalty.lean": "f38d3e10d19580c03e9fa3a3d1a4fbd99f494276e408e52b9941e30032659b85",
+    "research/lean/methods/WalkPhase.lean": "e38ef03f9325a648e07b3eb17ee0af77e62110107e25d5d590a985ba35005d6a",
+    "research/lean/methods/WalkPoint.lean": "9bbee7d7fc3f99f3bffa66c5ce8b0afe533482ef0b2bc8e1a78cc28c6c1a6ede",
+    "research/lean/methods/WalkPower.lean": "364d46d3c0360955a972b79c6191d976ea8079d473934ff687f97a591ef0fb98",
+    "research/lean/methods/WalkPrices.lean": "00281e5dd8da99bc47aeeb05af010a2b0ddac4de0db7c19f33f2ca66264bdcd6",
+    "research/lean/methods/WalkReveal.lean": "e81d79501611f230303f05001ab5db7ed7bf376d6cc0d5b68ee1091790e39416",
+    "research/lean/methods/WalkRounding.lean": "46cff1630f6981db8d58c3fc04a27f60aa4c2c1863dcb6567da577f5aa01a699",
+    "research/lean/methods/WalkRows.lean": "b2d0f50e7940c28193fd4018568d53eeeb7a9266e789e55e62a50fdf1599ad5e",
+    "research/lean/methods/WalkScale.lean": "2ed1930ff9b7f27c2c35b8d7bad231dff05d9202edccf1f005a24283cf53b63a",
+    "research/lean/methods/WalkScaled.lean": "165051d5345bc9e42d06cb5ed936e4660a06d9922e289a1b0775a76bb11e6ab6",
+    "research/lean/methods/WalkSecond.lean": "0c4fc6f0e6766d49dbc51e3e159ab1b8b1cdf5e981a094e590ac7d9d771dfcff",
+    "research/lean/methods/WalkSingle.lean": "eca319271e986083c5c6b195b0f0be05ae373b0dc8b792816143e40f9969bd53",
+    "research/lean/methods/WalkSlice.lean": "f119b13e0d92b46e2c50b259abf90228aef89a5353bd35fcc11728f20befca00",
+    "research/lean/methods/WalkStairs.lean": "58f84b73a6343028d22f371571bd1e2e78c964741edd1733cad1bef31c02ae55",
+    "research/lean/methods/WalkStep.lean": "0b3f9b3634000f762841229cc7e690a6dcf3dd6d77e82d3d9caab7c5fa41af86",
+    "research/lean/methods/WalkSurvival.lean": "a543698d6831830c64bcd4131c1a1ff669a569914ac1bb64835efde36cfc51bc",
+    "research/lean/methods/WalkTail.lean": "a9638539e361de3d19d1ca6fdaf965078ea97064a30da4b9319acf58d889caef",
+    "research/lean/methods/WalkTilt.lean": "13b8655c9dd86471b66c9f5b20ae752d33105beff1362b78cf283ccb96ab0635",
+    "research/lean/methods/WalkTransition.lean": "5f7129d65d781b9db03032c36319320045c223e06606d6eee4b450e77e00623d",
+    "research/lean/methods/WalkUnified.lean": "3a05b9cb904f55e8c80530cd6320fe3ee5c4c918ce99b686a36c064130077a1f",
+    "research/lean/methods/WalkUniform.lean": "942fcf280d27fb846628b714030f7bc367cf05427f474789537917376a401d40",
+    "research/lean/methods/WalkUniformBound.lean": "78006fae0245247a04340ca6978142e668f9e8b07f3163afd4c0338ea510f931",
+    "research/lean/methods/WalkUntouched.lean": "e42db056e23dc3038682acc883c80392ce63affaaedbb72592ced62a79da6d65",
+    "research/lean/methods/WalkWindow.lean": "ea51aafb530b3780abff4b8be24e543bfcb6aafe9a70016eb659993cd0135b36",
+    "research/lean/methods/WalkZero.lean": "769bc506e2cd95aac884d437060f6a78bc8edec8f23b7cb1f3671da5496bbad1",
     "research/lean/multiplicity/BistarBalanced.lean": "ced55bd4b24d00d0682c61e440e58c299e00e6150689f4c80609c356572013b4",
     "research/lean/multiplicity/BistarCentres.lean": "75cabd399e9247e039b25c3e614d4de4626a88f8ad5d0c7816df919a598cc4a8",
     "research/lean/multiplicity/BistarCriterion.lean": "71c65c642871f4f96c440b2ae861a2f13450c73456ddbba7c469a9238a749160",

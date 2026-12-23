@@ -10,7 +10,7 @@ python3 run.py --only confidence
 python3 run.py
 ~~~
 
-The driver reruns twenty-one programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns twenty-two programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -20,6 +20,7 @@ The driver reruns twenty-one programs and compares their output with the [refere
 | [correction](correction.py) | Residual switching identities at unequal sampling probabilities and every discounted optimum for three singleton discounts |
 | [universality](universality.py) | Hosts on up to seven vertices, target types, exceptional vertices, and an exact recurrence over edge orders |
 | [restriction](restriction.py) | Exact price identities for small cloned systems |
+| [centers](centers.py) | Joint exponential moments, optimal covers on small center families and a finite separation from the one-edge price |
 | [transport](transport.py) | Minimal differences and their transport on four points |
 | [stretch](stretch.py) | Variable-length decoding on five points |
 | [crossing](crossing.py) | Legal tests and crossing witnesses on four and five points |
@@ -37,6 +38,8 @@ The driver reruns twenty-one programs and compares their output with the [refere
 | [transport_pairs](transport_pairs.py) | All 512 incidence matrices of size 3 by 3, 51,200 weighted instances, maximum flows, avoidance bounds and the six-cycle identity |
 
 ## How to read the examples
+
+The [random restriction calculation](expected/centers.txt) compares the same price on two families. It encloses the mean of a minimum by summing its tail probabilities with integer rounding in both directions. At reciprocal price $3/5$, the single edge passes while the family in [Section 9](../../manuscripts/containers/restriction.pdf#page=10) fails. The derivation uses the entire finite probability law.
 
 At $n=5$, $\Delta=2$ with no omissions, the [transcript](expected/universality.txt) gives 206 universal hosts among 1,024 graphs. For the criterion of at most one vertex outside all triangles there are 200 false positives and 60 false negatives. The first times agree on exactly $1/28$ of edge orderings. The process theorem is asymptotic.
 
