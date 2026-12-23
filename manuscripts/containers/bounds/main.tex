@@ -93,7 +93,7 @@ The same maps work simultaneously for all independent sets. In particular
       \left[\ln r+\ln^2(2+\delta qN)\right]\right). \tag{2}
 \]
 
-This gives the logarithmic order in Campos and Cheng \cc, Conjecture 5.2, whenever $\ln(2+\delta qN)=O(\sqrt{\ln r})$. The constant may depend on the constant in that growth condition. Theorem 2 treats exponential avoidance in the same range. Section~23 gives separate bounds using maximum degree or the total number of long edges.
+This gives the logarithmic order in Campos and Cheng \cc, Conjecture 5.2, whenever $\ln(2+\delta qN)=O(\sqrt{\ln r})$. The constant may depend on the constant in that growth condition. Theorem 2 treats exponential avoidance in the same range. At pair codegree two, Theorem~11 gives constant multipliers, while the trace method of Section~38 has unbounded cost by Theorem~12.
 
 \newpage
 \section{Avoidance under independent sampling}
@@ -122,7 +122,7 @@ In \cc, Theorem 1.2, the hypotheses include $0<q<\delta<1/2$ and $\tau_q(H)\ge4\
 \[
        \delta^{-1}\ln(1/\delta)(\ln N)(\ln r).
 \]
-For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted $\delta qN$ we obtain partial results for both questions. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. For bounds using component sizes or degrees, see \href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{Le, Theorem~1.1}, and Section~35 below.
+For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted $\delta qN$ we obtain partial results for both questions. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. For bounds using component sizes or degrees, see \href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{Le, Theorem~1.1}, and Section~52 below.
 
 \parhead{Method.}
 For each prefix we optimize a ratio of two survival probabilities over all downsets of admissible continuations. Optimality forces every allowed insertion to preserve a definite fraction of this ratio. A single reference intensity works at every stage. The logarithmic loss then controls both the next target and the cost of the current step. The proof starts in Section~9.
@@ -154,7 +154,7 @@ For $q>0$ and $0<\delta<4$, the same fingerprint and container work for all rest
 The tests can be chosen inside $A\setminus S$ and may depend on $A$. With $\kappa=B\ln r$ this implies Conjecture~5.2 with constant $4B$.
 
 \parhead{Unconditional conclusions.}
-Theorem~4 gives a partition with a probability guarantee on every restriction. Theorem~5 applies the finite-volume bound of Section~20 to obtain local integral covers. Theorem~6 combines different constraints with one fingerprint. For either polynomial maximum degree or polynomially many minimal edges per vertex on average, Theorems~7--9 give both conclusions of \cc\ with multipliers $O(\ln r/\ln\ln r)$, without a component bound. Theorem~10 reduces (C) to a class of sparse uniform systems. Our argument leaves the unrestricted logarithmic bound open.
+Theorem~4 gives a partition with a probability guarantee on every restriction. Theorem~5 applies the finite-volume bound of Section~20 to obtain local integral covers. Theorem~6 combines different constraints with one fingerprint. Theorems~7--9 and 11 give both conclusions of \cc\ with multipliers $O(\ln r/\ln\ln r)$ when any of the maximum degree, pair codegree or number of minimal edges per vertex on average is polynomial in $r$. Theorem~10 reduces (C) to a sparse uniform class. The unrestricted logarithmic bound remains open here.
 
 \newpage
 \section{1. Scale and comparison}
@@ -387,26 +387,26 @@ Dividing by $q|J|$ already gives a quantity unbounded in $|J|$ at fixed $q$. The
 
 For the rest of the proof $U=W$. Use the parametrization $\rho(t)=1-\e^{-t}$, $t\ge0$. Write $Q_t=W_{\rho(t)}$. The union of two independent samples $Q_a,Q_b$ has the law of $Q_{a+b}$. For any family $K$ on $W$ define
 \[
- Z_K(t,X)=\Prob(X\cup Q_t\in\Ind(K)),\qquad Z_K(t)=Z_K(t,\varnothing).
+ \widehat Z_K(t,X)=\Prob(X\cup Q_t\in\Ind(K)),\qquad \widehat Z_K(t)=\widehat Z_K(t,\varnothing).
 \]
 
 \parhead{Two elementary identities.}
 Forbidding the set $X$ decreases the probability by exactly
 \[
- Z_K(t)-Z_{K\cup\{X\}}(t)=\rho(t)^{|X|} Z_K(t,X). \tag{12}
+ \widehat Z_K(t)-\widehat Z_{K\cup\{X\}}(t)=\rho(t)^{|X|} \widehat Z_K(t,X). \tag{12}
 \]
 Indeed the event being removed is that $Q_t$ is legal and contains $X$. The coordinates outside $X$ still have their independent product law.
 
 Next take $a,b\ge0$. For a union $X\cup Q_a\cup Q_b$ to be legal, the first sample must leave $X$ legal and the second must miss every point of $\bd_K X$. These two necessary events are independent. Hence
 \[
-    Z_K(a+b,X)\le \exp(-b|\bd_K X|)Z_K(a,X). \tag{13}
+    \widehat Z_K(a+b,X)\le \exp(-b|\bd_K X|)\widehat Z_K(a,X). \tag{13}
 \]
 Both statements include $X=\varnothing$.
 
 \parhead{The score.}
 Fix $0<p\le 1$ and set $u=p/4$. For $3p/4\le t\le p$ put
 \[
- \score_{H,t}(X)=\max_K\frac{Z_K(t)}{Z_K(u)},\qquad
+ \score_{H,t}(X)=\max_K\frac{\widehat Z_K(t)}{\widehat Z_K(u)},\qquad
  \debt_{H,t}(X)=-\ln \score_{H,t}(X). \tag{14}
 \]
 The maximum runs over all families $K$ on $W$ such that
@@ -415,9 +415,9 @@ The maximum runs over all families $K$ on $W$ such that
 \]
 Equivalently one may optimize over all downsets of valid continuations. The empty downset has score zero by convention. Scores lie in $[0,1]$ and are positive precisely on $\Ind(H)$. Use $\debt$ only there and set $0\cdot(-\ln 0)=0$ in averages. The maximum exists by finiteness. In particular
 \[
- \debt_{H,p}(\varnothing)\le -\ln Z_H(p)
+ \debt_{H,p}(\varnothing)\le -\ln \widehat Z_H(p)
 \]
-by using $K=H$ and $Z_H(u)\le 1$.
+by using $K=H$ and $\widehat Z_H(u)\le 1$.
 
 \newpage
 \section{10. Insertions at an optimizer}
@@ -431,13 +431,13 @@ If $Y\in\Ind(K)$, then
 \]
 Indeed, adding $Y$ to $K$ as a forbidden set still gives an admissible family. By optimality,
 \[
- Z_{K\cup\{Y\}}(t)\le R(X) Z_{K\cup\{Y\}}(u).
+ \widehat Z_{K\cup\{Y\}}(t)\le R(X) \widehat Z_{K\cup\{Y\}}(u).
 \]
-Subtract this from $Z_K(t)=R(X)Z_K(u)$ and use (12) to get
+Subtract this from $\widehat Z_K(t)=R(X)\widehat Z_K(u)$ and use (12) to get
 \[
- \rho(t)^{|Y|}Z_K(t,Y)\ge R(X)\rho(u)^{|Y|} Z_K(u,Y).
+ \rho(t)^{|Y|}\widehat Z_K(t,Y)\ge R(X)\rho(u)^{|Y|} \widehat Z_K(u,Y).
 \]
-The residual downset $\{V:Y\cup V\in\Ind(K)\}$ is admissible at $X\cup Y$. Its denominator is positive and its ratio is $Z_K(t,Y)/Z_K(u,Y)$. Finally $\rho(t)\le\rho(4u)\le4\rho(u)$ by subadditivity. This proves (15).
+The residual downset $\{V:Y\cup V\in\Ind(K)\}$ is admissible at $X\cup Y$. Its denominator is positive and its ratio is $\widehat Z_K(t,Y)/\widehat Z_K(u,Y)$. Finally $\rho(t)\le\rho(4u)\le4\rho(u)$ by subadditivity. This proves (15).
 
 \parhead{A bound on the number of labels.}
 Let
@@ -467,9 +467,9 @@ With the notation of Section 10,
 \]
 To see this, take an optimizer $K$ for $\score_{H,a+t}(\varnothing)$. For every $X$ the residual downset at $X$ gives
 \[
- Z_K(t,X)\le R(X) Z_K(u,X)\le R(X) Z_K(u).
+ \widehat Z_K(t,X)\le R(X) \widehat Z_K(u,X)\le R(X) \widehat Z_K(u).
 \]
-This includes the case where the residual downset is empty. Take expectations and use $\Exp Z_K(t,X)=Z_K(a+t)$. Division by $Z_K(u)>0$ proves the first inequality. Applying concavity of $z\mapsto -z\ln z$ on $[0,1]$ gives the second.
+This includes the case where the residual downset is empty. Take expectations and use $\Exp \widehat Z_K(t,X)=\widehat Z_K(a+t)$. Division by $\widehat Z_K(u)>0$ proves the first inequality. Applying concavity of $z\mapsto -z\ln z$ on $[0,1]$ gives the second.
 
 \parhead{Lowering the rank.}
 Suppose $H$ has rank at most $k$. Let $1\le s<k\le 2s$. For $X\in\Ind(H)$ let $\low_X$ consist of the nonempty subsets $U$ of edges of $H$ with
@@ -585,9 +585,9 @@ Take $M=2^\ell/3$. At the final increment $n=\steps$, the intensity is $p$ and t
 \[
       \min\{2^\ell/3,\tau_q(H)\}
        \le 3(q/p)\debt_{H,p}(\varnothing)
-       \le -3(q/p)\ln Z_H(p).
+       \le -3(q/p)\ln \widehat Z_H(p).
 \]
-The actual retention $\rho(p)$ in $Z_H(p)$ is at most $p$, and independence is a decreasing event. Exponentiation gives (A), hence also (B). \hfill$\square$
+The actual retention $\rho(p)$ in $\widehat Z_H(p)$ is at most $p$, and independence is a decreasing event. Exponentiation gives (A), hence also (B). \hfill$\square$
 
 \newpage
 \section{15. Why the record may need several labels}
@@ -1078,8 +1078,454 @@ The third inequality uses the independent event of missing $z$.
 Apply this argument to $t$ disjoint copies of $H$. Prices add since no nonempty test serves two copies. Losses add by independence. Thus $tcx\le t D_H(a)+a$ for every $t\ge1$. Division and passage to the limit give (42). \hfill$\square$
 
 The argument uses only the lower bound on $\tau_q(J)$ and applies unchanged if a certified lower bound is supplied in place of $x$.
+
 \newpage
-\section{33. Verification guide}
+\section{33. Pair codegrees on long edges}
+A point can occur in arbitrarily many edges while any two points occur together only twice. We show that controlling pairs suffices. We allow an unbounded number of edges per point on average. Recall the distinction between direct sampling and intensity,
+\[
+ Z_H(t)=\Prob(W_t\in\Ind(H)),\qquad D_H(t)=-\ln Z_H(1-\e^{-t}).
+\]
+
+\parhead{Theorem 11.}
+Let $m\ge1$ be an integer. On the minimal edges $H_0$ assume
+\[
+ \left|\{E\in H_0:P\subseteq E,\ |E|>4m\}\right|\le m^{2m}
+                  \qquad(P\subseteq W,\ |P|=2). \tag{44}
+\]
+For $q>0$ and $256m q\le t\le1$,
+\[
+ \boxed{\qquad \tau_q(H)\le\frac{4q}{t}D_H(t),\qquad
+    Z_H(t)\le\exp\!\left[-\frac{t}{4q}\tau_q(H)\right].\qquad} \tag{45}
+\]
+For $0<\delta<4$ the independent sets admit a partition into the exact cells of (26) with
+\[
+ |S|\le 1024m qN/\delta,\qquad
+ \tau_q(H_S[B])\le\delta q|B|\quad(B\subseteq C\setminus S).
+\]
+When $256m q\le1$ we have (27) with $d=4$, $a=256m q$.
+
+\parhead{A weighted version.}
+For (45) alone it suffices that
+\[
+  \sum_{\substack{E\in H_0:\ P\subseteq E\\ |E|>4m}}
+           m^{-(|E|-1)/2}\le1\qquad (|P|=2). \tag{46}
+\]
+Each summand is at most $m^{-2m}$, so (44) implies (46).
+
+A polynomial bound on pair codegrees in rank $r$ gives the two multipliers $O(\ln r/\ln\ln r)$. A constant bound gives constant multipliers. For example, at codegree two one may take $m=2$. Theorem~12 shows why a direct combination of estimates from the pointwise trace test can be costly even in this case.
+
+\newpage
+\section{34. A penalty for complete edges}
+Let $J$ consist of edges of size at least five. Suppose $0<x\le1$ and
+\[
+   \sum_{G\in J:\ P\subseteq G} x^{|G|-1}\le1\qquad(|P|=2). \tag{47}
+\]
+For a set $X$ put
+\[
+   \lambda_G=x^{|G|-1}2^{-|G|},\qquad
+   f(X)=\sum_{G\in J:\ G\subseteq X}\lambda_G .
+\]
+At intensity $a>0$ let $\mu_a$ be the product law with retention $\rho(a)=1-\e^{-a}$. Define
+\[
+ L(a)=-\ln \Exp_{\mu_a}\e^{-f(X)},\qquad
+ \nu_a(X)=\e^{L(a)-f(X)}\mu_a(X).
+\]
+Every configuration has positive weight. Since $f$ is nonnegative and vanishes on independent sets, $0\le L(a)\le D_J(a)$. Also
+\[
+ \Exp_{\nu_a} f(X)\le L(a),
+\]
+by averaging $1+f(X)-L(a)\le \e^{f(X)-L(a)}$ under $\nu_a$.
+
+\parhead{Paying for points.}
+Write $d_v=f(X\cup\{v\})-f(X)$. Differentiating in each coordinate gives
+\[
+ L'(a)=\Exp_{\nu_a}\sum_{v\in W}(1-\e^{-d_v}).
+\]
+Indeed the derivative of the inclusion probability equals the absence probability, and $d_v=0$ on present points. This also proves that $L$ is nondecreasing.
+
+For a fixed $0<t\le1$ choose $a\in(t/4,t)$ by the mean value theorem on $[t/4,t]$. At this $a$, buy every singleton $\{v\}$ with $d_v\ge\ln 3$. The mean number of these tests is at most
+\[
+        \tfrac32 L'(a)
+        =2\bigl(L(t)-L(t/4)\bigr)/t\le 2L(t)/t. \tag{48}
+\]
+
+\newpage
+\section{35. Choosing a shortest witness}
+Fix $X$. Buy each edge $E$ missed by the singleton tests as a whole. To bound the price, assign it to one edge $G$ of $J$ as follows.
+\begin{itemize}\tightlist
+\item If $|E\setminus X|\le1$, set $G=E$.
+\item Otherwise take a shortest $G\in J$ with $|G\setminus X|\ge2$ and $G\setminus X\subseteq E$. Such a choice exists since $E$ qualifies.
+\end{itemize}
+Write $g=|G|$. We have $g\le|E|$, and $d_v<\ln3$ for every $v\in G$. Indeed $G\setminus X\subseteq E$ and points in $X$ have zero increment.
+
+\parhead{Completing the witness.}
+We claim
+\[
+                  f(X\cup G)-f(X)\le g\ln3+1. \tag{49}
+\]
+Every newly completed edge $A$ misses a nonempty set $F=A\setminus X\subseteq G\setminus X$. The edges with $|F|=1$ contribute at most $\sum_{v\in G}d_v$. For each fixed $F$ with $|F|\ge2$, every such $A$ has $|A|\ge g$ by the choice of $G$. Applying (47) to a pair in $F$ gives
+\[
+      \sum_{A\in J:\ A\setminus X=F}\lambda_A \le 2^{-g}.
+\]
+There are at most $2^g$ choices of $F$. This proves (49).
+
+\parhead{Total price assigned to $G$.}
+Assume $q\le x$. The price is at most
+\[
+                           q(q/x)^{g-1}. \tag{50}
+\]
+If $|G\setminus X|\le1$, the only possible target is $E=G$, costing $q^g\le q(q/x)^{g-1}$. Otherwise fix any pair in $G\setminus X$. All assigned edges contain this pair and have at least $g$ points. Sum $q^{|E|}=q(q/x)^{|E|-1}x^{|E|-1}$ using (47).
+
+\newpage
+\section{36. Moving to a configuration containing the witness}
+Call $G$ eligible at $X$ if (49) holds. For any function $b$ the product law satisfies
+\[
+ \Exp_{\mu_a}\!\left[b(X)\1_{\{G\subseteq X\}}\right]
+     =\rho(a)^g\Exp_{\mu_a} b(X\cup G).
+\]
+This follows by conditioning on the points outside $G$. On the eligibility event we have $\e^{-f(X)}\le3\cdot3^g\e^{-f(X\cup G)}$. Apply the identity with $b=\e^{-f}$ and use $\rho(a)\ge a/2$ for $0<a\le1$. Thus
+\[
+  \nu_a(G\text{ eligible at }X)
+         \le 3(6/a)^g\,\nu_a(G\subseteq X).
+\]
+
+\parhead{Summing over all witnesses.}
+Suppose $256q\le t x^2$, so $q\le x$. As $a\ge t/4$ and $g\ge5$,
+\[
+\begin{aligned}
+ 3(6/a)^g q(q/x)^{g-1}
+ &\le \lambda_G\frac{144q}{t}
+                  \left(\frac{48q}{t x^2}\right)^{g-1}\\
+ &\le \lambda_G\frac{q}{4t}.
+\end{aligned}
+\]
+The second inequality uses $144(3/16)^4<1/4$. Equations (49) and (50) therefore bound the expected price of the whole edges by
+\[
+ \frac{q}{4t}\sum_{G\in J}\lambda_G\nu_a(G\subseteq X)
+       =\frac{q}{4t}\Exp_{\nu_a}f(X)\le\frac{q}{4t}L(t).
+\]
+For every outcome the chosen tests cover $J$. Adding the singleton cost from (48), and dropping unused tests, proves
+\[
+   \boxed{\qquad \tau_q(J)\le\frac{9q}{4t}L(t)
+                  \le \frac{9q}{4t}D_J(t).\qquad} \tag{51}
+\]
+Here the factor $2^{-g}$ in the penalty pays for all possible sets of missing points when completing a shortest witness.
+
+\newpage
+\section{37. Combining the long and short edges}
+
+\parhead{Proof of Theorem 11.}
+Split $H_0$ into $A$ of rank at most $4m$ and $J$ of edges of size at least $4m+1$. Under (46) apply (51) with $x=1/\sqrt m$. The bound $256m q\le t\le1$ ensures $256q\le t x^2$.
+
+For $A$, the short-edge calculation in Section~26, following (36), uses (33) with parameter $1/8$. Indeed with rank bound $4m$ and tuning parameter $1/4$ the required condition is $16m q\le t/16$. Thus
+\[
+    \tau_q(A)\le \frac{25q}{16t}D_A(t).
+\]
+The loss of either subfamily is at most $D_H(t)$. Combining two covers gives
+\[
+ \tau_q(H)\le \tau_q(A)+\tau_q(J)
+            \le \frac{61q}{16t}D_H(t)\le\frac{4q}t D_H(t).
+\]
+Use $\rho(t)\le t$ for the ordinary sampling conclusion.
+
+\parhead{Taking restrictions.}
+Under (44) let $S$ be independent and $B$ disjoint from $S$. Every minimal edge in $H_S[B]$ comes from some $F\in H_0$ by deleting $S$. To see this, shrink any representative to a minimal original edge. Its projection is contained in the given edge and therefore equals it.
+
+If the projected edge contains a pair $P$ and has more than $4m$ points, the same holds for $F$. Distinct projected edges have distinct representatives. This proves (44) for the residual family. In (46) alone the weight of a surviving edge can increase when points are deleted.
+
+Apply (26) with $a=256m q\le1$, $\beta=\delta/4$ and use (45) on every residual family. This gives (27). For $256m q>1$ take $S=C=I$ for each independent set. \hfill$\square$
+
+\newpage
+\section{38. The pointwise trace estimate}
+To compare methods we specify the estimate that will be tested. Let $A$ be a subfamily of a hypergraph on $W$. For $Y\subseteq W$ let $J_A(Y)$ be the intersection of all edges of $A$ in $Y$, taken as $\varnothing$ if none occur. For price $x>0$ and intensity $a>0$ put
+\[
+ K_{A,x,a}(T)=\sum_{\varnothing\ne F\subseteq T}(\e^a-1)^{1-|F|}
+       \tau_x\bigl(\{E\in A:F\subseteq E\}\bigr).
+\]
+The pointwise test with rate $c>0$ requires
+\[
+  c K_{A,x,a}(J_A(Y))\le x|J_A(Y)|\quad(Y\subseteq W). \tag{52}
+\]
+The companion paper \emph{Integral Covers and Avoidance from Local Traces}, Section~3, shows that (52) implies
+\[
+                   c\,\tau_x(A)\le x D'_A(a).
+\]
+The test uses the optimal integral price of each star. Replacing these prices by upper bounds makes the test more restrictive.
+
+\parhead{Allowing an integrated estimate.}
+Suppose a continuous potential $f$ on $[0,t]$ has derivative satisfying (52) in place of $c$ throughout $(0,t)$. If $f(t)-f(0)\ge ct$, some $a\in(0,t)$ passes at rate at least $c$, by the mean value theorem. This remains true if some derivatives are negative.
+
+\parhead{Combining estimates.}
+At target price $q$, allow each part $A_i\subseteq H$ its own $q\le x_i\le1$, $0<a_i\le1$ and any rate $c_i>0$ passing (52). Let $\alpha_i\ge0$ be its weight. Use
+\[
+   u(E)=\sum_{i:E\in A_i}\alpha_i,\qquad
+   B=\sum_i\alpha_i/c_i. \tag{53}
+\]
+The family of parts is finite. Both their number and their overlap are unrestricted.
+
+\newpage
+\section{39. The cost of the pointwise method}
+Write $\mathsf C_q(r)$ for the infimum of all nonnegative budgets with the following property. For every hypergraph $H$ of rank at most $r$ in which each pair belongs to at most two edges, some choice in (53) has cost $B$ within budget and satisfies $u(E)\ge1$ on every edge. The pair hypothesis here includes all edges.
+
+Set $T(0)=1$, $T(j+1)=2^{T(j)}$ and $h(r)=\min\{j\ge0:r\le T(j)\}$. Thus $h$ counts iterated base two logarithms down to one. Write $k=h(r)$ and $d=h(\ceil{1/q})$.
+
+\parhead{Theorem 12.}
+For integers $r\ge1$ and $0<q\le1/96$,
+\[
+ \boxed{\quad k-h(k)-d-12\le\mathsf C_q(r)\le k-h(k)+39.\quad} \tag{54}
+\]
+For the upper bound a partition suffices, with all $\alpha_i=1$, $x_i=q$ and the same rates working simultaneously for $96q\le a_i\le1$.
+
+\parhead{A stronger obstruction.}
+For any $0<q\le1$ and integer $n\ge1$ there exists a hypergraph $H$ on $N>0$ points with all sizes at least nine. Distinct edges intersect in at most two points and each pair belongs to at most two edges. Moreover
+\[
+ \operatorname{rank}(H)\le T\bigl(n+h(n)+d+9\bigr).
+\]
+Every choice in (53) satisfies
+\[
+ \boxed{\quad B<n-2\ \Longrightarrow\
+       \tau_q(\{E\in H:u(E)<1\})\ge qN/2.\quad} \tag{55}
+\]
+In particular $\tau_q(H)\ge qN/2$ for $n>2$. This holds for the smaller values of $n$ too, by construction.
+
+Sections~40--45 prove (55) and control the rank. Sections~46--47 give the partition. Section~48 assembles the bounds and explains the scope of the comparison.
+
+\newpage
+\section{40. A restriction on short neighbors}
+Call a family \emph{admissible} here if its edges have size at least nine, distinct edges meet in at most two points and no pair lies in three edges. All its subfamilies are admissible. For $b\ge0$ say that $A$ satisfies the neighbor bound if, for all $E\in A$ and integers $k\ge0$,
+\[
+ q^k\left|\{F\in A\setminus\{E\}: |E\cap F|\ge2,\ |F|\le k\}\right|
+                \le b |E|. \tag{56}
+\]
+This property also passes to subfamilies.
+
+\parhead{A consequence of (52).}
+If $A$ is admissible and passes at $x\ge q$, $x\le1$, $a\le1$ and $c\ge1/n$, it satisfies (56) with $b=n(\e-1)$. Indeed $J_A(E)=E$ by the antichain property. Each counted neighbor $F$ contributes a different pair $P=E\cap F$. Any cover of the star at $P$ uses a test in $F$, so its cost is at least $x^{|F|}\ge q^k$. Put $Y=E$ in (52). The pair terms give (56), since $x(\e^a-1)/c\le n(\e-1)$.
+
+\parhead{A distribution on edges.}
+For each $n\ge1$ and each $b\ge0$ we will construct a nonempty admissible family $H'$ with a probability distribution $\mu$ on its edges such that
+\[
+   A\subseteq H'\text{ satisfying (56)}
+      \quad\Longrightarrow\quad n\mu(A)\le1+\frac1{1+b}. \tag{57}
+\]
+This will give a simultaneous bound on all rates $c\le1$. If $c<1/n$ we use just $\mu(A)\le1$. Rates $c>1$ require a separate estimate on edge prices.
+
+For $n=1$ take a single nine-point edge. For the induction from $n$ to $n+1$, first construct a family $H'$ satisfying (57) at $n$ with neighbor constant $3b/q^2$. Write $V$ for its ground set.
+
+\newpage
+\section{41. A square array of copies}
+Take $l^2$ disjoint copies of $H'$ indexed by $(i,j)\in[l]^2$. Add a single edge $R$ on new points
+\[
+   L(E,i),\ U(E,j)\qquad(E\subseteq V,\ i,j\in[l]).
+\]
+The two lists are disjoint. The size of $R$ is $2\cdot 2^{|V|}l$. Enlarge the copy of $E\in H'$ in position $(i,j)$ by its pair $\{L(E,i),U(E,j)\}$.
+
+Within a copy, intersections of distinct edges are unchanged. Between copies an intersection has at most one point. The new pairs are all distinct, so no pair appears in three edges. The enlarged family together with $R$ is admissible for $l\ge9$.
+
+\parhead{How large an array?}
+Use $K=|V|+2$ and choose $l\ge9$ so that
+\[
+                       nb(1+b)|R|\le l^2 q^K. \tag{58}
+\]
+The left side is linear in $l$. Give mass $1/(n+1)$ to $R$ and distribute the other $n/(n+1)$ uniformly among the copies, using $\mu$ within each copy.
+
+\parhead{Verification of (57).}
+Let $A$ satisfy (56) with constant $b$. If $R\in A$, every other edge of $A$ is a neighbor of $R$ of size at most $K$. By (56) and (58) there are at most $l^2/(n(1+b))$ such edges. So the copies together have mass in $A$ at most $1/((n+1)(1+b))$.
+
+If $R\notin A$, restrict $A$ to one copy and remove the added pairs. Each neighbor of length at most $k$ in the original gives a neighbor of length at most $k+2$ in the copy. Since $|E|+2\le3|E|$, (56) on the enlarged copy implies (56) with constant $3b/q^2$ on the original. As $3b/q^2\ge b$, each copy puts at most a fraction $(1+1/(1+b))/n$ of its mass in $A$. Both cases prove (57) at $n+1$.
+
+\newpage
+\section{42. What a rate above one costs}
+Take a part $A$ passing (52) at $q\le x\le1$ with $c>1$. For each vertex $v$, let $s_v$ be the $x$-price of the edges of $A$ through $v$. The singleton terms of (52) at $Y=E\in A$ give
+\[
+                    c\sum_{v\in E}s_v\le x|E|.
+\]
+Thus each edge contains some $v$ with $s_v\le x/c$. For each such $v$ take an optimal cover of its star. It has no singleton since $x/c<x$.
+
+\parhead{Counting each edge in full.}
+Every test of size at least two covers at most two edges of $A$. An edge costs at most the test covering it since $x\le1$. Consequently
+\[
+     c\sum_{E\in A} x^{|E|}\le 2xN,\qquad
+     c\sum_{E\in A} q^{|E|}\le 2qN. \tag{59}
+\]
+For the second inequality shrink the price, using nonempty edges.
+
+Let $u_>(E)$ be the part of $u(E)$ coming from rates above one. Write
+\[
+                   X=\{E\in H:u_>(E)\ge1/n\}.
+\]
+Assume $B<n-2$. Summing (59) with factors $\alpha_i/c_i$ yields
+\[
+       w_q(X)\le n\sum_{E\in H}q^{|E|}u_>(E)
+             \le2nBqN\le 2n^2qN. \tag{60}
+\]
+This estimates the sum of the prices of the edges themselves. We will use that each of these edges can affect at most one block of a linear system, even if many of them pass through one vertex.
+
+\parhead{Why both estimates are needed.}
+An individual isolated long edge can pass (52) with a large rate. Bounding the number of parts, or imposing a common upper limit on the rates, would miss that option.
+
+\newpage
+\section{43. Placing the copies at fixed density}
+We give the finite existence argument used below. For all integers $k\ge2$ and $s\ge1$, on some $N$ points there is a $k$-uniform linear family $\B$ with at least $sN$ blocks inside every subset of size at least $N/2$. Here linear means that two distinct blocks meet in at most one point.
+
+\parhead{Proof.}
+One may use the construction in the local traces paper, Section~10. Alternatively sample $\lceil D N\rceil$ independent uniform $k$-sets, allowing repetitions, with $D$ fixed and $N\ge4k$. Each fixed half contains a sampled block with probability at least $4^{-k}$. If $Y$ counts the blocks inside this half, then
+\[
+ \Prob(Y<2sN)\le\e^{2sN}\Exp\e^{-Y}
+    \le\exp\!\bigl[(2s-D4^{-k}(1-\e^{-1}))N\bigr].
+\]
+Choose $D$ so that the exponent is at most $-2N$ and sum over all halves. The expected number of pairs of samples sharing two points is $O_{D,k}(1)$ by a union bound over pairs of positions. With positive probability for all large $N$, every half contains at least $2sN$ samples and fewer than $sN$ pairs conflict. Delete a sample from each conflicting pair. \hfill$\square$
+
+\parhead{Construction for Theorem 12.}
+Use (57) with $b=n(\e-1)$ and put $k=|V|$, where $V$ is the ground set of that example. Choose an integer $l>0$ with $lq^k\ge q$. Take the above linear system with $s=(2n^2+1)l$. On each block place a copy of the entire example by a bijection. Let $H$ be the union of the copies. The intersections between blocks have size at most one, so $H$ is admissible.
+
+For $X$ in (60), delete every block containing an edge of $X$. Each such edge lies in just one block and costs at least $q^k$. Thus at most $2n^2lN$ blocks are deleted. Every half still contains at least $lN$ blocks.
+
+\newpage
+\section{44. Proof of the remainder bound}
+Let $D=\{E\in H:u(E)<1\}$. We claim that for $B<n-2$ every surviving block in Section~43 contains a member of $D$.
+
+\parhead{Combining the rates up to one.}
+Write $u_{\le}=u-u_>$. Fix a surviving block and use its copy of $\mu$ in (57). For $1/n\le c_i\le1$, (56) holds on $A_i$ and hence on its intersection with this copy. As $b=n(\e-1)\ge n$, its mass is at most $(1+1/n)/n$. For $0<c_i<1/n$ we use the trivial bound one. Either way
+\[
+                    n c_i\mu(A_i)\le1+1/n.
+\]
+Consequently
+\[
+   n\Exp_\mu u_{\le}(E)
+       =\sum_{i:c_i\le1} n\alpha_i\mu(A_i)
+       \le (1+1/n)B<n-1.
+\]
+Some edge in this copy has $u_{\le}(E)<1-1/n$. No member of $X$ lies in the block, so the same edge has $u_>(E)<1/n$. This proves the claim.
+
+\parhead{Charging the surviving blocks.}
+A cover of $D$ covers every surviving block. If it has at least $N/2$ singleton tests it costs at least $qN/2$. Otherwise the points outside these singletons contain at least $lN$ surviving blocks. Each of these blocks needs a test of size at least two. The tests are distinct by linearity, and each costs at least $q^k$. Their price alone is at least $lNq^k\ge qN$. This proves (55). Taking all blocks and all edges gives $\tau_q(H)\ge qN/2$ for every $n$.
+
+The two uses of pair incidence are different. In (59) there are at most two edges per test. At the last step there is at most one block per test. A cover may choose individual vertices at the last step, which is why we need density on every half.
+
+\newpage
+\section{45. Rank of the example}
+Placing copies on blocks does not change the rank. It therefore suffices to bound the number of points in the example from (57). A loss of two tower levels per induction step would already change the leading term in (54).
+
+\parhead{One common parameter.}
+Set
+\[
+  H_*=d+h(n)+3,\qquad U=T(H_*),\qquad z=(4U^2)^n .
+\]
+Then $U\ge\max\{16,n,1/q\}$. All neighbor constants encountered in the induction are at most $n(\e-1)(3/q^2)^{n-1}\le z$. If two integers are at most $T(j)$ for $j\ge2$, their sum and product are at most $T(j+1)$, as $v^2\le 2^v$ for $v\ge4$. Raising one to the other costs at most two levels, since $v^v\le 2^{v^2}$. Thus
+\[
+ z\le T(H_*+4),\qquad M(9)\le T(H_*+7),
+ \qquad M(v)=16(z+v+8)^2 .
+\]
+
+\parhead{One more level per array.}
+If there are $v$ points before a step from $i$ to $i+1$ with current neighbor bound $b$, use $l=2^{(z+v+8)^2}$. To verify (58) divide by $lq^{v+2}$. The required bound is
+\[
+   ib(1+b)\cdot2\cdot2^v(1/q)^{v+2}\le l.
+\]
+Each of the $v+7$ factors is at most $2^{z+v+8}$. The new point count satisfies
+\[
+ v'=2\cdot2^v l+v l^2\le l^4,\qquad
+ M(v')\le16l^{10}\le l^{16}=2^{M(v)}
+\]
+since $z+v'+8\le l^5$. After $n-1$ steps the rank is at most
+\[
+        T(H_*+7+n-1)=T\bigl(n+h(n)+d+9\bigr).
+\]
+This completes the construction in Section~39.
+
+\newpage
+\section{46. Reusing colors for short edges}
+Now take any $H$ of rank at most $r$ with pair codegree at most two. Put $k=h(r)$ and
+\[
+                s=\max\{h(k)-3,0\},\qquad M=k+4-s .
+\]
+We assign each edge a color $j\in\{0,\ldots,M-1\}$ so that any two edges $E,F$ of the same color $j$ with $|E\cap F|\ge2$ satisfy
+\[
+                   |E|\le2^{|F|-1},\qquad j\le2|F|^2 . \tag{61}
+\]
+The order of $E,F$ is arbitrary, and they may coincide.
+
+\parhead{Large edges.}
+If $e=|E|>T(s)$, give $E$ color $j=h(e)-s-1$. Then $0\le j<k-s$ and
+\[
+                    T(s+j)<e\le2^{T(s+j)}.
+\]
+Two lengths in this interval satisfy (61) since $h(e)\le e$.
+
+\parhead{Small edges.}
+For $s=0$ we have $2T(s)^2<M$. For $s>0$ the same inequality follows from
+\[
+    k>T(s+2)\ge T(s+1)^2\ge 4T(s)^2,
+       \qquad s\le T(s).
+\]
+Here $T(s+1)\ge4$, and $2^v\ge2v$ for $v\ge1$.
+
+Color the remaining edges one at a time. For each $E$ of size $e\le T(s)$, avoid the colors of all previously colored edges meeting $E$ in at least two points. There are at most $2\binom e2\le 2e^2<M$ such edges by pair incidence. The least available color is at most $2e^2$. For a repeated edge (61) holds by $e\le 2^{e-1}$.
+
+This reuse of the same colors saves $h(k)$ up to an additive constant. Counting one color for each successive range of lengths would miss that term.
+
+\newpage
+\section{47. Summing the costs of the colors}
+Fix $96q\le a\le1$. Consider a color class $A$ with index $j$. We prove (52) at $x=q$ with rate
+\[
+      c_j=\frac1{1+\eta_j},\qquad
+      \eta_j=\frac{32}{(j+1)(j+2)} .
+\]
+Take $S=J_A(Y)\ne\varnothing$ and choose $E\in A$ containing $S$. The singleton terms of $K_{A,q,a}(S)$ cost at most $q|S|$ by using each singleton itself.
+
+\parhead{Larger tests.}
+For each $P\subseteq S$ of size at least two, bound the price of its star by buying all edges of that star. Write $w=\e^a-1\ge a$. Each $F\in A$ of size $f$ with $|S\cap F|\ge2$ contributes at most
+\[
+ \sum_{\substack{P\subseteq S\cap F\\ |P|\ge2}}w^{1-|P|}q^f
+    \le q(3q/a)^{f-1}.
+\]
+Indeed replacing $w$ by $a$ and summing over all nonempty subsets of $F$ gives the factor $(1+a)^f-a^f\le 2^f-1\le3^{f-1}$ after extracting $a^{1-f}$. By (61), $|S|\le2^{f-1}$ and $j+2\le4f^2$. Thus
+\[
+ |S|(j+1)(j+2)\le16\cdot32^{f-1},
+ \qquad q(3q/a)^{f-1}\le\frac{q\eta_j}{2|S|}.
+\]
+Here we used $f\le2^{f-1}$. At most $2|S|^2$ edges contribute, by pair incidence. This gives $K_{A,q,a}(S)\le(1+\eta_j)q|S|$. An empty intersection has zero cost.
+
+Take each color with weight one. Summing gives
+\[
+ B=\sum_{j=0}^{M-1}(1+\eta_j)=M+32-\frac{32}{M+1}
+          \le k-h(k)+39 ,
+\]
+as claimed. Both the coloring and the rates are independent of $a$.
+
+\newpage
+\section{48. What the cost measures}
+\parhead{Lower bound in Theorem 12.}
+Recall $k=h(r)$ and $d=h(\ceil{1/q})$. If $k\le h(k)+d+10$, nonnegativity suffices. Otherwise take $n=k-h(k)-d-10$. Then $1\le n\le k$ and
+\[
+        n+h(n)+d+9\le k-1,\qquad T(k-1)<r.
+\]
+The example from (55) has rank at most $r$. A full fractional covering has empty remainder and therefore costs at least $n-2$. Taking the infimum proves (54). \hfill$\square$
+
+For fixed $q\in(0,1/96]$ this determines the first two terms
+\[
+          \mathsf C_q(r)=h(r)-h(h(r))+O_q(1).
+\]
+Both corrections in (54) are explicit if $q$ varies. The divergence is extremely slow. For instance $h(65536)=4$.
+
+\parhead{The normalization.}
+Every test is nonempty, so $\tau_q(A)/q\le\tau_x(A)/x$ for $q\le x$. Suppose each part in (53) has the integrated bound $c_i t\,\tau_{x_i}(A_i)\le x_i D_{A_i}(t)$. Using $D_{A_i}(t)\le D_H(t)$ yields
+\[
+       \sum_i\alpha_i\tau_q(A_i)\le B\,\frac qt D_H(t).
+\]
+For a partition of unit weights one can take a union of covers. Allowing arbitrary fractional weights in (54) relaxes the covering requirement. We use no rounding assertion for them.
+
+\parhead{Comparison with avoidance.}
+The examples of (55) satisfy Theorem~11 with $m=2$, hence
+\[
+ Z_H(p)\le\e^{-pN/8}\quad(512q\le p\le1),
+ \qquad |S|\le2048qN/\delta
+\]
+with the indicated local guarantees. The lower bound concerns (52)--(53) only. It does not apply to estimates in expectation or to the avoidance probability itself.
+
+\newpage
+\section{49. Verification guide}
 
 The Lean declarations below are in \lean{Flagship.Containers.Routing}. The first four rows use \lean{Expansion}, the fifth uses \lean{DualTime} and the last four use \lean{RatioBound}.
 
@@ -1115,7 +1561,7 @@ Theorem 6 & \lean{Decision.together}, \lean{Decision.family}, \lean{Decision.fin
 An independent integer calculation in \lean{intervals.py} tests (26) at $a=\ln2$, $\beta=1/4$ on all 7,580 nonempty downsets on five points. In 745 cases without singleton edges the local correction strictly exceeds the one obtained from $W$ and $\varnothing$ alone. All 27,889 ordered pairs of nonempty downsets on four points are checked for decoding from a single final fingerprint. These computations test finite instances only.
 
 \newpage
-\section{34. Checking the structural bounds}
+\section{50. Checking the structural bounds}
 
 Within \lean{Flagship.Containers.Routing}, look under \lean{Degree} for the first table and under \lean{Pivotal} for the switching estimate \lean{trade}.
 
@@ -1152,8 +1598,45 @@ Small-price criterion & \lean{criterion}, \lean{local\_maps}
 
 \parhead{Independent finite checks.}
 The script \lean{degree.py} tests Finner's bound on five points at two weight choices. It recomputes prices on every terminal restriction for the examples in Sections~28--29, including ordered pairs of constraints on four points. In 19,540 cells both constraints are used on the path.
+
 \newpage
-\section{35. Sources and scope}
+\section{51. Checking the pair bounds}
+The following declarations are in \lean{Flagship.Containers.Routing.Soft}. The parameter of \lean{coin} is the inclusion probability. In \lean{cost} and \lean{Pays} we use the intensity.
+
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.35\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\textbf{Theorem 11} & \textbf{Declarations}\\\hline
+Counting and weights & \lean{Pairs}, \lean{of\_pair}, \lean{Light}, \lean{light\_of\_pairs}\\
+Tilted law and (48) & \lean{energy}, \lean{budget}, \lean{rate}, \lean{hot\_mean}, \lean{choose\_rate}\\
+Equations (49)--(50) & \lean{select}, \lean{open\_first}, \lean{dispatch}, \lean{group\_bill}\\
+Averaging & \lean{proposed}, \lean{quote\_mean}, \lean{total\_mean}, \lean{tilted}\\
+Joining the two lengths & \lean{long}, \lean{mixed}, \lean{weighted}, \lean{price}, \lean{avoidance}\\
+Local conclusions & \lean{Pairs.section}, \lean{cells}, \lean{fingerprints}
+\end{tabular}
+\endgroup
+
+For Theorem~12 add \lean{.Families} to this namespace. In (53) the variable \lean{Offer.cost} is $\alpha_i/c_i$, and \lean{Offer.weight} is $\alpha_i$.
+
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.35\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\textbf{Theorem 12} & \textbf{Declarations}\\\hline
+Test and neighbor bound & \lean{Certified}, \lean{at\_rate}, \lean{Certified.limited}\\
+Pair incidence & \lean{Twin}, \lean{Twin.small}, \lean{array\_twin}\\
+Distribution in (57) & \lean{Average}, \lean{Rare}, \lean{rare\_step}, \lean{rare\_system}\\
+Surviving blocks & \lean{after\_discard}, \lean{place\_all}, \lean{dense\_system}\\
+Equations (59)--(60) & \lean{cheap\_vertex}, \lean{two\_prices}, \lean{high}, \lean{fast\_reached}\\
+Low rates and (55) & \lean{slow\_miss}, \lean{residual\_price}, \lean{Hard.cost}, \lean{separation}\\
+Rank in Section~45 & \lean{height}, \lean{step\_space}, \lean{controlled}\\
+Coloring and rates & \lean{colorable}, \lean{Band.pass}, \lean{pointwise}, \lean{cost\_bound}\\
+Equation (54) & \lean{Funded}, \lean{Enough}, \lean{worst}, \lean{lower}, \lean{upper}, \lean{sharp}
+\end{tabular}
+\endgroup
+
+\parhead{Scope.}
+The formal construction in Section~43 uses \lean{Cross.Dense.boards}, proved by a deterministic potential argument. The alternative random construction and the asymptotic interpretations are given in the text. The script \lean{codegrees.py} independently checks finite examples of the assignment and array arguments.
+
+\newpage
+\section{52. Sources and scope}
 
 \parhead{Probability and containers.}
 \cc\ M. Campos and X. Cheng, \emph{Containers meets Park--Pham}, arXiv:2612.07914v1. Theorems~1.1 and 1.2 supply the comparison in the introduction. Conjectures~1.3 and 5.2 are the two statements related by (C) and (D).
@@ -1163,7 +1646,7 @@ The script \lean{degree.py} tests Finner's bound on five points at two weight ch
 \pp\ J. Park and H. T. Pham, \emph{A proof of the Kahn--Kalai conjecture}, \href{https://arxiv.org/abs/2203.17207}{arXiv:2203.17207}. The rank reduction here uses their method of reducing edges by random samples.
 
 \parhead{Other probability estimates.}
-\href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{L.\,V.\,H. Le, Theorem~1.1}, gives a density-independent estimate with a multiplier depending on the minimal edges. It has logarithmic order at bounded degree, and also at polynomial degree if every component has at most $\exp(O(\ln^2(er)))$ minimal edges. \href{https://hexagonmath.org/pdf/2612.04122v6\#page=25}{Proposition~6.1} gives containers with tests outside the fingerprint. Our size parameter in (B) is the requested cost scale $\delta qN$. Theorem~7 uses only the maximum degree and has coefficient $1/4$ in (30). Theorem~8 permits unbounded maximum degree but needs density for (31). Theorem~10 explains the distinction.
+\href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{L.\,V.\,H. Le, Theorem~1.1}, gives a density-independent estimate with a multiplier depending on the minimal edges. It has logarithmic order at bounded degree, and also at polynomial degree if every component has at most $\exp(O(\ln^2(er)))$ minimal edges. \href{https://hexagonmath.org/pdf/2612.04122v6\#page=25}{Proposition~6.1} gives containers with tests outside the fingerprint. Our size parameter in (B) is the requested cost scale $\delta qN$. Theorem~7 uses only the maximum degree and has coefficient $1/4$ in (30). Theorem~8 permits unbounded maximum degree but needs density for (31). Theorem~10 explains the distinction. Theorem~11 controls incidences of pairs on long edges.
 
 \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3. Only the first row of Theorem~5 and applications using that row require the full probability hypothesis.
 

@@ -39,6 +39,40 @@ When $Bq\le1$ the [local form](../manuscripts/containers/crossings.pdf#page=10) 
 
 **What laminarity adds.** There are [uniform examples](lean/structure/ShallowGap.lean) with laminar traces and $\tau_q(H)\ge qN/(2s)$, for any fixed even $s\ge2$. At rank $sk$, keeping just a subfamily whose crossing graphs are $(s-2)$-degenerate retains at most $2b^s/k$ of this cost, even if the price parameter is increased from $q$ to $bq$ for any fixed $b\ge1$. See [Theorem 2 and its proof](../manuscripts/containers/crossings.pdf#page=3).
 
+## Pair codegrees
+
+A bound on the number of edges through **each fixed pair** allows many distinct pairs as traces. For example, start with one edge on $u\ge9$ points. For every pair in it add an edge consisting of that pair and seven private points. Every pair lies in at most two edges, yet all $\binom u2$ pairs occur as traces on the first edge.
+
+Choose an integer $m\ge1$. Suppose each pair lies in at most $m^{2m}$ minimal edges of size greater than $4m$. [Theorem 11](../manuscripts/containers/bounds.pdf#page=36) gives both estimates without any bound on the rank or on the number of edges through a single point.
+
+$$
+256m q\le p\le1\quad\Longrightarrow\quad
+Z_H(p)\le\exp\left(-\frac{p}{4q}\tau_q(H)\right),
+\qquad |S|\le\frac{1024m qN}{\delta}.
+$$
+
+The [fingerprint bound](lean/degree/SoftResults.lean) holds for all $q\gt0$ and $0\lt\delta\lt4$ with covers on every restriction. Polynomial pair codegree in rank $r$ allows $m=O(\ln r/\ln\ln r)$. For [avoidance alone](lean/degree/SoftWeighted.lean), it suffices that for each pair $P$,
+
+$$
+\sum_{E\in H_0,\ P\subseteq E,\ |E|\gt 4m}m^{-(|E|-1)/2}\le1.
+$$
+
+**How the estimate works.** Give a sample a positive weight that decreases with every completed long edge. Buy vertices where one insertion raises the penalty by at least $\ln 3$. For remaining edges missing at least two points, [select a shortest edge](lean/degree/SoftServe.lean) whose missing part has size at least two and lies in the target edge. Pair incidence limits the total price [assigned to each witness](lean/degree/SoftGroup.lean). The [change of measure](lean/degree/SoftQuoteMean.lean) pays this price by completing the witness.
+
+## Cost of the pointwise trace method
+
+With pair codegree at most two, the multipliers above are $512$ and $2048$. How far can one get by splitting into parts and applying the trace test to each?
+
+Allow arbitrary overlapping subfamilies $A_i$, each passing the [pointwise inequality (52)](../manuscripts/containers/bounds.pdf#page=41) at its own price $x_i\in[q,1]$, intensity $a_i\in(0,1]$ and rate $c_i\gt0$. A weight $\alpha_i\ge0$ costs $\alpha_i/c_i$ and counts toward each edge of $A_i$. Require total weight at least one on every edge. Let $\mathsf C_q(r)$ be the [infimum of universal budgets](lean/degree/SoftBudget.lean) for rank at most $r$ and pair codegree at most two.
+
+Set $T(0)=1$, $T(j+1)=2^{T(j)}$ and $h(v)=\min\lbrace j:T(j)\ge v\rbrace$. Write $k=h(r)$ and $d=h(\lceil 1/q\rceil)$. For $0\lt q\le1/96$, [Theorem 12](../manuscripts/containers/bounds.pdf#page=42) gives the [two-sided bound](lean/degree/SoftOrder.lean)
+
+$$
+k-h(k)-d-12\le\mathsf C_q(r)\le k-h(k)+39.
+$$
+
+The upper bound uses a single [partition](lean/degree/SoftColors.lean) at price $q$ throughout $96q\le a\le1$. In the [lower construction](lean/degree/SoftSeparation.lean) of rank at most $T(n+h(n)+d+9)$, total cost below $n-2$ leaves edges of integral price at least $qN/2$ with insufficient weight. The divergence for fixed $q$ is extremely slow. It applies only to this method of combining pointwise tests. The same examples satisfy the constant bounds on avoidance and fingerprints. See the [finite checks](finite/codegrees.py).
+
 ## Degree and total number of edges
 
 Keep only the inclusion-minimal edges $H_0$. Choose any integer $m\ge1$, let $\Delta$ be their maximum vertex degree, and let $L$ consist of the edges of $H_0$ larger than $m$. Write $M=|L|$. [Theorems 7–9](../manuscripts/containers/bounds.pdf#page=26) give two criteria with no bound on component sizes. The probability estimates use $4m q\le p\le1$.

@@ -26,6 +26,7 @@ tests = (
     "optimal",
     "intervals",
     "degree",
+    "codegrees",
     "barrier",
     "quota",
     "core_cases",

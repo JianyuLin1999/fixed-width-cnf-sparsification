@@ -10044,6 +10044,829 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Soft.Families.Average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Band": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Band.pass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Certified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Certified.limited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Colored": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Colored.band": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Enough.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Funded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.HalfWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Hard.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Limited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Offer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Offer.high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Offer.slow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Offer.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Offer.value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Offer.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.PairCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.PairCap.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Patch.limited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Patch.twin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Rare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Resistant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Resistant.heavy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Twin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Twin.pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Twin.small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Twin.trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.Witness.place": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.add_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.after_discard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.ample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.array": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.array_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.array_twin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.at_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.attach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.band_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.base_space": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.blend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.blend_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.body": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.cap_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.center_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.cheap_vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.color": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.colorable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.colors": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.contracted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.controlled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.cost_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.dense_system": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.discarded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.enough_colors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.extend_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.fast_reached": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.fast_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.fee_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.fraction_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.free_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.full_payment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.gauge": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.height": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.height_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.height_le_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.high_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.incident_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.index_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.initial": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.integer_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.large_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.level": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.level_floor": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.long_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.mainTerm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.mono_height": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.overhead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.partOffer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.place_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.power_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.product_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.rare_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.rare_system": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.residual_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.room": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.slow_miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.startAt": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.step_space": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.telescoping": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.tower": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.tower_height": [
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.two_prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.use_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.vertex_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Families.worst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.First": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Light": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.OpenAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Pairs.section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.Serves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.avoidance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.beyond": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.buy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.choose_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.dispatch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.fingerprints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.flux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.group_bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.hot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.hot_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.light_of_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.light_of_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.long": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.long_sections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.many": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.of_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.open_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.open_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.parts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.pin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.proposed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.quote_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.reduced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.tally": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.tilted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.toll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.total_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.weighted_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Soft.wt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Sprinkle.Heredity.Controlled": [
       "Classical.choice",
       "Quot.sound",
@@ -20592,6 +21415,66 @@
     "SmallFee",
     "SmallTail",
     "SmallTest",
+    "SoftAmplify",
+    "SoftArray",
+    "SoftAverage",
+    "SoftBand",
+    "SoftBlend",
+    "SoftBudget",
+    "SoftCodegree",
+    "SoftColors",
+    "SoftCopy",
+    "SoftCount",
+    "SoftCover",
+    "SoftDense",
+    "SoftDensity",
+    "SoftDiscard",
+    "SoftEnergy",
+    "SoftFactor",
+    "SoftFast",
+    "SoftGauge",
+    "SoftGroup",
+    "SoftHeredity",
+    "SoftHigh",
+    "SoftHot",
+    "SoftIncident",
+    "SoftJoin",
+    "SoftLimit",
+    "SoftLong",
+    "SoftMany",
+    "SoftMixed",
+    "SoftMultiple",
+    "SoftOffer",
+    "SoftOrder",
+    "SoftPaint",
+    "SoftPatch",
+    "SoftPin",
+    "SoftPorts",
+    "SoftQuoteMean",
+    "SoftQuotes",
+    "SoftRare",
+    "SoftResidual",
+    "SoftResults",
+    "SoftRise",
+    "SoftRoom",
+    "SoftScale",
+    "SoftSeparation",
+    "SoftServe",
+    "SoftSlope",
+    "SoftSlow",
+    "SoftSpawn",
+    "SoftSpending",
+    "SoftSplit",
+    "SoftSquare",
+    "SoftStart",
+    "SoftSum",
+    "SoftTest",
+    "SoftTiers",
+    "SoftTouch",
+    "SoftTouching",
+    "SoftTrigger",
+    "SoftTwin",
+    "SoftWeighted",
     "SolutionTails",
     "Spanning",
     "SpanningEstimate",
@@ -21038,7 +21921,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "4f52b4893dfc14ba401f33968b3cc75e716edbe566f445cee9b6920bafb9df53",
+    "research/endpoints.txt": "e04934d95c6807980ee1290a9052565b2431596f1e2d41aa8bf7ddf85f668a14",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -26984,6 +27867,200 @@
     ],
     "SmallTest": [
       "SumLast"
+    ],
+    "SoftAmplify": [
+      "SoftStart"
+    ],
+    "SoftArray": [
+      "SoftPorts"
+    ],
+    "SoftAverage": [
+      "SoftLimit"
+    ],
+    "SoftBand": [
+      "SoftFactor",
+      "SoftIncident"
+    ],
+    "SoftBlend": [
+      "SoftArray"
+    ],
+    "SoftBudget": [
+      "SoftSum"
+    ],
+    "SoftCodegree": [
+      "SoftMixed"
+    ],
+    "SoftColors": [
+      "SoftPaint"
+    ],
+    "SoftCopy": [
+      "SoftRare"
+    ],
+    "SoftCount": [
+      "SoftBand"
+    ],
+    "SoftCover": [
+      "HalfCost",
+      "SoftGroup"
+    ],
+    "SoftDense": [
+      "SoftDiscard"
+    ],
+    "SoftDensity": [
+      "SoftPin"
+    ],
+    "SoftDiscard": [
+      "SoftCopy"
+    ],
+    "SoftEnergy": [
+      "SoftHot"
+    ],
+    "SoftFactor": [
+      "SoftTouching"
+    ],
+    "SoftFast": [
+      "SoftLimit"
+    ],
+    "SoftGauge": [
+      "SoftSquare",
+      "SoftTiers"
+    ],
+    "SoftGroup": [
+      "SoftServe"
+    ],
+    "SoftHeredity": [
+      "DegreeSections",
+      "SoftCodegree"
+    ],
+    "SoftHigh": [
+      "SoftFast"
+    ],
+    "SoftHot": [
+      "SoftSlope"
+    ],
+    "SoftIncident": [
+      "SoftTouching"
+    ],
+    "SoftJoin": [
+      "SoftPatch"
+    ],
+    "SoftLimit": [
+      "SoftTest"
+    ],
+    "SoftLong": [
+      "ChainCost",
+      "SoftQuoteMean"
+    ],
+    "SoftMany": [
+      "SoftSlow"
+    ],
+    "SoftMixed": [
+      "DegreeTune",
+      "SoftLong"
+    ],
+    "SoftMultiple": [
+      "SoftSplit"
+    ],
+    "SoftOffer": [
+      "SoftDense",
+      "SoftHigh"
+    ],
+    "SoftOrder": [
+      "SoftBudget"
+    ],
+    "SoftPaint": [
+      "SoftCount"
+    ],
+    "SoftPatch": [
+      "SoftAverage"
+    ],
+    "SoftPin": [
+      "PolarInstant"
+    ],
+    "SoftPorts": [
+      "SoftSquare"
+    ],
+    "SoftQuoteMean": [
+      "SoftScale"
+    ],
+    "SoftQuotes": [
+      "SoftCover"
+    ],
+    "SoftRare": [
+      "SoftTouch"
+    ],
+    "SoftResidual": [
+      "SoftSpending"
+    ],
+    "SoftResults": [
+      "SoftHeredity"
+    ],
+    "SoftRise": [
+      "SoftTwin"
+    ],
+    "SoftRoom": [
+      "SoftGauge",
+      "SoftTouch"
+    ],
+    "SoftScale": [
+      "HeadTransfer",
+      "SoftQuotes"
+    ],
+    "SoftSeparation": [
+      "SoftAmplify",
+      "SoftResidual"
+    ],
+    "SoftServe": [
+      "SoftTrigger"
+    ],
+    "SoftSlope": [
+      "SoftDensity"
+    ],
+    "SoftSlow": [
+      "SoftOffer"
+    ],
+    "SoftSpawn": [
+      "SoftCopy",
+      "SoftRoom"
+    ],
+    "SoftSpending": [
+      "SoftMany"
+    ],
+    "SoftSplit": [
+      "SoftEnergy"
+    ],
+    "SoftSquare": [
+      "SoftJoin"
+    ],
+    "SoftStart": [
+      "SoftSlow",
+      "SoftSpawn"
+    ],
+    "SoftSum": [
+      "SoftColors",
+      "SoftSeparation"
+    ],
+    "SoftTest": [
+      "SoftTwin"
+    ],
+    "SoftTiers": [
+      "SoftRise"
+    ],
+    "SoftTouch": [
+      "SoftBlend"
+    ],
+    "SoftTouching": [
+      "SoftRise"
+    ],
+    "SoftTrigger": [
+      "SoftMultiple"
+    ],
+    "SoftTwin": [
+      "ShallowGap",
+      "SoftWeighted"
+    ],
+    "SoftWeighted": [
+      "SoftResults"
     ],
     "SolutionTails": [
       "SmallTail"
@@ -35854,6 +36931,246 @@
       "declarations": 4,
       "theorems": 4
     },
+    "SoftAmplify": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "SoftArray": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "SoftAverage": {
+      "declarations": 24,
+      "theorems": 8
+    },
+    "SoftBand": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "SoftBlend": {
+      "declarations": 12,
+      "theorems": 11
+    },
+    "SoftBudget": {
+      "declarations": 6,
+      "theorems": 2
+    },
+    "SoftCodegree": {
+      "declarations": 11,
+      "theorems": 9
+    },
+    "SoftColors": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "SoftCopy": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "SoftCount": {
+      "declarations": 16,
+      "theorems": 14
+    },
+    "SoftCover": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "SoftDense": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "SoftDensity": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "SoftDiscard": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "SoftEnergy": {
+      "declarations": 10,
+      "theorems": 6
+    },
+    "SoftFactor": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "SoftFast": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "SoftGauge": {
+      "declarations": 15,
+      "theorems": 15
+    },
+    "SoftGroup": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "SoftHeredity": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "SoftHigh": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "SoftHot": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "SoftIncident": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "SoftJoin": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "SoftLimit": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "SoftLong": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "SoftMany": {
+      "declarations": 17,
+      "theorems": 15
+    },
+    "SoftMixed": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "SoftMultiple": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "SoftOffer": {
+      "declarations": 24,
+      "theorems": 6
+    },
+    "SoftOrder": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "SoftPaint": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "SoftPatch": {
+      "declarations": 15,
+      "theorems": 8
+    },
+    "SoftPin": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "SoftPorts": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "SoftQuoteMean": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "SoftQuotes": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "SoftRare": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "SoftResidual": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "SoftResults": {
+      "declarations": 12,
+      "theorems": 12
+    },
+    "SoftRise": {
+      "declarations": 18,
+      "theorems": 12
+    },
+    "SoftRoom": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "SoftScale": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "SoftSeparation": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "SoftServe": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "SoftSlope": {
+      "declarations": 4,
+      "theorems": 2
+    },
+    "SoftSlow": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "SoftSpawn": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "SoftSpending": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "SoftSplit": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "SoftSquare": {
+      "declarations": 24,
+      "theorems": 13
+    },
+    "SoftStart": {
+      "declarations": 16,
+      "theorems": 15
+    },
+    "SoftSum": {
+      "declarations": 11,
+      "theorems": 10
+    },
+    "SoftTest": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "SoftTiers": {
+      "declarations": 13,
+      "theorems": 11
+    },
+    "SoftTouch": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "SoftTouching": {
+      "declarations": 7,
+      "theorems": 4
+    },
+    "SoftTrigger": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "SoftTwin": {
+      "declarations": 17,
+      "theorems": 11
+    },
+    "SoftWeighted": {
+      "declarations": 2,
+      "theorems": 2
+    },
     "SolutionTails": {
       "declarations": 3,
       "theorems": 3
@@ -39653,6 +40970,175 @@
     "Flagship.Containers.Routing.Shadow.shadow_sum": "ShadowCount",
     "Flagship.Containers.Routing.Shadow.tile": "PolarTile",
     "Flagship.Containers.Routing.Shadow.total_up": "PolarOp",
+    "Flagship.Containers.Routing.Soft.Families.Average": "SoftAverage",
+    "Flagship.Containers.Routing.Soft.Families.Band": "SoftTouching",
+    "Flagship.Containers.Routing.Soft.Families.Band.pass": "SoftBand",
+    "Flagship.Containers.Routing.Soft.Families.Certified": "SoftLimit",
+    "Flagship.Containers.Routing.Soft.Families.Certified.limited": "SoftLimit",
+    "Flagship.Containers.Routing.Soft.Families.Colored": "SoftPaint",
+    "Flagship.Containers.Routing.Soft.Families.Colored.band": "SoftColors",
+    "Flagship.Containers.Routing.Soft.Families.Enough": "SoftBudget",
+    "Flagship.Containers.Routing.Soft.Families.Enough.test": "SoftBudget",
+    "Flagship.Containers.Routing.Soft.Families.Funded": "SoftBudget",
+    "Flagship.Containers.Routing.Soft.Families.HalfWitness": "SoftDense",
+    "Flagship.Containers.Routing.Soft.Families.Hard": "SoftResidual",
+    "Flagship.Containers.Routing.Soft.Families.Hard.cost": "SoftResidual",
+    "Flagship.Containers.Routing.Soft.Families.Limited": "SoftTest",
+    "Flagship.Containers.Routing.Soft.Families.Offer": "SoftOffer",
+    "Flagship.Containers.Routing.Soft.Families.Offer.high": "SoftOffer",
+    "Flagship.Containers.Routing.Soft.Families.Offer.slow": "SoftSlow",
+    "Flagship.Containers.Routing.Soft.Families.Offer.valid": "SoftOffer",
+    "Flagship.Containers.Routing.Soft.Families.Offer.value": "SoftOffer",
+    "Flagship.Containers.Routing.Soft.Families.Offer.weight": "SoftOffer",
+    "Flagship.Containers.Routing.Soft.Families.PairCap": "SoftTouching",
+    "Flagship.Containers.Routing.Soft.Families.PairCap.count": "SoftTouching",
+    "Flagship.Containers.Routing.Soft.Families.Patch": "SoftPatch",
+    "Flagship.Containers.Routing.Soft.Families.Patch.limited": "SoftPatch",
+    "Flagship.Containers.Routing.Soft.Families.Patch.twin": "SoftPatch",
+    "Flagship.Containers.Routing.Soft.Families.Rare": "SoftAverage",
+    "Flagship.Containers.Routing.Soft.Families.Resistant": "SoftDense",
+    "Flagship.Containers.Routing.Soft.Families.Resistant.heavy": "SoftDense",
+    "Flagship.Containers.Routing.Soft.Families.Twin": "SoftTwin",
+    "Flagship.Containers.Routing.Soft.Families.Twin.pairs": "SoftTwin",
+    "Flagship.Containers.Routing.Soft.Families.Twin.small": "SoftTwin",
+    "Flagship.Containers.Routing.Soft.Families.Twin.trim": "SoftTwin",
+    "Flagship.Containers.Routing.Soft.Families.Witness": "SoftCopy",
+    "Flagship.Containers.Routing.Soft.Families.Witness.place": "SoftCopy",
+    "Flagship.Containers.Routing.Soft.Families.add_level": "SoftTiers",
+    "Flagship.Containers.Routing.Soft.Families.after_discard": "SoftDiscard",
+    "Flagship.Containers.Routing.Soft.Families.ample": "SoftTouch",
+    "Flagship.Containers.Routing.Soft.Families.array": "SoftSquare",
+    "Flagship.Containers.Routing.Soft.Families.array_bound": "SoftGauge",
+    "Flagship.Containers.Routing.Soft.Families.array_twin": "SoftArray",
+    "Flagship.Containers.Routing.Soft.Families.at_rate": "SoftLimit",
+    "Flagship.Containers.Routing.Soft.Families.attach": "SoftJoin",
+    "Flagship.Containers.Routing.Soft.Families.band_price": "SoftBand",
+    "Flagship.Containers.Routing.Soft.Families.base_space": "SoftTiers",
+    "Flagship.Containers.Routing.Soft.Families.below": "SoftResidual",
+    "Flagship.Containers.Routing.Soft.Families.blend": "SoftBlend",
+    "Flagship.Containers.Routing.Soft.Families.blend_value": "SoftBlend",
+    "Flagship.Containers.Routing.Soft.Families.body": "SoftSquare",
+    "Flagship.Containers.Routing.Soft.Families.budget": "SoftMany",
+    "Flagship.Containers.Routing.Soft.Families.cap": "SoftSlow",
+    "Flagship.Containers.Routing.Soft.Families.cap_bounds": "SoftSlow",
+    "Flagship.Containers.Routing.Soft.Families.center": "SoftSquare",
+    "Flagship.Containers.Routing.Soft.Families.center_part": "SoftTouch",
+    "Flagship.Containers.Routing.Soft.Families.cheap_vertex": "SoftFast",
+    "Flagship.Containers.Routing.Soft.Families.color": "SoftColors",
+    "Flagship.Containers.Routing.Soft.Families.colorable": "SoftColors",
+    "Flagship.Containers.Routing.Soft.Families.colors": "SoftCount",
+    "Flagship.Containers.Routing.Soft.Families.contracted": "SoftOffer",
+    "Flagship.Containers.Routing.Soft.Families.controlled": "SoftStart",
+    "Flagship.Containers.Routing.Soft.Families.cost_bound": "SoftSum",
+    "Flagship.Containers.Routing.Soft.Families.decode": "SoftPorts",
+    "Flagship.Containers.Routing.Soft.Families.dense_system": "SoftAmplify",
+    "Flagship.Containers.Routing.Soft.Families.discarded": "SoftDiscard",
+    "Flagship.Containers.Routing.Soft.Families.enough": "SoftRoom",
+    "Flagship.Containers.Routing.Soft.Families.enough_colors": "SoftCount",
+    "Flagship.Containers.Routing.Soft.Families.entry": "SoftSquare",
+    "Flagship.Containers.Routing.Soft.Families.extend_color": "SoftPaint",
+    "Flagship.Containers.Routing.Soft.Families.fast_reached": "SoftSpending",
+    "Flagship.Containers.Routing.Soft.Families.fast_total": "SoftSpending",
+    "Flagship.Containers.Routing.Soft.Families.fee_ge": "SoftTest",
+    "Flagship.Containers.Routing.Soft.Families.fits": "SoftRoom",
+    "Flagship.Containers.Routing.Soft.Families.fraction_factor": "SoftFactor",
+    "Flagship.Containers.Routing.Soft.Families.free_color": "SoftPaint",
+    "Flagship.Containers.Routing.Soft.Families.full_payment": "SoftSum",
+    "Flagship.Containers.Routing.Soft.Families.gauge": "SoftTiers",
+    "Flagship.Containers.Routing.Soft.Families.height": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.height_le": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.height_le_self": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.high": "SoftHigh",
+    "Flagship.Containers.Routing.Soft.Families.high_iff": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.incident_sum": "SoftIncident",
+    "Flagship.Containers.Routing.Soft.Families.index_bound": "SoftCount",
+    "Flagship.Containers.Routing.Soft.Families.initial": "SoftStart",
+    "Flagship.Containers.Routing.Soft.Families.integer_factor": "SoftFactor",
+    "Flagship.Containers.Routing.Soft.Families.large_tests": "SoftFast",
+    "Flagship.Containers.Routing.Soft.Families.level": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.level_floor": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.long_size": "SoftCount",
+    "Flagship.Containers.Routing.Soft.Families.lower": "SoftOrder",
+    "Flagship.Containers.Routing.Soft.Families.mainTerm": "SoftBudget",
+    "Flagship.Containers.Routing.Soft.Families.merge": "SoftJoin",
+    "Flagship.Containers.Routing.Soft.Families.mono_height": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.neighbors": "SoftTest",
+    "Flagship.Containers.Routing.Soft.Families.order": "SoftOrder",
+    "Flagship.Containers.Routing.Soft.Families.overhead": "SoftFactor",
+    "Flagship.Containers.Routing.Soft.Families.paid": "SoftMany",
+    "Flagship.Containers.Routing.Soft.Families.partOffer": "SoftSum",
+    "Flagship.Containers.Routing.Soft.Families.patch": "SoftSquare",
+    "Flagship.Containers.Routing.Soft.Families.place_all": "SoftDense",
+    "Flagship.Containers.Routing.Soft.Families.pointwise": "SoftColors",
+    "Flagship.Containers.Routing.Soft.Families.power_level": "SoftTiers",
+    "Flagship.Containers.Routing.Soft.Families.product_level": "SoftTiers",
+    "Flagship.Containers.Routing.Soft.Families.rare_step": "SoftRare",
+    "Flagship.Containers.Routing.Soft.Families.rare_system": "SoftSpawn",
+    "Flagship.Containers.Routing.Soft.Families.residual_price": "SoftResidual",
+    "Flagship.Containers.Routing.Soft.Families.room": "SoftTiers",
+    "Flagship.Containers.Routing.Soft.Families.separation": "SoftSeparation",
+    "Flagship.Containers.Routing.Soft.Families.sharp": "SoftOrder",
+    "Flagship.Containers.Routing.Soft.Families.slow_miss": "SoftMany",
+    "Flagship.Containers.Routing.Soft.Families.startAt": "SoftCount",
+    "Flagship.Containers.Routing.Soft.Families.step_space": "SoftGauge",
+    "Flagship.Containers.Routing.Soft.Families.telescoping": "SoftSum",
+    "Flagship.Containers.Routing.Soft.Families.tower": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.tower_height": "SoftRise",
+    "Flagship.Containers.Routing.Soft.Families.two_prices": "SoftHigh",
+    "Flagship.Containers.Routing.Soft.Families.upper": "SoftBudget",
+    "Flagship.Containers.Routing.Soft.Families.use_bound": "SoftArray",
+    "Flagship.Containers.Routing.Soft.Families.vertex_sum": "SoftFast",
+    "Flagship.Containers.Routing.Soft.Families.worst": "SoftBudget",
+    "Flagship.Containers.Routing.Soft.First": "SoftMultiple",
+    "Flagship.Containers.Routing.Soft.Light": "SoftEnergy",
+    "Flagship.Containers.Routing.Soft.OpenAt": "SoftTrigger",
+    "Flagship.Containers.Routing.Soft.Pairs": "SoftCodegree",
+    "Flagship.Containers.Routing.Soft.Pairs.section": "SoftHeredity",
+    "Flagship.Containers.Routing.Soft.Serves": "SoftServe",
+    "Flagship.Containers.Routing.Soft.above": "SoftEnergy",
+    "Flagship.Containers.Routing.Soft.avoidance": "SoftResults",
+    "Flagship.Containers.Routing.Soft.below": "SoftDensity",
+    "Flagship.Containers.Routing.Soft.beyond": "SoftMixed",
+    "Flagship.Containers.Routing.Soft.budget": "SoftDensity",
+    "Flagship.Containers.Routing.Soft.buy": "SoftCover",
+    "Flagship.Containers.Routing.Soft.cells": "SoftResults",
+    "Flagship.Containers.Routing.Soft.charge": "SoftGroup",
+    "Flagship.Containers.Routing.Soft.choose_rate": "SoftHot",
+    "Flagship.Containers.Routing.Soft.cost": "SoftDensity",
+    "Flagship.Containers.Routing.Soft.density": "SoftResults",
+    "Flagship.Containers.Routing.Soft.dispatch": "SoftServe",
+    "Flagship.Containers.Routing.Soft.energy": "SoftEnergy",
+    "Flagship.Containers.Routing.Soft.factor": "SoftCodegree",
+    "Flagship.Containers.Routing.Soft.fingerprints": "SoftResults",
+    "Flagship.Containers.Routing.Soft.flux": "SoftSlope",
+    "Flagship.Containers.Routing.Soft.group_bill": "SoftGroup",
+    "Flagship.Containers.Routing.Soft.hot": "SoftHot",
+    "Flagship.Containers.Routing.Soft.hot_mean": "SoftHot",
+    "Flagship.Containers.Routing.Soft.light_of_pair": "SoftWeighted",
+    "Flagship.Containers.Routing.Soft.light_of_pairs": "SoftCodegree",
+    "Flagship.Containers.Routing.Soft.long": "SoftLong",
+    "Flagship.Containers.Routing.Soft.long_sections": "SoftHeredity",
+    "Flagship.Containers.Routing.Soft.many": "SoftMultiple",
+    "Flagship.Containers.Routing.Soft.mixed": "SoftMixed",
+    "Flagship.Containers.Routing.Soft.of_pair": "SoftHeredity",
+    "Flagship.Containers.Routing.Soft.open_first": "SoftTrigger",
+    "Flagship.Containers.Routing.Soft.open_weight": "SoftTrigger",
+    "Flagship.Containers.Routing.Soft.parts": "SoftSplit",
+    "Flagship.Containers.Routing.Soft.pin": "SoftPin",
+    "Flagship.Containers.Routing.Soft.price": "SoftCodegree",
+    "Flagship.Containers.Routing.Soft.proposed": "SoftQuotes",
+    "Flagship.Containers.Routing.Soft.quote_mean": "SoftQuoteMean",
+    "Flagship.Containers.Routing.Soft.rate": "SoftSlope",
+    "Flagship.Containers.Routing.Soft.reduced": "SoftMixed",
+    "Flagship.Containers.Routing.Soft.scale": "SoftScale",
+    "Flagship.Containers.Routing.Soft.select": "SoftServe",
+    "Flagship.Containers.Routing.Soft.tally": "SoftPin",
+    "Flagship.Containers.Routing.Soft.tilted": "SoftLong",
+    "Flagship.Containers.Routing.Soft.toll": "SoftEnergy",
+    "Flagship.Containers.Routing.Soft.total_mean": "SoftQuoteMean",
+    "Flagship.Containers.Routing.Soft.weighted": "SoftWeighted",
+    "Flagship.Containers.Routing.Soft.weighted_price": "SoftCodegree",
+    "Flagship.Containers.Routing.Soft.wt": "SoftDensity",
     "Flagship.Containers.Routing.Sprinkle.Heredity.Controlled": "HeredityBound",
     "Flagship.Containers.Routing.Sprinkle.Heredity.Controlled.link": "HeredityBound",
     "Flagship.Containers.Routing.Sprinkle.Heredity.Controlled.packing": "HeredityBound",
@@ -43247,6 +44733,66 @@
     "SmallFee",
     "SmallTail",
     "SmallTest",
+    "SoftAmplify",
+    "SoftArray",
+    "SoftAverage",
+    "SoftBand",
+    "SoftBlend",
+    "SoftBudget",
+    "SoftCodegree",
+    "SoftColors",
+    "SoftCopy",
+    "SoftCount",
+    "SoftCover",
+    "SoftDense",
+    "SoftDensity",
+    "SoftDiscard",
+    "SoftEnergy",
+    "SoftFactor",
+    "SoftFast",
+    "SoftGauge",
+    "SoftGroup",
+    "SoftHeredity",
+    "SoftHigh",
+    "SoftHot",
+    "SoftIncident",
+    "SoftJoin",
+    "SoftLimit",
+    "SoftLong",
+    "SoftMany",
+    "SoftMixed",
+    "SoftMultiple",
+    "SoftOffer",
+    "SoftOrder",
+    "SoftPaint",
+    "SoftPatch",
+    "SoftPin",
+    "SoftPorts",
+    "SoftQuoteMean",
+    "SoftQuotes",
+    "SoftRare",
+    "SoftResidual",
+    "SoftResults",
+    "SoftRise",
+    "SoftRoom",
+    "SoftScale",
+    "SoftSeparation",
+    "SoftServe",
+    "SoftSlope",
+    "SoftSlow",
+    "SoftSpawn",
+    "SoftSpending",
+    "SoftSplit",
+    "SoftSquare",
+    "SoftStart",
+    "SoftSum",
+    "SoftTest",
+    "SoftTiers",
+    "SoftTouch",
+    "SoftTouching",
+    "SoftTrigger",
+    "SoftTwin",
+    "SoftWeighted",
     "SolutionTails",
     "Spanning",
     "SpanningEstimate",
@@ -44448,6 +45994,66 @@
     "research/lean/degree/HubPrice.lean": "4349921a0912cd1a34fedbb440e1e12cb2e19e36a0f671170d96a8000ba292d2",
     "research/lean/degree/HubTest.lean": "b868422c407d809871db052db81be70c93667966f2a007802dd44699af444f41",
     "research/lean/degree/HubUniform.lean": "7151a6c4bde3c96a10d42555558482fda3e5f43868e5ac7558551bb323636ed3",
+    "research/lean/degree/SoftAmplify.lean": "2a55f3450ee12c04fba1497b6cd1208d275f9d52213b935b7e53d84cc2c49e12",
+    "research/lean/degree/SoftArray.lean": "4ffcd23fbb275d9a4e266235dacbcd95a6a8876855c1ae04bb55278eb23a26a6",
+    "research/lean/degree/SoftAverage.lean": "571db08e8c56158bd71a539d446f1094e382db65118fd00c779835a391e7887a",
+    "research/lean/degree/SoftBand.lean": "bb75b97e98a45c8bfa0f0f6f10527ea4d1b3e5d41e19b4975c4d11cb2e4ad679",
+    "research/lean/degree/SoftBlend.lean": "dc601c27776f02ad31de21690564ed4c26dff9592b2d590a7ccb1aee372e1696",
+    "research/lean/degree/SoftBudget.lean": "d86e3f1766183d99c9044116334f1f43daeb70d2d2333a0d576daec094836b0c",
+    "research/lean/degree/SoftCodegree.lean": "cd7486654ae09d269212567ab34bd3c1696c4100cd3c4ca7c05eda14293a2dfd",
+    "research/lean/degree/SoftColors.lean": "8a4e21b9f1f1fb9f584008cb78abc703fcff51280fe35193784363cd5bc385e0",
+    "research/lean/degree/SoftCopy.lean": "7bd7a93ab94f492df63010f4d308ea5088b8e1b38c7761ccea78adf98abdd08e",
+    "research/lean/degree/SoftCount.lean": "c0fab32bda03240d519d95d3e7a2fda6764176969c23dde69f9ab1b40f0b26fe",
+    "research/lean/degree/SoftCover.lean": "c1ac935de18e83e4fe362bd5fd1ff3133d4c0f27ac95f28b793164e8d40fe169",
+    "research/lean/degree/SoftDense.lean": "4174b210a47e974b90231e5301c26c76c4d3382eca23fde5bf97432e034424b5",
+    "research/lean/degree/SoftDensity.lean": "63ab47a2cd3beaec051a171fa777d6420d60807fa2176688e921e1870d9db991",
+    "research/lean/degree/SoftDiscard.lean": "650dcb00020888d26156e6b50692cfcf7e03fc1c6f18e4ad7639472ed2039cb5",
+    "research/lean/degree/SoftEnergy.lean": "11cd83c99e80b984908dc3abd5c2b7ac23de015b45bb64191bc2332221aa3cf6",
+    "research/lean/degree/SoftFactor.lean": "35231a9bd26f34a4f4e15a2e36c1248effa14a8b9fe8ccfbeb30fd7bf169f60b",
+    "research/lean/degree/SoftFast.lean": "7209e65a287a2a924859f2ca2da91c771a89fdf08827db032545e4355527c12f",
+    "research/lean/degree/SoftGauge.lean": "4ac3d3f67a532ef56531c97038d6153cea1b34d6ce7b8553974fd8a922b809cb",
+    "research/lean/degree/SoftGroup.lean": "c781ed1ce33b0a422a634ee285f6bdd0ed2ef269981fe02c24f517fe109afd22",
+    "research/lean/degree/SoftHeredity.lean": "f7113f534bf8b36d21e06938af06d133484e90aae397b082576fbfc94424b362",
+    "research/lean/degree/SoftHigh.lean": "7cd5da8dee17a157b9cc86bc4ece883f8c1e0ef9b6104168e2be0b5ec213104f",
+    "research/lean/degree/SoftHot.lean": "19ad08eed8cb23579de9a86254f10821f7115f07cb8f75fee30f6a6f654f5169",
+    "research/lean/degree/SoftIncident.lean": "557bc1bc20542321e5be0e72abe8d3ebd34f6e14ae1cf4f7b8070cbb18712c96",
+    "research/lean/degree/SoftJoin.lean": "3148aa18701dacef54bd4fe0cb44fff8687054653328baea108843dd91f75ebb",
+    "research/lean/degree/SoftLimit.lean": "baba8e0d6c592ee057442cd827a2560095a8bdf250f6b7d9fa0e7e33e784cee3",
+    "research/lean/degree/SoftLong.lean": "1e894dbe687b05a51eeba922dbec1222d0daecae94d9d97b8a9d3692d7afc853",
+    "research/lean/degree/SoftMany.lean": "391b98810cd8195e51be1da8e5e6e334152b6a9736fbd0c88746931086883a20",
+    "research/lean/degree/SoftMixed.lean": "aa2ee204e35f3a4094ebf2641f3bf70aa1211a6e24ffddd325168cb2883db455",
+    "research/lean/degree/SoftMultiple.lean": "4b5a8f433d278ce05ca4a49d2272c8c62001fdd0479af9314ba4c5042c73abb1",
+    "research/lean/degree/SoftOffer.lean": "efe44ce7ac7b8749b20bade3a0d54c8d6ba97bbf83f641c359d3ffb3b4a1fdcb",
+    "research/lean/degree/SoftOrder.lean": "bfcdcd4a4a97e95e0940d0e1a8f26714723edfca0c4a610fcd2883a3e8df1424",
+    "research/lean/degree/SoftPaint.lean": "a910fcc865acde3fca85e1df621439ecb647e7f8ca1b898ba00dcc0f695cf8f0",
+    "research/lean/degree/SoftPatch.lean": "f9f7066ae1de2fedcb337e800a108b2e056e8a77b600dd055f1e4f432d490855",
+    "research/lean/degree/SoftPin.lean": "662bcdc7c37bd6fc92050a0debc0772b6269f54e3f6787ea22ab6fa8c99de551",
+    "research/lean/degree/SoftPorts.lean": "dc8d22fd176edc8313d6eaec817ae62211dabd06f9a53fa232829a4c864ffd3e",
+    "research/lean/degree/SoftQuoteMean.lean": "6ed218d76b7ccdd59fa077039ba1a4cc649146dab08afceea71df564a9d86c03",
+    "research/lean/degree/SoftQuotes.lean": "f042ef7db5c0bb4b914fa54f2ab8cca78c8fa41a731a792a235dd4e3c53c1035",
+    "research/lean/degree/SoftRare.lean": "95b023495bbfc0184a25eb77e55eaa3b4345b3bd7bb966d229f23c0c6991a8f9",
+    "research/lean/degree/SoftResidual.lean": "9a8413df603e9d96ebff1188663355700a895f35fe59ccf1799dd433259840ed",
+    "research/lean/degree/SoftResults.lean": "0ae58846657244162ec7dc22021cfff7260826a66e7198a1dfb441d8cfa4cb06",
+    "research/lean/degree/SoftRise.lean": "de3ec0c6f03f3e7b76d26bcbd856f4d5ee62b559dd3548d1cd4cfbbf8ff40c05",
+    "research/lean/degree/SoftRoom.lean": "90c62c15961ebe6814b57a2bf0914f81ec6918ff6ce060cc290ffc0a02a80c86",
+    "research/lean/degree/SoftScale.lean": "f82da421bdb5945864d2090000628dd3b87c96f82e3d0774a78b75050c994b12",
+    "research/lean/degree/SoftSeparation.lean": "b26698b39f1d71c5f1baaaa1358ddca52aab5079d70c12b51fa305235420d21a",
+    "research/lean/degree/SoftServe.lean": "faf074e54c59e24caf2c98cedf6e498b2c10c3a6607e6c8b5e58d255a27026a9",
+    "research/lean/degree/SoftSlope.lean": "02d4d234da0ef594defd753d34d882d5ac1e37367c402fa95d654822e8ae8a62",
+    "research/lean/degree/SoftSlow.lean": "39eaea5cca1b1a12cfacb29c3b95531fda10102c5ac203108cbc4f57080cc180",
+    "research/lean/degree/SoftSpawn.lean": "3944ee35ec02e665c8c3a37689069217e4765956a0842f7a28b85f9c1a02549a",
+    "research/lean/degree/SoftSpending.lean": "0c5072cbd7a80532eb9994fc4634081fa048aa408b121328227cdfcb5e969b82",
+    "research/lean/degree/SoftSplit.lean": "3b95f4f8485331def4e2eb296822d6c0bb8958c10bea9ed4bf39f3c17444fcb7",
+    "research/lean/degree/SoftSquare.lean": "520ada3422b8b49cf5c26b90079a6297fda4d88d8840069c01862966d093be62",
+    "research/lean/degree/SoftStart.lean": "83e3264e2ecb7e30daea3e3322de8448e242588f0949420f611e9a3d33934b81",
+    "research/lean/degree/SoftSum.lean": "53885e8dd4e3fcfdbcfd072a48e4fe60d8eb3bf21b924f404915dc7437e9f5a6",
+    "research/lean/degree/SoftTest.lean": "eb95e7736f5d9c9c27e3d49dd92618660a011e7a3d5cc79436b3a25a7ed84222",
+    "research/lean/degree/SoftTiers.lean": "acf94c41e1b80bbad07303e0698de06a2b59f42c2f2ed8958e0afaec218f390e",
+    "research/lean/degree/SoftTouch.lean": "38bfa16999cfdc1167fe9b509c4220eeafd6cd464710ad86d9016a653faf5a15",
+    "research/lean/degree/SoftTouching.lean": "413622a8b28bf0e00b76efbee4e6e76d9ad7215e5ab16397a7d2bebbf8b3ccf6",
+    "research/lean/degree/SoftTrigger.lean": "0da809f89523d72f46a00e8fafb9aa80ac238d033b80315acdcd153bf43e637f",
+    "research/lean/degree/SoftTwin.lean": "b3767ddc48ad0b64fd2b4e7626781ead8d3cdd3dd67606d645ce73498df2a9f3",
+    "research/lean/degree/SoftWeighted.lean": "7b7f7aeaaba044d4e71c6fb35829fff2bfc2e93f5acbcfea000d2c6f9c49155d",
     "research/lean/intervals/DecisionBarrier.lean": "e939a00344db0fc9823defa1e36354ecd51a4f7af3cda1d52295f7316de98e60",
     "research/lean/intervals/DecisionCells.lean": "448022b9befd89fcb41063e4509ab77e1f61b1d6ded37183dd831000a59a3e4f",
     "research/lean/intervals/DecisionCompose.lean": "15e23f6298a119e794cf5c5d708ca0066aafce377a51ee9c12386f06c84844ec",

@@ -10,7 +10,7 @@ python3 run.py --only confidence
 python3 run.py
 ~~~
 
-The driver reruns twenty-three programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns twenty-four programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -27,6 +27,7 @@ The driver reruns twenty-three programs and compares their output with the [refe
 | [crossing](crossing.py) | Legal tests and crossing witnesses on four and five points |
 | [formulas](formulas.py) | Projection of covers to repeated variables, followed by examples with structured neighbourhoods |
 | [twotime](twotime.py) | Two sampling intensities and the fingerprint decoder |
+| [codegrees](codegrees.py) | Shortest witnesses with all ties, a reduced array with 17 edges and the exact pointwise test after coloring on four vertices |
 | [degree](degree.py) | Weighted packing inequalities on five points, payment for dense restrictions and one fingerprint across two constraints |
 | [intervals](intervals.py) | Exact cells, the worst induced restriction on five points and a single decoder for all ordered pairs of nonempty downsets on four points |
 | [optimal](optimal.py) | Maximization over downsets, local changes, inherited bounds and the score decoder |
@@ -39,6 +40,8 @@ The driver reruns twenty-three programs and compares their output with the [refe
 | [transport_pairs](transport_pairs.py) | All 512 incidence matrices of size 3 by 3, 51,200 weighted instances, maximum flows, avoidance bounds and the six-cycle identity |
 
 ## How to read the examples
+
+The [pair calculation](expected/codegrees.txt) checks the two charges in Sections 35–36 on 643 configurations, including a point with 36 disjoint petals. The small array uses just the labels touched by copies plus one extra point. Its largest mass satisfying the neighbor bound is $23/32$. On four points the script tests all 10,256 hypergraphs of pair codegree at most two, including those with nonminimal edges. It recomputes each star price by integral minimization at $q=1/384$.
 
 The [random restriction calculation](expected/centers.txt) compares the same price on two families. It encloses the mean of a minimum by summing its tail probabilities with integer rounding in both directions. At reciprocal price $3/5$, the single edge passes while the family in [Section 9](../../manuscripts/containers/restriction.pdf#page=10) fails. The derivation uses the entire finite probability law.
 

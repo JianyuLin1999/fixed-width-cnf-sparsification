@@ -1,0 +1,3 @@
+Witness checks [('assignments', 27665), ('hot', 1), ('samples', 643), ('shorter', 11188)]
+Reduced array, subfamilies, passing, largest mass 131072 91869 23/32
+Four points, families, admissible, nonempty parts, nonempty cores 32768 10256 19467 92698

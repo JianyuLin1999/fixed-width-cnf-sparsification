@@ -12,6 +12,7 @@ python3 research/lookup.py EdgeOrders.process --paths
 python3 research/lookup.py Precision.bernoulli
 python3 research/lookup.py Walk.transition
 python3 research/lookup.py Traces.Rows.gap
+python3 research/lookup.py Soft.Families.sharp
 python3 research/verify.py --check-files
 python3 manuscripts/check.py
 ~~~
@@ -43,10 +44,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,047 | 2,289 |
-| Declarations | 5,891 | 19,530 | 25,421 |
-| Theorems | 3,942 | 15,375 | 19,317 |
-| Selected names | 27 | 3,748 | 3,775 |
+| Modules | 242 | 2,107 | 2,349 |
+| Declarations | 5,891 | 20,013 | 25,904 |
+| Theorems | 3,942 | 15,741 | 19,683 |
+| Selected names | 27 | 3,917 | 3,944 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -63,7 +64,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 23 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 24 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

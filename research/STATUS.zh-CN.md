@@ -83,6 +83,27 @@ $$
 
 两种情形下，当 $Bq\le p\le1$ 时避边概率均至多为 $\exp(-p\tau_q/(4q))$。指纹长度至多为 $4BqN/\delta$。边长、最大度和总费用都可以任意大。[证明](../manuscripts/containers/crossings.pdf#page=4)给每个极小差集计价时，允许购买覆盖所有含它的边的最便宜方案。[等长边构造](lean/structure/ShallowGap.lean)表明，即使费用密度固定，也可能找不到能保留正比例费用且交叉图退化度有给定常数上界的子族。
 
+**限制每一对点共同出现的次数。** 对整数 $m\ge1$，假设每对点至多同时出现在 $m^{2m}$ 条长度超过 $4m$ 的极小边里。[定理 11](../manuscripts/containers/bounds.pdf#page=36)给出
+
+$$
+256m q\le p\le1\quad\Longrightarrow\quad
+\Pr(\forall E\in H,\ E\nsubseteq W_p)\le\exp\left(-\frac{p\tau_q}{4q}\right).
+$$
+
+[指纹长度](lean/degree/SoftResults.lean)至多为 $1024m qN/\delta$，容器内每个子集均有局部覆盖。证明给包含完整长边的样本较低的权重。在需要为一条边付费时，找一条[满足条件的最短边](lean/degree/SoftServe.lean)，用它还未入样的两个点控制分摊到这条边的总费用。
+
+这个条件容许同一条边上出现所有二元交集。例如取一条 $u$ 点边，对其中每对点各添加一条由这两点和七个私有点组成的边。每对点最多共同出现两次，原边上却有 $\binom u2$ 个不同的二元交集。
+
+**逐点检验的代价。** 若每对点最多共同出现两次，取 $m=2$ 即可得到与秩无关的倍率。若只许把超图分成若干可重叠的子族，再逐个用[式 (52)](../manuscripts/containers/bounds.pdf#page=41)检验，则情形不同。每组可自选价格、采样强度和通过检验的速率 $c_i$，以 $\alpha_i/c_i$ 的代价为组内每条边贡献 $\alpha_i\ge0$ 的权重。要求每条边的权重至少为一。
+
+对固定 $0\lt q\le1/96$，秩至多 $r$ 时，[最坏情形的最小总费用](lean/degree/SoftOrder.lean)为
+
+$$
+h(r)-h(h(r))+O_q(1),
+$$
+
+其中 $h$ 是反复取以二为底的对数直到不超过一所需的次数。[定理 12](../manuscripts/containers/bounds.pdf#page=42)给出显式的两侧常数。这个量增长极慢。[下界构造](lean/degree/SoftSeparation.lean)还能保证权重不足的边仍有至少 $qN/2$ 的覆盖费用。这项限制只针对上述证明方法。
+
 **按最大度或长边总数控制。** 只保留包含关系下极小的边。任选整数 $m\ge1$，记最大度为 $\Delta$，大小超过 $m$ 的极小边数为 $M$。当 $4m q\le p\le1$ 时，有以下[两项估计](../manuscripts/containers/bounds.pdf#page=26)。
 
 - 若 $\Delta\le m^m$，则[避边概率](lean/degree/DegreeTail.lean)至多为 $\exp(-p\tau_q/(4q))$，不要求费用达到给定密度。
@@ -90,7 +111,7 @@ $$
 
 任一规模条件都给出长度至多 $16m qN/\delta$ 的[指纹](lean/degree/DegreeAllowance.lean)，并保证容器内每个子集均有避开指纹的局部覆盖。总量条件允许少数顶点集中大量长边。[证明](lean/degree/DegreeTotal.lean)按容器实际失去的顶点和原始长边计费，多组约束共享的边按最高费用计一次。
 
-若最大度或极小边总数与点数之比至多是 $r$ 的固定次幂，则两项倍率均可取 $O(\ln r/\ln\ln r)$，无须限制连通分量的大小。
+若最大度、最大二元共度或极小边总数与点数之比中的任一项至多是 $r$ 的固定次幂，则两项倍率均可取 $O(\ln r/\ln\ln r)$，无须限制连通分量的大小。
 
 **总边数条件的边界。** 即使每个点都有边经过、全图连通、边长均为 $r$，而且边数几乎是连通所需的最少数量，[无截断估计](lean/degree/DegreeFanSharp.lean)仍需要至少对数阶的采样倍率。这个例子不满足猜想的费用密度前提。
 

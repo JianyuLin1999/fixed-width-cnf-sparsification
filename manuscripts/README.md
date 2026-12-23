@@ -75,9 +75,9 @@ The [general bounds and their scope](../research/avoidance.md#open-range) addres
 
 ### [Integral Covers, Containers and Exponential Avoidance](containers/bounds.pdf)
 
-Exponential avoidance, a fixed-rank equivalence and one fingerprint for local cover constraints. Theorems 3–6 link the two conjectures. [Theorems 7–9](containers/bounds.pdf#page=26) give bounds in terms of the maximum degree or the total number of long edges. [Theorem 10](containers/bounds.pdf#page=34) reduces the untruncated inequality at fixed rank to a sparse uniform class.
+Exponential avoidance, a fixed-rank equivalence and one fingerprint for local cover constraints. Theorems 3–6 link the two conjectures. [Theorems 7–9](containers/bounds.pdf#page=26) give bounds in terms of the maximum degree or the total number of long edges. [Theorem 10](containers/bounds.pdf#page=34) reduces the untruncated inequality at fixed rank to a sparse uniform class. [Theorem 11](containers/bounds.pdf#page=36) gives constant multipliers at bounded pair codegree. [Theorem 12](containers/bounds.pdf#page=42) determines the cost of fractional combinations of pointwise trace tests up to an additive constant at fixed small price and pair codegree two.
 
-[TeX](containers/bounds/main.tex) · [Details](../research/avoidance.md) · Lean [`RatioBound.clipped`](../research/lean/avoidance/RatioTail.lean) · [`Degree.tail`](../research/lean/degree/DegreeTail.lean) · [`Degree.few_maps`](../research/lean/degree/DegreeAllowance.lean) · [`Hub.equivalent`](../research/lean/degree/HubEquivalent.lean)
+[TeX](containers/bounds/main.tex) · [Details](../research/avoidance.md) · Lean [`RatioBound.clipped`](../research/lean/avoidance/RatioTail.lean) · [`Degree.tail`](../research/lean/degree/DegreeTail.lean) · [`Degree.few_maps`](../research/lean/degree/DegreeAllowance.lean) · [`Hub.equivalent`](../research/lean/degree/HubEquivalent.lean) · [`Soft.avoidance`](../research/lean/degree/SoftResults.lean) · [`Soft.Families.sharp`](../research/lean/degree/SoftOrder.lean)
 
 ### [The Cost of Averaging Individual Differences in a Rank Reduction](containers/barrier.pdf)
 
