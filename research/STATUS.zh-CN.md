@@ -172,6 +172,20 @@ $$
 
 由所有 $r$ 元子集构成的[完全超图](lean/rounding/RoundGap.lean)使费用比任意接近 $r$，即便每点价格固定在任意小的正概率。上下界还差一个对数因子。这是[同价覆盖比较](../manuscripts/containers/rounding.pdf)，与固定预算下比较期望阈值的问题不同。
 
+## 极小差集在删点后能否保留
+
+对任意有限超图，设所有边非空。取各点入样概率为 $1-e^{-a}$，其中 $a\gt0$。记避开所有边的概率为 $e^{-D(a)}$，在避边的条件下取样 $Y$。再以概率 $d$ 独立删除 $Y$ 中各点，得到 $X$。把所有 $E\setminus Y$ 中按包含关系极小的集合记为 $\mathcal M(Y)$，重复只算一次。令 $z=e^a-1$。
+
+$$
+G(d)=zdD'(a)-\mathbb E\sum_{F\in\mathcal M(X)\cap\mathcal M(Y)} |F|(zd)^{|F|}.
+$$
+
+[这个差值非负](lean/persistence/KeepDerivative.lean)。它的[三次项](lean/persistence/KeepHomogeneous.lean)为 $d^3 z^2\mathbb E N_2(Y)$。这里 $N_2$ 统计从 $Y$ 删去一个点、换入一对点的方案数。两个新点各自都不能直接加入 $Y$，交换后却仍避开所有边。任一 $d\gt0$ 时差值为零，当且仅当避边集合构成[拟阵的独立集族](lean/persistence/KeepMatroid.lean)。
+
+当三次项为正时，差值与三次项之比有[精确极值](lean/persistence/KeepProfile.lean)。允许各点有不同的正赔率 $z_v$、删除概率 $p_v$ 和正权重。固定这些参数，点数至少为四。删掉冗余边后，达到最大值的恰好是覆盖所有顶点的星图，且中心必须是 $z_vp_v$ 最小的点。只固定 $t=\sum_v z_vp_v$、允许点数变化时，[最小上界](lean/persistence/KeepRatios.lean)为 $2(e^t-1-t)/t^2$。
+
+[定理与例子](persistence.md) · [论文](../manuscripts/containers/persistence.pdf) · [有限检验](finite/expected/persistence.txt)
+
 ## 随机删点后重新选择覆盖
 
 [随机限制论文](../manuscripts/containers/restriction.pdf)研究一个单独的问题。把每个点复制成一行 $m$ 个副本。每条边替换成从它的每行各取一个副本的所有方式。每个副本独立保留，概率为 $1/2$。保留结果公开后，允许重新选择最便宜的覆盖。

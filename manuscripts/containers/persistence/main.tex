@@ -1,0 +1,608 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Persistent remainders and matroid exchange}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Persistent remainders and matroid exchange\hfil\textsf{HYPERGRAPHS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}Thinning and forbidden sets\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{1.3ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.68em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.24}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\e}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\nn}{\varnothing}
+\newcommand{\w}{\omega}
+\newcommand{\f}{\varphi}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\named}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/persistence/Keep#1.lean}{\lean{#2}}}
+
+\newcommand{\I}{\mathcal I}
+\newcommand{\R}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathsf G}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\ex}[3]{(#1\setminus\{#2\})\cup #3}
+\newcommand{\sm}{\setminus}
+\newcommand{\mr}[1]{\mathrm{#1}}
+{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad INDEPENDENT SETS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Persistent remainders and matroid exchange\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+A sample avoids all forbidden edges. Which minimal sets that would complete an edge still do so after we thin the sample? We bound the resulting loss by weighted counts of exchanges. Its first possible term is cubic. The coefficient counts ways to make two blocked insertions by removing one point. Vanishing of this term characterizes matroids.
+
+\section{1. A persistence inequality}
+
+Let $\Hh$ be a family of nonempty subsets of a finite set $W$. Call $Y\subseteq W$ legal if it contains no edge. Write $\I$ for the family of legal sets. For $Y\in\I$ let
+\[
+ \M(Y)=\min_{\subseteq}\{E\sm Y:E\in\Hh\},\qquad
+ B(Y)=\{v\in W:Y\cup\{v\}\notin\I\}.
+\]
+A remainder $F$ is counted once, even when many edges give it. Put $z=\e^a-1$ for $a>0$. Choose $Y\in\I$ with probability proportional to $z^{|Y|}$ and delete each point of $Y$ independently with probability $d\in[0,1]$ to get $X$. Put
+\[
+ D(a)=-\ln\Prob(R_a\in\I),\qquad
+ P(d)=\Exp\sum_{F\in\M(X)\cap\M(Y)} |F|(zd)^{|F|},
+\]
+where $R_a$ includes points independently with probability $1-\e^{-a}$.
+
+\parhead{Theorem 1.}
+Let $N_2(Y)$ count pairs $(u,R)$ with $u\in Y$, $R\subseteq B(Y)$, $|R|=2$, and $\ex YuR\in\I$. Then
+\[
+ \boxed{\quad P(d)\le zdD'(a),\qquad
+   \lim_{d\downarrow0}\frac{zdD'(a)-P(d)}{d^3}= z^2\Exp N_2(Y).\quad}
+ \tag{1}
+\]
+Equality in the bound at any one $d>0$ is equivalent to $\I$ being the independent sets of a matroid on $W$. It then holds at every $a,d$. The limit vanishes under exactly the same condition.
+
+\parhead{Extremal question.}
+How large can the loss be relative to the cubic term? For fixed positive vertex parameters, exactly the spanning stars centred at a point of least insertion weight maximize this ratio on four or more vertices, up to redundant edges. Fixing only $t=|W|zd$ in (1), the sharp upper factor over the cubic prediction $d^3z^2\Exp N_2(Y)$ is $2(\e^t-1-t)/t^2$. See Sections~12--18.
+
+\newpage
+\section{2. Unequal odds and deletion probabilities}
+
+For a vector $x$ write $x^S=\prod_{v\in S}x_v$ and $x(S)=\sum_{v\in S}x_v$. Products of vectors are pointwise. Take odds $z_v\ge0$ and write $L=\sum_{Y\in\I}z^Y$. Let $Y$ have law $z^Y/L$ on $\I$, and $X$ result from independent deletions with probabilities $p_v\in[0,1]$. Denote a random subset of $S$ with inclusion probabilities $p_v$ by $Q_p(S)$, always with independent coordinates.
+
+For $Z\subseteq W$, define $\Hh[Z]=\{E\in\Hh:E\subseteq Z\}$. Its intersection $C_Z$ is called the core, with the convention $C_Z=\nn$ when $\Hh[Z]$ is empty. Set
+\[
+    U_Z= Z\sm C_Z,\qquad m_Z=\Prob(Z\sm Q_p(U_Z)\in\I).
+\]
+For an illegal $Z$, a point belongs to $C_Z$ exactly when its deletion makes $Z$ legal. Thus $m_Z$ asks whether the deletions can restore legality while leaving every such point untouched.
+
+\parhead{Theorem 2.}
+For every real function $b$ on the subsets of $W$ with $b(\nn)=0$,
+\[
+ L\,\Exp\sum_{F\in\M(X)\cap\M(Y)} (zp)^F b(F)
+   =\sum_{Z\subseteq W}z^Z (1-m_Z)\Exp b(Q_p(C_Z)).
+ \tag{2}
+\]
+For $w_v\ge0$, denote the left side at $b(F)=w(F)$ by $\PP$. Define
+\[
+  \BB=L\,\Exp\,(zwp)(B(Y)),\qquad \GG=\BB-\PP.
+\]
+Then
+\[
+       \GG(z,p,w)=\sum_{Z\subseteq W}z^Z (wp)(C_Z)\,m_Z\ge0. \tag{3}
+\]
+
+The factor $L$ keeps the sums polynomial. In the setting of Section~1, with $w_v=1$, we have $\PP/L=P(d)$ and $\BB/L=zdD'(a)$. We return to this normalization on the next page.
+
+\newpage
+\section{3. The two observations}
+
+\parhead{Change of variables.}
+For $Y\in\I$ and $F\in\M(Y)$ put $Z=Y\cup F$. At least one edge lies in $Z$. Every such edge must contain $F$, since missing a point of $F$ would give a strictly smaller remainder at $Y$. Conversely, for every $Z$ and $\nn\ne F\subseteq C_Z$, the set $Y=Z\sm F$ is legal and $F$ is a minimal remainder there. This is a bijection.
+
+Suppose the deleted set is $R\subseteq Y$. Then $F$ persists exactly when $Z\sm R$ contains an edge. Indeed, an edge witnessing persistence lies there. Conversely every edge there contains $F$, and no proper subset of $F$ can give a remainder after deletion since it could already have done so before deletion.
+
+\parhead{Proof of Theorem 2.}
+An edge in $Z\sm R$ requires every point of $C_Z\sm F$ to survive. The remaining test involves only the independent deletions on $U_Z$. Hence
+\[
+ p^F\Prob(F\in\M(X)\mid Y)
+     =p^F(1-p)^{C_Z\sm F}(1-m_Z).
+\]
+Here the probability means the deletion experiment for fixed $Y$, including any $Y$ of zero weight. Multiplication by $z^Y z^F b(F)$ and summation prove (2). At $b(F)=w(F)$ the expectation on the right is $(wp)(C_Z)$. The singleton case of the same bijection gives
+\[
+ \BB=\sum_{Y\in\I} z^Y\sum_{v\in B(Y)} z_v w_v p_v
+     =\sum_{Z\subseteq W} z^Z (wp)(C_Z).
+\]
+Subtraction gives (3).\hfill$\square$
+
+\parhead{The derivative in (1).}
+The union of independent samples at intensities $a$ and $h$ has intensity $a+h$. Given $R_a=Y\in\I$, the probability that this extra sample makes the union illegal is $h|B(Y)|+O_W(h^2)$, since two or more additions have probability $O_W(h^2)$. Taking the logarithmic derivative yields $D'(a)=\Exp|B(Y)|$. The probability is a positive finite sum of smooth terms.
+
+\newpage
+\section{4. Repairs and exchanges}
+
+For each $Z$, call $R\subseteq U_Z$ a repair if $Z\sm R$ is legal and $R$ is inclusion-minimal with this property. Write $\R_Z$ for the family of repairs. For illegal $Z$, each repair has at least two points since a successful single deletion must lie in $C_Z$.
+
+For $Y\in\I$ and $u\in Y$, let
+\[
+ \FF(Y,u)=\{R\subseteq B(Y): |R|\ge2,\ \ex YuR\in\I\}.
+\]
+This family contains every subset of size at least two of any of its members. Define the exchange sum with insertion weights $x$ and removal weights $s$ by
+\[
+ \xx(z,x,s)=\sum_{Y\in\I} z^Y\sum_{u\in Y}s_u
+                   \sum_{R\in\FF(Y,u)}x^R.
+\]
+
+\parhead{Lemma 3.}
+The map $(Y,u,R)\mapsto(Y\cup R,u,R)$ is a bijection
+\[
+ \{(Y,u,R):Y\in\I,\ u\in Y,\ R\in\FF(Y,u)\}
+ \longleftrightarrow
+ \{(Z,u,R): Z\subseteq W,\ u\in C_Z,\ R\in\R_Z\}.
+\]
+In particular
+\[
+    \xx(z,zq,s)=\sum_{Z\subseteq W}z^Z s(C_Z)\sum_{R\in\R_Z}q^R . \tag{4}
+\]
+
+\parhead{Proof.}
+Put $Z=Y\cup R$. Every $v\in R$ makes $Y\cup\{v\}$ illegal. Thus $Z$ is illegal, and $Z\sm\{u\}$ is legal, so $u\in C_Z$. For $v\in R$ another member of $R$ still blocks $Y$ in $Z\sm\{v\}$. Hence $R\subseteq U_Z$. Every proper deletion from $R$ leaves at least one of these blocked insertions, proving minimality.
+
+Conversely, given $(Z,u,R)$ on the right, let $Y=Z\sm R$. By minimality $R\subseteq B(Y)$. We have $u\in Y$ and $Z\sm\{u\}$ is legal. This gives the inverse. Products transform by $z^Y z^R=z^Z$.\hfill$\square$
+
+\newpage
+\section{5. The cubic coefficient and its zero set}
+
+Let $\xx_j$ restrict the inner sum in $\xx$ to sets of size $j$. For a nonnegative vector $h$ put $\CC(z,h,w)=\xx_2(z,zh,wh)$. Then
+\[
+             \GG(z,th,w)=t^3\CC(z,h,w)+O(t^4). \tag{5}
+\]
+Indeed, for illegal $Z$ the successful deletion sets $R\subseteq U_Z$ all have size at least two. Those of size two are exactly the two-point repairs. Their contributions to $m_Z$ are $t^2 h^R\prod_{v\in U_Z\sm R}(1-th_v)$. Use (3) and the two-point part of (4). With $h_v=w_v=1$ and constant odds this gives the limit in (1).
+
+\parhead{Theorem 4.}
+For strictly positive $z,p,w$ with $p_v\le1$, the following are equivalent.
+\begin{enumerate}\tightlist
+\item $\GG(z,p,w)=0$.
+\item $\CC(z,p,w)=0$.
+\item Each $Z$ with $C_Z\ne\nn$ contains a unique inclusion-minimal edge.
+\item $\I$ is the family of independent sets of a matroid on $W$.
+\end{enumerate}
+
+\parhead{Proof.}
+By (3), the first condition excludes a repair at any $Z$ with nonempty core. A given repair is included in the deletions with probability $p^R>0$. By Lemma~3 and closure of $\FF(Y,u)$ under taking pairs, this is equivalent to the second condition. A repair exists exactly when $C_Z$ itself is legal. A nonempty core contains an edge exactly when there is a unique minimal edge in $Z$, since every edge contains a minimal one. This proves equivalence with the third condition.
+
+For the minimal edges, condition 3 is the classical circuit elimination axiom. Two distinct minimal edges through $v$ violate elimination exactly if their union minus $v$ is legal. Then $v$ lies in the core of their union. Conversely two minimal edges inside $Z$ with $v\in C_Z$ violate elimination at $v$. We give the direct augmentation argument next.
+
+\newpage
+\section{6. From pairs to augmentation}
+
+The matroid condition for a hereditary family containing $\nn$ is augmentation. For legal $I,J$ with $|I|<|J|$ there must be $v\in J\sm I$ with $I\cup\{v\}$ legal. If $R\in\FF(Y,u)$ has size two, take $I=Y$ and $J=\ex YuR$. Neither of the two new points can augment $I$. Thus augmentation implies condition 2.
+
+Conversely assume conditions 2 and 3. Let $Y$ be an inclusion-maximal legal set in some $U\subseteq W$. Fix $J\subseteq U$ legal. Among all maximal legal sets in $U$ of size $|Y|$, choose one, $Y'$, maximizing $|Y'\cap J|$.
+
+Suppose $v\in J\sm Y'$. Then $v$ lies in the core of $Y'\cup\{v\}$. By condition 3 this core contains an edge. As $J$ is legal, some point $u$ of the core is outside $J$. It lies in $Y'$, and
+\[
+                     Y''=(Y'\sm\{u\})\cup\{v\}
+\]
+is legal. It is also maximal in $U$. Reinserting $u$ is impossible. If another $x\in U\sm Y''$ could be inserted, both $x$ and $v$ would be blocked at $Y'$ and $\{x,v\}$ would belong to $\FF(Y',u)$, contrary to condition 2.
+
+Now $Y''$ has a larger intersection with $J$, a contradiction. Thus $J\subseteq Y'$ and every maximal legal set in $U$ has maximum size. Apply this in $U=I\cup J$ to get augmentation. This completes Theorems~4 and~1.\hfill$\square$
+
+\parhead{Why positivity enters.}
+A three-point path with middle point $u$ fails augmentation. But when $w_u=0$ no exchange on this path contributes. The comparison in Section~10 shows exactly which zero test survives for general nonnegative weights.
+
+\newpage
+\section{7. Bounds at finite deletion probabilities}
+
+For each $Z$ with nonempty core the repairs are precisely the minimal hitting sets of the rows
+\[
+          \{E\sm C_Z:E\in\Hh[Z]\}\quad\text{on }U_Z.
+\]
+Thus $m_Z$ is the chance of hitting all these rows. An empty row gives probability zero. Write $\rho(S)=\prod_{v\in S}(1-p_v)$.
+
+\parhead{Theorem 5.}
+Suppose $q_v\ge0$ and
+\[
+               q(S)\le1-\rho(S)
+    \quad\text{for every } S\subsetneq E,\ E\in\Hh. \tag{6}
+\]
+Then
+\[
+        \boxed{\quad \xx(z,zq,wp)\le\GG(z,p,w)\le\xx(z,zp,wp).\quad} \tag{7}
+\]
+Only proper subsets occur in (6), since a nonempty core removes at least one point from every row. The upper bound follows from the union bound for the events $R\subseteq Q_p(U_Z)$ and (3)--(4). For the lower bound we give the required hitting estimate.
+
+\parhead{Hitting estimate.}
+Let $\A$ be any row family and $\T$ any subfamily of its minimal hitting sets. Suppose (6) holds on \emph{all} subsets of rows of $\A$, allowing the full rows. For a product sample $Q$ of probabilities $p_v$,
+\[
+         \sum_{R\in\T} q^R\le\Prob(\exists R\in\T:R\subseteq Q). \tag{8}
+\]
+This is the unit reward case of \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/cnf/implicants.pdf}{the minimal hitting set bound in Theorem~4 of the companion paper on prime implicants}. We include the argument to explain why the same weights can be used even for overlapping rows.
+
+\parhead{Proof of (8).}
+Induct on the number of rows, allowing some coordinates to be fixed absent and considering terms $R\in\T$ avoiding them. With no rows the only possible term is $\nn$. Otherwise choose a row and denote by $E$ its available part. If $E$ is empty there are no terms.
+
+\newpage
+\section{8. Query order and the uniform constant}
+
+For $S\subseteq E$ fixed absent let $\T_S$ be the terms disjoint from $S$, let $P_S$ be their union probability on the remaining coordinates, and put
+\[
+ M_S=\sum_{R\in\T_S}q^R,\qquad
+ x_v(S)=\sum_{R\in\T_S:\,v\in R} q^{R\sm\{v\}},\qquad
+ b_S=1-\rho(S)-q(S).
+\]
+Write $X_S$ for the maximum of $x_v(S)$ over $v\in E\sm S$, taken as zero for the empty index set. We claim
+\[
+                     M_S\le\rho(S)P_S+b_S X_S.
+\]
+At $S=E$ both sides vanish. Otherwise take a maximizer $v$ and let $T=S\cup\{v\}$. On success keep the terms using $v$ and erase $v$. They remain distinct and minimal after removing all rows containing $v$, since any proper reduction could be lifted by adjoining $v$. By induction the success branch has union probability at least $X_S$. The absence branch has $X_T\le X_S$. Thus
+\[
+ \begin{aligned}
+  M_S&=M_T+q_v X_S\le\rho(T)P_T+(b_T+q_v)X_S\\
+     &=\rho(S)((1-p_v)P_T+p_v X_S)+b_S X_S
+       \le\rho(S)P_S+b_S X_S .
+ \end{aligned}
+\]
+Setting $S=\nn$ proves (8). Apply it to the residual rows and use (3)--(4) to conclude (7).\hfill$\square$
+
+\parhead{Uniform probabilities.}
+If $|E|\le k+1$ for all edges, $k\ge1$, and $p_v=d$, the constant vector
+\[
+                      q_v=A_k(d)=\frac{1-(1-d)^k}{k} \tag{9}
+\]
+satisfies (6). Indeed $A_j(d)$ is the average of the first $j$ terms of the decreasing sequence $d(1-d)^i$, $i\ge0$. For $k=1$ the endpoints in (7) agree. More generally, if all edges have size at most two, (6) holds with $q=p$ for arbitrary deletion probabilities.
+
+\newpage
+\section{9. Sharpness and linear hypergraphs}
+
+Call $\Hh$ linear if any two distinct edges have at most one common point. For each $u$ and $v\ne u$ on a common edge $E$, set
+\[
+       q^{[u]}_v=\frac{1-\rho(E\sm\{u\})}{|E|-1}.
+\]
+The edge is unique. Set the other entries to zero.
+
+\parhead{Theorem 6.}
+If $\Hh$ is linear, then
+\[
+   \GG(z,p,w)=\sum_{Y\in\I} z^Y
+      \sum_{u\in Y} w_u p_u\sum_{R\in\FF(Y,u)}(z q^{[u]})^R. \tag{10}
+\]
+In particular, when every edge has size $k+1$ and $p_v=d$, the lower bound in (7) with (9) is exact.
+
+\parhead{Proof.}
+Only $Z$ with $u\in C_Z$ matter for the contribution at $u$. When just one edge lies inside $Z$, no repair exists. With two or more edges, linearity gives $C_Z=\{u\}$, and the rows $E\sm\{u\}$ for $E\in\Hh[Z]$ are disjoint. Their hitting events are independent. A minimal hitting set chooses one point from every row, giving
+\[
+   m_Z=\prod_{E\in\Hh[Z]} (1-\rho(E\sm\{u\}))
+       =\sum_{R\in\R_Z}(q^{[u]})^R .
+\]
+Using Lemma~3 separately for each $u$ proves (10). For constant edge size and deletion probability every entry used equals (9).\hfill$\square$
+
+\parhead{Optimality for every $d>0$.}
+Take two edges of size $k+1$ meeting in a single point $u$ and let $z_v=w_v=1$. Take $Y$ to contain their union except for one point from each of the two parts outside $u$. These points form an allowed pair in $\FF(Y,u)$. Thus $\xx(z,zq,wp)$ strictly increases with a common nonnegative value of $q_v$. Equality at (9) rules out any larger universal value, even on these two edges.
+
+\newpage
+\section{10. How much can pairs detect?}
+
+Define a factor for extending a pair into a larger set by
+\[
+         \Psi(x,S)=\sum_{T\subseteq S}\frac{x^T}{\binom{|T|+2}{2}} .
+\]
+For legal $Y$ and $u\in Y$, let $A(Y,u)$ be the set of $v\in B(Y)$ with $\ex Yu{\{v\}}\in\I$. Let $\FF_2(Y,u)$ be the pairs in $\FF(Y,u)$. Put
+\[
+ \widehat\xx(z,x,s)=\sum_{Y\in\I}z^Y\sum_{u\in Y}s_u
+      \sum_{P\in\FF_2(Y,u)}x^P\Psi(x,A(Y,u)\sm P).
+\]
+
+\parhead{Theorem 7.}
+For $|E|\le k+1$ on $\Hh$, $k\ge1$, and all the nonnegative parameters of Section~2,
+\[
+ \frac{\CC(z,p,w)}{k^2}\le\GG(z,p,w)
+ \le\widehat\xx(z,zp,wp)\le\CC(z,p,w)\Psi(zp,W). \tag{11}
+\]
+Consequently $\GG(z,p,w)=0$ if and only if $\CC(z,p,w)=0$, even with zero entries. The same equivalence holds with $p$ replaced by any positive multiple that is still a probability vector. Only the support matters.
+
+\parhead{Proof.}
+For $v\in S$, $p_v\le1-\rho(S)$. Thus $q_v=p_v/k$ satisfies (6). In the lower bound of (7) keep just the pairs. For the upper bound it suffices by (7) to prove $\xx\le\widehat\xx$. Fix $Y,u$ and write $A=A(Y,u)$. The pair sum expands as
+\[
+       \sum_{\substack{R\subseteq A\\|R|\ge2}} x^R\,
+       \frac{|\{P\in\FF_2(Y,u):P\subseteq R\}|}{\binom{|R|}{2}} . \tag{12}
+\]
+Every $R\in\FF(Y,u)$ lies in $A$ and has fraction one. Other terms are nonnegative. Finally $\Psi(x,A\sm P)\le\Psi(x,W)$, giving (11).\hfill$\square$
+
+\newpage
+\section{11. When the local pair estimate is exact}
+
+\parhead{Proposition 8.}
+For positive $z,x,s$ one has $\xx(z,x,s)=\widehat\xx(z,x,s)$ precisely when for every legal $Y$ and every $u\in Y$,
+\[
+         \FF_2(Y,u)\ne\nn\ \Longrightarrow\
+                          A(Y,u)\in\FF(Y,u). \tag{13}
+\]
+If every edge has size two and $z,p,w$ are positive, then
+\[
+        \GG(z,p,w)=\widehat\xx(z,zp,wp)
+\]
+if and only if each open neighbourhood in the graph is either a clique or an independent set.
+
+\parhead{Proof.}
+For (13), if there is a pair and $A=A(Y,u)$ cannot be inserted together, the summand of (12) at $R=A$ contributes a strictly positive excess. Conversely if all of $A$ can be inserted, every subset of size at least two can be inserted. With no pair both contributions vanish.
+
+For a graph, Section~8 gives $\GG=\xx(z,zp,wp)$. At $Y=\{u\}$ we have $A=N(u)$, the open neighbourhood of $u$. If there is a nonadjacent pair among the neighbours, (13) requires all neighbours to be independent.
+
+Conversely, for every legal $Y$ with $u\in Y$,
+\[
+       A(Y,u)=\{v\in N(u): N(v)\cap(Y\sm\{u\})=\nn\}.
+\]
+For $R\subseteq A(Y,u)$ the exchange is legal exactly when $R$ is independent. If a pair can be inserted, $N(u)$ is not a clique, so it is independent. This proves (13).\hfill$\square$
+
+\parhead{Components.}
+Equivalently every component is a clique or triangle-free. Indeed, at a vertex of a triangle the open neighbourhood must be a clique. Its closed neighbourhood then forms a clique of size at least three. Every point of that clique also lies on a triangle, so an outside neighbour of any such point would have to be adjacent to the original vertex, a contradiction.
+
+\newpage
+\section{12. The extremal family for given weights}
+
+Assume $z_v,p_v,w_v>0$ throughout this section. Fix these vectors and vary $\Hh$ on the same $W$, $|W|\ge3$. Put $x=zp$ and write
+\[
+ e_j(S)=\sum_{\substack{R\subseteq S\\|R|=j}}x^R,\qquad
+ F(S)=\frac{\displaystyle\sum_{j\ge2} e_j(S)}{e_2(S)}
+     =\frac{\prod_{v\in S}(1+x_v)-1-x(S)}{e_2(S)}
+\]
+for $|S|\ge2$, with the $e_j$ defined for all $S$. A spanning star at $u$ has edges $\{u,v\}$ for every $v\in W\sm\{u\}$.
+
+\parhead{Theorem 9.}
+Over systems with $\CC(z,p,w)>0$,
+\[
+   \boxed{\displaystyle\quad
+     \max_{\Hh}\frac{\GG(z,p,w)}{\CC(z,p,w)}
+           =\max_{u\in W} F(W\sm\{u\}).\quad} \tag{14}
+\]
+Equality holds exactly when the inclusion-minimal edges form a spanning star at a maximizing $u$. If $|W|\ge4$, these centres are exactly the minimizers of $z_u p_u$. For three vertices all choices of centre work.
+
+\parhead{Attainment.}
+A star at $u$ has exchanges only from $Y=\{u\}$. Every legal set omitting $u$ has at most one blocked insertion. From $\{u\}$ any set of at least two leaves can replace $u$. Write $S=W\sm\{u\}$. By the graph identity in Section~8,
+\[
+ \GG=z_u w_u p_u \sum_{j\ge2} e_j(S),\qquad
+ \CC=z_u w_u p_u\,e_2(S).
+\]
+The ratio is $F(S)$. Redundant edges leave the legal sets, hence the core, the blocked insertions and the loss, unchanged.
+
+The remainder of the proof compares each possible exchange with the star having the same removed vertex.
+
+\newpage
+\section{13. A product measure on each layer}
+
+Let $\A$ be a hereditary family of subsets of $S$. Write $M_j$ for the sum of $x^R$ over $R\in\A$ of size $j$. When $x$ is positive,
+\[
+        \frac{M_{j+1}}{e_{j+1}(S)}
+           \le\frac{M_j}{e_j(S)}\qquad(0\le j<|S|). \tag{15}
+\]
+This is the usual stochastic ordering of independent Bernoulli trials given their sum, with odds $x_v$. It is a special case of the stronger covering statement in \href{https://arxiv.org/pdf/1108.0687\#page=6}{Pemantle and Peres, Proposition~2.3}. We record a direct finite argument.
+
+\parhead{One transfer.}
+Take $R,T\subseteq S$ with $|R|=j+1$ and $|T|=j$. Give each triple $(R,T,v)$ with $v\in R\sm T$ the weight
+\[
+                       \frac{x^R x^T}{|R\sm T|}.
+\]
+The map
+\[
+        (R,T,v)\longmapsto (T\cup\{v\},R\sm\{v\},v)
+\]
+is an involution preserving this weight, since $|T\sm R|+1=|R\sm T|$. Thus the total weight where $R\in\A$ equals the total weight where $T\cup\{v\}\in\A$. This is at most the total weight where $T\in\A$. Summing out $v$ gives (15).
+
+\parhead{Summing the layers.}
+When $|S|\ge2$, comparison with layer two gives
+\[
+                           \sum_{j\ge2} M_j\le F(S) M_2. \tag{16}
+\]
+If $M_2>0$ and $S\notin\A$, the inequality is strict. The layer at $j=|S|$ has weight zero on the left and a strictly positive allowance on the right. In particular $F(S')<F(S)$ whenever $S'\subsetneq S$ and $|S'|\ge2$, by taking $\A$ to be all subsets of $S'$.
+
+\newpage
+\section{14. Equality and the location of the centre}
+
+\parhead{Upper bound.}
+Fix $Y\in\I$ and $u\in Y$. Use $S=W\sm\{u\}$ and
+\[
+          \A=\{R\subseteq B(Y):\ex YuR\in\I\}.
+\]
+This is a hereditary family on $S$. Its layers from size two onwards are exactly $\FF(Y,u)$. Multiply (16) by $z^Y w_u p_u$ and sum. With $F_*=\max_{u\in W}F(W\sm\{u\})$, (7) gives
+\[
+    \GG\le\xx(z,zp,wp)\le F_*\CC .
+\]
+
+\parhead{Necessity.}
+Suppose $\CC>0$ and equality holds. Choose a contributing $Y,u$ with a legal exchange of size two. All summands of the comparison have nonnegative slack and the multiplier at this $Y,u$ is positive. Thus $F(S)=F_*$ and $S\in\A$ by strictness in (16).
+
+In particular every point other than $u$ is blocked at $Y$. As $Y$ is legal, $Y=\{u\}$. Also $S$ is legal. Thus each $\{u,v\}$ for $v\in S$ is illegal with both singletons legal. It is a minimal edge. Every edge must contain $u$ and some other point, proving the claimed classification.
+
+\parhead{Comparing two centres.}
+If $|W|=3$, the factor is always one. Otherwise, for distinct $u,v$ put $T=W\sm\{u,v\}$. Adding a point of weight $y>0$ to $T$ gives the factor
+\[
+       f(y)=\frac{A+y B}{C+y D},\qquad
+       A=\sum_{j\ge2}e_j(T),\quad B=\sum_{j\ge1}e_j(T),
+       \quad C=e_2(T),\quad D=e_1(T).
+\]
+Since $|T|\ge2$, strict increase on adjoining a point gives $f(y)>A/C$. Consequently $BC>AD$ and $f$ is strictly increasing. The centre $u$ gives $f(x_v)$ and the centre $v$ gives $f(x_u)$. This proves Theorem~9.\hfill$\square$
+
+\newpage
+\section{15. Sharp bounds with only aggregate data}
+
+Return to nonnegative $z,w$ and allow zero deletion probabilities. Fix $k\ge1$, $0<d\le1$ and $t>0$. Let $|E|\le k+1$ on $\Hh$, $p_v\le d$ for all $v$ and $\sum_v z_v p_v=t$. Write
+\[
+     \alpha=\frac{1-(1-d)^k}{kd},\qquad
+     H(t)=\frac{2(\e^t-1-t)}{t^2}.
+\]
+
+\parhead{Theorem 10.}
+Among all such finite systems with $\CC>0$ the minimum of $\GG/\CC$ is $\alpha^2$ and the supremum is $H(t)$. Both values are unchanged if $p_v=d$, $w_v=1$ and all odds are equal within each system.
+
+\parhead{Lower bound.}
+Use $q_v=\alpha p_v$ in (7). To check (6), for $|S|\le k$ maximize
+\[
+                 \alpha\sum_{v\in S}p_v+\prod_{v\in S}(1-p_v)
+\]
+on $[0,d]^S$. The expression is affine in each variable separately, so it suffices to consider a corner. If $m$ coordinates equal $d$, its value is $m A_k(d)+(1-d)^m\le1$ by Section~8. Retain the pairs in (7). The two edges in Section~9 attain equality. At most two points can be blocked at any legal set, since each needs its own witnessing edge. Choose $z_v=t/(d|W|)$.
+
+\parhead{Upper bound.}
+With $x=zp$, we have $e_j(W)\le t^j/j!$ by expanding $t^j$. From (11),
+\[
+      \frac{\GG}{\CC}\le\Psi(x,W)
+        \le\sum_{j\ge0}\frac{2t^j}{(j+2)!}=H(t).
+\]
+On a star with $n\ge2$ leaves and common odds $b/d$, $b=t/(n+1)$, take $p_v=d$ and $w_v=1$. The ratio in (14) is
+\[
+       \frac{(1+b)^n-1-nb}{\binom n2 b^2}\ \longrightarrow\ H(t).
+\]
+This proves both sharp assertions.\hfill$\square$
+
+\newpage
+\section{16. A bound with finitely many possible insertions}
+
+\parhead{Theorem 11.}
+Let $x=zp$, $n\ge2$ and $t>0$. Suppose every $Y\in\I$ and $u\in Y$ satisfy $|A(Y,u)|\le n$ and $x(A(Y,u))\le t$. Then
+\[
+  \GG\le H_n(t)\CC,\qquad
+  H_n(t)=\frac{(1+t/n)^n-1-t}{\binom n2 (t/n)^2}. \tag{17}
+\]
+A star with $n$ leaves attains equality with every $x_v=t/n$ and positive $w_v$. At the centre all leaves can be inserted. At a leaf at most the centre can be inserted. Thus the hypotheses hold and the formula follows from Section~12.
+
+\parhead{A different constraint.}
+If $|W|\le n+1$ and $x(W)\le t$, (17) still holds, since $A(Y,u)\subseteq W\sm\{u\}$. For prescribed ground set size $n+1$ and total $t$, the factor remains a supremum even among graphs with common $p_v=d>0$, $w_v=1$ and positive odds. Give a star centre mass $t-a$ and the leaves mass $a/n$ each, with $0<a<t$. Its ratio is $H_n(a)$, which tends to $H_n(t)$ as $a$ increases to $t$.
+
+For $n=2$ the factor is one, attained on the three-point star. For $n\ge3$ the function $H_n$ is strictly increasing, by expanding the numerator and keeping the positive cubic term. If every $x_v>0$, the mass available for insertion is at most $t-\min_v x_v<t$. Consequently the bound for total $t$ is strict whenever $\CC>0$.
+
+\parhead{Reduction to weighted layers.}
+For fixed $Y,u$ use $S=A(Y,u)$ and the hereditary family of Section~14 on $S$. It suffices to show
+\[
+                    \sum_{j\ge2} M_j\le H_n(t) M_2 .
+\]
+As in Section~14, (7) then proves the claim. We give a direct argument which allows zero coordinates and does not require dividing by $M_2$.
+
+\newpage
+\section{17. Comparing adjacent layers}
+
+For any hereditary family $\A$ on $S$, with $|S|\le n$ and $x(S)\le t$, we claim
+\[
+        n(j+1)M_{j+1}\le(n-j)t M_j
+                          \qquad(0\le j\le n). \tag{18}
+\]
+For $P\in\A$ of size $j$ and $v\in S\sm P$, assign the incidence $(P,v)$ the weight
+\[
+                     x^P\big((n-j)x_v+x(P)\big).
+\]
+The total sent from $P$ is at most $(n-j)t x^P$. For each $R\in\A$ of size $j+1$, every $P=R\sm\{v\}$ is available. Its incidences give $R$ the total
+\[
+       (n-j-1)(j+1)x^R+x(R)\sum_{v\in R} x^{R\sm\{v\}}.
+\]
+The last term is at least $(j+1)^2 x^R$. Indeed for $u,v\in R$,
+\[
+          x^{R\sm\{u\}} x_v+x^{R\sm\{v\}}x_u\ge2x^R
+\]
+by the arithmetic and geometric mean inequality. This remains valid at zero weights. Sum over ordered pairs. Hence $R$ receives at least $n(j+1)x^R$. Each incidence reaches at most one $R$, proving (18).
+
+\parhead{Summing from size two.}
+The full family on $n$ points at common weight $t/n$ has layer weights $B_j=\binom nj(t/n)^j$ satisfying equality in (18). Iteration gives
+\[
+                      B_2 M_j\le B_j M_2\qquad(2\le j\le n).
+\]
+As $B_2>0$, the sum gives (17).\hfill$\square$
+
+For positive weights, one can also combine (15) with the classical inequalities for elementary symmetric functions. The incidence calculation gives the required one-step estimate using only the subsets of one face.
+
+\newpage
+\section{18. What the persistence estimate measures}
+
+In the setting of Section~1, let $k+1$ bound the edge sizes, $k\ge1$, and put $C_0=z^2\Exp N_2(Y)$. For $d>0$, Theorem~10 says
+\[
+ \left(\frac{1-(1-d)^k}{kd}\right)^2 C_0
+ \le\frac{zd D'(a)-P(d)}{d^3}
+ \le H(|W|zd)\,C_0. \tag{19}
+\]
+These bounds include $C_0=0$ by Theorem~7. If $kd$ and $|W|zd$ tend to zero, both factors tend to one. Indeed the lower square root is an average between $(1-d)^{k-1}$ and one. In the upper factor the exponential series starts at the quadratic term. Thus even for a sequence of systems of increasing size, pairs give a relative estimate in this range whenever $C_0>0$.
+
+\parhead{Two examples.}
+On the three-point path with common odds $z$, only $Y$ consisting of the middle point contributes. Its probability is $z/(1+3z+z^2)$, and by the graph formula
+\[
+               zd D'(a)-P(d)=\frac{z^3 d^3}{1+3z+z^2}.
+\]
+On a star with many leaves, the cost of larger insertions can dominate. At fixed $zd>0$ the ratio to the cubic term grows exponentially with the number of leaves, by the star formula of Section~15 with $b=zd$. Even rank two admits no uniform constant upper factor without some control of the insertion weights or the number of available points.
+
+\parhead{Relation to avoidance.}
+The differences $E\sm Y$ are the objects used in fragment arguments such as \href{https://arxiv.org/abs/2203.17207}{Park and Pham}. In (2) only minimal differences present at both observations are counted. A minimal difference can disappear under deletion, leaving an edge that still needs a covering test. The estimates here do not bound the price of covering all such edges as required for the general avoidance problem of \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture~1.3}.
+
+\newpage
+\section{19. Formal statements and proofs}
+
+Lean declarations are in \lean{Flagship.Containers.Routing.Persistence}. The links point to modules in \lean{research/lean/persistence}.
+
+{\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{.41\linewidth}p{.56\linewidth}@{}}
+\textbf{Statement}&\textbf{Lean declaration}\\ \hline
+Theorem 1 & \named{Derivative}{normalized}, \named{Homogeneous}{homogeneous\_limit}, \named{Homogeneous}{homogeneous\_iff}\\
+Thinning and Theorem 2 & \named{Measure}{observed}, \named{Measure}{distribution}, \named{Defect}{loss}, \named{Defect}{upper}\\
+Lemma 3 and (4) & \named{Correspondence}{switch}, \named{Series}{transform\_eq}, \named{Series}{fan\_eq}\\
+Cubic coefficient and (5) & \named{Scale}{factor\_gap}, \named{Leading}{leading}, \named{Leading}{limit}\\
+Theorem 4 & \named{Zero}{gap\_zero}, \named{Limit}{cubic\_zero}, \named{Unique}{unique}\\
+Augmentation & \named{Exchange}{regular\_iff}, \named{Matroid}{matroid\_iff}\\
+Theorem 5 & \named{Bounds}{sandwich}, \named{Bounds}{rank}, \named{Bounds}{graph}\\
+Theorem 6 and optimality & \named{Identity}{identity}, \named{Linear}{linear\_uniform}, \named{Optimal}{optimal}\\
+Theorem 7 & \named{Lower}{cubic\_lower}, \named{Upper}{cubic\_upper}, \named{Support}{support}\\
+Formula (12) & \named{Completion}{split\_pairs}, \named{Fraction}{pairAt\_eq}\\
+Proposition 8 & \named{Fine}{fine\_iff}, \named{Graph}{graph\_equality}\\
+\end{tabular}}
+
+{\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}p{.41\linewidth}p{.56\linewidth}@{}}
+\textbf{Extremal statement}&\textbf{Lean declaration}\\ \hline
+Theorem 9 & \named{Prescribed}{prescribed}, \named{Profile}{top\_profile}\\
+Attainment and equality & \named{WeightedStar}{star\_attains}, \named{FullStar}{full\_options}\\
+Equations (15)--(16) & \named{Ordering}{ordered}, \named{ExactTail}{proper\_weights}\\
+Location of the centre & \named{Light}{compare\_centres}\\
+Theorem 10 & \named{Minimum}{minimum}, \named{Ratios}{supremum}\\
+Lower and upper bounds & \named{Discount}{boxed\_lower}, \named{Envelope}{total\_upper}\\
+Star sequence & \named{StarLimit}{star\_limit}, \named{Ratios}{star\_mem}\\
+Theorem 11 & \named{Finite}{local\_upper}, \named{Size}{at\_limit}\\
+Fixed total & \named{Fixed}{finite\_supremum}, \named{Maximal}{proper\_bound}\\
+Three vertices & \named{Maximal}{maximum\_three}\\
+Inequality (18) & \named{Faces}{adjacent\_layers}, \named{Tail}{tail\_bound}\\
+\end{tabular}}
+
+\newpage
+\section{20. Scope and reproduction}
+
+\parhead{Definitions.}
+The formalization uses a finite ground set $W$ in an arbitrary vertex type. \lean{Based} requires nonempty edges contained in $W$. The sample laws are finite sums. Functions on vertices are total, with validity or positivity hypotheses on the ambient type. Restricting to $W$, or extending the data outside it with admissible positive values, gives the same comparisons.
+
+\parhead{What is checked.}
+The matroid conclusion uses a Mathlib matroid with ground set $W$. The proof of (8) uses the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/implicants/BlockHitting.lean}{minimal transversal library}. The formal version of (5) factors out the cube and proves a punctured limit using finite products. Theorem~9 uses sums over subsets to define the factor in (14).
+
+The minimum and supremum in Theorem~10 are stated on arbitrary finite subsets of the natural numbers. Bounds on general ground types and the witnesses for both endpoints are proved separately. For Theorem~11 the local estimate and the strict inequality for positive parameters are general. The supremum with prescribed ground set size is witnessed on graphs with positive odds and a common deletion probability. The connected component reformulation in Section~11 and the discussion in Section~18 are given in the text.
+
+\parhead{Independent checks.}
+The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/persistence.py}{finite calculation} computes the two observations directly and compares them with the core and exchange formulas. It uses rational arithmetic and includes zero weights.
+
+\parhead{Reproduction.}
+For the toolchain, file digests and the scope of the kernel replay, see the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/verification.md}{verification guide}. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/persistence/main.tex}{source} and the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/persistence.md}{reader's guide} link to the formal statements.
+\end{document}

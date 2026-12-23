@@ -242,6 +242,10 @@ For all $r$-sets on $N$ points, weight $1/r$ on each singleton gives fractional 
 
 [Selection of an inner downset](regular.md) controls the mean number of blocked vertices together with all individual insertion probabilities. It reduces both questions to a sufficient condition on the links of minimal forbidden sets. The condition is verified at rank two only. The selection lemma does not change the general bounds above.
 
+## Minimal differences after thinning
+
+Given an independent set $Y$, remove points independently to obtain $X$. Among the inclusion-minimal differences $E\setminus Y$, which ones are still minimal differences at $X$? The [persistence estimate](persistence.md) compares their total weight with the logarithmic derivative of the avoidance probability. Its loss is controlled by exchanges that replace one point by two blocked insertions. To obtain a cover one would also have to pay for the edges whose differences disappear during thinning.
+
 ## Structural cases
 
 - **Sparse crossings.** If the marked pairs on every edge form a $d$-degenerate graph, the [crossing argument](lean/structure/CrossMaps.lean) gives $B=16+40d$. This condition implies the [two-point bound](lean/structure/ShallowRelation.lean) with parameter $\max(1,d)$.

@@ -1,0 +1,13 @@
+n=3: 19 families, 4 parameter choices
+n=4: 167 families, 4 parameter choices
+n=5: 1024 families, 4 parameter choices
+two edges of size 2, d=3/7, t=2: ratio=1
+two edges of size 3, d=3/7, t=2: ratio=121/196
+two edges of size 4, d=3/7, t=2: ratio=961/2401
+checks: 4939
+linear: 4823
+matroids: 408
+maximizers: 73
+neighbourhood: 3325
+positive ratios: 3297
+redundant stars: 48

@@ -10,7 +10,7 @@ python3 run.py --only confidence
 python3 run.py
 ~~~
 
-The driver reruns twenty-six programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns twenty-seven programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -28,6 +28,7 @@ The driver reruns twenty-six programs and compares their output with the [refere
 | [crossing](crossing.py) | Legal tests and crossing witnesses on four and five points |
 | [formulas](formulas.py) | Projection of covers to repeated variables, followed by examples with structured neighbourhoods |
 | [twotime](twotime.py) | Two sampling intensities and the fingerprint decoder |
+| [persistence](persistence.py) | Independent deletions, weighted corrections, matroid augmentation, linear hypergraphs and equality for fixed vertex parameters |
 | [rounding](rounding.py) | Merging colors, the inverse sample map, exact second-round prices and complete uniform families |
 | [codegrees](codegrees.py) | Shortest witnesses with all ties, a reduced array with 17 edges and the exact pointwise test after coloring on four vertices |
 | [degree](degree.py) | Weighted packing inequalities on five points, payment for dense restrictions and one fingerprint across two constraints |
@@ -62,6 +63,8 @@ The [multiplicity transcript](expected/multiplicity.txt) counts labelled graphs 
 The [second width-two test](expected/stars.txt) compares the Hall condition to direct representability. First, compute disjoint covers from all signed relations at budget three. Second, count unions of two such covers by subset inversion. All remaining targets have a point missed by every sound piece, even with unbounded load. On twenty variables the program checks the given boxes by packed truth tables. The [Lean checker for the boxes](../lean/multiplicity/TilingCertificate.lean) uses a recursive partition test independent of the Python calculation.
 
 The [rank-two calculation](expected/dyad.txt) uses one representative of each unlabelled simple graph and tries every assignment of the listed weights on that representative. It uses integer arithmetic throughout. The all-time inequality with integral price remains open here on arbitrary graphs. The [bipartite calculation](expected/transport_pairs.txt) compares an augmenting-path algorithm with direct enumeration of all sets of singleton purchases. It checks exact powers for both the total flow and individual column loads. See [the rank-two note](../rank-two.md).
+
+**Persistent remainders.** The [exact calculation](expected/persistence.txt) forms minimal differences at both observations and computes the correction independently from cores and exchanges. It tests all families of minimal nonempty edges on three and four points and all simple graphs on five points, including unequal parameters and ties. It also checks redundant edges and a family with two edges meeting in one point. See the [extremal theorem](../persistence.md).
 
 **Weighted prime implicants.** The [certificate check](expected/implicants.txt) tests every antichain on four points with two probability vectors and greedy choices of feasible weights. It evaluates all subfamilies of the minimal hitting sets for each choice. It also tests every formula of at most four clauses on three variables and at most two clauses on four variables. The 24,176 formulas include unsatisfiable inputs. For the signed check, it computes prime implicants by considering every completion of a partial assignment, independently of the minimal hitting set calculation. See the [weight and equality theorem](../implicants.md).
 

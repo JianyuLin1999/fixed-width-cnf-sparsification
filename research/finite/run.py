@@ -28,6 +28,7 @@ tests = (
     "intervals",
     "degree",
     "codegrees",
+    "persistence",
     "rounding",
     "barrier",
     "quota",

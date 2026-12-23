@@ -13,6 +13,7 @@ python3 research/lookup.py Precision.bernoulli
 python3 research/lookup.py Walk.transition
 python3 research/lookup.py Traces.Rows.gap
 python3 research/lookup.py Soft.Families.sharp
+python3 research/lookup.py Persistence.top_profile
 python3 research/lookup.py Rounding.rounding
 python3 research/lookup.py Transversal.Stability.equality
 python3 research/verify.py --check-files
@@ -36,6 +37,7 @@ To check one topic, use its [directory name](index.md#directory-map) with `--tra
 lake env python3 research/verify.py --track binary --jobs 2
 lake env python3 research/verify.py --track universality --jobs 2
 lake env python3 research/verify.py --track ranktwo --jobs 2
+lake env python3 research/verify.py --track persistence --jobs 2
 lake env python3 research/verify.py --track rounding --jobs 2
 lake env python3 research/verify.py --track implicants --jobs 2
 ~~~
@@ -48,10 +50,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,195 | 2,437 |
-| Declarations | 5,891 | 20,657 | 26,548 |
-| Theorems | 3,942 | 16,223 | 20,165 |
-| Selected names | 27 | 4,154 | 4,181 |
+| Modules | 242 | 2,285 | 2,527 |
+| Declarations | 5,891 | 21,251 | 27,142 |
+| Theorems | 3,942 | 16,739 | 20,681 |
+| Selected names | 27 | 4,502 | 4,529 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -68,7 +70,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 26 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 27 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

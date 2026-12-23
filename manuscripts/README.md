@@ -103,6 +103,12 @@ Exact cells, insertion tests, structural bounds and counterexamples to candidate
 
 [TeX](containers/structure/main.tex) · [Details](../research/avoidance.md) · Lean [`exact_containers`](../research/lean/containers/ExactContainers.lean)
 
+### [Persistent Remainders and Matroid Exchange](containers/persistence.pdf)
+
+Minimal remainders that persist after independent deletions have total weight bounded by the weighted boundary. The cubic coefficient of the loss counts one-for-two exchanges and vanishes exactly for matroids. At fixed positive parameters, the spanning stars that maximize the ratio to the cubic term admit an explicit description.
+
+[TeX](containers/persistence/main.tex) · [Details](../research/persistence.md) · Lean [`Persistence.top_profile`](../research/lean/persistence/KeepProfile.lean) and [`Persistence.homogeneous_iff`](../research/lean/persistence/KeepHomogeneous.lean)
+
 ### [Rounding Fractional Covers at the Original Prices](containers/rounding.pdf)
 
 At arbitrary nonnegative vertex prices, an integral cover of targets of size at most $r$ costs at most $O(r\ln(2k))$ times a fractional cover supported on tests of size at most $k$. A merging argument counts minimal sets by total weight. Complete families require a factor approaching $r$.
