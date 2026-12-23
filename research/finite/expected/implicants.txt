@@ -1,0 +1,5 @@
+Row systems and price vectors 1360
+Subfamily inequalities 16062
+Signed formulas and distinct truth tables 24176 2142
+Satisfiable, strict inequality 19478 19278
+Pairs of full clauses of width at least two 986

@@ -33,6 +33,24 @@
 
 若所有宽度共用同一个速率区间，取 $\varepsilon=k^{-k}$ 就能迫使候选预算 $(C/\varepsilon)^k$ 中的 $C$ 至少按 $\ln k$ 增长。速率区间若可随 $k$ 缩小，上下界仍有缺口。[完整量词](cnf.md#growing-width)决定了该结论能回答 [Calabro 第 5.5 节](https://cseweb.ucsd.edu/~ccalabro/thesis.pdf#page=59) 中的哪一种问题。这里的表示下界不能推出 SAT 判定的运行时间下界。
 
+## 极小满足证书能有多大总权重
+
+对宽度至多 $k$ 的 CNF，删去重言式和重复项。能保证每种补全都满足公式、且删去任何一个文字就失去这一性质的相容部分赋值，称为素蕴含项。记它们的集合为 $\mathcal P$。令 $P$ 为均匀随机赋值满足公式的概率，则有[最优指数权重](lean/implicants/BlockUniform.lean)
+
+$$
+a=\frac{1-2^{-k}}{k},\qquad M=\sum_{R\in\mathcal P}a^{|R|}\le P.
+$$
+
+单条满宽子句已排除更大的底数。可满足时，[等号成立](lean/implicants/BlockEquality.lean)当且仅当每条子句都满宽，且不同子句的变量集互不相交。
+
+若公式仅含两条宽度为 $k\ge2$ 的子句，共有 $s$ 个同号变量和 $b$ 个异号变量，记 $L=s(k-s)+b$，则[双边界](lean/implicants/BlockPairSharp.lean)为
+
+$$
+\frac{L}{5k^2}\le\frac{P}{M}-1\le\frac{2L}{k^2}.
+$$
+
+在任意公式中，只要不同子句对使用的文字集互不相交，就能把各对的[改进因子相乘](lean/implicants/BlockClauses.lean)。证明先对[极小击中集](lean/implicants/BlockPeak.lean)建立带权不等式，再把相反文字耦合成一个变量的取值。这个问题考察全部极小证书与解集大小的关系。[定理与例子](implicants.md) · [论文](../manuscripts/cnf/implicants.pdf)
+
 ## 一个解必须重复出现多少次
 
 [重复覆盖与分割](../manuscripts/cnf/multiplicity.pdf)允许任意多片，同时限制每个解至多被 $L$ 片接受。给定任意 $S_0\subseteq\lbrace 0,1\rbrace^n$ 和正整数 $L$，能否每片只用 $n-1$ 个子句？

@@ -12644,6 +12644,736 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Transversal.Stability.Factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Factor.attach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.account": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.apply_screen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.combined": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cost_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cost_yes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.no": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.paired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.partners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.portion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.required": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.short": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.short_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.spent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Family.yes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Screen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.cost_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.apartVars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.assemble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.best": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.best_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.both_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.bound_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.by_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.cardinality₂": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.choices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.clauses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.compatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.equality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.exact_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.fresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.fresh_probability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.grow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.ie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.independent_probability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.independent_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.lost_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.matching": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.new_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.new_probability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.one_pair_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.oppositeCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.packed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.packed_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.packed_primes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.pairLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.pairScreen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.pair_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.pair_sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.pair_terms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.pair_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.primeWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.separateSites": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.slots_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.Stability.sufficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.activity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.addBack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.agrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.assign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.bias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.chance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.chance_lb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.chance_ub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.claim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.coherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.compare_literals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.countSat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.erase_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.existence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.expose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.fair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.feasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.fewer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.found": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.implicants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.implication": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.impliesCNF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.in_truth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.literals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.local_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.majorizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.meets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.on_miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.on_success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.one_chance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.one_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.one_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.one_term": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.opposite_peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.prime_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.prime_ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.primes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.probSat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.proportion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.rate_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.remaining": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.rests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.row_method": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.signed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.signed_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.termWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.terms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.terms_ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.truth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.truth_coherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.uniform_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Transversal.update": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.density": [
       "Classical.choice",
       "Quot.sound",
@@ -20189,18 +20919,69 @@
     "BistarSums",
     "BistarWindow",
     "BitLoss",
+    "BlockAdaptive",
+    "BlockBalance",
+    "BlockBest",
+    "BlockBranch",
+    "BlockClassify",
+    "BlockClauseCost",
+    "BlockClausePair",
+    "BlockClauses",
     "BlockCount",
+    "BlockCouple",
+    "BlockCover",
+    "BlockCross",
+    "BlockDeficit",
     "BlockDimensions",
+    "BlockEquality",
+    "BlockExtend",
+    "BlockFactor",
+    "BlockFreeBits",
+    "BlockFresh",
+    "BlockHitting",
     "BlockIncidence",
+    "BlockIndependent",
+    "BlockInject",
     "BlockLayers",
     "BlockLetters",
+    "BlockLoads",
     "BlockMean",
+    "BlockNecessary",
     "BlockObstruction",
+    "BlockOne",
     "BlockOptions",
+    "BlockPack",
+    "BlockPackSigned",
+    "BlockPairError",
+    "BlockPairSharp",
+    "BlockPairTerms",
+    "BlockPairValue",
+    "BlockPairs",
     "BlockPairsTwo",
+    "BlockPay",
+    "BlockPeak",
+    "BlockPenalty",
     "BlockPower",
+    "BlockPrime",
+    "BlockQuery",
+    "BlockRate",
+    "BlockRestrict",
     "BlockRestrictions",
+    "BlockRigid",
+    "BlockRow",
+    "BlockScreen",
+    "BlockSequence",
     "BlockShape",
+    "BlockShort",
+    "BlockSides",
+    "BlockSigned",
+    "BlockSigns",
+    "BlockSilence",
+    "BlockSingle",
+    "BlockStart",
+    "BlockTwoChance",
+    "BlockUniform",
+    "BlockWeights",
     "BlockedVertices",
     "BoundedAnchors",
     "BoundedPieces",
@@ -22409,7 +23190,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "f2b91d4ba408d6fa259d8e15a0b4ded5175409c491eb3fda286c5ce9581deaa1",
+    "research/endpoints.txt": "3e9412ab840fc3796843775283fabb8d58d720bd4cf6b1691f9ec93f834ffa75",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -22952,14 +23733,80 @@
     "BitLoss": [
       "BadCounts"
     ],
+    "BlockAdaptive": [
+      "BlockBalance",
+      "BlockStart"
+    ],
+    "BlockBalance": [
+      "BlockPay",
+      "BlockQuery"
+    ],
+    "BlockBest": [
+      "BlockOne",
+      "BlockPairTerms"
+    ],
+    "BlockBranch": [
+      "BlockRow"
+    ],
+    "BlockClassify": [
+      "BlockPairTerms"
+    ],
+    "BlockClauseCost": [
+      "BlockClausePair"
+    ],
+    "BlockClausePair": [
+      "BlockPackSigned"
+    ],
+    "BlockClauses": [
+      "BlockClauseCost"
+    ],
     "BlockCount": [
       "FittingHeight"
+    ],
+    "BlockCouple": [
+      "BlockPairs"
+    ],
+    "BlockCover": [
+      "BlockCross"
+    ],
+    "BlockCross": [
+      "BlockSides"
+    ],
+    "BlockDeficit": [
+      "BlockCover"
     ],
     "BlockDimensions": [
       "BitLoss"
     ],
+    "BlockEquality": [
+      "BlockIndependent",
+      "BlockInject"
+    ],
+    "BlockExtend": [
+      "BlockScreen"
+    ],
+    "BlockFactor": [
+      "BlockUniform"
+    ],
+    "BlockFreeBits": [
+      "BlockRigid",
+      "BlockSilence"
+    ],
+    "BlockFresh": [
+      "BlockRigid"
+    ],
+    "BlockHitting": [
+      "BlockPeak"
+    ],
     "BlockIncidence": [
       "PrintedModel"
+    ],
+    "BlockIndependent": [
+      "BlockFreeBits"
+    ],
+    "BlockInject": [
+      "BlockFresh",
+      "BlockNecessary"
     ],
     "BlockLayers": [
       "BlockIncidence"
@@ -22967,25 +23814,125 @@
     "BlockLetters": [
       "Designs"
     ],
+    "BlockLoads": [
+      "BlockWeights"
+    ],
     "BlockMean": [
       "Split"
+    ],
+    "BlockNecessary": [
+      "BlockRigid"
     ],
     "BlockObstruction": [
       "ProbeGap"
     ],
+    "BlockOne": [
+      "BlockHitting"
+    ],
     "BlockOptions": [],
+    "BlockPack": [
+      "BlockExtend"
+    ],
+    "BlockPackSigned": [
+      "BlockPack"
+    ],
+    "BlockPairError": [
+      "BlockPairValue",
+      "BlockTwoChance"
+    ],
+    "BlockPairSharp": [
+      "BlockPairError"
+    ],
+    "BlockPairTerms": [
+      "BlockEquality"
+    ],
+    "BlockPairValue": [
+      "BlockClassify"
+    ],
+    "BlockPairs": [
+      "BlockSigns"
+    ],
     "BlockPairsTwo": [
       "BinaryCounts",
       "QuerySparsity"
     ],
+    "BlockPay": [
+      "BlockBranch"
+    ],
+    "BlockPeak": [
+      "BlockAdaptive",
+      "BlockRate"
+    ],
+    "BlockPenalty": [
+      "BlockSequence"
+    ],
     "BlockPower": [
       "ProductEnergy"
+    ],
+    "BlockPrime": [
+      "BlockSigns"
+    ],
+    "BlockQuery": [
+      "BlockRow"
+    ],
+    "BlockRate": [
+      "BlockRow"
+    ],
+    "BlockRestrict": [
+      "BlockFactor"
     ],
     "BlockRestrictions": [
       "RemovingZeros"
     ],
+    "BlockRigid": [
+      "BlockClauses"
+    ],
+    "BlockRow": [
+      "RoundLinear",
+      "RoundProductMean"
+    ],
+    "BlockScreen": [
+      "BlockDeficit"
+    ],
+    "BlockSequence": [
+      "BlockFactor"
+    ],
     "BlockShape": [
       "BlockLayers"
+    ],
+    "BlockShort": [
+      "BlockLoads",
+      "BlockSequence"
+    ],
+    "BlockSides": [
+      "BlockSingle"
+    ],
+    "BlockSigned": [
+      "BlockCouple",
+      "BlockPrime"
+    ],
+    "BlockSigns": [
+      "BlockPeak"
+    ],
+    "BlockSilence": [
+      "BlockUniform"
+    ],
+    "BlockSingle": [
+      "BlockPenalty",
+      "BlockShort"
+    ],
+    "BlockStart": [
+      "BlockPay",
+      "BlockQuery"
+    ],
+    "BlockTwoChance": [
+      "BlockIndependent"
+    ],
+    "BlockUniform": [
+      "BlockSigned"
+    ],
+    "BlockWeights": [
+      "BlockRestrict"
     ],
     "BlockedVertices": [
       "Differences"
@@ -30837,16 +31784,96 @@
       "declarations": 12,
       "theorems": 10
     },
+    "BlockAdaptive": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "BlockBalance": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "BlockBest": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "BlockBranch": {
+      "declarations": 8,
+      "theorems": 5
+    },
+    "BlockClassify": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "BlockClauseCost": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "BlockClausePair": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "BlockClauses": {
+      "declarations": 4,
+      "theorems": 4
+    },
     "BlockCount": {
       "declarations": 7,
       "theorems": 6
+    },
+    "BlockCouple": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "BlockCover": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "BlockCross": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "BlockDeficit": {
+      "declarations": 9,
+      "theorems": 7
     },
     "BlockDimensions": {
       "declarations": 40,
       "theorems": 29
     },
+    "BlockEquality": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "BlockExtend": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "BlockFactor": {
+      "declarations": 59,
+      "theorems": 20
+    },
+    "BlockFreeBits": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "BlockFresh": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "BlockHitting": {
+      "declarations": 7,
+      "theorems": 5
+    },
     "BlockIncidence": {
       "declarations": 6,
+      "theorems": 4
+    },
+    "BlockIndependent": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "BlockInject": {
+      "declarations": 4,
       "theorems": 4
     },
     "BlockLayers": {
@@ -30857,33 +31884,157 @@
       "declarations": 30,
       "theorems": 21
     },
+    "BlockLoads": {
+      "declarations": 8,
+      "theorems": 8
+    },
     "BlockMean": {
       "declarations": 35,
       "theorems": 33
+    },
+    "BlockNecessary": {
+      "declarations": 3,
+      "theorems": 2
     },
     "BlockObstruction": {
       "declarations": 3,
       "theorems": 3
     },
+    "BlockOne": {
+      "declarations": 4,
+      "theorems": 4
+    },
     "BlockOptions": {
       "declarations": 5,
       "theorems": 0
+    },
+    "BlockPack": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "BlockPackSigned": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "BlockPairError": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "BlockPairSharp": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "BlockPairTerms": {
+      "declarations": 12,
+      "theorems": 9
+    },
+    "BlockPairValue": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "BlockPairs": {
+      "declarations": 4,
+      "theorems": 3
     },
     "BlockPairsTwo": {
       "declarations": 28,
       "theorems": 22
     },
+    "BlockPay": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "BlockPeak": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "BlockPenalty": {
+      "declarations": 10,
+      "theorems": 9
+    },
     "BlockPower": {
       "declarations": 3,
       "theorems": 3
+    },
+    "BlockPrime": {
+      "declarations": 8,
+      "theorems": 4
+    },
+    "BlockQuery": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "BlockRate": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "BlockRestrict": {
+      "declarations": 13,
+      "theorems": 11
     },
     "BlockRestrictions": {
       "declarations": 17,
       "theorems": 10
     },
+    "BlockRigid": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "BlockRow": {
+      "declarations": 12,
+      "theorems": 3
+    },
+    "BlockScreen": {
+      "declarations": 28,
+      "theorems": 9
+    },
+    "BlockSequence": {
+      "declarations": 9,
+      "theorems": 9
+    },
     "BlockShape": {
       "declarations": 5,
       "theorems": 4
+    },
+    "BlockShort": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "BlockSides": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "BlockSigned": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "BlockSigns": {
+      "declarations": 20,
+      "theorems": 15
+    },
+    "BlockSilence": {
+      "declarations": 9,
+      "theorems": 6
+    },
+    "BlockSingle": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "BlockStart": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "BlockTwoChance": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "BlockUniform": {
+      "declarations": 13,
+      "theorems": 11
+    },
+    "BlockWeights": {
+      "declarations": 17,
+      "theorems": 13
     },
     "BlockedVertices": {
       "declarations": 7,
@@ -42258,6 +43409,152 @@
     "Flagship.Containers.Routing.Traces.tuned": "ShallowBounds",
     "Flagship.Containers.Routing.Traces.two_terms": "ShallowSeries",
     "Flagship.Containers.Routing.Traces.view": "ShallowStars",
+    "Flagship.Containers.Routing.Transversal.Stability.Factor": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Factor.attach": "BlockExtend",
+    "Flagship.Containers.Routing.Transversal.Stability.Family": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.account": "BlockSingle",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.apply_screen": "BlockExtend",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.budget": "BlockSingle",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cap": "BlockSingle",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.combined": "BlockDeficit",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cost_two": "BlockLoads",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cost_yes": "BlockWeights",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.cover": "BlockCover",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.free": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.gap": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.joint": "BlockWeights",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.load": "BlockWeights",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.no": "BlockRestrict",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.paired": "BlockCross",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.partners": "BlockCross",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.portion": "BlockSides",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.required": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.row": "BlockLoads",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.short": "BlockShort",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.short_at": "BlockShort",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.sound": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.spent": "BlockSingle",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.total": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.value": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.Family.yes": "BlockRestrict",
+    "Flagship.Containers.Routing.Transversal.Stability.Screen": "BlockScreen",
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.accepts": "BlockScreen",
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.cost_le": "BlockScreen",
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.loss": "BlockScreen",
+    "Flagship.Containers.Routing.Transversal.Stability.Screen.support": "BlockScreen",
+    "Flagship.Containers.Routing.Transversal.Stability.apartVars": "BlockRigid",
+    "Flagship.Containers.Routing.Transversal.Stability.assemble": "BlockPack",
+    "Flagship.Containers.Routing.Transversal.Stability.base": "BlockFactor",
+    "Flagship.Containers.Routing.Transversal.Stability.best": "BlockBest",
+    "Flagship.Containers.Routing.Transversal.Stability.best_one": "BlockBest",
+    "Flagship.Containers.Routing.Transversal.Stability.both_full": "BlockClauseCost",
+    "Flagship.Containers.Routing.Transversal.Stability.bound_pair": "BlockPairError",
+    "Flagship.Containers.Routing.Transversal.Stability.by_size": "BlockSequence",
+    "Flagship.Containers.Routing.Transversal.Stability.cardinality₂": "BlockClassify",
+    "Flagship.Containers.Routing.Transversal.Stability.choices": "BlockInject",
+    "Flagship.Containers.Routing.Transversal.Stability.clauses": "BlockClauses",
+    "Flagship.Containers.Routing.Transversal.Stability.compatible": "BlockClausePair",
+    "Flagship.Containers.Routing.Transversal.Stability.equality": "BlockEquality",
+    "Flagship.Containers.Routing.Transversal.Stability.exact_price": "BlockPairValue",
+    "Flagship.Containers.Routing.Transversal.Stability.five": "BlockPenalty",
+    "Flagship.Containers.Routing.Transversal.Stability.fresh": "BlockFresh",
+    "Flagship.Containers.Routing.Transversal.Stability.fresh_probability": "BlockFreeBits",
+    "Flagship.Containers.Routing.Transversal.Stability.gain": "BlockDeficit",
+    "Flagship.Containers.Routing.Transversal.Stability.grow": "BlockInject",
+    "Flagship.Containers.Routing.Transversal.Stability.ie": "BlockTwoChance",
+    "Flagship.Containers.Routing.Transversal.Stability.independent_probability": "BlockIndependent",
+    "Flagship.Containers.Routing.Transversal.Stability.independent_weight": "BlockEquality",
+    "Flagship.Containers.Routing.Transversal.Stability.lost_le": "BlockPairError",
+    "Flagship.Containers.Routing.Transversal.Stability.matching": "BlockRigid",
+    "Flagship.Containers.Routing.Transversal.Stability.necessary": "BlockNecessary",
+    "Flagship.Containers.Routing.Transversal.Stability.new_minimal": "BlockFresh",
+    "Flagship.Containers.Routing.Transversal.Stability.new_probability": "BlockIndependent",
+    "Flagship.Containers.Routing.Transversal.Stability.one_pair_gain": "BlockClauses",
+    "Flagship.Containers.Routing.Transversal.Stability.oppositeCount": "BlockClauseCost",
+    "Flagship.Containers.Routing.Transversal.Stability.packed": "BlockPack",
+    "Flagship.Containers.Routing.Transversal.Stability.packed_max": "BlockPackSigned",
+    "Flagship.Containers.Routing.Transversal.Stability.packed_primes": "BlockPackSigned",
+    "Flagship.Containers.Routing.Transversal.Stability.pairLoss": "BlockClauseCost",
+    "Flagship.Containers.Routing.Transversal.Stability.pairScreen": "BlockClausePair",
+    "Flagship.Containers.Routing.Transversal.Stability.pair_loss": "BlockClauseCost",
+    "Flagship.Containers.Routing.Transversal.Stability.pair_sharp": "BlockPairSharp",
+    "Flagship.Containers.Routing.Transversal.Stability.pair_terms": "BlockPairValue",
+    "Flagship.Containers.Routing.Transversal.Stability.pair_union": "BlockClassify",
+    "Flagship.Containers.Routing.Transversal.Stability.penalty": "BlockPenalty",
+    "Flagship.Containers.Routing.Transversal.Stability.primeWeight": "BlockNecessary",
+    "Flagship.Containers.Routing.Transversal.Stability.separateSites": "BlockPack",
+    "Flagship.Containers.Routing.Transversal.Stability.slots": "BlockDeficit",
+    "Flagship.Containers.Routing.Transversal.Stability.slots_le": "BlockDeficit",
+    "Flagship.Containers.Routing.Transversal.Stability.step": "BlockSequence",
+    "Flagship.Containers.Routing.Transversal.Stability.sufficient": "BlockEquality",
+    "Flagship.Containers.Routing.Transversal.activity": "BlockRate",
+    "Flagship.Containers.Routing.Transversal.addBack": "BlockBranch",
+    "Flagship.Containers.Routing.Transversal.agrees": "BlockPrime",
+    "Flagship.Containers.Routing.Transversal.assign": "BlockSigns",
+    "Flagship.Containers.Routing.Transversal.balance": "BlockBalance",
+    "Flagship.Containers.Routing.Transversal.bias": "BlockSigns",
+    "Flagship.Containers.Routing.Transversal.chance": "BlockHitting",
+    "Flagship.Containers.Routing.Transversal.chance_lb": "BlockHitting",
+    "Flagship.Containers.Routing.Transversal.chance_ub": "BlockHitting",
+    "Flagship.Containers.Routing.Transversal.claim": "BlockPay",
+    "Flagship.Containers.Routing.Transversal.coherent": "BlockSigns",
+    "Flagship.Containers.Routing.Transversal.compare_literals": "BlockCouple",
+    "Flagship.Containers.Routing.Transversal.countSat": "BlockUniform",
+    "Flagship.Containers.Routing.Transversal.domination": "BlockAdaptive",
+    "Flagship.Containers.Routing.Transversal.erase_minimal": "BlockBranch",
+    "Flagship.Containers.Routing.Transversal.existence": "BlockHitting",
+    "Flagship.Containers.Routing.Transversal.expose": "BlockQuery",
+    "Flagship.Containers.Routing.Transversal.fair": "BlockUniform",
+    "Flagship.Containers.Routing.Transversal.feasible": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.fewer": "BlockPay",
+    "Flagship.Containers.Routing.Transversal.found": "BlockBranch",
+    "Flagship.Containers.Routing.Transversal.implicants": "BlockSigned",
+    "Flagship.Containers.Routing.Transversal.implication": "BlockPrime",
+    "Flagship.Containers.Routing.Transversal.impliesCNF": "BlockPrime",
+    "Flagship.Containers.Routing.Transversal.in_truth": "BlockSigns",
+    "Flagship.Containers.Routing.Transversal.literals": "BlockSigns",
+    "Flagship.Containers.Routing.Transversal.local_iff": "BlockOne",
+    "Flagship.Containers.Routing.Transversal.majorizes": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.mass": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.maximum": "BlockPeak",
+    "Flagship.Containers.Routing.Transversal.meets": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.minimal": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.on_miss": "BlockBranch",
+    "Flagship.Containers.Routing.Transversal.on_success": "BlockBranch",
+    "Flagship.Containers.Routing.Transversal.one_chance": "BlockOne",
+    "Flagship.Containers.Routing.Transversal.one_pair": "BlockCouple",
+    "Flagship.Containers.Routing.Transversal.one_price": "BlockOne",
+    "Flagship.Containers.Routing.Transversal.one_term": "BlockOne",
+    "Flagship.Containers.Routing.Transversal.opposite": "BlockPairs",
+    "Flagship.Containers.Routing.Transversal.opposite_peak": "BlockPairs",
+    "Flagship.Containers.Routing.Transversal.peak": "BlockPeak",
+    "Flagship.Containers.Routing.Transversal.positive": "BlockRate",
+    "Flagship.Containers.Routing.Transversal.prime": "BlockPrime",
+    "Flagship.Containers.Routing.Transversal.prime_iff": "BlockPrime",
+    "Flagship.Containers.Routing.Transversal.prime_ready": "BlockPrime",
+    "Flagship.Containers.Routing.Transversal.primes": "BlockPrime",
+    "Flagship.Containers.Routing.Transversal.probSat": "BlockSigned",
+    "Flagship.Containers.Routing.Transversal.proportion": "BlockUniform",
+    "Flagship.Containers.Routing.Transversal.rate_mono": "BlockRate",
+    "Flagship.Containers.Routing.Transversal.ready": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.remaining": "BlockBranch",
+    "Flagship.Containers.Routing.Transversal.rests": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.row_method": "BlockAdaptive",
+    "Flagship.Containers.Routing.Transversal.scalar": "BlockUniform",
+    "Flagship.Containers.Routing.Transversal.separate": "BlockPay",
+    "Flagship.Containers.Routing.Transversal.signed": "BlockSigned",
+    "Flagship.Containers.Routing.Transversal.signed_max": "BlockSigned",
+    "Flagship.Containers.Routing.Transversal.slack": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.stage": "BlockStart",
+    "Flagship.Containers.Routing.Transversal.start": "BlockStart",
+    "Flagship.Containers.Routing.Transversal.termWeight": "BlockHitting",
+    "Flagship.Containers.Routing.Transversal.terms": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.terms_ready": "BlockRow",
+    "Flagship.Containers.Routing.Transversal.truth": "BlockSigns",
+    "Flagship.Containers.Routing.Transversal.truth_coherent": "BlockSigns",
+    "Flagship.Containers.Routing.Transversal.uniform": "BlockRate",
+    "Flagship.Containers.Routing.Transversal.uniform_max": "BlockPeak",
+    "Flagship.Containers.Routing.Transversal.update": "BlockBalance",
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.density": "AnchorMaps",
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.exclude": "AnchorMaps",
     "Flagship.Containers.Routing.Universality.Pivot.Anchors.trace_count": "AnchorForest",
@@ -43909,18 +45206,69 @@
     "BistarSums",
     "BistarWindow",
     "BitLoss",
+    "BlockAdaptive",
+    "BlockBalance",
+    "BlockBest",
+    "BlockBranch",
+    "BlockClassify",
+    "BlockClauseCost",
+    "BlockClausePair",
+    "BlockClauses",
     "BlockCount",
+    "BlockCouple",
+    "BlockCover",
+    "BlockCross",
+    "BlockDeficit",
     "BlockDimensions",
+    "BlockEquality",
+    "BlockExtend",
+    "BlockFactor",
+    "BlockFreeBits",
+    "BlockFresh",
+    "BlockHitting",
     "BlockIncidence",
+    "BlockIndependent",
+    "BlockInject",
     "BlockLayers",
     "BlockLetters",
+    "BlockLoads",
     "BlockMean",
+    "BlockNecessary",
     "BlockObstruction",
+    "BlockOne",
     "BlockOptions",
+    "BlockPack",
+    "BlockPackSigned",
+    "BlockPairError",
+    "BlockPairSharp",
+    "BlockPairTerms",
+    "BlockPairValue",
+    "BlockPairs",
     "BlockPairsTwo",
+    "BlockPay",
+    "BlockPeak",
+    "BlockPenalty",
     "BlockPower",
+    "BlockPrime",
+    "BlockQuery",
+    "BlockRate",
+    "BlockRestrict",
     "BlockRestrictions",
+    "BlockRigid",
+    "BlockRow",
+    "BlockScreen",
+    "BlockSequence",
     "BlockShape",
+    "BlockShort",
+    "BlockSides",
+    "BlockSigned",
+    "BlockSigns",
+    "BlockSilence",
+    "BlockSingle",
+    "BlockStart",
+    "BlockTwoChance",
+    "BlockUniform",
+    "BlockWeights",
     "BlockedVertices",
     "BoundedAnchors",
     "BoundedPieces",
@@ -46944,6 +48292,57 @@
     "research/lean/degree/SoftTrigger.lean": "0da809f89523d72f46a00e8fafb9aa80ac238d033b80315acdcd153bf43e637f",
     "research/lean/degree/SoftTwin.lean": "b3767ddc48ad0b64fd2b4e7626781ead8d3cdd3dd67606d645ce73498df2a9f3",
     "research/lean/degree/SoftWeighted.lean": "7b7f7aeaaba044d4e71c6fb35829fff2bfc2e93f5acbcfea000d2c6f9c49155d",
+    "research/lean/implicants/BlockAdaptive.lean": "714fa2f0f58eda6bf16c41c5ca3e4af1606556cf8dc7d85f966345a5a4af81b7",
+    "research/lean/implicants/BlockBalance.lean": "d542b0e29a0edc3384e2dfb4107bbeb7d36737569961bf442baf8388d702a811",
+    "research/lean/implicants/BlockBest.lean": "b2ed7946db3ecd62a4ab10c5c2f66cbe285743ad9b93d5fd4bfb28176d279aab",
+    "research/lean/implicants/BlockBranch.lean": "70ac7129b41920128f850ec8fad481574eb2787c7058357f4259fc1cfaf95d41",
+    "research/lean/implicants/BlockClassify.lean": "96a42f2579d552d0cb24359aff1c3787f03f95538a814eefb42629699423e4a7",
+    "research/lean/implicants/BlockClauseCost.lean": "b5cf4b9b9dacb91ab2c7c1fc39f84a4c880f410c7974168d6fe3a846e8f0fac0",
+    "research/lean/implicants/BlockClausePair.lean": "c6928d5dcd016fd9f8187d5aa8fa9b5a3bac4fa9efe1a524cd9b752cd9d40027",
+    "research/lean/implicants/BlockClauses.lean": "8633e092e1d8e0bc2786ed94033609212992c7cb58e8c9bee593831252100bbf",
+    "research/lean/implicants/BlockCouple.lean": "cdc4f6a51c947a255789a22ed01039daee1b1004179a39a627ea6e9baabea0ce",
+    "research/lean/implicants/BlockCover.lean": "54654a1a7de31f7732c6bf35a8003aaf8553eb629c4b1bb23eceb8721d8de846",
+    "research/lean/implicants/BlockCross.lean": "c0b4d9ccd5a485803b00ce9066fd8be11e7406c65689cc5da3f4c7cf0244fd21",
+    "research/lean/implicants/BlockDeficit.lean": "fe80ff86213ad63d77ca96cef62a4bff168296969e66f89861c7450b806a55fd",
+    "research/lean/implicants/BlockEquality.lean": "8121c08de96c1a36b79210bcb9fef247f32cfe8f111e761008354f29ff3d7101",
+    "research/lean/implicants/BlockExtend.lean": "05acada79dacae770fe46e5366cd4cce14eb8fe6c78e7f6bc08ac80b457bb5d5",
+    "research/lean/implicants/BlockFactor.lean": "b3587986d66ef0c61d32deeba0cdd2487adfabc4ff4bf217613eba8a0ae204e8",
+    "research/lean/implicants/BlockFreeBits.lean": "710adfdc009712ad2ece4209e76f204bc06f5a8878792d0bdbbf9b2a7eaa8dba",
+    "research/lean/implicants/BlockFresh.lean": "daa5dc4ad17c5d14fbb0e9d1c1d1491dc89259e36e44e18eba64469901d73166",
+    "research/lean/implicants/BlockHitting.lean": "a93a5bbc0d2569c9dd9289357968b06a3ddbbc2e984d66c5d6d6d06a414f4efd",
+    "research/lean/implicants/BlockIndependent.lean": "878294b1d0d55a45186e1e9cae9bb25b9bdc1f05f2ebf88265f33bddb987def3",
+    "research/lean/implicants/BlockInject.lean": "29d624fab971e9fe03295f83e3055458dce52366cb501cbcbb32b58751fee4f7",
+    "research/lean/implicants/BlockLoads.lean": "c506843470a71bd8626e26979a9aaf2b760956f921bb89e40804caf1b1a9b88e",
+    "research/lean/implicants/BlockNecessary.lean": "00342988efae4c69c4a7e08bbde4245af9b6404870f7be7e2dba30a4c41e2157",
+    "research/lean/implicants/BlockOne.lean": "c72f49cc2fa6a1e368562752469d200e6c725178432d2b5a56431b2847d73267",
+    "research/lean/implicants/BlockPack.lean": "e50936d26f0b21cf289e2abd4bc2052a8db4d16a14479e64af55cf1157677cd0",
+    "research/lean/implicants/BlockPackSigned.lean": "ab1b9c3ef904fd615b644bb8f7fd412842c2990ffab33eb467a0ec9f72b66128",
+    "research/lean/implicants/BlockPairError.lean": "a061802d115183a5a813e550aca6a9716b4f5cd51f46fd91e1047abefe7068dc",
+    "research/lean/implicants/BlockPairSharp.lean": "fd56e9617007d7b3ac6ae2453db757e83eefd99437e8a8b16398ef04ab8c2eef",
+    "research/lean/implicants/BlockPairTerms.lean": "a859b0f1578154de687812730a4d67290b34e7fdfa5921300575a7262f6cb995",
+    "research/lean/implicants/BlockPairValue.lean": "7141b8d2e2cfa007901ebe64c4250b747706a8707ecb10bb90d92494086e616d",
+    "research/lean/implicants/BlockPairs.lean": "0bf577949e0f658ee65847c03c2ca53bb6bc292ff772f0f9d6da089e94e61bbc",
+    "research/lean/implicants/BlockPay.lean": "7e96cd33e5ef5d80dae84778962bd6fd7e05d6adafe62990402e3cadfe590fc4",
+    "research/lean/implicants/BlockPeak.lean": "fa4e7648b82b8bec63951933686d3eb2a12d4163096c8301183597c2ccc96ad1",
+    "research/lean/implicants/BlockPenalty.lean": "01161f657337f2b683857b5ad40f1bf99061802487465c653d5e44bc70185ee4",
+    "research/lean/implicants/BlockPrime.lean": "42a6dd87d8dbd1bcf0d0628784b79f1a0b0bd5026d8a4eef9cd149f64f41f525",
+    "research/lean/implicants/BlockQuery.lean": "20d626b23168529c884f7664defebf1442a68131c33cd78f3049e3692b1400f6",
+    "research/lean/implicants/BlockRate.lean": "4bf5705caa5eb05554fd04cbe8d9ab60fa1afce5c2fceb375855dceb2d9ed69b",
+    "research/lean/implicants/BlockRestrict.lean": "fff676e6a55b9c2c83c9b14a4b5b2e18ac29df04af84faeeb4af24f84871525c",
+    "research/lean/implicants/BlockRigid.lean": "994cd2321887c04844c87895fefad8985f1a9f6bd8d0eac06693bac90db18be1",
+    "research/lean/implicants/BlockRow.lean": "5d99160233af94fb1a4cc34361e0b519bbc47c36c20eac39cec2d2d6610117cf",
+    "research/lean/implicants/BlockScreen.lean": "a19b9d2c17996a5b1adf160602680d897eadca0978d6c99e13070f98a13edaed",
+    "research/lean/implicants/BlockSequence.lean": "64ab2e2b8ca9d0102c59562ec87c9f5b8f06486775b34967c9c6a2a0f5f689c1",
+    "research/lean/implicants/BlockShort.lean": "344c1bd3cb3f02aeab0663bac0c86795b3ea13ea0844f0b4e3679fc0d9c084f2",
+    "research/lean/implicants/BlockSides.lean": "739f324a85fd21802f0c3f5cea668fe94be8eac4f82a49f0875c82f7ac79060b",
+    "research/lean/implicants/BlockSigned.lean": "6b1653595b6992f1aebdbfb8fe9e3ac6118672a1be0a12e15db8ff00e0d17b95",
+    "research/lean/implicants/BlockSigns.lean": "eb3c365cc84073250401e66abf94983387651baf4c9f50eaf22bea73e0dc042a",
+    "research/lean/implicants/BlockSilence.lean": "fab42306384cb7ebbb45796514b769b60fb44356ba8cd6418829b833f8df6b21",
+    "research/lean/implicants/BlockSingle.lean": "c7fec1525381bc51f5d54c3190e6ea90c7990492d244b1041479effdbca5b24e",
+    "research/lean/implicants/BlockStart.lean": "20045252ca115b99f85949c02e074c1c7036d9f88073df7d94a2a7778cc382ae",
+    "research/lean/implicants/BlockTwoChance.lean": "718df7ad61b78a9f2506ecd69f89494eaacf13ebdc963a999d5b9ba51b893009",
+    "research/lean/implicants/BlockUniform.lean": "abe162a31ca15a11c616a03b8b3e8088245946a34fd4cc65b4d1213a30e35a2f",
+    "research/lean/implicants/BlockWeights.lean": "a290d940e8bc809a5275d0c5aa48932c860b04e2b633b4d32ddc4c76a44f97e0",
     "research/lean/intervals/DecisionBarrier.lean": "e939a00344db0fc9823defa1e36354ecd51a4f7af3cda1d52295f7316de98e60",
     "research/lean/intervals/DecisionCells.lean": "448022b9befd89fcb41063e4509ab77e1f61b1d6ded37183dd831000a59a3e4f",
     "research/lean/intervals/DecisionCompose.lean": "15e23f6298a119e794cf5c5d708ca0066aafce377a51ee9c12386f06c84844ec",

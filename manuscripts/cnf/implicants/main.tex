@@ -1,0 +1,360 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Prime implicants and the measure of a signed CNF}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Prime implicants and the measure of a signed CNF\hfil\textsf{BOOLEAN FUNCTIONS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}Minimal hitting sets and prime implicants\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{1.3ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.68em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.24}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\e}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\nn}{\varnothing}
+\newcommand{\w}{\omega}
+\newcommand{\f}{\varphi}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\named}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/implicants/Block#1.lean}{\lean{#2}}}
+
+\newcommand{\PI}{\mathcal P}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Val}{\mathrm{val}}
+\newcommand{\given}{\;\middle|\;}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\g}{\gamma}
+{\small\color{accent}\textsf{\textbf{BOOLEAN FUNCTIONS}\quad/\quad WEIGHTED CERTIFICATES}}\par
+{\LARGE\bfseries\color{ink}\raggedright Prime implicants and the measure\\of a signed CNF\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+A satisfying assignment can extend many minimal certificates. How much mass can we assign to each certificate, as a function of its length, while keeping their total below the fraction of satisfying assignments? We determine the largest universal base for an exponential weight, characterize equality, and quantify the loss from overlapping clauses. For two full clauses the dependence on both kinds of overlap is sharp up to absolute factors.
+
+\section{1. The sharp base}
+
+Fix $k\ge1$. Write $\Phi$ as a family of clauses on $n$ Boolean variables. Each clause is a set of at most $k$ literals, containing no complementary pair. Delete tautologies and repetitions. A prime implicant is an inclusion-minimal consistent set of literals that forces $\Phi$ under every completion. Let $\PI(\Phi)$ be the family of all such sets. Put
+\[
+       \tau=2^{-k},\qquad \beta=1-\tau,\qquad a=\frac{\beta}{k},
+       \qquad P=\frac{\#\mathrm{sat}(\Phi)}{2^n}.
+\]
+
+\parhead{Theorem 1.} For every such formula,
+\[
+        \boxed{\displaystyle\qquad M:=\sum_{R\in\PI(\Phi)} a^{|R|}\ \le\ P.\qquad} \tag{1}
+\]
+The base $a$ is optimal for each $k$. Equality holds precisely when $\Phi$ is unsatisfiable or all its clauses have size $k$ and distinct clauses use disjoint sets of variables.
+
+One full clause has $k$ singleton certificates and measure $\beta$, so any admissible base is at most $a$. For $m$ full clauses on disjoint variables, choosing one literal of each gives all the prime implicants. Both sides equal $\beta^m$. This includes the empty conjunction, whose only prime implicant is $\nn$. If $P=0$ there are no prime implicants.
+
+For any subfamily of the prime implicants, the same sum is at most the probability of extending at least one of its members. Section~5 also allows arbitrary independent biases and rewards.
+
+\newpage
+\section{2. The cost of overlap}
+
+For clauses $E,F$ put $s=|E\cap F|$ and let $b$ count variables appearing with opposite signs in the two clauses. Define
+\[
+    L(E,F)=k^2-ks-(|E|-s)(|F|-s)+b .
+\]
+Indeed, $k$ places for each common literal and one for each compatible pair from $E\setminus F$ and $F\setminus E$ use at most $k^2$ places. The number left is $L(E,F)$.
+
+\parhead{Theorem 2.} Choose clause pairs $(E_i,F_i)$ with the sets $E_i\cup F_i$ pairwise disjoint as sets of \emph{literals} across indices. We allow $E_i=F_i$. Then
+\[
+        P\ \ge\ M\,\prod_i\left(1+\frac{L(E_i,F_i)}{5k^2}\right). \tag{2}
+\]
+Different pairs may share a variable if it occurs with opposite signs in their supports. There are no restrictions on the remaining clauses.
+
+A short clause gives $L(E,E)=k(k-|E|)$. Two full clauses give
+\[
+                     L(E,F)=s(k-s)+b. \tag{3}
+\]
+Thus (2) forces strict inequality for every satisfiable formula outside the equality class in Theorem~1. For a satisfiable formula $M>0$, since a satisfying assignment contains a minimal certificate.
+
+\parhead{Proposition 3.} Suppose $k\ge2$ and $\Phi$ comprises two clauses $E,F$ of size $k$. Then
+\[
+        \frac{L(E,F)}{5k^2}\ \le\ \frac{P}{M}-1\
+              \le\ \frac{2L(E,F)}{k^2}. \tag{4}
+\]
+In particular one same-sign overlap and no other shared variable costs order $1/k$. Reversing the sign on that variable reduces the cost to order $1/k^2$.
+
+The proof of (2) uses two successive conditional estimates for one coordinate at a time. Disjointness allows these estimates to be applied repeatedly before we couple opposite signs. We prove (4) by computing the weight for two clauses.
+
+\newpage
+\section{3. A local condition for minimal hitting sets}
+
+Let $\Hh$ be a finite family of subsets of a finite ground set $V$. Call its members rows. Write $\Tr(\Hh)$ for its inclusion-minimal hitting sets. Sample $Q\subseteq V$ independently with inclusion probabilities $p_v\in[0,1]$. Give each vertex a weight $q_v\ge0$. Write
+\[
+  \rho(S)=\prod_{v\in S}(1-p_v),\qquad q(S)=\sum_{v\in S} q_v,
+           \qquad q^R=\prod_{v\in R}q_v .
+\]
+The local condition is
+\[
+          q(S)\le 1-\rho(S)\qquad(S\subseteq E,\ E\in\Hh). \tag{5}
+\]
+
+\parhead{Theorem 4.} Assume (5). For any $\A\subseteq\Tr(\Hh)$ and rewards $b_R\ge0$,
+\[
+        \sum_{R\in\A}q^R b_R\ \le\
+        \Exp \max \bigl(\{b_R:R\in\A,\ R\subseteq Q\}\cup\{0\}\bigr). \tag{6}
+\]
+Even for unit rewards, (5) is necessary for a bound valid for every family whose rows are subsets of rows of $\Hh$. Apply (6) to the single row $S$, whose minimal hitting sets are precisely the singletons in $S$.
+
+\parhead{Uniform rank.}
+If all rows have size at most $k$ and $p_v=p$, the largest universal constant weight is
+\[
+                a_k(p)=\frac{1-(1-p)^k}{k}.
+\]
+Indeed $a_j(p)$ is nonincreasing in $j\ge1$, as the average of the first $j$ terms of the decreasing sequence $p(1-p)^i$ starting at $i=0$. One row of size $k$ proves optimality. At $p=1$ this yields $\sum_{R\in\Tr(\Hh)}k^{-|R|}\le1$.
+
+\parhead{Two sides.}
+For unit rewards and all minimal hitting sets, the right hand side of (6) is the probability that $Q$ hits every row. The union bound gives the upper estimate $\sum_{R\in\Tr(\Hh)}\prod_{v\in R}p_v$. The lower estimate uses the smaller local weights even when many different hitting sets occur in one sample.
+
+\newpage
+\section{4. Querying one row}
+
+We prove (6) by induction on the number of rows, with the maximum replaced by any nonnegative function $f(Q)$ at least $b_R$ whenever $R\subseteq Q$. With no rows the only possible term is $\nn$. An empty row leaves no terms. Otherwise fix a row $E$.
+
+After exposing $S\subseteq E$ as absent, keep the terms $\A_S$ avoiding $S$ and let $P_S$ be the mean of $f$ with $S$ fixed absent. Use the product law on the remaining coordinates even for branches of probability zero. Write
+\[
+ M_S=\sum_{R\in\A_S} q^R b_R,\qquad
+ x_v(S)=\sum_{R\in\A_S:\,v\in R}q^{R\setminus\{v\}}b_R,
+ \qquad d(S)=1-\rho(S)-q(S).
+\]
+For any $X\ge0$ bounding all $x_v(S)$ for $v\in E\setminus S$, we claim
+\[
+                    M_S\le \rho(S)P_S+d(S)X. \tag{7}
+\]
+When $S=E$ there are no surviving terms. Work backwards. Choose $v\in E\setminus S$ maximizing $x=x_v(S)$ and put $T=S\cup\{v\}$.
+
+\parhead{Success.}
+Keep the terms containing $v$ and erase $v$ from them. Drop rows containing $v$. The new terms are distinct and minimal for the remaining rows, since a smaller hitting set would give a smaller one before erasure by adjoining $v$. By the outer induction the mean on success is at least $x$.
+
+\parhead{Absence.}
+The surviving terms only decrease, so $x$ bounds each $x_u(T)$ for $u\in E\setminus T$. Apply (7) at $T$. Using $d(T)=d(S)+\rho(S)p_v-q_v$ gives
+\[
+ \begin{aligned}
+ M_S&=M_T+q_v x\\
+     &\le \rho(T)P_T+\rho(S)p_v x+d(S)x
+       \le \rho(S)P_S+d(S)X .
+ \end{aligned}
+\]
+Here $d(S)\ge0$ by (5). Formally the induction may leave some vertices fixed absent, with rows unchanged and terms avoiding those vertices. Use the available part of the chosen row for the queries. At $S=\nn$ we have $d(S)=0$, proving (6).
+
+\newpage
+\section{5. From independent literals to assignments}
+
+Use both literals of each variable as separate vertices. A consistent term $R$ forces the CNF exactly when it hits every clause. If $R$ misses a clause, falsify every literal of that clause. The assignments already prescribed by $R$ on its variables agree with this choice. As the clause has no complementary pair, the partial assignment extends. This also handles an empty clause.
+
+Consequently $\PI(\Phi)$ consists of the consistent members of $\Tr(\Phi)$. Every subset of a consistent term is consistent, so minimality is the same in the two descriptions.
+
+\parhead{Biased assignments.}
+Let variable $i$ be true with probability $p_i$, independently. Give its positive and negative literals inclusion probabilities $p_i$ and $1-p_i$. Suppose nonnegative literal weights $q_\ell$ satisfy (5) on these clauses with these probabilities. For the set $Y$ of true literals, $\A\subseteq\PI(\Phi)$ and rewards $b_R\ge0$,
+\[
+     \sum_{R\in\A}q^R b_R\ \le\
+       \Exp\max \bigl(\{b_R:R\in\A,\ R\subseteq Y\}\cup\{0\}\bigr). \tag{8}
+\]
+
+\parhead{Proof.}
+First sample all literals independently and apply Theorem~4. Replace one pair of opposite literals at a time by the pair produced by the variable. Fix all other literal choices, and denote the four values of the maximum by $f_{00},f_{10},f_{01},f_{11}$. Consistency and monotonicity give
+\[
+          f_{11}=\max(f_{10},f_{01}),\qquad
+          f_{00}\le\min(f_{10},f_{01}).
+\]
+The change in conditional mean upon coupling the pair is
+\[
+           p_i(1-p_i)\,(f_{10}+f_{01}-f_{11}-f_{00})\ \ge\ 0.
+\]
+Averaging and iterating proves (8). For fair bits take $q_\ell=a_k(1/2)=a$, all prime implicants and unit rewards. Then the maximum in (8) is the indicator of satisfaction, proving (1).
+
+We prove the stronger product bound in the independent model. The same final comparison will apply to the maximum, regardless of the number of factors.
+
+\newpage
+\section{6. Keeping the loss in a single query}
+
+Work with independent fair coordinates, rows of size at most $k$, a subfamily of minimal hitting sets and a nonnegative majorant $f$ as in Section~4. Put
+\[
+    M=\lambda\sum_R a^{|R|}b_R,\qquad P=\Exp f,\qquad G=P-M .
+\]
+Initially $\lambda=1$. Later it will be a product of lower bounds obtained on reserved coordinates. Assume $G\ge0$ in this instance and all instances obtained by querying free coordinates as follows.
+
+\parhead{The two sections.}
+On success at $v$ keep terms containing $v$, erase $v$ and drop rows containing it. On absence keep terms avoiding $v$ and retain the rows. Restrict $f$ in both cases. Keep $\lambda$ fixed. If $t_v$ denotes the part of $M$ containing $v$, the two masses are $t_v/a$ and $M-t_v$. Let $G_v$ be the gap in the success section.
+
+Call a set of free coordinates required if every term hits it. Write $a_j=a_j(1/2)$ for $j\ge1$ and $a_0=0$. For a required set $E$ of size $j\le k$,
+\[
+                     P\ge \frac{a_j}{a} M. \tag{9}
+\]
+If $j=0$, there are no terms. For $j>0$ take $v\in E$ maximizing $t_v$, so $j t_v\ge M$. On absence $E\setminus\{v\}$ remains required. By induction on $j$,
+\[
+     2aP\ge t_v+a_{j-1}(M-t_v)\ge 2a_j M,
+\]
+using $2j a_j=1+(j-1)a_{j-1}$.
+
+\parhead{The retained gap.}
+Now take any $v\in E$. In the absence section (9) gives a factor at least $a_{k-1}/a$ if $j>1$, and its mass vanishes for $j=1$. Thus $2aP\ge t_v+aG_v+a_{k-1}(M-t_v)$. Rearranging gives
+\[
+      G_v+c(kt_v-M)\le2G,\qquad c=\frac{1-a_{k-1}}{\beta}. \tag{10}
+\]
+Summing over $E$ and using $\sum_{v\in E}t_v\ge M$ yields $\sum_{v\in E}G_v\le2kG$.
+
+\newpage
+\section{7. Combining two queries}
+
+Take a required set $E$, a subset $S\subseteq E$ and, for each $v\in E\setminus S$, a required set $F_v$ avoiding $v$ and a subset $Y_v\subseteq F_v$. All required sets used here have size at most $k$. Suppose every term meets $S$ or contains $v,u$ for some $v\in E\setminus S$ and $u\in Y_v$. Put
+\[
+            B=k|S|+\sum_{v\in E\setminus S}|Y_v|\ \le\ k^2.
+\]
+We claim the improvement
+\[
+             P\ \ge\ \left(1+\frac{k^2-B}{5k^2}\right) M . \tag{11}
+\]
+
+\parhead{The second query.}
+Write $t_{vu}$ for the part of $M$ containing both vertices. In the success section at $v$, $F_v$ is required and the mass at $u$ is $t_{vu}/a$. Apply (10) there, dropping the new nonnegative gap. Using (10) first for $u$ and then for $v$ gives
+\[
+    ck^2t_{vu}\le ck t_v+2kaG_v
+            \le cM+2G+(2\beta-1)G_v .
+\]
+Each singleton in $S$ satisfies $ck t_v\le cM+2G$ by (10).
+
+\parhead{Summing.}
+Our hypothesis on the terms gives $M\le\sum_{v\in S}t_v+
+\sum_{v\in E\setminus S}\sum_{u\in Y_v}t_{vu}$. Since $2\beta\ge1$, the last bound of Section~6 gives
+\[
+ \begin{aligned}
+       ck^2 M &\le B(cM+2G)+k(2\beta-1)\sum_{v\in E}G_v\\
+               &\le BcM+4\beta k^2G .
+ \end{aligned}
+\]
+Finally $4\beta\le5c$. Equivalently $4\beta^2\le5(1-a_{k-1})$. For $k\ge6$ use $a_{k-1}\le1/5$. For $k=1,2,3,4,5$ the right sides are $5,5/2,25/8,85/24,245/64$, respectively, and direct substitution suffices. This proves (11).
+
+\newpage
+\section{8. Multiplication on disjoint supports}
+
+The support of the conditions in Section~7 is
+\[
+                      E\ \cup\ \bigcup_{v\in E\setminus S}F_v .
+\]
+We say a term satisfies them when it meets $E$ and all the $F_v$ and either meets $S$ or contains an allowed pair $(v,u)$.
+
+\parhead{Induction.}
+Fix a list of conditions with disjoint supports and require every term to satisfy every condition. For any such instance we claim $P$ is at least the original weighted sum times the product of the factors in (11). With an empty list this follows from Theorem~4. Assume the result for a shorter list, reserve its supports, and let $\lambda$ be its product.
+
+Any sequence of sections on free coordinates leaves the shorter list valid. A surviving term changes only outside the reserved supports. The new term is still minimal for the residual rows, and the restricted function still majorizes the new rewards. Thus the induction hypothesis gives $G\ge0$ for every section used in Sections~6 and~7. Applying (11) on the final support now proves the product claim.
+
+\parhead{Two clauses.}
+For a pair $E,F$ use $E$ as the first required set and put
+\[
+ S=E\cap F,\qquad F_v=F,\qquad
+ Y_v=(F\setminus E)\setminus\{\bar v\}\qquad(v\in E\setminus S),
+\]
+where $\bar v$ is the opposite literal. Every consistent term hitting the two clauses satisfies the conditions. The number of excluded ordered pairs from $(E\setminus F)\times(F\setminus E)$ is exactly $b$. Therefore
+\[
+           B=ks+(|E|-s)(|F|-s)-b=k^2-L(E,F).
+\]
+The support is contained in $E\cup F$. This also works for $E=F$, when only singletons are used.
+
+Apply the product claim to all prime implicants, unit rewards and the maximum in (6). The comparison in Section~5 gives (2), completing Theorems~1 and~2. The same proof with any subfamily and nonnegative rewards inserts the product on the left of (8) in the fair case at weight $a$.
+
+\newpage
+\section{9. Two full clauses}
+
+To prove Proposition~3, take $|E|=|F|=k\ge2$. The minimal consistent hitting sets are precisely the singletons in $E\cap F$ and the compatible pairs with one literal in each difference. Hence
+\[
+       M=sa+\bigl((k-s)^2-b\bigr)a^2,\qquad
+       M+La^2=\beta^2+sa\tau . \tag{12}
+\]
+Both clauses fail together with probability $2^{s-2k}$ when $b=0$, and with probability zero otherwise. In particular
+\[
+       P=1-2\tau+\1_{\{b=0\}}2^{s-2k}
+       \ \le\ \beta^2+sa\tau .
+\]
+For the inequality use $2^{-(k-s)}\le\tau+sa$, obtained from the chord of the convex function $x\mapsto2^{x-k}$ on $[0,k]$. Thus $P-M\le La^2$.
+
+\parhead{Normalizing by the mass.}
+Since $b\le k-s$, we have $L\le(s+1)(k-s)\le k^2/2$. For $k\ge3$ use $(k+1)^2/4\le k^2/2$, and for $k=2$ the integer maximum is $2$. Consequently (12) gives
+\[
+     M\ge(k^2-L)a^2\ge k^2 a^2/2,\qquad
+     P-M\le \frac{2L}{k^2}M .
+\]
+Together with (2) this proves (4).
+
+\parhead{Products of examples.}
+For formulas on disjoint variable sets, a prime implicant of the conjunction consists of one prime implicant of each factor. Both $M$ and $P$ multiply. Therefore a conjunction of independent two-clause examples satisfies
+\[
+      \prod_i\left(1+\frac{L_i}{5k^2}\right)
+           \le\frac{P}{M}\le
+      \prod_i\left(1+\frac{2L_i}{k^2}\right).
+\]
+These examples justify the scale in (2) simultaneously for many pairs. The upper estimate here uses the decomposition into independent two-clause formulas.
+
+\newpage
+\section{10. Consequences and comparisons}
+
+\parhead{Deleting clauses incident to a few variables.}
+For a satisfiable formula put $D=\ln(P/M)$. Select an inclusion-maximal collection of pairs with positive loss and disjoint literal supports, allowing repeated clauses within a pair. If it has $h$ pairs, (2) gives
+\[
+       h\le\frac{D}{\ln(1+1/(5k^2))}.
+\]
+Removing all clauses incident to any variable in those supports uses at most $2kh$ variables. What remains is a family of full clauses on disjoint variables. Indeed a remaining short clause paired with itself, or two remaining full clauses sharing a variable, would extend the collection. The number of removed clauses can be large.
+
+\parhead{A weighted count.}
+If $N_j$ counts prime implicants of length $j$, (1) implies $N_j\le P a^{-j}$. For large $j$ this can be much weaker than bounds designed for counting. See \href{https://arxiv.org/abs/1408.2662}{Talebanfard, \emph{On the Structure and the Number of Prime Implicants of 2-CNFs}}, and \href{https://doi.org/10.4230/LIPIcs.SAT.2022.9}{Mossé, Sha and Tan, \emph{A Generalization of the Satisfiability Coding Lemma and Its Applications}}. Our question keeps the measure of the function on the right, including for formulas with very few satisfying assignments.
+
+\parhead{The weight at full retention.}
+For an $s$-uniform family with $m$ rows and minimum hitting size $\nu$, the sum $W_s=\sum_{R\in\Tr(\Hh)}s^{-|R|}$ also occurs in \href{https://arxiv.org/pdf/2612.00371\#page=36}{Allagan, Bobga Jr., Pereyra, Ngwane and Gao, \emph{Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs}}. Their Conjecture~8.2 asks for a lower bound of $(1-1/\e)^{m-\nu}$. Theorem~4 supplies an upper bound. At full retention its unit-reward form also follows by branching on a row with at most $s$ choices at each step.
+
+The quantitative issues here concern partial retention, the coupling of signs, and the loss forced by local constraints. The optimal coefficient multiplying $L/k^2$ in the general product inequality remains to be determined.
+
+\newpage
+\section{11. Checking the statements}
+
+The formal results are in \lean{Flagship.Containers.Routing.Transversal}, with the quantitative estimates in its \lean{Stability} namespace. Links point to files under \lean{research/lean/implicants}.
+
+{\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.40\linewidth}p{.57\linewidth}@{}}
+\textbf{Statement}&\textbf{Lean declaration}\\ \hline
+Theorem 1 & \named{Uniform}{fair}, \named{Equality}{equality}, \named{Best}{best}\\
+Theorem 2 & \named{Clauses}{clauses}, \named{ClauseCost}{both\_full}\\
+Proposition 3 & \named{PairSharp}{pair\_sharp}\\
+Theorem 4 and (5) & \named{Peak}{maximum}, \named{One}{local\_iff}\\
+General majorant and rate & \named{Adaptive}{domination}, \named{Rate}{uniform}\\
+Minimality and signs & \named{Prime}{prime\_iff}, \named{Couple}{compare\_literals}\\
+Biased assignments & \named{Signed}{signed\_max}, \named{Signed}{implicants}\\
+Single query & \named{Short}{Family.short}, \named{Single}{Family.account}\\
+Two queries & \named{Cross}{Family.paired}, \named{Deficit}{Family.combined}\\
+Product of gains & \named{Pack}{packed}, \named{PackSigned}{packed\_max}\\
+Formula (12) and bound & \named{PairValue}{exact\_price}, \named{PairError}{bound\_pair}\\
+\end{tabular}}
+
+\parhead{Scope.}
+The finite ground set for sampling is explicit. A term must lie in it, while a row can extend outside it during the induction in Section~4. For equality and stability all clause variables are in the initial ground set. The formal proof of (4) uses the upper estimate on $P$ directly. The exact two-clause probability, the products of examples and the consequences in Section~10 are explanatory.
+
+\parhead{Independent enumeration.}
+The program \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/implicants.py}{\lean{research/finite/implicants.py}} compares forcing under every completion with minimal hitting, and checks the bounds by exact arithmetic. It covers all families of at most four clauses on three variables and at most two clauses on four variables, including empty clauses. A separate check tests subfamilies at nonuniform probabilities.
+
+For commands and the scope of the kernel replay see the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/verification.md}{verification guide}.
+\end{document}

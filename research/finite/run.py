@@ -12,6 +12,7 @@ root = Path(__file__).resolve().parent
 tests = (
     "test_folded",
     "lifts",
+    "implicants",
     "confidence",
     "correction",
     "universality",

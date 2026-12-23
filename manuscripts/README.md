@@ -14,6 +14,12 @@ Sharp constants for exact covers at width two, including projections with a boun
 
 [TeX](cnf/sparsification/main.tex) · [Details](../research/cnf.md) · Lean [`Paper.constants`](../research/lean/binary/PrintedLimits.lean) · [`Lift.constants`](../research/lean/binary/LiftLimits.lean)
 
+### [Prime Implicants and the Measure of a Signed CNF](cnf/implicants.pdf)
+
+At width $k$, the largest base for an exponential weight on all prime implicants against the satisfying fraction is $(1-2^{-k})/k$. In the satisfiable case equality characterizes full clauses on disjoint variables. Two-sided estimates distinguish the cost of same-sign and opposite-sign overlaps.
+
+[TeX](cnf/implicants/main.tex) · [Details](../research/implicants.md) · Lean [`Transversal.Stability.equality`](../research/lean/implicants/BlockEquality.lean) and [`Transversal.Stability.pair_sharp`](../research/lean/implicants/BlockPairSharp.lean)
+
 ### [Clause Savings and Overlap in Exact Covers by Binary CNFs](cnf/multiplicity.pdf)
 
 A criterion for saving one clause, a multiplicity exponent for clique products and bounds for disjoint partitions.

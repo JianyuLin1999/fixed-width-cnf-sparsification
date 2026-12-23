@@ -17,6 +17,7 @@ python3 lookup.py Folded.field_curve
 
 | Directory | Subject and formal statements |
 | --- | --- |
+| [implicants](lean/implicants) | [Minimal hitting sets](lean/implicants/BlockPeak.lean), [signed CNFs](lean/implicants/BlockUniform.lean), [equality](lean/implicants/BlockEquality.lean), [products](lean/implicants/BlockClauses.lean) and [two clauses](lean/implicants/BlockPairSharp.lean) |
 | [binary](lean/binary) | Width two, folded construction and joint degree profiles. [Formal model](lean/binary/PrintedModel.lean), [four limits](lean/binary/PrintedLimits.lean), [projected limits](lean/binary/LiftLimits.lean) and [weighted lower bound](lean/binary/LiftExplicit.lean) |
 | [multiplicity](lean/multiplicity) | Load of signed covers, [structure of pieces](partition.md) and partitions. [Weighted inequality](lean/multiplicity/OverlapLower.lean), [limit](lean/multiplicity/OverlapLimit.lean), [refinement](lean/multiplicity/BistarRefine.lean), [one-clause test](lean/multiplicity/BistarCriterion.lean) and [partition limit](lean/multiplicity/BistarLimit.lean) |
 | [width](lean/width) | Growing width and uniform rate intervals. [Obstruction](lean/width/TunedBarrier.lean) and [sufficiency](lean/width/TunedCutoffs.lean) |

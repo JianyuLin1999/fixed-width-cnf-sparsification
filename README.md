@@ -27,6 +27,7 @@ When $k$ grows, the choice $\varepsilon=k^{-k}$ forces $C$ to grow at least as f
 
 | Question | Result |
 | --- | --- |
+| [How much can prime implicants weigh?](research/implicants.md) | For width $k$, the sum of $((1-2^{-k})/k)^{\lvert R\rvert}$ over prime implicants $R$ is at most the satisfying fraction. The base is optimal. For satisfiable formulas, equality requires full clauses on disjoint variables. |
 | [How much overlap is necessary?](research/multiplicity.md) | When any number of pieces is allowed, a [Hamming-neighbour criterion](research/partition.md) characterizes when a given set of assignments can be covered using at most $n-1$ clauses per piece at a prescribed multiplicity. |
 | [What do projection and typical inputs change?](research/representations.md) | Bounds quantify the tradeoffs among clauses, auxiliary variables and approximation error. At width two, unique witnesses can eliminate the savings for typical positive inputs. |
 | [When does a random graph contain every bounded-degree target?](research/universality.md) | A count of vertices outside all cliques of the critical size determines the hitting time and the limiting window, allowing bounded omissions. The proof assumes the [clique-factor hitting theorem](research/lean/universality/OrdersFactor.lean). |

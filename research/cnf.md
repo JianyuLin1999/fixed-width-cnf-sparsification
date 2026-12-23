@@ -74,6 +74,10 @@ The [bound on the base](lean/width/TunedBarrier.lean) tests the candidate budget
 
 If the interval is allowed to shrink as $\varepsilon\le\eta(k)$, the [necessary condition](lean/width/TunedBarrier.lean) and [sufficient condition](lean/width/TunedCutoffs.lean) leave a factor of order $k$ between the two scales for $\eta(k)^{-1/k}$. The claim does not rule out arbitrary exponents of order $k$ in $(1/\varepsilon)^{O(k)}$. It concerns exact representation. Even the all-true assignment satisfies all the positive hard inputs.
 
+## Minimal certificates for the same function
+
+A prime implicant describes a subcube of solutions. The [sharp weight bound](implicants.md) sums $((1-2^{-k})/k)^{|R|}$ over **all** prime implicants $R$ and compares it with the fraction of satisfying assignments. It requires no choice of a cover and imposes no bound on the number of certificates. For satisfiable formulas, [equality](lean/implicants/BlockEquality.lean) forces full clauses on disjoint variables.
+
 ## Allowing unlimited pieces
 
 [Multiplicity on products of positive cliques](multiplicity.md) keeps the same original-variable and signed-piece conventions. The total number of pieces is now unrestricted. The new quantity is the maximum number accepting a common solution. This can be exponential even when a single extra clause per block suffices to make a partition possible.
