@@ -46,6 +46,8 @@ The [lower estimate on the deficit](lean/ranktwo/BendUniform.lean) holds already
 
 The exact value at noninteger thresholds remains undetermined here. The constants in the deficit estimate depend on $t$. For real $T,t\to\infty$, the [logarithmic correction per unit price](lean/ranktwo/DyadLimits.lean) tends to $\ln 2$. For fixed noninteger $T\gt1$ the bounds above leave the leading constant at large $t$ open.
 
+**Large time at a fixed price.** For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
+
 ## Sharp avoidance multiplier
 
 In the [fixed-rank formulation](avoidance.md#from-probabilities-to-local-covers) of [Campos and Cheng, Conjecture 1.3](https://arxiv.org/pdf/2612.07914v1#page=3), let $\kappa$ be the entire multiplier in $p\ge\kappa q$. For rank at most two the estimate holds **if and only if** $\kappa\ge\kappa_2$, where

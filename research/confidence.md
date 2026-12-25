@@ -1,8 +1,91 @@
-# The high-confidence cost in the Park–Pham theorem
+# The high-confidence spectrum of hypergraph containment
 
-[Research guide](README.md) · [General avoidance bounds](avoidance.md) · [Independent finite check](finite/confidence.py) · [PDF](../manuscripts/probability/confidence.pdf) · [TeX](../manuscripts/probability/confidence/main.tex)
+[Research guide](README.md) · [Paper](../manuscripts/probability/confidence.pdf) · [TeX](../manuscripts/probability/confidence/main.tex) · [Lean proofs](lean/confidence) · [Finite examples](finite/spectrum.py)
 
-## Uniform sampling
+How large can the probability of missing every edge be when every cover of the edges costs at least $T$? At fixed rank, the leading coefficient is a positive integer. It counts how many minimum vertex covers can coexist in **one** system. For every $r\ge3$ it increases from $r$ to $r+1$ at price $r/(r-1)$. The last cover's excess cost gives the entire transition curve.
+
+## The extremal probability
+
+Let $H$ be a finite family of nonempty sets of size at most $r\ge1$. A cover is a family of nonempty tests such that each edge contains a test. Write $\tau_q(H)$ for the minimum cost, paying $q^{|F|}$ for test $F$. For $t\gt0$ define
+
+$$
+A_r(T,t)=\sup_{\tau_q(H)\ge T,\ 0\lt p=tq\le1}
+\Pr(W_p\text{ contains no edge of }H).
+$$
+
+The supremum includes $H$ and $q$. In the weighted model, pay $\prod_{v\in F}w_v$ with $w_v\gt0$, and sample each vertex with probability $1-e^{-tw_v}$. Denote the resulting cost and avoidance probability by $\tau_w$ and $Z(t)$. At every positive time the [two suprema coincide](lean/confidence/SpectrumStrict.lean). Using strict cost $\gt T$ gives the same value. A [cloning argument](lean/confidence/SpectrumUniform.lean) recovers the weighted bound by ordinary sampling. At $T=0$ the supremum is [one](lean/confidence/SpectrumZero.lean).
+
+## The integer at each fixed price
+
+Let $N_r(T)$ be the largest number of distinct vertex covers of weight $T$ in one weighted system with $\tau_w\ge T$. A vertex cover uses only singleton tests. Every possible test still enters the price constraint. For each fixed real $T\ge0$ and integer $r\ge1$ there are $C,c\gt0$ such that, for all sufficiently large $t$,
+
+$$
+\left|e^{tT} A_r(T,t)-N_r(T)\right|\le C e^{-ct}.
+$$
+
+The maximum defining $N_r(T)$ is [finite](lean/confidence/SpectrumIndex.lean) and [attained](lean/confidence/SpectrumRealize.lean). See the [limit and error](lean/confidence/SpectrumLimit.lean) and [uniform bounds on closed plateaux](lean/confidence/SpectrumUniformLimit.lean). The extremal instance may change with time. An expansion for each individual finite family would leave this supremum uncontrolled.
+
+| Price range | Leading coefficient |
+| --- | --- |
+| $0\le T\lt1$ | [One](lean/confidence/SpectrumCount.lean) at every rank |
+| $T=1$ | $r$ by the [unit-price theorem](lean/confidence/SpectrumProduct.lean) |
+| $r=2$, $0\le T\le4$ or any nonnegative integer $T$ | $2^{\lfloor T\rfloor}$ by the [nine-cover bound](lean/confidence/NineIndex.lean) and the [integer formula](lean/confidence/SpectrumGraph.lean) |
+| $r\ge2$, $1\le T\lt r/(r-1)$ | $r$ by the [first plateau theorem](lean/confidence/JumpThreshold.lean) |
+| $r\ge3$, $T=r/(r-1)$ and a right neighborhood | $r+1$ by the [star theorem](lean/confidence/JumpValue.lean) |
+| $r=3$, $3/2\le T\le11/7$ | [Four](lean/confidence/SpectrumTernary.lean) |
+
+**Why the graph coefficient stays at eight for $3\le T\lt4$.** If nine optima coexist, associate to each vertex the labels of the optima omitting it. The [common weight bounds](lean/confidence/NineCommon.lean) and [neighbor charges](lean/confidence/NineRows.lean) force two disjoint four-sets of labels. Each side then contains an isolated label in the graph of triples through the ninth label. This contradicts the [two-block inequality](lean/confidence/NineSide.lean). Sections 23.1–23.5 of the [paper](../manuscripts/probability/confidence.pdf#page=27) give the eight integer certificates and the classification. The formula at noninteger prices above four remains open.
+
+The function is nondecreasing and [constant on a right neighborhood](lean/confidence/SpectrumRight.lean) of each price. There are only finitely many jumps on a bounded interval. The [first price](lean/confidence/JumpThreshold.lean) at which $r+1$ optima coexist is $\theta_r=r/(r-1)$ for every $r\ge2$. For graphs, the [sharp finite-time theorem](rank-two.md) gives the exact value at every integer threshold.
+
+## Prices that move with time
+
+**Near the first jump.** For all $0\lt T\le1$ simultaneously, as $t\to\infty$,
+
+$$
+\frac{A_r(T,t)-e^{-tT}}{(1-e^{-tT})e^{-t}}
+=r-1+O_r(e^{-c_rt}),\qquad c_r=\frac1{32768(r+1)^2}.
+$$
+
+The factor $1-e^{-tT}$ matters when $T$ tends to zero. If $tT\to x$ then $e^t(A_r-e^{-tT})\to(r-1)(1-e^{-x})$. If $t(1-T)\to x$ then $e^{tT}A_r\to1+(r-1)e^{-x}$. A single edge of weights $T,1,\ldots,1$ gives the matching two terms. See the [finite inequality](lean/confidence/SpectrumUniformSecond.lean), [endpoint limits](lean/confidence/SpectrumEndpoints.lean) and [lower example](lean/confidence/SpectrumUnitLower.lean).
+
+**The first increase after one.** For $r\ge3$ there exist $c,\eta\gt0$ depending only on $r$ such that, uniformly on $1\le T\le\theta_r+\eta$,
+
+$$
+e^{tT}A_r(T,t)=r+e^{-t\max(0,r-(r-1)T)}+O_r(e^{-ct}).
+$$
+
+For $T=\theta_r-x/t$ the limit is $r+e^{-(r-1)\max(x,0)}$. At $\theta_r$, any $r+1$ optimal vertex covers have a [forced shape](lean/confidence/JumpStar.lean). One cover splits into $r$ parts of weight $1/(r-1)$. Each of the others consists of one part together with a tail of weight one. The tails are pairwise disjoint. The [upper bound](lean/confidence/JumpUpper.lean) controls simultaneous changes in the costs of all these covers.
+
+The [matching example](lean/confidence/JumpLower.lean) has $r$ edges. Edge $i$ contains $a_i$ and every $b_j$ with $j\ne i$. Just below the jump, all $b_j$ have weight one. Give every $a_i$ weight $T-1$ and add $r-(r-1)T$ to $a_1$. The set of all $a_i$ and each pair $\lbrace a_i,b_i\rbrace$ are vertex covers. Only the first pair costs more than $T$. See the [uniform estimate](lean/confidence/JumpTransition.lean), [moving limit](lean/confidence/JumpCritical.lean) and [explicit right endpoint](lean/confidence/SpectrumTransition.lean) of $11/7$ at rank three.
+
+## A finite optimization for every bounded interval
+
+Fix $M\ge0$ and let $K=N_r(M)$. For each $1\le n\le K$ take one row for each subset $D$ of $\lbrace 1,\ldots,n\rbrace$. A set of between one and $r$ rows is an edge if their union is all $n$ indices. Column $i$ consists of the rows containing $i$. Choose row weights in $[0,T+1]$.
+
+- Every cover of this row system by nonempty tests must cost at least $T$.
+- For $i\ne j$, the weight in column $i$ outside column $j$ must be at least $1/4$.
+
+Write $c_i$ for the weight of column $i$. The largest $n$ admitting $c_i=T$ for all $i$ is $N_r(T)$. Allowing the column weights to differ, maximize $\sum_i e^{-t(c_i-T)}$ over these finite tables. Denote the [attained maximum](lean/confidence/SpectrumMaximum.lean) by $E_{r,K}(T,t)$. Then, uniformly for $0\le T\le M$,
+
+$$
+-K^2 e^{-t/4}\le e^{tT}A_r(T,t)-E_{r,K}(T,t)
+\le C_{r,M}\frac{(\ln t)^2}{t}
+$$
+
+for sufficiently large $t$. The number of variables and the polynomial constraints are independent of the size of the original hypergraph. They can be very large. This is a structural reduction.
+
+| Step | Proof |
+| --- | --- |
+| Identify vertices having the same column memberships and transfer product prices | [Table](lean/confidence/SpectrumTable.lean), [lifting](lean/confidence/SpectrumLift.lean), [realization](lean/confidence/SpectrumRealize.lean) |
+| Find a bounded list of nearly optimal covers and estimate the probability left over | [Selection](lean/confidence/SpectrumCores.lean), [two exposures](lean/confidence/SpectrumRemainder.lean) |
+| Increase the prices of the remaining tests, then add one compulsory row | [Rescaling](lean/confidence/SpectrumScale.lean), [common row](lean/confidence/SpectrumCommon.lean), [loss estimate](lean/confidence/SpectrumExchange.lean) |
+| Compare both sides with the finite maximum | [Lower bound](lean/confidence/SpectrumPanelLower.lean), [two-sided estimate](lean/confidence/SpectrumPanelBound.lean), [uniform theorem](lean/confidence/SpectrumEnvelope.lean) |
+| Find the least extra cost of retaining $j$ columns | [Attainment](lean/confidence/SpectrumAttained.lean), [bounds](lean/confidence/SpectrumBracket.lean), [limits between scales](lean/confidence/SpectrumBetween.lean) |
+
+The paper also derives a description of the transition scales by rational powers. This deduction uses [Tarski–Seidenberg projection](https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf#page=27) outside Lean. The uniform approximation and the two displayed transition laws above have direct Lean proofs.
+
+## The sampling ratio at cost one half
 
 Let $H$ have nonempty edges of size at most $r\ge1$. Let $\tau_q(H)$ be the minimum cost of [a family of nonempty tests](avoidance.md), paying $q^{|F|}$ for a test $F$. For $0\lt \varepsilon\lt 1$ and $q\gt 0$, if $\tau_q(H)\ge1/2$ then
 
@@ -18,9 +101,9 @@ The implication is [`Precision.bernoulli`](lean/confidence/ConfidenceProduct.lea
 
 The lower example is elementary. Take $n$ singleton edges and $q=T/n$ with $T\gt 1/2$ close enough to $1/2$ that $cT\lt 1$. At $p=qt$ the avoidance probability is $(1-Tt/n)^n$, approaching $e^{-Tt}$ for fixed $t$. Choose the error first, then $n$ large. The work in the result is the upper estimate for arbitrary families.
 
-## Weighted sampling and the proof
+### The weighted bound
 
-Give each vertex weight $w_v\gt 0$, pay $\prod_{v\in F}w_v$ per test, and denote the minimum by $\tau_w$. Include $v$ independently with probability $1-e^{-t w_v}$. Write $Z(t)$ for the probability of avoiding all edges. If $0\le T\le\min(1/2,\tau_w)$ and $r\le2^h$, then for $t\ge0$
+If $0\le T\le\min(1/2,\tau_w)$ and $r\le2^h$, then for $t\ge0$
 
 $$
 Z(t)\le\exp(2h+13-tT).
@@ -36,7 +119,7 @@ The proof first uses the derivative of $-\ln Z(t)$ to handle moderate times at a
 | Replace a singleton, then split on whether any singleton is hit | [Exclusive links](lean/confidence/ConfidencePrivate.lean), [split](lean/confidence/ConfidenceSplit.lean), [transfer](lean/confidence/ConfidenceBoost.lean) |
 | Charge failed reductions and sum the schedule | [Retries](lean/confidence/ConfidenceRetry.lean), [induction](lean/confidence/ConfidenceInduction.lean) |
 
-## A larger cost range and near equality
+### A larger cost range and near equality
 
 For $M\ge1$, set $L=8M+\ln(1+t)$ and $B=9h+2L(1+\ln(1+t/(2L)))$. For $0\le T\le\min(M,\tau_w)$ the [relative estimate](lean/confidence/ConfidenceTensor.lean) gives $Z(t)\le\exp[-(t-2B)T]$. When $M+\ln r=o(t)$, choosing $h=\lceil\log_2 r\rceil$ yields a relative loss tending to zero in the exponent. For $M=1$ and $t\ge8B$, [the correction bound](lean/confidence/ConfidenceCorrection.lean) gives
 
@@ -46,34 +129,10 @@ $$
 
 [`Precision.stability`](lean/confidence/ConfidenceStability.lean) describes near equality under additional separation and slack inequalities. It supplies a set of singletons, bounds the price of covering what remains and controls the probability of a mismatch with simply missing those singletons. Inspect the finite hypotheses before passing to a limit. The statement does not classify all equality cases at cost one.
 
-## The first two terms of the worst probability
-
-For fixed $r\ge1$ and $0\lt T\le1$, let $A_r(T,t)$ be the supremum of the Bernoulli avoidance probability over all finite instances with rank at most $r$, $\tau_q(H)\ge T$ and $p/q=t$. The ground set, edges, $q$ and $p$ may depend on $t$. Then
-
-$$
-\lim_{t\to\infty}e^t\left(A_r(T,t)-e^{-tT}\right)=r-1 .
-$$
-
-At $T=1$ the terms coincide and the leading coefficient is $r$. Below one, the same statement holds with strict cost $\gt T$. Read the [definition and two-sided estimate](lean/confidence/PeakSupremum.lean), the [limit](lean/confidence/PeakLimit.lean) and its [consequence for confidence levels](lean/confidence/PeakInversion.lean). A single fixed hypergraph need not realize the limit.
-
-**Finite version.** If $0\lt z\le1/64$, $rz\le1$, $tz^{20}\ge8192(r+1)$ and $T\in[z,1-2z^2]\cup\lbrace 1\rbrace$, then
-
-$$
-r-1-3z\le e^t\left(A_r(T,t)-e^{-tT}\right)\le r-1+10z .
-$$
-
-The time requirement is large. The estimate leaves a gap for moving costs just below one. The upper bound also holds for the weighted avoidance probability with $\tau_w(H)\ge T$.
-
-**Why the coefficient is attainable.** Use all transversals of disjoint classes of sizes $\lfloor Tn\rfloor+1,n,\ldots,n$ with $q=1/n$, $p=t/n$. A uniform transversal certifies the cost lower bound. At fixed $t$ the chance of missing a class tends to $1-(1-e^{-tT})(1-e^{-t})^{r-1}$ as $n$ increases. See the [finite construction](lean/confidence/PeakBoxes.lean) and [estimates](lean/confidence/PeakMatch.lean).
-
-**Why it is an upper bound.** Give singleton tests a small [discount](lean/confidence/PeakDiscount.lean). When the minimizing family has enough singleton mass, avoiding all those sites accounts for at most the first exponential plus a small error. Hitting one site forces a lower-rank link to be avoided. At cost near one it is crucial to keep the original avoidance event in this induction. A [weighted hit count](lean/confidence/PeakCount.lean) and its [exponential moment](lean/confidence/PeakMoment.lean) make that possible. When the singleton mass is small, comparing the discounted and inflated optima pays for the full estimate. See the [joint induction](lean/confidence/PeakPartners.lean), the [second term](lean/confidence/PeakSecondary.lean) and [small-instance checks](finite/correction.py).
-
-For $h\ge12$, $r\le 2^h$ and $d_h=4h+O(1)$ as specified in [the delay estimate](lean/confidence/PeakDelay.lean), the [all-time estimate](lean/confidence/PeakPolynomial.lean) gives $Z(t)\le e^{-t\tau_w(H)}+e^{4d_h-t}$ for every $t\ge0$. The absolute constant is large. For $\tau_w(H)\gg1$ the error can dominate the first term, so this gives no uniform large-cost exponent.
-
-For rank at most two, [the exact bound at every positive time](rank-two.md) gives $A_2(m,t)=(2e^{-t}-e^{-2t})^m$ at each nonnegative integer $m$. At a noninteger threshold $T$ the logarithmic deficit from the same formula with exponent $T$ has order $\operatorname{dist}(T,\mathbb Z)$ at fixed $t$.
+For $h\ge12$, $r\le 2^h$ and $d_h$ as in the [delay estimate](lean/confidence/PeakDelay.lean), the [all-time estimate](lean/confidence/PeakPolynomial.lean) gives $Z(t)\le e^{-t\tau_w}+e^{4d_h-t}$. This additive error suffices for the local estimates in the finite reduction, even though it can dominate the main term at large prices.
 
 ## Context and limitations
 
-[Park and Pham](https://arxiv.org/abs/2203.17207) proved the expectation-threshold theorem. [Bell, Theorem 3](https://arxiv.org/pdf/2210.03691#page=2) already obtained the optimal order in both parameters. [Tran and Vu, Section 4](https://arxiv.org/pdf/2303.02144#page=5) also give an error-dependent bound and a slightly smaller asymptotic rank coefficient in their regime. An [aiXiv draft](https://aixiv.online/abs/2612.02573) discusses explicit constants. The comparison here concerns the confidence coefficient and the two-term supremum.
+[Park and Pham](https://arxiv.org/abs/2203.17207) proved the expectation-threshold theorem. [Bell, Theorem 3](https://arxiv.org/pdf/2210.03691#page=2) already obtained the optimal order in both parameters. [Tran and Vu, Section 4](https://arxiv.org/pdf/2303.02144#page=5) also give an error-dependent bound and a slightly smaller asymptotic rank coefficient in their regime. An [aiXiv draft](https://aixiv.online/abs/2612.02573) discusses explicit constants. The sharp confidence coefficient concerns the error term at cost one half.
 
 A bound at cost $1/2$ cannot by itself give an exponent proportional to an arbitrarily large cover cost. Nor does a high-time limit prove a finite multiplier of order $\log r$ uniformly over that cost. See the [scope of our estimates and the separate announcement for avoidance](avoidance.md#open-range).

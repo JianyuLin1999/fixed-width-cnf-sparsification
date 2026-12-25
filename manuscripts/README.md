@@ -62,11 +62,11 @@ A simultaneous criterion at every step with bounded omissions. The process and c
 
 [TeX](probability/universality/main.tex) · [Details](../research/universality.md) · Lean [`EdgeOrders.process`](../research/lean/universality/OrdersGraph.lean)
 
-### [Sharp High-Confidence Bounds for Hypergraph Containment](probability/confidence.pdf)
+### [The High-Confidence Spectrum of Hypergraph Containment](probability/confidence.pdf)
 
-An optimal coefficient for the failure probability and a two-term expansion at fixed rank and cost threshold $0\lt T\le1$.
+The integer leading coefficient at every fixed price, a uniform finite optimization for moving prices and two explicit transition laws. At cost one half, the natural logarithm of inverse failure probability has optimal coefficient two in the sampling ratio.
 
-[TeX](probability/confidence/main.tex) · [Details](../research/confidence.md) · Lean [`Precision.coefficient`](../research/lean/confidence/PeakLimit.lean)
+[TeX](probability/confidence/main.tex) · [Details](../research/confidence.md) · Lean [`Spectrum.all_prices`](../research/lean/confidence/SpectrumEnvelope.lean)
 
 ### [Sharp Avoidance Bounds for Graphs at a Given Cover Price](probability/rank-two.pdf)
 

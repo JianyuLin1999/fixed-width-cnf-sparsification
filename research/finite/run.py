@@ -14,6 +14,7 @@ tests = (
     "lifts",
     "implicants",
     "confidence",
+    "spectrum",
     "correction",
     "universality",
     "restriction",

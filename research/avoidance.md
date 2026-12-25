@@ -1,6 +1,6 @@
 # Integral covers, avoidance and containers
 
-[Research guide](README.md) · [Application to universality](universality.md) · [Sharp confidence coefficient](confidence.md) · [Bounds](../manuscripts/containers/bounds.pdf) · [Supplements](../manuscripts/README.md#integral-covers-and-containers)
+[Research guide](README.md) · [Application to universality](universality.md) · [High-confidence spectrum](confidence.md) · [Bounds](../manuscripts/containers/bounds.pdf) · [Supplements](../manuscripts/README.md#integral-covers-and-containers)
 
 Let $H$ be a hypergraph on $W$, with $N=|W|$, no empty edge, and edges of size at most $r$. A test is a nonempty set of vertices. A cover is a family of tests such that every edge contains at least one test. For $q\gt 0$ let
 

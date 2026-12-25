@@ -215,13 +215,36 @@ $$
 
 [Bell 定理 3](https://arxiv.org/pdf/2210.03691#page=2) 已确定最优量级。这里确定的是失败概率项的最优系数 $2$。秩项的最优系数仍未由此确定。
 
-记 $A_r(T,t)$ 为固定采样比 $t$、秩至多 $r$、费用至少 $T$ 时避边概率的上确界。固定 $r\ge1$ 和 $0\lt T\le1$，当 $t\to\infty$ 时，
+记 $A_r(T,t)$ 为固定采样比 $t$、秩至多 $r$、费用至少 $T$ 时避边概率的上确界，允许系统和 $q$ 随 $t$ 改变。[普通采样与加权模型](lean/confidence/SpectrumStrict.lean)给出同一个上确界，严格费用门槛也适用。
+
+**固定费用下的整数系数。** 固定 $r\ge1$ 和 $T\ge0$。在一个加权系统中，要求任何测试覆盖都至少花费 $T$。记 $N_r(T)$ 为同一系统中费用恰好为 $T$ 的不同顶点覆盖数所能达到的最大值。这个[最大值可以取到](lean/confidence/SpectrumRealize.lean)。存在依赖于 $r,T$ 的 $c\gt0$，使得[归一化上确界](lean/confidence/SpectrumLimit.lean)满足
 
 $$
-A_r(T,t)=e^{-tT}+(r-1+o(1))e^{-t}.
+e^{tT}A_r(T,t)=N_r(T)+O_{r,T}(e^{-ct}).
 $$
 
-**秩二的精确值。** 允许单点边和二元边，按 $p=tq$ 独立采样，对有限图与公共价格 $q$ 一起取上确界。固定任意 $t\gt0$，无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，每个非负整数门槛 $m$ 都满足
+$N_r(T)$ 为右连续阶梯函数，在有界区间内只有有限个跳点。固定费用上界 $M$，允许 $T$ 在 $[0,M]$ 内随 $t$ 任意变化。一个[有限维最大化问题](lean/confidence/SpectrumEnvelope.lean)可以一致逼近归一化上确界，误差为 $O_{r,M}((\ln t)^2/t)$。变量个数与原超图大小无关，仍可能很大。[论文](../manuscripts/probability/confidence.pdf)中关于有理数幂过渡尺度的推论还使用了 Lean 之外的实代数几何定理。
+
+**两个显式公式。** 对所有 $0\lt T\le1$，[第二项估计](lean/confidence/SpectrumUniformSecond.lean)一致成立，即使 $T$ 趋于零也适用。可取 $c_r=1/(32768(r+1)^2)$。
+
+$$
+A_r(T,t)=e^{-tT}+(1-e^{-tT})e^{-t}
+\left(r-1+O_r(e^{-c_rt})\right).
+$$
+
+对所有 $r\ge2$，系数 $N_r(T)$ 在 $1\le T\lt r/(r-1)$ 上恒为 $r$。系数首次超过 $r$ 的[临界价格](lean/confidence/JumpThreshold.lean)恰好是 $\theta_r=r/(r-1)$。秩二在这里升至四。对 $r\ge3$，系数只增加一，且同时达到最优的 $r+1$ 个点覆盖必有[星形结构](lean/confidence/JumpStar.lean)。中心被等分成 $r$ 片。每个叶子由其中一片和权重为一的尾部组成，尾部互不相交。
+
+对 $r\ge3$，存在只依赖于 $r$ 的 $\eta,c\gt0$，使得 $1\le T\le\theta_r+\eta$ 上有[一致估计](lean/confidence/JumpTransition.lean)
+
+$$
+e^{tT}A_r(T,t)=r+e^{-t\max(0,r-(r-1)T)}+O_r(e^{-ct}).
+$$
+
+取 $T=\theta_r-x/t$，固定实数 $x$，则[极限](lean/confidence/JumpCritical.lean)为 $r+e^{-(r-1)\max(x,0)}$。从左边接近跳点时，最后一个覆盖比其他覆盖多花 $r-(r-1)T$，这决定了它能贡献的概率。秩三时[右端点](lean/confidence/SpectrumTransition.lean)可取 $11/7$。
+
+**秩二的渐近系数。** 对所有实数 $0\le T\le4$，有 $N_2(T)=2^{\lfloor T\rfloor}$。难点是证明[同一系统中有九个不同的最优点覆盖时，费用至少为四](lean/confidence/NineIndex.lean)。[论文第 23.1 至 23.5 节](../manuscripts/probability/confidence.pdf#page=27)给出了八份整数证书和覆盖全部情况的分类证明。三个互不相交的单位权边加上补足费用的必选点，在 $3\le T\lt4$ 上达到八。该公式对任意非负整数也成立，大于四的一般非整数费用仍待解决。
+
+**秩二的有限时间精确值。** 允许单点边和二元边，按 $p=tq$ 独立采样，对有限图与公共价格 $q$ 一起取上确界。固定任意 $t\gt0$，无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，每个非负整数门槛 $m$ 都满足
 
 $$
 A_2(m,t)=(2e^{-t}-e^{-2t})^m.

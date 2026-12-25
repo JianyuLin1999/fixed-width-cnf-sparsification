@@ -35,7 +35,7 @@ When $k$ grows, the choice $\varepsilon=k^{-k}$ forces $C$ to grow at least as f
 | [What does rounding cost at fixed prices?](research/rounding.md) | For rank $r$ and fractional tests of size at most $k$, an integral cover costs at most $O(r\ln(2k))$ times as much, with no budget limit. Complete families require a factor approaching $r$. |
 | [Which minimal remainders persist under thinning?](research/persistence.md) | The loss relative to the weighted boundary starts with one-for-two exchanges. It vanishes exactly for matroid independence. At fixed positive parameters, spanning stars maximize the ratio to the cubic term. |
 | [Can one edge predict the cost after sampling?](research/restriction.md) | When $r/2^m\to c\in(0,\infty)$, a single edge underestimates the price needed for all families of rank at most $r$ by a factor of order $\ln m$. |
-| [How much sampling gives high confidence?](research/confidence.md) | At cover cost at least $1/2$, the optimal penalty in the sampling ratio for failure probability $\eta$ is $2\ln(1/\eta)$ up to an additive term depending on rank. |
+| [How does cover price affect high-confidence sampling?](research/confidence.md) | At fixed rank and price $T$, the supremum of the avoidance probability is asymptotic to $N e^{-tT}$ as the sampling ratio $t$ grows. The integer $N$ counts simultaneous optima. For every $r\ge3$ it jumps from $r$ to $r+1$ at $T=r/(r-1)$. |
 | [What is the worst avoidance probability for a graph?](research/rank-two.md) | At integer cover price threshold $m$ and any $t=p/q\gt0$, the supremum is $(2e^{-t}-e^{-2t})^m$. At fixed $t$ the log deficit from this curve for real thresholds has order the distance to an integer. |
 
 ## Proofs and examples

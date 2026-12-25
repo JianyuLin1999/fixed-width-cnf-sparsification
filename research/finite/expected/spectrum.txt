@@ -1,0 +1,25 @@
+rank 2 vertices 5 labelled 1450 orbits 53 weighted representatives 12879
+mixed strictly cheaper 726 compressed 12153 multiple pure optima 2987 max multiplicity 6
+rank 3 vertices 5 labelled 6893 orbits 179 weighted representatives 43497
+mixed strictly cheaper 4372 compressed 39125 multiple pure optima 11296 max multiplicity 10
+rank 3 moving prices 67 exact rational comparisons
+rank 3 private and shared profiles 27 all orders 6
+rank 4 moving prices 67 exact rational comparisons
+rank 4 private and shared profiles 81 all orders 24
+rank 5 moving prices 67 exact rational comparisons
+rank 5 private and shared profiles 243 all orders 120
+rank 6 moving prices 67 exact rational comparisons
+rank 6 private and shared profiles 729 all orders 720
+nine fork cost 8 gain 32 compatible rows 216
+nine cycle cost 1 gain 4 compatible rows 217
+nine chain cost 6 gain 24 compatible rows 196
+nine cross cost 1 gain 4 compatible rows 199
+nine link cost 8 gain 32 compatible rows 205
+nine split cost 10 gain 40 compatible rows 204
+nine opposite cost 4 gain 16 compatible rows 196
+nine side cost 2 gain 8 compatible rows 202
+nine split refinements 2048
+nine opposite refinements 16
+nine one block 1024 triple families
+nine two blocks 4096 pairs of triple families
+PASS
