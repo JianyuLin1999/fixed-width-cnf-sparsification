@@ -68,11 +68,11 @@ An optimal coefficient for the failure probability and a two-term expansion at f
 
 [TeX](probability/confidence/main.tex) · [Details](../research/confidence.md) · Lean [`Precision.coefficient`](../research/lean/confidence/PeakLimit.lean)
 
-### [A Sharp Cost Correction for Avoiding Edges in Rank Two](probability/rank-two.pdf)
+### [Sharp Avoidance Bounds for Graphs at a Given Cover Price](probability/rank-two.pdf)
 
-The sharp large-time correction for all graphs and the exact supremum at every positive time for bipartite graphs with integer price threshold.
+A sharp inequality at every positive time for arbitrary weighted graphs, its equality cases, and the order of the deficit between integer prices. The sharp avoidance multiplier in the density formulation is determined on [page 23](probability/rank-two.pdf#page=23).
 
-[TeX](probability/rank-two/main.tex) · [Details](../research/rank-two.md) · Lean [`Pair.integer`](../research/lean/ranktwo/PairExact.lean) · [`Dyad.fixed_integer`](../research/lean/ranktwo/DyadLimits.lean)
+[TeX](probability/rank-two/main.tex) · [Details](../research/rank-two.md) · Lean [`Exact.weighted`](../research/lean/ranktwo/EdgeWeighted.lean) · [`Exact.equality`](../research/lean/ranktwo/EdgeEquality.lean) · [`Exact.integer`](../research/lean/ranktwo/EdgeExact.lean) · [`Gap.order`](../research/lean/ranktwo/BendWorst.lean)
 
 
 ## Integral covers and containers

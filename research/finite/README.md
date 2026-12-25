@@ -10,7 +10,7 @@ python3 run.py --only confidence
 python3 run.py
 ~~~
 
-The driver reruns twenty-seven programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns twenty-eight programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -39,6 +39,7 @@ The driver reruns twenty-seven programs and compares their output with the [refe
 | [core_cases](core_cases.py) | All 7,580 nonempty downsets on five labelled vertices, two-intensity comparisons and link costs for four choices of time |
 | [multiplicity](multiplicity.py) | Every nonempty signed 2-CNF relation on four variables, exact covers and partitions for 41 positive inputs, and concrete product constructions on up to twelve variables |
 | [stars](stars.py) | All 65,536 subsets of the four-cube, star products at every positive saving, and the 382-piece partition on twenty variables |
+| [ranktwo](ranktwo.py) | Integral price, equality components and a walk estimate on weighted graphs, plus the occupied-set inequality on all four-point downsets |
 | [dyad](dyad.py) | Weighted simple graphs on four and five points, exact test prices, the derivative identity and a finite-intensity comparison |
 | [transport_pairs](transport_pairs.py) | All 512 incidence matrices of size 3 by 3, 51,200 weighted instances, maximum flows, avoidance bounds and the six-cycle identity |
 
@@ -62,7 +63,9 @@ The [multiplicity transcript](expected/multiplicity.txt) counts labelled graphs 
 
 The [second width-two test](expected/stars.txt) compares the Hall condition to direct representability. First, compute disjoint covers from all signed relations at budget three. Second, count unions of two such covers by subset inversion. All remaining targets have a point missed by every sound piece, even with unbounded load. On twenty variables the program checks the given boxes by packed truth tables. The [Lean checker for the boxes](../lean/multiplicity/TilingCertificate.lean) uses a recursive partition test independent of the Python calculation.
 
-The [rank-two calculation](expected/dyad.txt) uses one representative of each unlabelled simple graph and tries every assignment of the listed weights on that representative. It uses integer arithmetic throughout. The all-time inequality with integral price remains open here on arbitrary graphs. The [bipartite calculation](expected/transport_pairs.txt) compares an augmenting-path algorithm with direct enumeration of all sets of singleton purchases. It checks exact powers for both the total flow and individual column loads. See [the rank-two note](../rank-two.md).
+**Rank two.** The [all-graphs calculation](expected/ranktwo.txt) checks the sharp bound and both directions of the equality classification for 510,976 labelled weighted systems at two times. On four points it includes every subset of forbidden singleton sites alongside every graph. On five points it tests pairs only. For graphs without singleton edges it also counts common neighbours and ordered walks that fail to close, including repeated vertices. A separate test makes 10,688 comparisons for arbitrary site sets in nonempty four-point downsets.
+
+The [derivative calculation](expected/dyad.txt) uses one representative of each unlabelled simple graph and tries every assignment of the listed weights on that representative. It uses integer arithmetic throughout. The [bipartite calculation](expected/transport_pairs.txt) compares an augmenting-path algorithm with direct enumeration of all sets of singleton purchases. It checks exact powers for both the total flow and individual column loads. See [the rank-two note](../rank-two.md).
 
 **Persistent remainders.** The [exact calculation](expected/persistence.txt) forms minimal differences at both observations and computes the correction independently from cores and exchanges. It tests all families of minimal nonempty edges on three and four points and all simple graphs on five points, including unequal parameters and ties. It also checks redundant edges and a family with two edges meeting in one point. See the [extremal theorem](../persistence.md).
 

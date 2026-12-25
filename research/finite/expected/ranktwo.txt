@@ -1,0 +1,6 @@
+downsets 167 local comparisons 10688 strict 1500
+vertices 4 singleton patterns 16 numerators (1, 2, 3, 4) d 3
+systems 262144 | nonintegral price 183724 | equality at positive price 211 | comparisons 524288
+vertices 5 singleton patterns 1 numerators (1, 2, 3) d 2
+systems 248832 | nonintegral price 131530 | equality at positive price 660 | comparisons 497664
+PASS

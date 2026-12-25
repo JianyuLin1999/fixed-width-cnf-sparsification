@@ -221,8 +221,16 @@ $$
 A_r(T,t)=e^{-tT}+(r-1+o(1))e^{-t}.
 $$
 
-[秩二的任意费用界](rank-two.md)表明，固定正整数 $m$ 时有 $A_2(m,t)=(2^m+o(1))e^{-tm}$。当 $T$ 和 $t$ 同时趋于无穷时，每单位费用的对数修正趋于 $\ln 2$。固定非整数 $T\gt 1$ 的精确首项仍有缺口。
+**秩二的精确值。** 允许单点边和二元边，按 $p=tq$ 独立采样，对有限图与公共价格 $q$ 一起取上确界。固定任意 $t\gt0$，无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，每个非负整数门槛 $m$ 都满足
 
-[双部图的精确界](rank-two.md#the-exact-bipartite-coefficient)适用于所有 $t\gt0$。普通采样取 $p=tq$，对有限双部图和公共价格 $q$ 一起取上确界。无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，正整数门槛 $m$ 对应的值都是 $(2e^{-t}-e^{-2t})^m$。在门槛 $3/2$ 处，[六环](lean/ranktwo/PairSixLaw.lean)对每个正时间都严格优于把费用拆成两个完全双部图的构造。一般图上，分数打包值可以低于整数覆盖费用，有限时间的整数费用界仍有缺口。
+$$
+A_2(m,t)=(2e^{-t}-e^{-2t})^m.
+$$
+
+[加权定理](rank-two.md)允许不同的正顶点权重，顶点 $v$ 以概率 $1-e^{-tw_v}$ 入样。费用为 $\tau_w$ 时，避边概率至多为 $(2e^{-t}-e^{-2t})^{\tau_w}$。[等号条件](lean/ranktwo/EdgeEquality.lean)是去掉孤立点后，各连通分量均为完全双部图，且每一侧的总权重都等于 $1$。
+
+对任意实数 $T\ge0$，设 $g(t)=-\ln(2e^{-t}-e^{-2t})$。固定 $t\gt0$ 时，[对数差额](lean/ranktwo/BendWorst.lean) $-\ln A_2(T,t)-g(t)T$ 与 $T$ 到最近整数的距离同阶，比较常数只依赖 $t$。非整数门槛的精确值仍待确定。在 $T=3/2$ 处，[六环](lean/ranktwo/PairSixLaw.lean)对每个正时间都严格优于两个完全双部图的矩形构造。
+
+**秩二的避让乘数。** 在 Campos–Cheng 的密度条件 $\tau_q(H)\ge4\delta qN$ 下，记 $\kappa$ 为 $p\ge\kappa q$ 中的整个乘数。秩至多二时，避让估计对所有实例成立，当且仅当 $\kappa$ 不小于方程 $4g(\kappa)=\kappa$ 的唯一正根。该根[严格位于](lean/ranktwo/EdgeCritical.lean) $0.33105960$ 与 $0.33105961$ 之间。[只检验任意小价格](lean/ranktwo/EdgeCutoff.lean)也得到相同门槛。这个推论没有给出一般秩的对数乘数。
 
 [查找对应声明](index.md) · [检验小规模实例](finite/README.md) · [复核 Lean 证明及外部前提](verification.md)

@@ -166,7 +166,7 @@ Read the stronger [`route`](lean/methods/BarrierMaps.lean) statement for the cha
 
 **A simpler version for applications.** For integers $j,h\ge1$ with $N\le2^j$ and $r\le2^h$, the sufficient condition $4096 jh q\le p\le1$ yields $Z_H(p)\le\exp[-p\tau_q(H)/(3q)]$. [`RatioBound.logarithms`](lean/avoidance/RatioScale.lean) is the version used in the [random graph application](universality.md).
 
-For rank at most two there is also [an estimate with a sharp correction term at high sampling intensities](rank-two.md). Its time threshold is independent of the cost.
+For rank at most two and $t=p/q\gt0$, the [sharp inequality for all graphs](rank-two.md) gives $Z_H(p)\le (2e^{-t}-e^{-2t})^{\tau_q(H)}$. The [integer threshold formula](lean/ranktwo/EdgeExact.lean) holds for the supremum over all finite graphs and common prices at that ratio. In the fixed-rank formulation below the [best avoidance multiplier](rank-two.md#sharp-avoidance-multiplier) at rank two lies strictly between $0.33105960$ and $0.33105961$.
 
 ## From probabilities to local covers
 

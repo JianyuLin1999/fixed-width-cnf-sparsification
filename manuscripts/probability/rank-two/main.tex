@@ -6,21 +6,21 @@
 \definecolor{accent}{HTML}{116966}
 \definecolor{shade}{HTML}{577281}
 \definecolor{ruleline}{HTML}{BCCFD2}
-\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={A sharp cost correction in rank two}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Sharp avoidance bounds for graphs at a given cover price}]{hyperref}
 \providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
 \providecommand{\pandocbounded}[1]{#1}
 \setcounter{secnumdepth}{-1}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}A sharp cost correction in rank two\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
-\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}For independent verification\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
-\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{.9ex}{\large\bfseries\color{ink}}}
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Sharp avoidance bounds for graphs\hfil\textsf{INTEGRAL COVERS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}Independent sets and cover prices\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{1.5ex}{\large\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
 \makeatother
 \pagestyle{draft}
-\setlength{\parskip}{.53em plus .1em minus .1em}
+\setlength{\parskip}{.76em plus .1em minus .1em}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
-\linespread{1.19}\selectfont
+\linespread{1.30}\selectfont
 \raggedbottom
 \clubpenalty=4000
 \widowpenalty=4000
@@ -28,267 +28,708 @@
 \begin{document}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\Exp}{\mathbb E}
-\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
-\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
-\newcommand{\cs}{\href{https://link.springer.com/article/10.1007/s00493-026-00214-1}{[CS]}}
 \newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
-\newcommand{\Ind}{\mathcal I}
 \newcommand{\e}{\mathrm e}
+\newcommand{\1}{\mathbf 1}
 \newcommand{\lean}[1]{{\small\texttt{#1}}}
-\newcommand{\bd}{\partial}
-\newcommand{\fee}{\Phi}
-\newcommand{\ind}{\mathcal I}
-\newcommand{\dset}{\mathcal K}
-\newcommand{\init}{\mathcal H}
-\newcommand{\sm}{\mathcal B}
-\newcommand{\mins}{\mathcal M}
-\newcommand{\cov}{\tau}
-\newcommand{\sig}{\rho}
-\newcommand{\A}{\mathcal A}
-\newcommand{\Lin}{\mathop{\rm Link}}
-\newcommand{\gam}{\pi}
+\newcommand{\prooflink}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/ranktwo/#1.lean}{\lean{#2}}}
 \newcommand{\ep}[1]{\vfill{\raggedright\footnotesize\color{shade}#1\par}}
+\newcommand{\defect}{\mathcal E}
+\newcommand{\ad}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\sm}{\setminus}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\nn}{\varnothing}
+\newcommand{\nnz}{\mathbb Z}
+\newcommand{\calL}{\mathcal L}
 
-\newcommand{\on}[1]{\operatorname{#1}}
-\newcommand{\emp}[1]{\textbf{\color{accent}#1}}
-\newcommand{\nb}{N}
-\newcommand{\low}{\mathcal L}
-\newcommand{\ill}{\mathcal C}
-\newcommand{\fre}{\mathcal I}
-\newcommand{\sur}{Z}
-\newcommand{\price}{\tau}
-\newcommand{\dgm}{\mathcal G}
-\newcommand{\proc}{\mathcal D}
-\newcommand{\status}{\color{shade}\footnotesize}
-{\small\color{accent}\textsf{\textbf{RANK TWO}\quad/\quad INTEGRAL COVERS}}\par
-{\LARGE\bfseries\color{ink}\raggedright A sharp cost correction for avoiding edges in rank two\par}
-\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{3pt}
+{\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad INDEPENDENT SETS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Sharp avoidance bounds for graphs\\at a given cover price\par}
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
 
-Give each vertex $v$ of a finite set $V$ a weight $w_v>0$. Each edge of $H$ consists of one or two vertices. A family of nonempty tests covers $H$ if every edge contains a test. Its cost is the sum over tests of the products of their vertex weights. Write $\tau_w$ for the minimum cost. In particular, buying a vertex costs $w_v$ and buying a pair costs $w_v w_u$. We allow $\tau_w$ to be arbitrarily large.
+How likely is it that a random set contains no edge of a graph? We give a sharp upper bound in terms of the least cost of covering the edges by vertices and individual pairs. We characterize all weighted equality cases. For ordinary sampling we determine the supremum at every integer price threshold and the order of the logarithmic deficit between integers.
 
-Independently include $v$ with probability $1-e^{-t w_v}$. Let $Z(t)$ be the probability that the resulting set contains no edge. All logarithms are natural.
+\section{1. The weighted inequality}
 
-\parhead{Theorem A.} For $0<z\le1/16$ and $t\ge(10^4/z^2)^4$,
+Let $H$ be a family of singletons and pairs on a finite set $V$. Give $i$ a weight $w_i>0$ and write $w(S)=\sum_{i\in S}w_i$. We can buy a vertex $i$ for $w_i$ or a pair $ij$ for $w_iw_j$. Each edge must contain a purchase. The minimum total cost is
 \[
-\boxed{\quad Z(t)\le\exp\bigl(-(t-\log 2-4z)\tau_w\bigr).\quad} \tag{1}
+ \tau=\tau_w(H)=\min_{S}\left\{w(S)+
+     \sum_{\substack{ij\in H\\ i,j\notin S}}w_iw_j\right\},
 \]
-Thus the error beyond $\log 2$ is $O(t^{-1/8})$, uniformly in the instance and the cost. One edge on two vertices of unit weight has $\tau_w=1$ and $Z(t)=e^{-t}(2-e^{-t})$. Taking disjoint copies shows that the correction $\log 2$ per unit cannot be decreased, even at arbitrarily large integer costs.
+where $S$ contains all vertices forbidden by singletons. Each pair is counted once. There is no upper limit on the cost.
 
-\parhead{Why the scale matters.} At bounded costs up to one, a separate two-term estimate already gives the correct asymptotics for every fixed rank. An additive error of order $e^{-t}$ in a probability estimate can exceed its leading term by an arbitrarily large factor at higher cost. Here the bound controls the logarithm divided by the cost, all the way to unbounded cost.
+Form $X$ by including $i$ independently with probability $1-e^{-tw_i}$. Write $Z(t)$ for the probability that $X$ is legal, meaning it contains no edge of $H$.
 
-\parhead{Theorem C, page~\pageref{finite}.} For bipartite graphs and every $t>0$, the exact coefficient is $t-\log(2-e^{-t})$. For general graphs (1) is asymptotic and its numerical threshold is very large.
-
-For ordinary sampling with probability $p$ and a common weight $q$, fix $p/q=t$. Among all bipartite graphs of price at least the positive integer $m$, the supremum over the graph and $q$ is
+\parhead{Theorem A.} For every $t\ge0$,
 \[
-                  (2e^{-t}-e^{-2t})^m.
+           \boxed{\quad Z(t)\le (2e^{-t}-e^{-2t})^\tau.\quad}        \tag{1}
 \]
-The value stays the same for price strictly greater than $m$. At noninteger prices a six-cycle separates two natural constructions.
+For $t>0$ equality holds exactly when, after deleting isolated vertices, $H$ is a disjoint union of complete bipartite graphs with total weight one on each side of each component. The number of these components is then $\tau$.
 
-\ep{Formal namespace \lean{Flagship.Containers.Routing.Precision.Dyad}. Theorem A is \lean{large\_time}, with a general lower bound $T\le\tau_w$.}
+\ep{The formal statements \prooflink{EdgeWeighted}{Exact.independent} and \prooflink{EdgeEquality}{Exact.equality} also allow a prescribed lower bound on the cost. The equality condition includes the empty graph.}
 
 \newpage
-\section{Ordinary sampling and the supremum}
+\section{2. Integer thresholds and the gap between them}
 
-For $q>0$, take $w_v=q$ for all $v$. Write $\tau_q$ for the same price and now use ordinary independent sampling with probability $p\in[0,1]$. For $t>0$ and $T\ge0$ write $A_2(T,t)$ for the supremum of the avoidance probability over all finite instances with $p/q=t$ and $\tau_q\ge T$. The supremum allows $q$ and the graph to vary. All the conclusions below also hold with the strict condition $\tau_q>T$.
+Give all vertices the same price $q>0$, include them independently with probability $p=tq\le1$, and fix $t>0$. Write $A_2(T,t)$ for the supremum of the probability of a legal sample over all such $q$ and finite $H$ of rank at most two with $\tau_q(H)\ge T$. Here rank means maximum edge size. All statements about $A_2$ hold also with the strict requirement $\tau_q(H)>T$.
 
-\parhead{Theorem B.} Put $T=m+x$ where $m$ is a nonnegative integer and $0\le x<1$. At the parameters of Theorem A,
+Set
 \[
- (2-e^{-t})^m\ \le\ e^{tT} A_2(T,t)\ \le\ \exp\bigl((\log 2+4z)T\bigr).
- \tag{2}
+ b(t)=\log(2-e^{-t}),\quad g(t)=t-b(t),\quad
+ \Delta(T)=\ad(T,\nnz).
 \]
-For each fixed positive integer $m$ this gives
+Logarithms are natural. The base in (1) is $e^{-g(t)}$.
+
+\parhead{Theorem B.} For every integer $m\ge0$,
 \[
- A_2(m,t)=(2^m+o(1))e^{-tm}.
- \tag{3}
+                 A_2(m,t)=(2e^{-t}-e^{-2t})^m.                   \tag{2}
 \]
-More generally, as $t\to\infty$,
+More generally, let $T=m+x$, $0\le x<1$. Put $h=1-e^{-t}$. There is an explicit $\gamma(t)>0$, independent of $m,x$, such that
 \[
- t+\frac{\log A_2(T,t)}{T}\ \longrightarrow\ \log 2
- \tag{4}
+ \boxed{\ \gamma(t)\Delta(T)
+ \le -\log A_2(T,t)-g(t)T
+ \le \frac{th^2}{1+h}\,x(1-x).\ }                                   \tag{3}
 \]
-uniformly over all positive integers $T$. The same limit holds along every real $T=T(t)\to\infty$. The two conditions on the price can be interchanged at each time in (4).
+The left inequality also holds with $A_2(T,t)$ replaced by $Z(t)$ for any weighted instance of price at least $T$.
 
-\parhead{Proof of the upper bound.} The ordinary sample contains a coupled sample with inclusion probability $1-e^{-tq}=1-e^{-p}\le p$. Avoidance is decreasing. Apply (1) and use $\tau_q\ge T$. We prove the matching examples on page \pageref{boxes}.
+Since $x(1-x)$ lies between $\Delta(T)/2$ and $\Delta(T)$, this fixes the order in $T$ for each positive time. Equality classification in (1) alone would allow a sequence of graphs of growing order to approach the bound at a noninteger threshold. The uniform lower bound in (3) rules this out.
 
-At a fixed noninteger $T>1$, (2) leaves a gap between the limiting lower coefficient $2^m$ and the upper coefficient $2^{m+x}$. The factor is less than two. Even for integer $T$ depending on $t$, (4) alone does not imply a multiplicative error tending to one in (3) without a restriction on the growth of $T$.
+At price $3/2$ a six-cycle improves strictly on the rectangular construction used for the right inequality. The exact value at this threshold remains undetermined.
 
-\ep{The formal statements are \lean{sampling}, \lean{bracket\_rank\_two}, \lean{fixed\_integer}, \lean{integer\_law} and \lean{growing\_law}. The supremum and its strict variant are defined by \lean{Precision.worst}.}
+\parhead{A consequence for avoidance.} For the density condition of Campos and Cheng, the exact threshold on the sampling ratio in rank two lies between $0.33105960$ and $0.33105961$. Section 23 gives the criterion and its algebraic form.
+
+\ep{See \prooflink{EdgeExact}{Exact.integer}, \prooflink{BendUniform}{Gap.uniform}, \prooflink{BendWorst}{Gap.two\_sided} and \prooflink{BendWorst}{Gap.order}. The dependence of $\gamma$ on $t$ is deliberately conservative.}
 
 \newpage
-\section{A cost seen from a legal sample}
+\section{3. What the price records}
 
-Call a set legal if it contains no edge. Write $w(S)=\sum_{v\in S}w_v$, $H[S]=\{E\in H:E\subseteq S\}$ and $D(u)=-\log Z(u)$. Fix $u>0$. From now on $X$ is the sample at time $u$, conditioned on being legal. Set
-\[
- C=C(X)=\{v:X\cup\{v\}\text{ is illegal}\},\qquad I=V\setminus C.
-\]
-Use singleton tests on $C$ and pay individually for the pairs in $H[I]$. The resulting cost is
-\[
- L(X)=w(C)+\sum_{\{v,y\}\in H[I]}w_vw_y.
-\]
-All singleton edges belong to $C$ and the sum counts unordered pairs once. Write $A=\Exp L(X)$ and $W=\Exp w(C)$.
+\parhead{A unit edge.} If both endpoints of a single edge have weight one, the cheapest purchase costs one. The probability that at least one endpoint is absent is $2e^{-t}-e^{-2t}$. This explains the curve in (1). The difficulty is to keep the same loss per unit of cost when the edges overlap.
 
-\parhead{The basic estimates.}
-\[
- A\ge \tau_w,\qquad W=D'(u),\qquad (1-1/u) A\le W .
- \tag{5}
-\]
-The first bound follows from the cover. For the derivative, take a further independent sample at time $\Delta$. A single insertion at a site of $C$ has total probability $\Delta w(C)+O(\Delta^2)$. Union adds the intensities, so $-Z'(u)=Z(u)W$.
+\parhead{Why use integral covers?} An edge packing assigns mass at most $w_iw_j$ to each $ij$, with total incident mass at most $w_i$ at $i$. Its total mass is a lower bound on $\tau$. For a bipartite graph the maximum mass equals $\tau$ by a cut argument. This also gives a proof of (1) with a refinement for individual loads, given in the appendix.
 
-Here is a short rank-two proof of the last inequality. For a pair in $H[I]$, neither endpoint is in $X$. Insert one endpoint $y$ and keep the other, $v$, as a mark. The new set is legal, with $v$ blocked. It identifies $y$ as the unique neighbour of $v$ in that set. The ratio of old to new probabilities is $(e^{u w_y}-1)^{-1}$. Thus the original charge $w_vw_y$ contributes at most $w_v/u$ at the new set. Counting both orders gives $2(A-W)\le W/u$, which implies (5).
+On a triangle of unit weights, however, the maximum packing mass is $3/2$, whereas $\tau=2$. The probability of a legal sample is $3e^{-2t}-2e^{-3t}$. Theorem A gets the correct exponential rate as $t$ grows. The packing estimate would give rate $3/2$.
 
-For $T\le\tau_w$ with $T\ge0$, integration from one to $u\ge1$ gives
-\[
- D(u)\ge (u-1-\log u) T . \tag{6}
-\]
-\ep{The formal proof of (5) invokes the general switching estimate \lean{Precision.tangent}. The two forms are connected by \lean{whole\_le} and \lean{speed\_eq}. Equation (6) is the rank-two case of \lean{Precision.integrated}.}
+\parhead{Relation to independent-set bounds.} The sharp regular graph bounds of Kahn and \href{https://arxiv.org/abs/0909.3354}{Zhao} and the irregular graph theorem of \href{https://arxiv.org/pdf/1805.04021\#page=3}{Sah, Sawhney, Stoner and Zhao, Theorem 1.5}, compare to complete bipartite graphs using degrees. On the unit triangle their degree bound is the legal probability for $K_{2,2}$ raised to the power $3/4$, again of rate $3/2$. In the other direction, on $K_{2,2}$ with unit vertex weights the degree bound is exact, whereas (1) is strict.
+
+\parhead{Plan.} At a hypothetical failure of (1), induction controls the probability of missing every set of vertices. A second estimate compares samples that meet a neighbourhood to those that miss it. Together they pay for changes to an integral cover. To prove (3) we retain the surplus and convert it to distance from an integer by rounding the spectrum of a weighted adjacency matrix.
+
+\ep{The test prices also occur in the expectation-threshold problem. See \href{https://arxiv.org/abs/2203.17207}{Park and Pham} and the avoidance question in \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3}.}
 
 \newpage
-\section{If the estimate fails}
+\section{4. The derivative and the missing-set estimate}
 
-Set $t=M^4$ with $M\ge100$ and $M z^2\ge10^4$. We prove for every $T\in[0,\tau_w]$ and $M^4/2\le u\le M^4$ that
+Write $D=-\log Z$ and use $\PP_t,\EE_t$ for probability and expectation conditional on legality. For a legal $X$ put
 \[
- D(u)\ge (u-b(u))T,\qquad b(u)=\log 2+4z+(M^4-u)/M^2 . \tag{7}
+ C=C(X)=\{i:X\cup\{i\}\text{ is illegal}\},\qquad I=V\sm C.
 \]
-Use strong induction on the number of sites, simultaneously for all such $T,u$. The cases $T=0$ or $u\le b(u)$ are automatic. At the left endpoint (6) suffices because $1+\log(M^4/2)\le1+4M\le M^2/2$.
-
-Suppose that (7) fails somewhere. Apply the mean value theorem between the last zero of $D(s)-(s-b(s))T$ before a failure and the point of failure. There is an interior $u$ where
+A point of $X$ belongs to $I$. We call $C$ the blocked set. For $t>0$,
 \[
- D(u)< (u-b)T,\qquad W<(1+1/M^2)T,\qquad b=b(u)<u. \tag{8}
+                D'(t)=\EE_t w(C)=:B.                              \tag{4}
 \]
-Every subsequent probability is at this $u$, conditional on legality.
+Indeed, increasing time by $s$ adds an independent sample of duration $s$. Given $X$, the probability of an illegal union is $s w(C)+O(s^2)$, uniformly on this finite system. Divide by $s$ and let $s$ decrease to zero.
 
-\parhead{Missing a set.} For $S\subseteq V$ write $H-S=H[V\setminus S]$. Any cover of $H-S$, together with the singletons of $S$, covers $H$. Thus its minimum cost is at least $T-w(S)$. For $S\ne\varnothing$, induction or the bound $D_{H-S}\ge0$ gives
+\parhead{First descent.} We prove $D(t)\ge g(t)T$ by induction on $|V|$ for every lower bound $T\le\tau$ and all times. It is automatic on an empty ground set. At zero both sides vanish. If the difference ever becomes negative, apply the mean value theorem between its last zero and a negative value. At some positive time, now denoted by $t$,
 \[
- D_{H-S}(u)\ge(u-b)(T-w(S)).
+             D(t)<g(t)T,\qquad (2+c) B<2T,
+             \qquad c=\frac{1}{e^t-1},                              \tag{5}
 \]
-Using (8), for all $S$ including the empty set,
+since $g'(t)=2/(2+c)$. We will contradict the second inequality.
+
+\parhead{Missing sets.} For every $S\subseteq V$,
 \[
- \Prob(X\cap S=\varnothing)
- =e^{-u w(S)}\frac{Z_{H-S}(u)}{Z(u)}
- \ \le\ e^{-b w(S)}. \tag{9}
+          \PP_t(X\cap S=\nn)=e^{-t w(S)}
+                    \frac{Z_{H[V\sm S]}(t)}{Z(t)}
+                         \le e^{-b w(S)},\qquad b=b(t).             \tag{6}
 \]
+For nonempty $S$ we used induction off $S$ with lower bound $T-w(S)$, valid because we may buy all of $S$. The empty set gives equality. We use only (6) from the induction. It holds also at positive times of equality by the same comparison.
 
-This comparison holds for all deletions at once. The moving affine bound is useful here. Its slope makes the derivative close to $T$, while its value at the left endpoint allows the logarithmic loss in (6).
-
-\ep{See \lean{initial}, \lean{descending}, \lean{expose} and \lean{line\_bound}. Lean uses a common positive factor $Z(u)$ to avoid divisions in the averages.}
+\ep{See \prooflink{DyadExpect}{Dyad.speed\_eq}, \prooflink{EdgeSlope}{Exact.lastDrop}, \prooflink{DyadExpose}{Dyad.expose} and \prooflink{EdgeWeighted}{Exact.loss}.}
 
 \newpage
-\section{What a large correction would force}
+\section{5. What a missing-set bound implies}
 
-Let $a_v=\Prob(v\in I)$ denote the chance of being available. By conditioning on the other sites,
+Since $b>0$, (6) rules out forbidden singleton sites. Write $N_i$ for the neighbours of $i$ and set
 \[
- (1-e^{-u w_v})a_v=\Prob(v\in X)\ge1-e^{-b w_v}.
+  a_i=\PP_t(i\in I),\quad d_i=w(N_i),\quad u_i=w(N_i\cap I).
 \]
-Since $0<b<u$, concavity of $s\mapsto 1-e^{-s w_v}$ gives $a_v\ge b/u$. In particular there are no singleton edges. Write $N(v)$ for the neighbours of $v$ and $d_v=w(N(v))$. Availability means that $X$ misses $N(v)$. By (9),
+The last variable depends on the sample. The event $i\in I$ is exactly $X\cap N_i=\nn$. Before conditioning, the event that $X\cup\{i\}$ is legal is independent of the bit at $i$. Consequently
 \[
- b/u\le a_v\le e^{-b d_v},\qquad
- d_v\le 2\log(2u)\le 10M . \tag{10}
+ \PP_t(i\in X)=(1-e^{-tw_i})a_i,\qquad
+       \frac bt\le a_i\le e^{-bd_i}.                               \tag{7}
 \]
+For the lower bound use (6) on $\{i\}$ and concavity of $s\mapsto1-e^{-sw_i}$ between $0$ and $t$. For the upper bound use (6) on $N_i$. Thus $d_i\le d_*=\log(t/b)/b$.
 
-The important comparison is between $d_va_v$ and $1-a_v$. Let $\low=\{v:d_v<1-z\}$. At sites outside $\low$,
+For $s>0$ use the decreasing function
 \[
- (1+z)d_v a_v\le 1-a_v . \tag{11}
+          f_s(u)=\frac{u}{e^{su}-1}\quad(u>0),\qquad f_s(0)=1/s .
 \]
-Indeed $b(1-z)\ge\log 2+z$, so $e^{b(1-z)}\ge2(1+z)\ge1+(1+z)(1-z)$. The secant slope $(e^{bd}-1)/d$ is nondecreasing for $d>0$. Apply this at $d=d_v$ and use (10). At the other sites $b\ge 1/2$ still gives $d_va_v\le2(1-a_v)$.
+In particular $f_t(1)=c$ and $f_b(1)=1+c$. Put
+\[
+       P=\EE_t\sum_{i\in I}w_i u_i,\qquad
+       U=\EE_t\sum_{i\in C}w_i u_i .
+\]
+Counting by the free endpoint gives $P+U=\sum_i w_id_i a_i$. Since $d_i a_i\le f_b(d_i)(1-a_i)$ by (7), we obtain
+\[
+             P\le\EE_t\sum_{i\in C}w_i\big(f_b(d_i)-u_i\big).       \tag{8}
+\]
+Our second bound on $P$ will involve only the free part of the neighbourhood. It needs no hypothesis like (6).
 
-Write
-\[
- P=\Exp\sum_{v\in I}w_v d_v,\qquad U=\Exp w(C\cap\low).
-\]
-Since $(1+z)^{-1}\le1-z/2$ for $0\le z\le1$, the two estimates give
-\[
- P\le(1-z/2)W+2U . \tag{12}
-\]
-This is where $\log 2$ enters. At $d=1$, the critical value for $(e^{bd}-1)/d\ge1$ is exactly $\log 2$.
-
-\ep{See \lean{pin\_identity}, \lean{pin\_floor}, \lean{no\_loops}, \lean{pin\_ceil}, \lean{degree\_ub}, \lean{bulk\_slope} and \lean{free\_ub}.}
+\ep{The bounds on $a_i$ are \prooflink{DyadFloor}{Dyad.pin\_floor} and \prooflink{DyadPin}{Dyad.pin\_ceil}. See also \prooflink{EdgeOutside}{Exact.global\_mean}.}
 
 \newpage
-\section{Two ways to change the singleton tests}
+\section{6. An inequality for any downset}
 
-Put $G=A-T$. By (5), (8) and $T>0$,
+Let the legal sets be any nonempty family closed under taking subsets. Fix $S\subseteq V$. Define
 \[
- W>0,\qquad M^2 G\le 4 W . \tag{13}
+        J(X)=\1_{\{X\cap S\ne\nn\}},\qquad u(X)=w(S\cap I(X)).
 \]
-In fact $u\ge M^2\ge2$ gives $A\le2W$ and $M^2(A-W)\le A$. Also $M^2(W-T)\le T\le A$.
+Here $I(X)$ is again the set of legal one-point extensions, including points already present. We claim that
+\[
+                 \EE_t[(1-J)u]\le\EE_t[J f_t(u)].                  \tag{9}
+\]
+For example, when all points of $S$ are jointly available regardless of the sample, $u=w(S)$ and the two sides coincide. The point of (9) is to allow $u$ to change as sites in $S$ are inserted.
 
-For each legal $X$ remove the singleton tests at a set $B\subseteq C$ from the cover of cost $L(X)$. Pay individually for all pairs that have become uncovered. Only pairs from $B$ to $I$ and pairs inside $B$ are required. With $d_v(S)=w(N(v)\cap S)$, counting the latter pairs twice gives
+\parhead{Vary the odds on $S$.} For functions of legal sets let $L_s$ be the unnormalised sum with factors $e^{sw_i}-1$ at selected sites of $S$ and $e^{tw_i}-1$ at other selected sites. Let
 \[
- w(B)\le L(X)-T+\sum_{v\in B}w_v\bigl(d_v(I)+d_v(B)\bigr).
- \tag{14}
+             A h(X)=\sum_{j\in S\cap I(X)} w_j h(X\cup\{j\}).
 \]
-This uses the absence of singleton edges.
+Differentiating one factor at a time gives
+\[
+       \frac{d}{ds}L_s(h_s)=L_s(Ah_s+\partial_s h_s).               \tag{10}
+\]
+Indeed the derivative of a factor is $w_j$ times one plus that factor. The two contributions come from the set with $j$ removed and the set retaining $j$.
 
-\parhead{Remove all sites of small degree.} With $B=C\cap\low$ the sum is at most $(1-z)w(B)$. Hence
+For $0\le s\le t$ define
 \[
- zU\le G . \tag{15}
+ R_s(u)=\frac{1-e^{-su}}{1-e^{-tu}},\qquad
+ \partial_s R_s(u)=e^{(t-s)u} f_t(u)=:\rho_s(u),
 \]
-\parhead{Remove a random set.} Given $X$, include each site of $C$ in $B$ independently with probability $\lambda=z/(100M)$. The average charge from $B$ to $I$ is bounded by
-\[
- \lambda\sum_{v\in C} w_vd_v(I)
- =\lambda\sum_{v\in I}w_v d_v(C)
- \le\lambda\sum_{v\in I}w_vd_v .
-\]
-Each ordered internal pair has two distinct endpoints, so the expected second charge is at most $\lambda^2\,10M\, w(C)$ by (10). Average (14) over both choices to obtain
-\[
- \lambda W\le G+\lambda P+10M\lambda^2 W . \tag{16}
-\]
-\ep{The deterministic comparison is \lean{replace\_sites}. The two applications are \lean{weighted\_gap} and \lean{weighted\_charge}. Independent deletion is verified by finite weighted sums.}
+where $R_s(0)=s/t$. For fixed $s$, $R_s$ is nondecreasing in $u$. When $s>0$ the logarithmic derivative at $u>0$ is $f_u(s)-f_u(t)\ge0$.
+
+\ep{See \prooflink{EdgePartition}{Exact.varying} for the product derivative, and \prooflink{EdgeDensity}{Exact.cdf\_mono} for monotonicity.}
 
 \newpage
-\section{Closing the bound}
+\section{7. The occupied-set comparison}
 
-By (12), (15), (16) and $2\lambda\le z$,
+The interpolation in (10) is useful because of the identity
 \[
- \lambda z W/2\le G+2\lambda U+10M\lambda^2 W
- \le 2G+\lambda z W/10.
+                  u+f_t(u)-uR_s(u)=\rho_s(u).
 \]
-Consequently $\lambda z W\le 5G$. Inserting (13) and $\lambda=z/(100M)$ and cancelling $W>0$ yields $Mz^2\le2000$, which contradicts $Mz^2\ge10^4$. This proves (7). At the right endpoint, $b(M^4)=\log 2+4z$. Taking $M=t^{1/4}$ proves Theorem A.
-
-\section{Extremal examples}\label{boxes}
-
-Take $m$ vertex-disjoint complete bipartite graphs with $n$ vertices on each side. Set $q=1/n$, $p=t/n<1$ and add $j=\lfloor nx\rfloor+1$ singleton edges on fresh vertices. Every cover of one bipartite component costs at least one. In fact a uniformly chosen edge contains any given test with probability at most its cost. One side gives a cover of cost one. Since all tests are nonempty, relevant tests in distinct components are disjoint as families. The price is $m+j/n>m+x$.
-
-The avoidance probability is
+It holds also at $u=0$. For a legal set define
 \[
- \left[1-\left(1-(1-t/n)^n\right)^2\right]^m(1-t/n)^j
- \ \longrightarrow\ \big[e^{-t}(2-e^{-t})\big]^m e^{-tx}.
+             h_s=J\big(u+f_t(u)\big)-A(R_s\circ u).
 \]
-This proves the lower bound in (2), including the strict version. The formal proof allows general complete multipartite components and obtains the lower coefficient by arbitrarily fine finite grids.
-
-For $T>0$ the normalized logarithm in (4) lies between
+Every legal insertion decreases $u$ weakly, since the family is a downset. Hence
 \[
- \frac mT\log(2-e^{-t})\qquad\text{and}\qquad\log 2+4z.
+        A(R_s\circ u)\le uR_s(u).
 \]
-First take $t$ large, then $z$ arbitrarily small. For integer $T$ we have $m/T=1$, and $m/T\to1$ whenever $T\to\infty$. For fixed integer $m$ exponentiation gives (3).
+At a set meeting $S$ it follows that $h_s\ge\rho_s(u)$. Every term in $Ah_s$ is evaluated at just such a set. Therefore
+\[
+    \frac{d}{ds}L_s(h_s)
+            =L_s\big(Ah_s-A(\rho_s\circ u)\big)\ge0 .
+\]
+At time zero the sum is zero. Only sets missing $S$ have nonzero weight then, and $R_0$ vanishes. At time $t$, $R_t=1$, so $h_t=J f_t(u)-(1-J)u$. Divide by $L_t(1)>0$ to obtain (9).
 
-\ep{See \lean{obstruction}, \lean{line\_bound}, \lean{attach}, \lean{box\_lower} and \lean{deficit\_bounds}.}
+\parhead{Apply this to each neighbourhood.} Return to our graph. For $S=N_i$, we have $J=\1_{\{i\in C\}}$ and $u=u_i$. Multiply (9) by $w_i$ and sum over $i$. This yields
+\[
+              P\le\EE_t\sum_{i\in C}w_i f_t(u_i).                 \tag{11}
+\]
+No independence between the neighbours was used. In particular triangles do not interfere with (11). If the graph is bipartite, conditioning on the sites outside $N_i$ leaves a product law on the permitted neighbours and gives equality in the individual comparison.
 
+\ep{The general inequality is \prooflink{EdgeOccupied}{Exact.occupied}. Its neighbourhood application is \prooflink{EdgeNeighbors}{Exact.local\_mean}.}
 
 \newpage
-\section{A finite-time theorem for bipartite graphs}\label{finite}
-Write
+\section{8. Removing purchases from a cover}
+
+For any legal $X$ buy every vertex in $C$ and all pairs remaining inside $I$. Twice the price of this cover is
 \[
- F(x,y)=-\log(1-(1-e^{-x})(1-e^{-y})),\qquad
- g(t)=F(t,t)=t-\log(2-e^{-t}).
+                  2w(C)+\sum_{i\in I} w_i u_i .
 \]
-The function $F$ is the loss for one pair whose endpoints have intensities $x,y$.
-
-\parhead{Theorem C.} Suppose the pairs left after deleting all vertices forbidden by singletons form a bipartite graph. For all $t\ge0$,
+Conditionally on $X$, release each purchased vertex $i$ independently with probability $\lambda_i\in[0,1]$, then buy all newly uncovered pairs. In twice the cost, the vertex saving is $2w_i\lambda_i$, and pairs from $i$ into $I$ cost $2w_i\lambda_i u_i$ in expectation. Pairs with both endpoints in $C$ cost at most
 \[
-                   \boxed{\quad Z(t)\le e^{-g(t)\tau_w}.\quad}       \tag{17}
+ \sum_{\substack{ij\in H\\i,j\in C}} w_iw_j(\lambda_i^2+\lambda_j^2)
+             =\sum_{i\in C} w_i\lambda_i^2(d_i-u_i),
 \]
-No upper bound on the weights or on $\tau_w$ is required. Independent unit-weight edges attain equality at every integer price.
-
-\parhead{Ordinary sampling.} Define $A_{\rm bip}(T,t)$ as in (2) with the additional restriction that all edges are pairs joining two disjoint parts. Optimize over $q>0$ as well as the finite graph, with $p=tq\le1$. Either the strict or the weak price restriction may be used. For $m\ge0$ an integer, $0\le x<1$ and $t>0$,
+by $2\lambda_i\lambda_j\le\lambda_i^2+\lambda_j^2$. Write
 \[
- e^{-mg(t)-F(tx,t)}\le A_{\rm bip}(m+x,t)\le e^{-(m+x)g(t)}.         \tag{18}
+             s(u,d,\lambda)=2\lambda(1-u)-\lambda^2(d-u).
 \]
-In particular $A_{\rm bip}(m,t)=(2e^{-t}-e^{-2t})^m$. The lower bound in (18) can be strict. The six-cycle gives a larger value at $m+x=3/2$ for every $t>0$.
+Every realized cover costs at least $\tau$. Taking expectations gives
+\[
+  2\tau+\EE_t\sum_{i\in C}w_i s(u_i,d_i,\lambda_i)\le2B+P .        \tag{12}
+\]
 
-\parhead{The integral step.} Let $L,R$ be the parts, with weights $a_i,b_j$. Send flow from the source to $i\in L$ with capacity $a_i$, then across edges $ij$ with capacity $a_i b_j$, then from $j\in R$ to the sink with capacity $b_j$. A cut buys the vertices on the wrong side and the remaining crossing edges. Conversely, a cover can first buy its singleton tests and then all uncovered edges. Its cost dominates the corresponding cut. Thus the maximum flow is $\tau_w$.
+\parhead{What must the saving pay for?} Mix (11) and (8) with weights $1-\theta$ and $\theta$. With
+\[
+      L(u,d)=(1-\theta)(f_t(u)-c)+\theta(f_b(d)-u-c)
+\]
+we obtain
+\[
+               P\le cB+\EE_t\sum_{i\in C} w_i L(u_i,d_i).          \tag{13}
+\]
+We may choose $\lambda_i$ separately for each vertex and sample. The parameter $\theta$ must work for the whole graph, since the estimates being mixed are inequalities between averages.
 
-\ep{In \lean{Flagship.Containers.Routing}, the cut is \lean{Capacity.cut}. The bound, the bracket and its integer case are \lean{Pair.weighted}, \lean{Pair.bracket} and \lean{Pair.integer}.}
+\ep{See \prooflink{EdgeRound}{Exact.round\_cost}, \prooflink{EdgeRemove}{Exact.removal} and \prooflink{EdgeLedger}{Exact.mixed\_charge}.}
+
+\newpage
+\section{9. The scalar comparison and its consequences}
+
+\parhead{Lemma 1.} For each $t>0$ one can choose a single $\theta\in[0,1/2]$ so that for every $0\le u\le d\le d_*=\log(t/b)/b$ some $\lambda\in[0,1]$ satisfies
+\[
+ s(u,d,\lambda)\ge L(u,d)+\eta\big(|1-d|+d-u\big),                 \tag{14}
+\]
+provided
+\[
+       0\le\eta\le\min\left(\frac14,\frac{t^2}{100000},
+                                      \frac{1}{16000t^2}\right).
+\]
+Sections 10--14 prove the lemma. Its two terms have different roles. The first detects failure of the unit degree condition. The second counts adjacent blocked sites.
+
+\parhead{Proof of Theorem A.} At a time satisfying (6), use (14) in (12) and (13). Then
+\[
+ 2\tau+\eta\,\EE_t M(C)\le (2+c)B,\qquad
+ M(C)=\sum_{i\in C}w_i\big(|1-d_i|+d_i-u_i\big).                    \tag{15}
+\]
+This contradicts (5) and proves (1).
+
+If $D(t)=g(t)\tau$ for $t>0$, the difference has derivative zero there. Now (6) holds and $(2+c)B=2\tau$. Taking $\eta>0$ gives $M(C)=0$ for every legal set, each of which has positive probability. Single-point samples imply $d_i=1$ for every nonisolated vertex. No two blocked vertices can be adjacent.
+
+Thus every walk $x,i,j,y$ of length three closes with an edge $xy$, since otherwise $\{x,y\}$ would be legal and block $i,j$. This also excludes $x=y$. For an edge $ij$, the sets $N_i,N_j$ are disjoint and complete across. They both weigh one. Every vertex of either has degree one in weight, leaving no further neighbours. This proves necessity. Each such component has price one by packing the product weights, and its legal probability is $e^{-g(t)}$. Independence proves sufficiency.
+
+\ep{See \prooflink{EdgeScalar}{Exact.scalar\_slack}, \prooflink{EdgePressure}{Exact.pressure}, \prooflink{EdgeRectangle}{Exact.tight.local\_form} and \prooflink{EdgeBlocks}{Exact.split\_blocks}.}
+
+\newpage
+\section{10. Two estimates for the time parameter}
+
+For $t>0$ we will use
+\[
+ \frac{t}{1+t+t^2/6}\le b\le\frac{t}{1+t},\qquad
+              1+\frac{t}{2+t}\le d_*\le1+\frac t2.                  \tag{16}
+\]
+Write $Q=1+t+t^2/6$ and $E=2e^t-1$. The upper bound on $b$ follows from $b'=1/E$ and $E\ge(1+t)^2$. For the lower bound, differentiate $b-t/Q$. We need $Q^2\ge(1-t^2/6)E$.
+
+Here and below simple polynomial certificates are included to specify the constants. For
+\[
+             U(t)=3\big[Q^2-(1-t^2/6)E\big]
+\]
+the values of $U,U',U''$ at zero are $0,0,3$. The third derivative is $6+2t+e^t(t^2+6t)\ge0$. This proves the first two inequalities on $b$.
+
+For the upper bound on $d_*$ consider
+\[
+ \begin{aligned}
+    H(t)&=b(1+t/2)+\log b-\log t,\\
+    H'(t)&=(1+t/2+1/b)/E+b/2-1/t.
+ \end{aligned}
+\]
+Substituting $1/b\ge(1+t)/t$ and $b\ge t/Q$ shows $H'(t)\ge0$ if
+\[
+    V(t)=3\big[(1+2t+t^2/2)Q-(1+t-t^2/3)E\big]\ge0.
+\]
+The values of $V$ and its first four derivatives at zero are $0,0,0,3,0$. Its fifth derivative is $e^t(4+14t+2t^2)$. Hence $V\ge0$. Since $b/t\to1$ at zero, $H$ has limit zero there. This gives $H\ge0$, as required.
+
+Finally, $t/b\ge1+t$ and $\log(1+t)\ge 2t/(2+t)$ by differentiation. Dividing by $b\le t/(1+t)$ gives the lower bound on $d_*$.
+
+\ep{See \prooflink{EdgeSeries}{Exact.poly\_low}, \prooflink{EdgeSeries}{Exact.poly\_high}, \prooflink{EdgeTime}{Exact.rebate\_lo}, \prooflink{EdgeCeiling}{Exact.ceiling} and \prooflink{BendTime}{Gap.log\_floor}.}
+
+\newpage
+\section{11. The exponential kernel}
+
+Put $J(z)=z/(e^z-1)$ and $K(z)=J(z)+z/2$, with $J(0)=K(0)=1$. For $z>0$,
+\[
+ zK'=K-K^2+z^2/4,\qquad
+ J''=\frac{2e^z(K-1)}{(e^z-1)^2}.
+\]
+The inequality $K\ge1$ follows from $\tanh(z/2)\le z/2$. Also $J'\le0$ since $(1-z)e^z\le1$. Thus $J$ is convex and decreasing. In particular $f_t(u)=J(tu)/t$ is convex with slopes in $[-1/2,0]$.
+
+We need the following refinements for $0\le x\le y$,
+\[
+ K(y)-K(x)\le \frac{y^2-x^2}{12},\qquad
+ K(y)-K(x)\ge \frac{y^2-x^2}{12+y}\quad(y\le2).                     \tag{17}
+\]
+For $H_k=1+z^2/(12+kz^2)$ a direct calculation gives
+\[
+ zH_k'-H_k+H_k^2-z^2/4
+       =\frac{z^4(1-5k-k^2z^2/4)}{(12+kz^2)^2}.
+\]
+Hence $K\ge H_{1/5}$ everywhere and $K\le H_{1/6}$ on $[0,2]$. Indeed the right side is nonpositive for the first value of $k$ and nonnegative for the second in the stated range. If $K-H_{1/5}$ becomes negative, somewhere after its last zero it is negative with negative derivative. Subtract the equations there and use $K+H_{1/5}-1>0$ to get a contradiction. Reverse signs for the upper estimate.
+
+Substitution into $zK'$ yields $K'\le z/6$ up to $3$ and $K'\ge z/(6+z^2/4)$ up to $2$. Clearing positive factors reduces the checks to $240-z^2\ge0$ and $576-16z^2+z^4\ge0$, respectively. Above $3$ use $K'\le1/2$. Integrate, using $z^2/2\le y$ for $0\le z\le y\le2$, to get (17).
+
+\ep{See \prooflink{EdgeKernel}{Exact.riccati}, \prooflink{EdgeBarrier}{Exact.below}, \prooflink{EdgeBarrier}{Exact.above}, \prooflink{EdgeConvex}{Exact.rate\_line} and \prooflink{EdgeBounds}{Exact.change\_lo}.}
+
+\newpage
+\section{12. Proof of Lemma 1 for \texorpdfstring{$0<t\le2$}{0 < t <= 2}}
+
+Two reductions work for all times. If $d\le1$, choose $\lambda=1$. With $x=1-u$ and $z=1-d$ the saving is $x+z$. The slope bounds give
+\[
+             L\le(1-\theta)x/2+\theta(x+z/2).
+\]
+This leaves at least $x/4$, sufficient for (14). If $1\le u\le d$ with $d>1$, use the result at $u=1$ and then choose $\lambda=0$. The saving at $u=1$ is nonpositive for any choice, while $L$ and $|1-d|+d-u$ decrease as $u$ increases.
+
+It remains to treat $u\le1<d$. Set
+\[
+ x=1-u,\quad y=d-1,\quad k=t/12,\quad
+ \theta=(1-k)/2,\quad \lambda=\frac{x}{x+y}.
+\]
+By (16), $0<y\le t/2\le1$. Direct substitution in (14) gives
+\[
+\begin{aligned}
+ 2(s-L)&=\frac{(x-y)^2}{2(x+y)}+\frac{t}{24}(x-y)\\
+ &\quad +(1+k)\frac{K(t)-K(tu)}{t}
+              -(1-k)\frac{K(bd)-K(b)}{b}.
+\end{aligned}
+\]
+Using (17), $b\le t/(1+t)$ and $d\le1+t/2$, this is at least
+\[
+ \frac{(x-y)^2}{2(x+y)}+\frac{t}{24}(x-y)
+ +\frac t6(x-x^2/2)-\frac{(1-k)t(1+t/4)}{6(1+t)}y.                 \tag{18}
+\]
+Section 13 shows that (18) is at least $t^2(x+y)/20000$. Since $|1-d|+d-u=x+2y$, this gives the early-time estimate, with room in the constants.
+
+\ep{See \prooflink{EdgeRates}{Exact.demand\_low}, \prooflink{EdgeEarly}{Exact.early\_gap}, \prooflink{EdgeEarly}{Exact.early} and \prooflink{EdgeScalar}{Exact.scalar\_slack}.}
+
+\newpage
+\section{13. A quadratic bound near the change of regime}
+
+For $0<t\le2$ put
+\[
+     R=\frac{t^2(28-11t)}{288(1+t)},\qquad
+     A=1-t^2/6,\qquad B_0=\frac{t(5-2t)}{24}.
+\]
+The last coefficient in (18) is $t(1-t/4)/6-R$. We use
+\[
+         B_0^2\le A(R-t^2/10000).
+\]
+In fact
+\[
+ \frac{AR-B_0^2}{t^2}=\frac{93-81t+20t^2-t^3}{1728(1+t)}.
+\]
+The numerator is $3+13(2-t)+14(2-t)^2+(2-t)^3$. Thus the right side is at least $3/5184>1/10000$. As $0<A\le1$, the claim follows, and in particular $R\ge t^2/10000$.
+
+\parhead{If $x\ge y$.} The map $z\mapsto z-z^2/2$ is nondecreasing on $[0,1]$. Therefore $x-x^2/2\ge y-y^2/2\ge y(1-t/4)$. The expression (18) is at least
+\[
+              \frac t{24}(x-y)+Ry\ge \frac{t^2}{20000}(x+y).
+\]
+
+\parhead{If $x\le y$.} Divide (18) by $y$ and put $z=1-x/y$. The quadratic fraction becomes $z^2/(2(2-z))\ge z^2/4$. Bound the term $-tx^2/(12y)$ below by $-t^2(1-z)^2/24$, using $y\le t/2$. We obtain the lower bound
+\[
+     \frac A4 z^2-B_0z+R\ge R-\frac{B_0^2}{A}\ge\frac{t^2}{10000}.
+\]
+Multiplication by $y\ge(x+y)/2$ finishes the estimate.
+
+\ep{The discriminant calculation and the two cases are \prooflink{EdgeSquare}{Exact.reserve\_test} and \prooflink{EdgeSquare}{Exact.local\_square}.}
+
+\newpage
+\section{14. Proof of Lemma 1 for \texorpdfstring{$t\ge2$}{t >= 2}}
+
+Put $m=1/t-c$ and $j=1/(1000t)$. We have $1/(2t)\le m\le1/2$, by $e^t-1\ge2t$ and the slope bound on $f_t$. For $1<d\le d_*$ we claim
+\[
+              f_b(1)-f_b(d)\ge(m+j)(d-1).                         \tag{19}
+\]
+Here $b\ge0.61$, since $e^2>7$ and $\log(13/7)>0.61$.
+
+If $2\le t\le5$, (17) bounds the secant on the left, after division by $d-1$, below by $1/2-(b+bd)/12$. The lower bound $K(t)\ge H_{1/5}(t)$ gives $m\le1/2-t/(12+t^2/5)$. Also
+\[
+ b+bd\le b+\log(t/b)\le 5/6+t/2,\qquad
+ \frac{5/6+t/2}{12}+\frac1{1000}\le\frac{t}{12+t^2/5}.
+\]
+For the middle bound use $b\ge3/5$, $b\le1$ and $\log(t/2)\le t/2-1$. The last inequality follows by concavity of the right side on $[2,5]$ and the two endpoints. These prove (19).
+
+If $t\ge5$, write $v=1+t/2$. We have $e^{bv}-1\ge2.01v$, using $e^{2.1}>8$ and $bv\ge2.1+0.03+0.3(t-5)$. Thus $f_b(v)\le0.499$. Since $f_b(1)=1+c$, the secant to $v$ suffices by convexity and (16).
+
+Now use $x=1-u$, $y=d-1$ as above. Take $\theta=m$ and $\lambda=m+k$, $k=1/(8000t^2)$. Convexity gives $f_t(u)-c\le mx$. By (19) and $f_b(1)=1+c$, the cost $L$ is at most $(2m-m^2)x-m(m+j)y$. The saving is $(2\lambda-\lambda^2)x-\lambda^2 y$. Subtracting gives
+\[
+ s-L\ge [2k(1-m)-k^2]x+[mj-2mk-k^2]y\ge(k/2)(x+2y),
+\]
+as $mj\ge4k$ and $k\le1/4$. This proves Lemma 1.
+
+\ep{See \prooflink{EdgeLog}{Exact.middle\_time}, \prooflink{EdgeLate}{Exact.end\_shift} and \prooflink{EdgeLate}{Exact.late}.}
+
+\newpage
+\section{15. Three ways to fail equality}
+
+For the quantitative part of Theorem B we need a graph invariant. Suppose for now that there are no singleton edges and $d_i\le L$ for every $i$. Write $\sum_{i\sim j}$ for a sum over \emph{ordered} adjacent pairs. Set
+\[
+\begin{aligned}
+ G &= \sum_i w_i d_i |1-d_i|,\\
+ R &= \sum_{i\sim j} w_iw_j\,w(N_i\cap N_j),\\
+ O &= \sum_{i\sim j} w_iw_j
+               \sum_{\substack{x\in N_i,\ y\in N_j\\ xy\notin H}} w_xw_y,
+ \qquad \defect=G+R+O.
+\end{aligned}
+\]
+Here $xy\notin H$ includes $x=y$. Thus $R$ counts ordered triangles and $O$ counts walks of length three whose endpoints are nonadjacent.
+
+\parhead{Lemma 2.} The distance from the optimal price to an integer satisfies
+\[
+                      \Delta(\tau)\le 20(1+L)\defect.              \tag{20}
+\]
+The bound is independent of the number and weights of the vertices.
+
+\parhead{Normalisation.} Let $M_i=\max(1,d_i)$, $v_i=w_i/M_i$ and $d'_i=\sum_{j\sim i}v_j$. Use the symmetric matrix $A$ with $A_{ij}=\sqrt{v_iv_j}$ on edges and zero elsewhere. The positive vector $h_i=\sqrt{v_i}M_i$ satisfies
+\[
+                    (Ah)_i=\sqrt{v_i}d_i\le h_i.
+\]
+In an eigenvector $z$ take a coordinate maximizing $|z_i|/h_i$. Comparison at that coordinate gives $|\lambda|\le1$ for its eigenvalue. The empty matrix needs no comparison.
+
+\ep{See \prooflink{BendPaths}{Gap.openPaths}, \prooflink{BendClip}{Gap.clip}, \prooflink{BendPerron}{Gap.max\_bound} and \prooflink{BendInteger}{Gap.price\_gap}.}
+
+\newpage
+\section{16. Rounding the spectrum}
+
+The edge masses $v_iv_j$ form a packing because $v_i d'_i\le w_i$. Since $\tau$ is also at most the cost of all pairs,
+\[
+          0\le \tau-\tfrac12\tr A^2\le
+          \sum_i(w_i-v_i)d_i\le G.                                \tag{21}
+\]
+The middle inequality expands the difference of the two products on each edge. The last uses $w_i-v_i\le w_i|1-d_i|$. Also $\tr A^3\le R$.
+
+The difference $\tr A^2-\tr A^4$ is the sum of the open walks counted by $O$ with weights $v$ and the term
+\[
+                  \sum_{i\sim j}v_iv_j(1-d'_i d'_j).
+\]
+Indeed the total weight of all walks with middle edge $ij$ is $v_iv_j d'_i d'_j$. Use
+\[
+ 1-d'_i d'_j\le e_i+e_j,\qquad
+ e_i=|1-d_i|+\sum_{j\sim i}(w_j-v_j).
+\]
+This holds since $e_i\ge(1-d'_i)_+$. Reversing the order of summation gives $\sum_i w_i d_i e_i\le(1+L)G$. We conclude
+\[
+                 \tr A^2-\tr A^4\le O+2(1+L)G.
+\]
+For $-1\le z\le1$,
+\[
+       |z^2+z^3-2\1_{\{z>1/2\}}|\le16(z^2-z^4).
+\]
+For $z\le1/2$ cancel $z^2(1+z)$ when positive. Above $1/2$ factor $2-z^2-z^3=(1-z)(z^2+2z+2)$. Sum over the spectrum, writing $n$ for the number of eigenvalues above $1/2$, counted with multiplicities. Then
+\[
+ |\tau-n|\le G+R/2+8(\tr A^2-\tr A^4)\le20(1+L)\defect .
+\]
+This proves Lemma 2.
+
+\ep{See \prooflink{BendSpectral}{Gap.trace\_integer}, \prooflink{BendDamage}{Gap.cost\_loss}, \prooflink{BendDefect}{Gap.fourth\_loss} and \prooflink{BendCount}{Gap.count}.}
+
+\newpage
+\section{17. From blocked sites to walks}
+
+Fix $K\ge2$, $1/K\le t\le K$ and $d_i\le2K$. Keep the assumption that $H$ has only pair edges. We claim that the surplus in (15) detects the three quantities in Lemma 2. With $\xi=e^{-8K^2}/(2K^2)$,
+\[
+                      \xi\defect\le4\EE_t M(C).                     \tag{22}
+\]
+
+\parhead{Two sites.} Take vertices $i,j$, possibly equal, and $S=N_i\cup N_j$. Consider $x\in N_i$, $y\in N_j$ with $xy\notin H$. For $B=S\cup N_x\cup N_y$ require $X\cap B=\{x,y\}$. Any legal configuration outside $B$ is then allowed. Its unconditioned probability of legality is at least $Z(t)$, so
+\[
+ \PP_t(X\cap S=\{x,y\})\ge
+       e^{-tw(B)}\prod_{v\in\{x,y\}}(e^{tw_v}-1)
+       \ge \xi\big(w_xw_y+\1_{\{x=y\}}w_x\big).
+\]
+We used $w(B)\le8K$ and $e^z-1\ge z+z^2/2$ for $z\ge0$. For $x=y$ there is just one factor in the product.
+
+Sum over the allowed ordered pairs $(x,y)$. A given intersection with $S$ can contribute to at most four summands, all requiring $i,j\in C$. For $i\sim j$, multiply by $w_iw_j$ and sum. This bounds $\xi(R+O)$ by four times the expected weight of ordered edges inside $C$.
+
+\parhead{One site.} For $i=j$ retain only $x=y$. The result is $\xi d_i\le4\PP_t(i\in C)$. Multiply by $w_i|1-d_i|$ and sum. This accounts for $G$, proving (22).
+
+\ep{See \prooflink{BendEvent}{Gap.witness\_cost}, \prooflink{BendJoint}{Gap.joint\_lower} and \prooflink{BendAverage}{Gap.mean\_mark}.}
+
+\newpage
+\section{18. Induction with a periodic correction}
+
+Fix a terminal time $t_0>0$, let $a=t_0/2$ and set $K=\max(2,t_0,2/t_0)$. Throughout $[a,t_0]$ we have $1/K\le t\le K$. Take
+\[
+   \eta=\frac{1}{100000K^2},\qquad
+   \xi=\frac{e^{-8K^2}}{2K^2},\qquad \varepsilon=\mu(t-a).
+\]
+This $\eta$ works in (14) on the entire interval. We will choose $\mu>0$ so that
+\[
+          \varepsilon\le1/(4K),\qquad 512K^3\varepsilon\le\eta.
+\]
+
+We prove by induction on $|V|$ that for all real lower bounds $T\le\tau$,
+\[
+             D(t)\ge g(t)T+\varepsilon\Delta(T)
+                              \qquad(a\le t\le t_0).              \tag{23}
+\]
+At $a$ this follows from (1). If the estimate fails, the argument of Section 4 gives a time where $D$ is smaller than the right side and
+\[
+                       B<\frac{2T}{2+c}+\mu\Delta(T).
+\]
+Compare the price $T$ with $T-w(S)$ off a set $S$. The distance to the integers is $1$-Lipschitz and periodic of period one. Thus
+\[
+  \Delta(T)-\Delta(T-d)\le \ell(d)=\min(d,|1-d|)\quad(d\ge0).
+\]
+The same induction as for (6) now yields
+\[
+         \PP_t(X\cap S=\nn)
+               \le \exp\big(-bw(S)+\varepsilon\ell(w(S))\big).      \tag{24}
+\]
+Using just $\ell(d)\le d$ gives (6) with $b-\varepsilon$ in place of $b$. The additional bound by $|1-d|$ will prevent the error from accumulating at sites of unit degree.
+
+\ep{See \prooflink{BendRound}{Gap.gap\_step}, \prooflink{BendExposure}{Gap.inherit\_bound} and \prooflink{BendUniform}{Gap.interval\_loss}.}
+
+\newpage
+\section{19. Stability of the scalar comparison}
+
+By (16) and monotonicity of $b$, we have $b\ge1/(2K)$, so $b-\varepsilon\ge1/(4K)$. The comparison (24) excludes singleton edges. Applying (7) with this smaller parameter, each degree $d$ satisfies
+\[
+       (b-\varepsilon)d\le\log\frac{t}{b-\varepsilon}
+                    \le bd_*+4K\varepsilon.
+\]
+The last inequality uses $\log(1+v)\le v$. We claim that $d\le2K$ and that (14) remains true with $\eta/2$.
+
+For $d\le d_*$ both claims follow at once. Otherwise $d-1\ge1/(3K)$ by (16). Hence $d+4K\le16K^2(d-1)$ and
+\[
+       d-d_*\le 2K\varepsilon(d+4K)\le\frac{\eta}{16}(d-1).
+\]
+Together with $d_*\le1+K/2$ this gives $d\le2K$.
+
+Put $u'=\min(u,d_*)$. Use the $\lambda$ given by (14) at $(u',d_*)$. The expression $L$ is nonincreasing in both arguments, so $L(u,d)\le L(u',d_*)$. As $0\le u-u'\le d-d_*$,
+\[
+   s(u',d_*,\lambda)-s(u,d,\lambda)
+           =(2\lambda-\lambda^2)(u-u')+\lambda^2(d-d_*)
+           \le 2(d-d_*).
+\]
+The quantity $|1-d|+d-u$ increases by at most $2(d-d_*)$ and is at least $d-1$. Thus the combined cost of the two changes is at most
+\[
+             (2+2\eta)(d-d_*)\le\frac\eta2(d-1).
+\]
+This proves the claim. The common mixing coefficient $\theta$ does not change.
+
+\ep{See \prooflink{BendTime}{Gap.Regime.floor}, \prooflink{BendCeiling}{Gap.Small.close}, \prooflink{BendCeiling}{Gap.Small.degree} and \prooflink{BendSlack}{Gap.robust}.}
+
+\newpage
+\section{20. Paying for the perturbation}
+
+By (24), $a_i\le e^{-bd_i+\varepsilon\ell(d_i)}$. Write $d=d_i$. The term in (8) that may now be positive satisfies
+\[
+\begin{aligned}
+ d a_i-f_b(d)(1-a_i)&=f_b(d)(e^{bd}a_i-1)\\
+      &\le 2K\big(e^{\varepsilon\ell(d)}-1\big)
+       \le 8K\varepsilon d|1-d|.
+\end{aligned}
+\]
+Indeed $f_b(d)\le1/b\le2K$, $\varepsilon\ell(d)\le1/2$, $e^z-1\le2z$ on $[0,1/2]$, and $\ell(d)\le2d|1-d|$. The total error in (8), and hence in (13), is at most $8K\varepsilon G$.
+
+Using (12), the modified (14) and (22) gives
+\[
+       2\tau+\frac{\eta\xi}{8}\defect\le(2+c)B+8K\varepsilon\defect.
+\]
+By Lemma 2 and the Lipschitz property,
+\[
+             \Delta(T)\le20(1+2K)\defect+\tau-T.
+\]
+Since $c\le K$, it suffices to take $\mu$ equal to the minimum of
+\[
+ \frac1{4K^2},\quad \frac{\eta}{512K^4},\quad \frac1{2+K},\quad
+ \frac{\eta\xi/8}{8K^2+20(2+K)(1+2K)}.
+\]
+The first two terms give the smallness assumptions in Section 18. With the last two we have
+\[
+         (2+c)\mu\Delta(T)+8K\varepsilon\defect
+                        \le 2(\tau-T)+\frac{\eta\xi}{8}\defect .
+\]
+We conclude $B\ge 2T/(2+c)+\mu\Delta(T)$, a contradiction. This proves (23). At $t_0$ we may take $\gamma(t_0)=\mu t_0/2>0$.
+
+\ep{See \prooflink{BendError}{Gap.global\_error}, \prooflink{BendLedger}{Gap.paid\_slack}, \prooflink{BendSlope}{Gap.absorb} and \prooflink{BendUniform}{Gap.uniform}.}
+
+\newpage
+\section{21. The ordinary sampling problem}
+
+The event of legality is decreasing. Since $1-e^{-p}\le p$, the bound (23) at the terminal time applies to ordinary sampling with $w_i=q$ and $p=tq$. It proves the left inequality of (3). To prove the right one, write
+\[
+              F(a,b)=-\log\big(1-(1-e^{-a})(1-e^{-b})\big).
+\]
+Thus $F(t,t)=g(t)$. We shall show
+\[
+                 A_2(m+x,t)\ge e^{-m g(t)-F(tx,t)}.               \tag{25}
+\]
+
+Take $q=1/n$ and $p=t/n$ with integer $n>t$. Use $m$ disjoint copies of $K_{n,n}$ and one $K_{j,n}$ where $j=\lfloor nx\rfloor+1$. Each full rectangle costs one. The last costs $j/n$ because buying its smaller side attains this value and packing $1/n^2$ on each edge certifies it. Thus the cost is strictly above $m+x$, even for $x=0$.
+
+For $u_n=(1-p)^n$ and $v_n=(1-p)^j$ the probability of legality is
+\[
+                   (2u_n-u_n^2)^m (u_n+v_n-u_nv_n).
+\]
+As $n$ tends to infinity, $u_n\to e^{-t}$ and $v_n\to e^{-tx}$. This proves (25) for both conventions and gives the exact value (2) at $x=0$.
+
+\parhead{Interpolating the last factor.} With $h=1-e^{-t}$, the function $f(x)=F(tx,t)=-\log(1-h+h e^{-tx})$ is concave and satisfies
+\[
+ f(0)=0,\quad f(1)=g(t),\quad f'(0)=th,\quad f'(1)=th/(1+h).
+\]
+Take the weighted average, with weights $1-x,x$, of the tangent bounds at $0,1$. It gives $f(x)-xg(t)\le th^2 x(1-x)/(1+h)$. This finishes Theorem B.
+
+\ep{See \prooflink{PairLimit}{Pair.sampled\_boxes}, \prooflink{EdgeExact}{Exact.integer}, \prooflink{BendTangent}{Gap.rectangle} and \prooflink{BendWorst}{Gap.bracket}.}
+
+\newpage
+\section{22. What happens at price three halves?}
+
+\parhead{A six-cycle.} Give all vertices weight $1/2$. The price is $3/2$. Indeed, assigning $1/4$ to each edge saturates the capacity at every vertex, and we can buy all six pairs. Put $u=e^{-t/2}$. There are $1,6,9,2$ legal sets of sizes $0,1,2,3$, respectively. Expanding their total probability gives
+\[
+        Z(t)=(2u^2-u^4)(u+u^2-u^3)+u^4(1-u)^3.
+\]
+The first term is exactly the rectangular lower bound (25) at $m=1$, $x=1/2$. The second is positive for every $t>0$.
+
+\parhead{Ordinary sampling.} Replace each vertex by $n$ copies, joining adjacent classes by all possible pairs. At price $q=1/(2n)$ the cost is still $3/2$, by the same packing argument. For the strict cut take $q_n=(1+1/n)/(2n)$. Every nonempty cover now costs strictly more. Set $p_n=tq_n$ for large $n$. The six classes occur independently in the sample, each with absence probability tending to $u$. This proves
+\[
+             A_2(3/2,t)> e^{-g(t)-F(t/2,t)} .
+\]
+It also proves the same strict inequality for the bipartite supremum.
+
+\parhead{Large times.} Theorems A and B and (25) give
+\[
+       (2-e^{-t})^m\le e^{tT}A_2(T,t)
+                  \le (2-e^{-t})^T e^{-\gamma(t)\Delta(T)}.
+\]
+For integer $T$ the two sides coincide. As $T,t\to\infty$ with real $T$, we have $t+\log A_2(T,t)/T\to\log 2$. For fixed nonintegral $T>1$ the two displayed bounds need not approach one another. In particular (3) is a fixed-time conclusion.
+
+\ep{See \prooflink{PairSixLaw}{Pair.Six.left\_law}, \prooflink{PairUniform}{Pair.embed}, \prooflink{EdgeExact}{Exact.half\_extra} and \prooflink{DyadLimits}{Dyad.growing\_law}.}
+
+\newpage
+\section{23. The sharp rank-two avoidance multiplier}
+
+For $\kappa>0$ consider all $H$ of rank at most two on $N$ vertices, with $0<q<\delta<1/2$ and $\kappa q\le p\le1$. The rank-two form of \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3} asks when
+\[
+       \tau_q(H)\ge4\delta qN
+       \quad\Longrightarrow\quad
+       \PP(W_p\text{ is legal})\le e^{-\delta pN}.                  \tag{26}
+\]
+Here $W_p$ is a Bernoulli sample. We have written $\kappa$ for the entire multiplier at this rank.
+
+\parhead{Corollary.} The implication holds universally if and only if $\kappa\ge\kappa_*$, where $0.33105960<\kappa_*<0.33105961$. The same criterion holds if one tests only $p=\kappa q$ for each fixed $0<\delta\le1/4$ and all sufficiently small $q>0$, uniformly over the instances.
+
+\parhead{Proof.} By the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/intervals/WindowEquivalent.lean}{fixed-rank equivalence}, both tests are equivalent to
+\[
+      \kappa\,\tau_q(H)\le4D_H(\kappa)\quad(q>0),
+\]
+where $D_H$ uses weight $q$ at every vertex, hence inclusion probability $1-e^{-\kappa q}$. Theorem A and a single unit edge show that the criterion is exactly $\kappa\le4g(\kappa)$. For $z=e^{\kappa/4}-1>0$ this is
+\[
+      z^6+7z^5+21z^4+33z^3+27z^2+9z-1\ge0 .
+\]
+Indeed multiply the exponential comparison by $(1+z)^4$ and divide by $z$. The polynomial increases strictly on $[0,\infty)$ with a unique positive zero $z_*$. Thus $\kappa_*=4\log(1+z_*)$. The numeric enclosure follows by enclosing $10^9z_*$ between $86286393$ and $86286394$ and bounding the logarithm series through degree nine.
+
+\ep{See \prooflink{EdgeWindow}{Binary.estimate}, \prooflink{EdgeCutoff}{Binary.optimal}, \prooflink{EdgeCutoff}{Binary.optimal\_thin} and \prooflink{EdgeCritical}{Binary.enclosure}. This determines the avoidance multiplier. It does not assert a best fingerprint constant.}
+
+\newpage
+\section{Appendix. A bound using column loads}\label{finite}
+
+Suppose $H$ has only pairs joining two parts, with vertex weights $a_i$ on the left and $b_j$ on the right. Consider flows $f_{ij}\ge0$ supported on the edges, with
+\[
+     \sum_j f_{ij}\le a_i,\qquad \sum_i f_{ij}\le b_j,\qquad
+                                  f_{ij}\le a_i b_j.
+\]
+For $s_j=\sum_i f_{ij}$ we have, with $F$ as in Section 21,
+\[
+              D(t)\ge \sum_j b_j F(ts_j/b_j,t)
+                              \ge g(t)\sum_j s_j.                  \tag{27}
+\]
+The first estimate retains the individual column loads. If $t>0$ and $0<s_j<b_j$ for some $j$, strict concavity makes the second inequality strict.
+
+\parhead{Integral optimum.} Join a source to the left vertices with capacities $a_i$, then use the edges with capacities $a_i b_j$, and join the right vertices to a sink with capacities $b_j$. A cut buys the left vertices on the sink side, the right vertices on the source side, and the remaining uncovered edges. Conversely, any cover can first buy its singleton tests and then all uncovered edges. Its cost dominates the corresponding cut. By max-flow min-cut, the largest flow has value $\tau$.
+
+Consequently (27) for a maximum flow proves (1) for bipartite graphs. If a set $S$ of singleton tests is mandatory, delete $S$ first. Its loss is $t w(S)\ge g(t) w(S)$ and the two costs add. We next give the product argument for the first inequality in (27).
+
+\ep{See \prooflink{CapacityCut}{Capacity.cut}, \prooflink{PairPacking}{Pair.packing}, \prooflink{PairProduct}{Pair.product\_bound} and \prooflink{PairWeighted}{Pair.weighted}.}
 
 \newpage
 \section{A row inequality for the pair loss}
@@ -298,29 +739,29 @@ The proof below uses a direct estimate on a product measure. It keeps the indivi
 \parhead{Lemma.} If $a>0$, $b_j,c_j\ge0$, $0\le u_j\le a$ and $\sum_j b_j u_j\le a$, then
 \[
              \sum_j b_j F(u_j,c_j)\le F\Big(a,\sum_j b_j c_j\Big).
-                                                                  \tag{19}
+                                                                  \tag{28}
 \]
 \parhead{Proof.} First, $F(a,y)=-\log(e^{-a}+(1-e^{-a})e^{-y})$ is increasing and concave in $y$. It vanishes at $0$. The same properties hold in the other coordinate. On a ray one has
 \[
-                    F(zx,zy)\ge zF(x,y),\qquad z\ge1.               \tag{20}
+                    F(zx,zy)\ge zF(x,y),\qquad z\ge1.               \tag{29}
 \]
 Indeed, write $A=e^{-x}$ and $B=e^{-y}$. The increment of the convex function $s^z$ over a distance $B-AB$ starting at $A$ is at least the increment starting at $AB$. This gives
 \[
-       (A+B-AB)^z\ge A^z+B^z-(AB)^z,
+       (A+B-AB)^z\ge A^z+B^z-(AB)^z.
 \]
-as required.
+This proves (29).
 
-Take the tangent $r+ky$ to $F(a,y)$ at $y=\sum_j b_jc_j$. Both $r$ and $k$ are nonnegative. For $0<u\le a$, apply (20) with $z=a/u$ and then the tangent bound to get
+Take the tangent $r+ky$ to $F(a,y)$ at $y=\sum_j b_jc_j$. Both $r$ and $k$ are nonnegative. For $0<u\le a$, apply (29) with $z=a/u$ and then the tangent bound to get
 \[
               F(u,c)\le (u/a)F(a,ac/u)\le (r/a)u+kc.
 \]
-The last estimate holds also at $u=0$. Summing proves (19).
+The last estimate holds also at $u=0$. Summing proves (28).
 
 \parhead{Adding one row.} We will use the identity
 \[
-       F(v+u,c)=F(v,c)+F\big(u,c-F(v,c)\big).                      \tag{21}
+       F(v+u,c)=F(v,c)+F\big(u,c-F(v,c)\big).                      \tag{30}
 \]
-Exponentiating the two sides verifies it. Since $F(v,c)\le c$, the new cost in (21) stays nonnegative.
+Exponentiating the two sides verifies it. Since $F(v,c)\le c$, the new cost in (30) stays nonnegative.
 
 \ep{See \lean{Pair.ray}, \lean{Pair.tangent}, \lean{Pair.support}, \lean{Pair.row} and \lean{Pair.add}.}
 
@@ -334,7 +775,7 @@ Choose each row $i$ independently with probability $1-e^{-A_i}$ for $A_i>0$. A c
 There is no constraint on the column sums. We claim
 \[
  \Exp\,\exp\Big(-\sum_j b_jc_j\mathbf 1_{B_j}\Big)
-       \le \exp\Big(-\sum_j b_j F\Big(\sum_i u_{ij},c_j\Big)\Big).  \tag{22}
+       \le \exp\Big(-\sum_j b_j F\Big(\sum_i u_{ij},c_j\Big)\Big).  \tag{31}
 \]
 
 \parhead{Proof.} Use induction on the number of rows, starting with both sides equal to one. Separate a row $i$. Put $v_j=\sum_{k\ne i}u_{kj}$, $D=\sum_j b_jF(v_j,c_j)$ and
@@ -346,57 +787,33 @@ If $i$ is absent, the induction bound is $e^{-D}$. If $i$ is chosen, pay $b_jc_j
 \[
                  e^{-D-F(A_i,d)}.
 \]
-Apply (19) to the second term in the loss, then (21). The loss is at least $\sum_j b_j F(v_j+u_{ij},c_j)$, proving (22).
+Apply (28) to the second term in the loss, then (30). The loss is at least $\sum_j b_j F(v_j+u_{ij},c_j)$, proving (31).
 
-\parhead{Application to a flow.} In the network on page~\pageref{finite}, write $f_{ij}$ for the flow across $ij$ and $s_j=\sum_i f_{ij}$. In (22) take $A_i=ta_i$, $c_j=t$ and $u_{ij}=tf_{ij}/b_j$. Each row constraint follows from the corresponding capacity. Conditional on the chosen rows, the left side averages the probability that all hit columns are absent.
+\parhead{Application to a flow.} In the network on page~\pageref{finite}, write $f_{ij}$ for the flow across $ij$ and $s_j=\sum_i f_{ij}$. In (31) take $A_i=ta_i$, $c_j=t$ and $u_{ij}=tf_{ij}/b_j$. Each row constraint follows from the corresponding capacity. The left side is the probability that all hit columns are absent. This proves the first bound in (27). The second follows from concavity in the first coordinate of $F$ and $s_j\le b_j$.
 
 \ep{The induction is \lean{Pair.average}. The identification of the left side uses \lean{Pair.second\_side} and \lean{Pair.cross\_law}.}
 
 \newpage
-\section{The integral and fractional conclusions}
+\section{What the flow estimate gives for simple graphs}
 
-For $t>0$, the substitution in (22) gives
+\parhead{Packing.} For a simple graph without singleton edges, write $P_w$ for the largest total mass of nonnegative edge weights $f_{ij}$ with $f_{ij}\le w_iw_j$ and $\sum_{j\sim i} f_{ij}\le w_i$ at every vertex. Each test pays at least the mass it covers, so $P_w\le\tau_w$. For every such graph
 \[
- -\log Z(t)\ \ge\ \sum_{j\in R} b_j F(ts_j/b_j,t)
-              \ \ge\ g(t)\sum_{j\in R}s_j.                         \tag{23}
+                         Z(t)\le e^{-g(t)P_w}.                     \tag{32}
 \]
-Indeed $s_j\le b_j$, so the second bound follows by concavity in the first coordinate. Take a maximum flow. If a set $S$ of vertices is forbidden by singletons, its tests are mandatory. Its contribution to the loss is $t w(S)\ge g(t) w(S)$. Apply (23) to the remaining graph to finish (17). At $t=0$ the assertion is immediate.
+When every weighted degree is at most one, use $f_{ij}=w_iw_j$ on every edge. Buying all the edges attains the same cost, so (1) follows in this case too.
 
-\parhead{General simple graphs.} Write $P_w$ for the largest total mass of nonnegative edge weights $f_{ij}$ with $f_{ij}\le w_iw_j$ and $\sum_{j\sim i} f_{ij}\le w_i$ at every vertex. Each test pays at least the mass it covers, so $P_w\le\tau_w$. For every such graph
-\[
-                         Z(t)\le e^{-g(t)P_w}.                     \tag{24}
-\]
-When every weighted degree is at most one, use $f_{ij}=w_iw_j$ on every edge. Buying all the edges attains the same cost, so (17) follows in this case too.
+\parhead{Proof of (32).} Use \href{https://arxiv.org/abs/0909.3354}{Zhao's swapping argument}. Draw independent copies $X,Y$ of our sample. If both are legal, their union splits into two legal parts. Choose a split using only the union and exchange membership in $X$ and $Y$ on one part. No edge now joins the two samples. Indeed a crossing edge would have both endpoints in one legal part or both in the same original sample. This map preserves the union and the intersection. It is an involution on pairs if we use the identity on unsplittable unions, and it preserves probability.
 
-\parhead{Proof of (24).} Use \href{https://arxiv.org/abs/0909.3354}{Zhao's swapping argument}. Draw independent copies $X,Y$ of our sample. If both are legal, their union splits into two legal parts. Choose a split using only the union and exchange membership in $X$ and $Y$ on one part. No edge now joins the two samples. Indeed a crossing edge would have both endpoints in one legal part or both in the same original sample. This map preserves the union and the intersection. It is an involution on pairs if we use the identity on unsplittable unions, and it preserves probability.
+Thus $Z(t)^2$ is at most the probability of no edge across the two copies. In a maximum packing, send each $f_{ij}$ in both directions between the copies. The resulting flow has value $2P_w$ and (27) proves the claim.
 
-Thus $Z(t)^2$ is at most the probability of no edge across the two copies. Send each $f_{ij}$ in both directions between the copies. The resulting flow has value $2P_w$ and (23) proves the claim.
+For arbitrary degrees the clipped weights in Section 15 give a feasible packing with an explicit loss bound (21). This is enough for the spectral argument.
 
 \ep{See \lean{Pair.product\_bound}, \lean{Pair.bipartite}, \lean{Pair.double}, \lean{Pair.fractional} for a supplied flow, and \lean{Pair.sparse} and \lean{Pair.saturated} for the degree condition.}
 
 \newpage
-\section{Sharp sampling bounds and a noninteger test}
-
-\parhead{Proof of (18).} The upper bound follows from (17) and $1-e^{-p}\le p$. Take $q=1/n$, $p=t/n$ for $n>t$. Use $m$ disjoint copies of $K_{n,n}$ and one $K_{j,n}$, where $j=\lfloor nx\rfloor+1$. Each full rectangle costs one. The last rectangle costs $j/n$, since buying its first part attains this value and assigning mass $1/n^2$ to every edge certifies it. Thus the price is strictly above $m+x$. With $u_n=(1-p)^n$ and $v_n=(1-p)^j$, the probability is
-\[
-           (2u_n-u_n^2)^m (u_n+v_n-u_nv_n).
-\]
-Letting $n$ tend to infinity gives the lower bound.
-
-\parhead{Passing an example to ordinary sampling.} Any bipartite graph with common weight $q>0$ and price at least $T>0$ gives $A_{\rm bip}(T,t)\ge Z(t)$, even for the strict price cut. Replace each vertex by $k$ copies and each edge by all pairs between its two classes. At weight $q/k$ the price is at least $T$. A uniformly random transversal projects a cover to one of the original graph, with expected cost at most that of the given cover. For $a>tq$ use $p_k=1-e^{-a/k}$ and price $p_k/t$. For large $k$ this price exceeds $q/k$, so every cover has cost strictly above $T$. The sampled classes occur independently with probability $1-e^{-a}$. Let $a\downarrow tq$.
-
-\parhead{A strict improvement.} Give every vertex of a six-cycle weight $1/2$. All weighted degrees equal one, so (24) certifies price $3/2$. Put $u=e^{-t/2}$. There are $1,6,9,2$ independent sets of sizes $0,1,2,3$ respectively. Expanding their total probability gives
-\[
- Z(t)=(2u^2-u^4)(u+u^2-u^3)+u^4(1-u)^3 .
-\]
-The first term is the lower bound in (18) at $m=1,x=1/2$. The second is positive for every $t>0$. This comparison leaves the optimum undetermined.
-
-\ep{See \lean{Pair.copies}, \lean{Pair.sampled\_boxes}, \lean{Pair.embed}, \lean{Pair.Six.bill}, \lean{Pair.Six.left\_law} and \lean{Pair.Six.improves}.}
-
-\newpage
 \section{Comparison with product inequalities}
 
-\parhead{A second proof of (22).} The column estimate also follows from \href{https://doi.org/10.1214/aop/1176989534}{Finner's inequality}. This explains its relation to the usual estimates for a product of functions that read overlapping sets of independent variables.
+\parhead{A second proof of (31).} The column estimate also follows from \href{https://doi.org/10.1214/aop/1176989534}{Finner's inequality}. This explains its relation to the usual estimates for a product of functions that read overlapping sets of independent variables.
 
 First take $b_j=n_j/D$ with $n_j\ge0$ integral and $D$ a positive integer. Create $n_j$ copies of column $j$. For row $i$, lay out on a line one interval of length $u_{ij}$ for each copy of each column, consecutively without overlap. Their total length is at most $D A_i$. Project the intervals modulo $A_i$ onto a circle of circumference $A_i$. Each has length at most $A_i$ and the resulting arcs cover any point at most $D$ times, using half-open intervals.
 
@@ -406,26 +823,24 @@ Each piece affects at most $D$ copies. Apply Finner's inequality with exponent $
 \[
                   \exp\Big(-F\Big(\sum_i u_{ij},c_j\Big)/D\Big).
 \]
-Multiplication gives (22). Approximate real $b_j$ from below and use continuity. The direct proof on the preceding pages avoids subdivision.
+Multiplication gives (31). Approximate real $b_j$ from below and use continuity. The direct proof on the preceding pages avoids subdivision.
 
-\parhead{Other bounds.} Kahn and Zhao obtained sharp independent-set bounds on regular graphs. For irregular graphs, \href{https://arxiv.org/pdf/1805.04021\#page=3}{Sah, Sawhney, Stoner and Zhao, Theorem~1.5}, use the degrees at the ends of each edge. For a unit-weight triangle the regular bound has exponential rate $3/2$, also the value of $P_w$. The integral price is $2$.
+\parhead{Scope.} In this proof the independence pattern is given by the bipartition. The proof of Theorem A changes an integral cover after seeing a legal sample. The two proofs share the one-pair loss $g(t)$, and they give different information when a maximum packing leaves some columns partially loaded.
 
-\ep{The argument using Finner's inequality is for comparison. The Lean proof of (22) uses (19)--(21) and integration over one row at a time.}
+\ep{The argument using Finner's inequality is for comparison. The Lean proof of (31) uses (28)--(30) and integration over one row at a time.}
 
 \newpage
-\section{Scope and tests}
+\section{Verification and further questions}
 
-\parhead{A fixed graph.} Let $\sigma$ be the minimum weight of a vertex cover and let $N$ count such minimum covers. In general $\sigma\ge\tau_w$. The event that the sample misses a given minimum cover has probability $e^{-t\sigma}$. Two distinct minimum covers have union of weight strictly greater than $\sigma$. Inclusion--exclusion over the finitely many covers therefore gives
-\[
- Z(t)=(N+o(1))e^{-t\sigma}.
-\]
-When $\sigma=\tau_w$, (1) yields $N\le2^{\tau_w}$. This observation for fixed instances does not give a uniform estimate over graphs or weights changing with $t$. This paragraph is an elementary consequence outside the formal statements.
+The main statements are in the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/main/research/lean/ranktwo}{rank-two Lean sources}. The links at the foot of each page lead to proof modules. Use the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/verification.md}{verification guide} to inspect full statements, assumptions and dependencies, or to compile and replay the proofs.
 
-\parhead{A remaining question.} Does (17) hold for every graph and all $t>0$? Neither the large-time estimate (1) nor the fractional estimate (24) implies this. The triangle above has no price-preserving packing. Noninteger prices also allow more extremal shapes than a disjoint union of the two sizes of rectangles used in (18).
+\parhead{Theorem A.} \prooflink{EdgeWeighted}{Exact.weighted} uses the loss estimate with an arbitrary lower bound on the price. The proof of \prooflink{EdgeEquality}{Exact.equality} first tests an empty sample at equality. It deduces that buying all pairs is optimal, then obtains the same local conditions as in Section 9. The weighted law and the ordinary Bernoulli law have separate definitions.
 
-\parhead{Finite checks.} The accompanying integer calculation \lean{dyad.py} checks simple graphs on four and five vertices up to relabelling, with several weight grids and intensities. It evaluates the price and derivative and tests (17). The separate calculation \lean{transport\_pairs.py} uses all $3$ by $3$ incidence matrices with weights from $\{1/2,1,3/2\}$, sorted within each part. It compares the minimum integral price with the maximum flow on $51{,}200$ systems. It tests the combined bound in (23) at $t=2\log 2$ and the first at $t=12\log 2$, and computes the six-cycle difference as a polynomial. All numerical comparisons clear denominators before using integer powers.
+\parhead{Theorem B.} \prooflink{BendUniform}{Gap.uniform} gives a positive correction for the weighted law. \prooflink{BendWorst}{Gap.two\_sided} gives both bounds in the ordinary model. Its Boolean parameter selects strict or weak price comparison. The rectangular estimate in Lean averages the two exponential lower bounds corresponding to the tangents in Section 21.
 
-\parhead{Further questions.} For ranks above two, see Campos and Cheng \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{[Conjecture 1.3]} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{[Conjecture 5.2]}. The special structure of the pair capacities enters directly in (23).
+\parhead{Independent calculations.} The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/ranktwo.py}{finite check} uses integer powers to test (1) and classify equality for $510{,}976$ labelled weighted systems, each at two intensities. It checks (20) on the systems without singleton edges. It also tests (9) for every nonempty downset and every $S$ on four sites, with two weight profiles and two choices of time.
 
-\ep{Theorems A--C and the strict improvement at price $3/2$ have Lean proofs. The finite tests give independent checks on the stated grids.}
+\parhead{Open directions.} Determine $A_2(T,t)$ for noninteger $T$, even at $T=3/2$. How does the best lower coefficient in (3) depend on $t$? A separate problem is to obtain structural stability for nearly extremal weighted graphs. The price estimate (20) does not by itself give an edit bound.
+
+\ep{The appendix gives an additional, elementary proof of the column inequality by subdivision using Finner's inequality. The formal proof uses the direct row argument.}
 \end{document}

@@ -1,8 +1,8 @@
 """Small rank-two calculations using integers throughout.
 
 Weights are a_i / d.  Base b means t = d log b.  The probability of
-missing a vertex is b ** (-a_i).  The asymptotic assertions do not
-depend on this finite check.
+missing a vertex is b ** (-a_i).  All comparisons are independent
+of the Lean proofs.
 """
 
 from itertools import combinations, permutations, product
@@ -59,8 +59,7 @@ def trials(edges, weights, d, bases):
         D -= sum(w // (b**a - 1) * a for u, w in law.items()
                  for i, a in enumerate(weights) if u >> i & 1)
         assert D == P
-        # The stronger finite-intensity comparison below is exploratory.
-        # The proof of the asymptotic bound does not assert this inequality.
+        # Compare to the unit-pair probability at the integral price.
         assert Z**(d*d) * b**(2*d*price) <= b**(total*d*d) * (2*b**d - 1)**price
     return price, cheapest, equals
 

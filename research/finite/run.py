@@ -36,6 +36,7 @@ tests = (
     "multiplicity",
     "stars",
     "dyad",
+    "ranktwo",
     "transport_pairs",
 )
 parser = argparse.ArgumentParser(description=__doc__)

@@ -1,91 +1,74 @@
-# The price correction in rank two
+# Sharp avoidance bounds for graphs at a given cover price
 
-[Extremal problem](confidence.md) · [Proof index](index.md) · [Independent calculations](finite/dyad.py) · [PDF](../manuscripts/probability/rank-two.pdf) · [TeX](../manuscripts/probability/rank-two/main.tex)
+[Paper](../manuscripts/probability/rank-two.pdf) · [TeX](../manuscripts/probability/rank-two/main.tex) · [Proof index](index.md) · [Finite checks](finite/ranktwo.py) · [Higher ranks](avoidance.md)
 
-For general graphs the correction in the exponent tends to a sharp constant at large times. For bipartite graphs the [exact finite-time bound](#the-exact-bipartite-coefficient) holds for all positive vertex weights. The choice of sampling law matters for the matching examples.
+What is the largest probability that a random set contains no edge, given a lower bound on the cost of covering the edges? In rank two, the answer at each integer threshold is the probability for independent unit pairs. There is a uniform deficit between consecutive integers.
 
-## An upper bound for all prices
+## Weighted graphs
 
-A vertex $v$ has weight $w_v\gt 0$. Edges have one or two vertices. The [cost of a test](lean/confidence/ConfidenceBudget.lean) is the product of its vertex weights. Thus one can buy vertices and then pay individually for uncovered pairs. Write $\tau_w$ for the least total cost, with no cap. For a finite system $H$, let $Z_H(t)$ be the probability of avoiding all edges at independent inclusion probabilities $1-e^{-t w_v}$.
+Let $H$ consist of singletons and pairs on a finite vertex set. Give each vertex $i$ weight $w_i\gt0$. Buy vertices at cost $w_i$ and then each uncovered pair $ij$ at cost $w_iw_j$. The minimum total cost $\tau_w(H)$ is the [integral price](lean/confidence/ConfidenceBudget.lean). Buying a vertex forbidden by a singleton is mandatory. The price has no upper cap.
 
-For $0\lt z\le 1/16$, $t\ge (10^4/z^2)^4$ and $0\le T\le\tau_w$,
-
-$$
-Z_H(t)\le\exp\left(-(t-\ln 2-4z)T\right).
-$$
-
-The theorem is [`large_time`](lean/ranktwo/DyadSampling.lean). The error beyond $\ln 2$ in the exponent per unit price is $O(t^{-1/8})$, with no dependence on the number of vertices, the weights or the price. The numerical threshold in the estimate is very large.
-
-For a single edge with both weights equal to one, the price is one and the probability is $e^{-t}(2-e^{-t})$. Disjoint copies give the same correction per unit at every positive integer price.
-
-## The ordinary sampling problem
-
-Use weight $q$ on all sites, include each site with probability $p$ and write $t=p/q$. Since $1-e^{-p}\le p$, the upper bound [transfers to this model](lean/ranktwo/DyadSampling.lean). Let $A_2(T,t)$ be the [supremum](lean/confidence/PeakSupremum.lean) over all finite rank-at-most-two instances at that ratio with $\tau_q\ge T$. The conclusions also hold if one requires $\tau_q\gt T$.
-
-For $T=m+x$, where $m$ is a nonnegative integer and $0\le x\lt 1$, at the parameters above,
+Include $i$ independently with probability $1-e^{-tw_i}$. For every $t\ge0$, the probability $Z_H(t)$ of containing no edge satisfies
 
 $$
-(2-e^{-t})^m\le e^{tT}A_2(T,t)\le e^{(\ln 2+4z)T}.
+Z_H(t)\le(2e^{-t}-e^{-2t})^{\tau_w(H)}.
 $$
 
-Take $q=1/n$, $p=t/n$, $m$ disjoint copies of the complete bipartite graph with $n$ points on each side, and $\lfloor nx\rfloor+1$ singleton edges on new points. Their combined price is strictly above $T$. On a uniformly random edge of a bipartite component the probability of containing a given test is at most the price of the test. This gives the lower bound of one on its price, attained by a whole side. Letting $n$ grow gives the [lower construction](lean/ranktwo/DyadBoxes.lean) and [the two bounds](lean/ranktwo/DyadBracket.lean).
+**Equality at any positive time** holds exactly for disjoint unions of complete bipartite components with total weight one on each side, allowing isolated vertices. Each such component costs one. These are [Theorem A](../manuscripts/probability/rank-two.pdf#page=1), the [inequality](lean/ranktwo/EdgeWeighted.lean), the [component definition](lean/ranktwo/EdgeBlocks.lean) and [both directions of equality](lean/ranktwo/EdgeEquality.lean).
 
-| Threshold as $t\to\infty$ | Limit and Lean statement |
-| --- | --- |
-| Fixed positive integer $m$ | $e^{tm}A_2(m,t)\to 2^m$ · [`fixed_integer`](lean/ranktwo/DyadLimits.lean) |
-| Positive integer $m=m(t)$ | $t+\ln A_2(m,t)/m\to\ln 2$ · [`integer_law`](lean/ranktwo/DyadLimits.lean) |
-| Real $T=T(t)\to\infty$ | $t+\ln A_2(T,t)/T\to\ln 2$ · [`growing_law`](lean/ranktwo/DyadLimits.lean) |
+On a triangle with unit weights, packing edge masses under the vertex and pair capacities gives at most $3/2$, whereas the integral price is $2$. The latter gives the correct exponential rate for the probability $3e^{-2t}-2e^{-3t}$. The [degree bound of Sah, Sawhney, Stoner and Zhao](https://arxiv.org/pdf/1805.04021#page=3) has rate $3/2$ on this graph. On the four-cycle with unit weights their bound is exact and the price bound is strict.
 
-The second row controls a logarithm. It does not give a uniform multiplicative error tending to one in the first row for unrestricted $m$. For fixed noninteger $T\gt 1$ the gap between $2^{\lfloor T\rfloor}$ and $2^T$ remains.
+## Ordinary sampling
 
-## The exact bipartite coefficient
+Take a common price $q\gt0$ and include each vertex with probability $p=tq\le1$. For fixed $t\gt0$, let $A_2(T,t)$ be the [supremum](lean/confidence/PeakSupremum.lean) over all finite rank-at-most-two systems and all such $q$ with $\tau_q(H)\ge T$. Both the integer and noninteger results also hold for the strict requirement $\tau_q(H)\gt T$.
 
-Suppose the pairs remaining after removing all vertices forbidden by singleton edges form a bipartite graph. Put $g(t)=-\ln(2e^{-t}-e^{-2t})$. For all weights and all $t\ge0$,
+For every nonnegative integer $m$, [Theorem B](../manuscripts/probability/rank-two.pdf#page=2) gives
 
 $$
-Z_H(t)\le e^{-g(t)\tau_w}.
+A_2(m,t)=(2e^{-t}-e^{-2t})^m.
 $$
 
-This is [Theorem C](../manuscripts/probability/rank-two.pdf#page=8), formalized as [`Pair.weighted`](lean/ranktwo/PairWeighted.lean). Disjoint pairs of unit weights give equality at every nonnegative integer price.
+The [upper bound](lean/ranktwo/EdgeExact.lean) uses $1-e^{-p}\le p$. For the [lower bound](lean/ranktwo/PairLimit.lean) take $m$ disjoint copies of $K_{n,n}$ at $q=1/n$ and $p=t/n$. Add $K_{1,n}$ on new vertices to exceed the threshold. The price is $m+1/n$. Let $n$ grow. This explains why the extremum is a supremum in the ordinary model.
 
-**Ordinary sampling.** Write $A_{\rm bip}(T,t)$ for the supremum over finite bipartite graphs with pair edges only, allowing $q$ to vary with $p=tq\le1$. Use either price condition $\tau_q\ge T$ or $\tau_q\gt T$. For every nonnegative integer $m$ and every $t\gt0$,
+## Between integers
 
-$$
-A_{\rm bip}(m,t)=(2e^{-t}-e^{-2t})^m.
-$$
-
-The lower examples for the [exact value](lean/ranktwo/PairExact.lean) are complete bipartite components on $n+n$ vertices with $q=1/n$ and $p=t/n$. One can add a star on fresh vertices to exceed the threshold strictly. The displayed value is a supremum over graphs and prices. It need not be attained with fixed $q$.
-
-**A noninteger test.** For $T=m+x$ with $0\le x\lt1$, define $F(a,b)=-\ln(1-(1-e^{-a})(1-e^{-b}))$. The [rectangular examples](lean/ranktwo/PairBoxes.lean) give
+Put $g(t)=t-\ln(2-e^{-t})$, $h=1-e^{-t}$, $T=m+x$ and $0\le x\lt1$. At fixed $t\gt0$ there is an explicit $\gamma(t)\gt0$ such that for all $m,x$,
 
 $$
-e^{-mg(t)-F(tx,t)}\le A_{\rm bip}(m+x,t)\le e^{-(m+x)g(t)}.
+\gamma(t)\operatorname{dist}(T,\mathbb Z)
+\le -\ln A_2(T,t)-g(t)T
+\le \frac{th^2}{1+h}x(1-x).
 $$
 
-At $T=3/2$ a six-cycle with all weights $1/2$ has price $3/2$. Its avoidance probability exceeds the left side by exactly $u^4(1-u)^3$, with $u=e^{-t/2}$. [Cloning](lean/ranktwo/PairUniform.lean) transfers this example to ordinary sampling even for the strict price condition. The [strict improvement](lean/ranktwo/PairSixLaw.lean) holds for every $t\gt0$. The optimum at this threshold remains undetermined here.
+The [lower estimate on the deficit](lean/ranktwo/BendUniform.lean) holds already for every weighted instance of price at least $T$. Its uniformity rules out even approaching the integer formula at a fixed noninteger threshold. The [upper estimate](lean/ranktwo/BendWorst.lean) uses a final rectangle with side weights $x,1$ in the limit and [two tangent bounds](lean/ranktwo/BendTangent.lean).
 
-## Flow and product estimate
+**Why the rectangular example is insufficient.** At $T=3/2$ a six-cycle of weights $1/2$ has the same price. Its probability exceeds that of the two rectangles by $u^4(1-u)^3$ with $u=e^{-t/2}$. [Cloning](lean/ranktwo/PairUniform.lean) transfers this [strict improvement](lean/ranktwo/PairSixLaw.lean) to ordinary sampling for every $t\gt0$.
 
-Let the two parts have weights $a_i$ and $b_j$. Assign nonnegative flow $f_{ij}$ along the edges, with row capacities $a_i$, column capacities $b_j$ and edge capacities $a_i b_j$. A [minimum cut](lean/ranktwo/CapacityCut.lean) pays for selected vertices and all remaining edges. This identifies the maximum flow with the [integral price](lean/ranktwo/PairPacking.lean). For column sums $s_j=\sum_i f_{ij}$ the product estimate gives
+The exact value at noninteger thresholds remains undetermined here. The constants in the deficit estimate depend on $t$. For real $T,t\to\infty$, the [logarithmic correction per unit price](lean/ranktwo/DyadLimits.lean) tends to $\ln 2$. For fixed noninteger $T\gt1$ the bounds above leave the leading constant at large $t$ open.
+
+## Sharp avoidance multiplier
+
+In the [fixed-rank formulation](avoidance.md#from-probabilities-to-local-covers) of [Campos and Cheng, Conjecture 1.3](https://arxiv.org/pdf/2612.07914v1#page=3), let $\kappa$ be the entire multiplier in $p\ge\kappa q$. For rank at most two the estimate holds **if and only if** $\kappa\ge\kappa_2$, where
 
 $$
--\ln Z_H(t)\ge\sum_j b_j F(ts_j/b_j,t)\ge g(t)\sum_j s_j .
+0.33105960\lt\kappa_2\lt0.33105961,\qquad 4g(\kappa_2)=\kappa_2.
 $$
 
-The proof integrates one row at a time. The [one-row inequality](lean/ranktwo/PairRow.lean) allows unequal column costs. The [induction](lean/ranktwo/PairAverage.lean) and [flow substitution](lean/ranktwo/PairProduct.lean) give the first bound, then concavity gives the second. A second argument on [page 13](../manuscripts/probability/rank-two.pdf#page=13) uses [Finner's inequality](https://doi.org/10.1214/aop/1176989534). The direct argument is the one verified in Lean.
+The [criterion](lean/ranktwo/EdgeWindow.lean) follows from Theorem A and one unit edge by [equivalence with the unrestricted price inequality](lean/intervals/WindowEquivalent.lean). Even restricting to the boundary and arbitrarily small prices gives the same threshold. The [unique positive root](lean/ranktwo/EdgeCutoff.lean) and [numeric enclosure](lean/ranktwo/EdgeCritical.lean) are checked in Lean. This corollary concerns the avoidance multiplier. The best fingerprint constant and the dependence on unbounded rank are separate questions.
 
-For any simple graph, give edges nonnegative weights $f_e\le w_iw_j$ with $\sum_{e\ni i}f_e\le w_i$. [Zhao's swapping argument](https://arxiv.org/abs/0909.3354) transfers the product estimate to a [bound in terms of the packing](lean/ranktwo/PairFractional.lean). The exponent is $g(t)\sum_e f_e$. When each weighted degree is at most one, taking the product price on every edge [saturates the integral price](lean/ranktwo/PairSaturation.lean) and gives the [same bound](lean/ranktwo/PairSparse.lean) as for bipartite graphs.
+## How the proof works
 
-## Proof of the large-time upper estimate
+1. Condition on a legal sample $X$. A site is blocked if adding it would create an edge. The [derivative](lean/ranktwo/DyadExpect.lean) of $-\ln Z_H$ is the expected blocked weight. At a hypothetical failure of the bound, induction on the ground set controls the [probability of missing any set](lean/ranktwo/DyadExpose.lean).
+2. For any downset of legal samples, let $u$ count the weight of available sites inside a fixed set $S$, including those already present. [Varying the odds](lean/ranktwo/EdgeOccupied.lean) on $S$ bounds the expected $u$ on samples missing $S$ by the expected $u/(e^{tu}-1)$ on samples meeting $S$. Both expectations include the indicators. Use this on each neighbourhood.
+3. Buy the blocked sites and all remaining pairs. [Release some purchases independently](lean/ranktwo/EdgeRemove.lean) with probabilities depending on the sample. A [single mixing coefficient](lean/ranktwo/EdgeScalar.lean) combines the two estimates, retaining a positive surplus for blocked sites of nonunit degree and adjacent blocked pairs.
+4. For the noninteger deficit, [local events](lean/ranktwo/BendAverage.lean) convert that surplus into bounds on the weighted degree deviations, triangles and three-step walks with nonadjacent endpoints. [Spectral rounding](lean/ranktwo/BendInteger.lean) controls the distance of the price to an integer. This pays for a [periodic correction](lean/ranktwo/BendExposure.lean) in the induction.
 
-1. Let $D(u)=-\ln Z_H(u)$. For a legal sample $X$ at time $u$ let $C$ consist of vertices whose insertion creates an edge. Buy $C$ and all remaining pairs. Write $W$ for the conditional mean weight of $C$ and $A$ for the conditional mean price of this cover. By [switching](lean/ranktwo/DyadExpect.lean), $D'(u)=W\ge(1-1/u)A$ and $A\ge T$.
-2. Set $t=M^4$ and compare $D(u)$ on $[t/2,t]$ with $(u-b(u))T$, where $b(u)=\ln 2+4z+(t-u)/M^2$. The [initial bound](lean/ranktwo/DyadFee.lean) holds by integration. A failure gives a [point below the line with smaller derivative](lean/ranktwo/DyadLast.lean). At that point $G=A-T\le4W/M^2$. By [induction on the ground set](lean/ranktwo/DyadExpose.lean), the conditional probability of missing any $S$ is at most $e^{-b(u)w(S)}$, where $w(S)$ is the sum of its weights.
-3. Write $a_v$ for the conditional probability of being outside $C$. Applying this comparison first at a point and then to its neighbourhood gives $b(u)/u\le a_v\le e^{-b(u)d_v}$, where $d_v$ is the sum of the neighbour weights. In particular there are [no singleton edges](lean/ranktwo/DyadFloor.lean) at this step and $d_v\le10M$. For $d_v\ge1-z$ the [exponential secant bound](lean/ranktwo/DyadSecant.lean) gives $(1+z)d_va_v\le1-a_v$.
-4. Replace some of the singleton tests in the sample cover by all newly uncovered pairs. [Remove all selected points](lean/ranktwo/DyadSwap.lean) whose weighted degree is below $1-z$. Their expected total weight is at most $G/z$. Hence $P=\sum_v w_vd_va_v\le(1-z/2)W+2G/z$. [Removing each selected point independently](lean/ranktwo/DyadExpect.lean) with probability $\lambda=z/(100M)$ gives $\lambda W\le G+\lambda P+10M\lambda^2 W$. Pairs with both endpoints removed are charged with probability $\lambda^2$.
-5. Together these imply $Mz^2\le2000$, [contradicting](lean/ranktwo/DyadObstruction.lean) the choice $Mz^2\ge10^4$. The [induction](lean/ranktwo/DyadUniform.lean) gives the claimed bound at the right endpoint.
+## A refinement for bipartite graphs
 
-## Context and open questions
+On parts of weights $a_i,b_j$ take a flow with row capacities $a_i$, column capacities $b_j$ and edge capacities $a_i b_j$. Its maximum total mass is the [integral price](lean/ranktwo/PairPacking.lean). For column loads $s_j$ and $F(u,v)=-\ln(1-(1-e^{-u})(1-e^{-v}))$ the [product estimate](lean/ranktwo/PairProduct.lean) gives
 
-The independent-set polynomial bounds of [Sah, Sawhney, Stoner and Zhao](https://arxiv.org/pdf/1805.04021) involve the degrees at the ends of each edge. On a triangle of unit weights the regular-graph bound has exponential rate $3/2$, while the integral cover price is $2$. This comparison explains why the price requires further work.
+$$
+-\ln Z_H(t)\ge\sum_j b_j F(ts_j/b_j,t)\ge g(t)\sum_j s_j.
+$$
 
-The [small calculations](finite/expected/dyad.txt) also test $Z_H(t)\le(2e^{-t}-e^{-2t})^{\tau_w}$ at specific times. The [flow calculation](finite/transport_pairs.py) checks the two bounds on 51,200 systems and the exact six-cycle polynomial. The finite-time inequality with integral price on arbitrary graphs remains open here. Neither the rank-two result nor those calculations settle [the logarithmic multipliers in general rank](avoidance.md#open-range).
+The proof uses a [row inequality](lean/ranktwo/PairRow.lean) and [induction over the rows](lean/ranktwo/PairAverage.lean). [Zhao's swapping argument](https://arxiv.org/abs/0909.3354) yields a [packing bound](lean/ranktwo/PairFractional.lean) for simple graphs. The [independent checks](finite/README.md) include flow comparisons, graph equality cases and arbitrary four-site downsets.

@@ -7005,6 +7005,1851 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Blocks.exact_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.discount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.limit_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.spare_early": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.spare_late": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.spare_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.relax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.absorb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.adjacency": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.allowance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.average_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.both_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.boxes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.charge_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clipped_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.closed_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.correction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.correction_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.cost_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.cost_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.damage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.defects": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.defects_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.dev": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.dev_info": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.dev_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.deviation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.diagonal_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.drop_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edgeSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edge_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.evidence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.evidence_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.exp_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.first_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.force_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.forced_legal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.forced_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.fourth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.fourth_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_lip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.global_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.higher": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.hood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.hood_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.hood_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.increment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.increment_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.inherit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.interval_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.joint_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.last_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.limit_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.line_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.log_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.lossGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.lost_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mark_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.max_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.max_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mean_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mean_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mean_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.multiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.openPaths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.paid_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.path_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.path_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.path_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.paths_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.paths_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.penalty_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.penalty_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.price_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.rectangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.restrict_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.robust": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.rounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.rowSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.row_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.row_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.sampled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.saved_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.scale_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.scale_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.short_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.site": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.small_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.spare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.spare_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.strain_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.strict_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.third": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.traceOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_integer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.two_sided": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.union_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.weighted_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.width_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.width_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.windowSize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.window_large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.window_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.witness_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.witness_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.UnitDegrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_cdf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barSlope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.block_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.block_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.blocked_by": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.boost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_du": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ceiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.charge_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.clearance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.clearance_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.complete_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.component": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.contains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cost_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cost_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.crossCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.curve_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.curve_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.degree_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.degree_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.degree_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.demand_anti": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.demand_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.den": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.den_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.derivative_hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.derivative_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount_hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.early": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.early_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.early_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.econt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ederiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.end_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.equality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.evenPart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.even_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.exp_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.exp_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.globalGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.global_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.half_extra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.hit_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.increasing_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.integer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kcont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kdec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kderiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.keep_neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.keq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kline": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kmean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.lastDrop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.late": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.late_algebra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.legal_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.lipschitz": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.localGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.local_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.local_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.local_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.margin_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.margin_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.mean_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.mid_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.middle_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.mixed_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.occupied": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ok_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pair_curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pair_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pair_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.point_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.poly_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.poly_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pool_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pool_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pressure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_dec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_discount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_exp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.removal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.riccati": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rising": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_none": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.round_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.safe_den": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.safe_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.sample_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.sampling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.saving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.scalar_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.scale_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.separated_neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.single_legal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slack_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slack_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slope_hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slope_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.sparse_of_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.split_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.strain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.strain_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.testValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.test_advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.test_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.test_value_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.each": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.exposed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.local_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.loopless": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.paid_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_site": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.varying": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Dyad.absorb_derivative": [
       "Classical.choice",
       "Quot.sound",
@@ -17313,6 +19158,121 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Window.Binary.at_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.crosses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.cutoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.cutoff_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.enclosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.enclosure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.multiplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.optimal_thin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.root_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.sign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.sufficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Window.Binary.test_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Window.Estimate": [
       "Classical.choice",
       "Quot.sound",
@@ -22606,6 +24566,35 @@
     "BatchGates",
     "BatchVerify",
     "BelowScale",
+    "BendAverage",
+    "BendCeiling",
+    "BendClip",
+    "BendCount",
+    "BendDamage",
+    "BendDefect",
+    "BendEdgeSum",
+    "BendError",
+    "BendEvent",
+    "BendExposure",
+    "BendForce",
+    "BendInteger",
+    "BendJoint",
+    "BendLedger",
+    "BendMatrix",
+    "BendMultiplicity",
+    "BendPacking",
+    "BendPaths",
+    "BendPerron",
+    "BendRound",
+    "BendSlack",
+    "BendSlope",
+    "BendSpectral",
+    "BendTangent",
+    "BendTime",
+    "BendTrace",
+    "BendTwo",
+    "BendUniform",
+    "BendWorst",
     "Bernoulli",
     "BilinearTest",
     "BinaryCalibration",
@@ -23027,11 +25016,50 @@
     "DyadThin",
     "DyadUniform",
     "DyadUnion",
+    "EdgeBarrier",
+    "EdgeBilinear",
+    "EdgeBlocks",
+    "EdgeBounds",
+    "EdgeCeiling",
+    "EdgeComponent",
+    "EdgeContact",
     "EdgeControl",
+    "EdgeConvex",
+    "EdgeCritical",
+    "EdgeCutoff",
     "EdgeDecay",
+    "EdgeDensity",
+    "EdgeEarly",
     "EdgeEnvelope",
+    "EdgeEquality",
+    "EdgeExact",
+    "EdgeFull",
     "EdgeGame",
+    "EdgeKernel",
+    "EdgeLate",
+    "EdgeLedger",
+    "EdgeLog",
+    "EdgeMotion",
+    "EdgeNeighbors",
+    "EdgeOccupied",
+    "EdgeOutside",
+    "EdgePartition",
+    "EdgePressure",
+    "EdgeRates",
+    "EdgeRectangle",
+    "EdgeRemove",
+    "EdgeRoom",
+    "EdgeRound",
     "EdgeSamples",
+    "EdgeScalar",
+    "EdgeSeries",
+    "EdgeSlack",
+    "EdgeSlope",
+    "EdgeSquare",
+    "EdgeTime",
+    "EdgeToss",
+    "EdgeWeighted",
+    "EdgeWindow",
     "EditorMaps",
     "EncodingSpace",
     "EnergyControl",
@@ -25015,7 +27043,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "94dc91bcd66084d8278f5c0382502500bc3314b238446837938e45c06c483f1b",
+    "research/endpoints.txt": "3bae44dcc9116b1eaa6415b5af96db1b4c30738dce5b32e314c1616e4bbf0f5e",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -25402,6 +27430,106 @@
     "BelowScale": [
       "ExactWindow",
       "IntegerEdge"
+    ],
+    "BendAverage": [
+      "BendInteger",
+      "BendJoint"
+    ],
+    "BendCeiling": [
+      "BendTime"
+    ],
+    "BendClip": [
+      "BendPaths"
+    ],
+    "BendCount": [
+      "BendClip",
+      "BendTrace"
+    ],
+    "BendDamage": [
+      "BendClip",
+      "BendEdgeSum"
+    ],
+    "BendDefect": [
+      "BendDamage"
+    ],
+    "BendEdgeSum": [
+      "BendPaths"
+    ],
+    "BendError": [
+      "BendAverage",
+      "BendExposure"
+    ],
+    "BendEvent": [
+      "BendTwo"
+    ],
+    "BendExposure": [
+      "BendRound",
+      "BendSlack",
+      "EdgeWeighted"
+    ],
+    "BendForce": [
+      "BendPaths"
+    ],
+    "BendInteger": [
+      "BendCount",
+      "BendDefect",
+      "BendPacking",
+      "BendRound"
+    ],
+    "BendJoint": [
+      "BendEdgeSum",
+      "BendMultiplicity"
+    ],
+    "BendLedger": [
+      "BendError"
+    ],
+    "BendMatrix": [
+      "BendPaths",
+      "BendPerron"
+    ],
+    "BendMultiplicity": [
+      "BendEvent"
+    ],
+    "BendPacking": [
+      "BendClip"
+    ],
+    "BendPaths": [
+      "EdgeEquality"
+    ],
+    "BendPerron": [
+      "BendSpectral"
+    ],
+    "BendRound": [
+      "EdgeSlope"
+    ],
+    "BendSlack": [
+      "BendCeiling"
+    ],
+    "BendSlope": [
+      "BendLedger"
+    ],
+    "BendSpectral": [
+      "EdgeSlope"
+    ],
+    "BendTangent": [
+      "BendUniform"
+    ],
+    "BendTime": [
+      "EdgeScalar"
+    ],
+    "BendTrace": [
+      "BendMatrix"
+    ],
+    "BendTwo": [
+      "BendForce"
+    ],
+    "BendUniform": [
+      "BendSlope",
+      "DyadLast"
+    ],
+    "BendWorst": [
+      "BendTangent",
+      "EdgeExact"
     ],
     "Bernoulli": [
       "Containers"
@@ -26786,20 +28914,155 @@
       "ConfidencePair",
       "DyadSampling"
     ],
+    "EdgeBarrier": [
+      "EdgeKernel"
+    ],
+    "EdgeBilinear": [
+      "PairSparse"
+    ],
+    "EdgeBlocks": [
+      "EdgeComponent"
+    ],
+    "EdgeBounds": [
+      "EdgeConvex"
+    ],
+    "EdgeCeiling": [
+      "EdgeTime"
+    ],
+    "EdgeComponent": [
+      "EdgeRectangle"
+    ],
+    "EdgeContact": [
+      "EdgeWeighted"
+    ],
     "EdgeControl": [
       "EdgeGame"
+    ],
+    "EdgeConvex": [
+      "EdgeBarrier"
+    ],
+    "EdgeCritical": [
+      "EdgeCutoff"
+    ],
+    "EdgeCutoff": [
+      "EdgeWindow"
     ],
     "EdgeDecay": [
       "CliqueDensityFinite"
     ],
+    "EdgeDensity": [
+      "EdgeRates"
+    ],
+    "EdgeEarly": [
+      "EdgeRates",
+      "EdgeSquare"
+    ],
     "EdgeEnvelope": [
       "PaletteAttack"
+    ],
+    "EdgeEquality": [
+      "EdgeBlocks",
+      "EdgeExact"
+    ],
+    "EdgeExact": [
+      "EdgeWeighted",
+      "PairExact",
+      "PairSixLaw"
+    ],
+    "EdgeFull": [
+      "EdgeContact"
     ],
     "EdgeGame": [
       "BirthdayProduct"
     ],
+    "EdgeKernel": [
+      "EdgeSlope"
+    ],
+    "EdgeLate": [
+      "EdgeLog",
+      "EdgeRates"
+    ],
+    "EdgeLedger": [
+      "EdgeRemove"
+    ],
+    "EdgeLog": [
+      "EdgeCeiling"
+    ],
+    "EdgeMotion": [
+      "EdgePartition"
+    ],
+    "EdgeNeighbors": [
+      "EdgeLedger",
+      "EdgeOccupied"
+    ],
+    "EdgeOccupied": [
+      "EdgeMotion",
+      "EdgeRoom"
+    ],
+    "EdgeOutside": [
+      "EdgeLedger"
+    ],
+    "EdgePartition": [
+      "DyadMean",
+      "EdgeSlope"
+    ],
+    "EdgePressure": [
+      "DyadExpect",
+      "EdgeNeighbors",
+      "EdgeOutside"
+    ],
+    "EdgeRates": [
+      "EdgeBounds",
+      "EdgeCeiling"
+    ],
+    "EdgeRectangle": [
+      "EdgeSlack"
+    ],
+    "EdgeRemove": [
+      "EdgeBilinear",
+      "EdgeRound",
+      "EdgeScalar"
+    ],
+    "EdgeRoom": [
+      "EdgeDensity",
+      "EdgePartition"
+    ],
+    "EdgeRound": [
+      "EdgeToss"
+    ],
     "EdgeSamples": [
       "VertexSamples"
+    ],
+    "EdgeScalar": [
+      "EdgeEarly",
+      "EdgeLate"
+    ],
+    "EdgeSeries": [
+      "EdgeSlope"
+    ],
+    "EdgeSlack": [
+      "EdgeFull",
+      "PairSaturation"
+    ],
+    "EdgeSlope": [
+      "DyadLast"
+    ],
+    "EdgeSquare": [
+      "EdgeSlope"
+    ],
+    "EdgeTime": [
+      "EdgeSeries"
+    ],
+    "EdgeToss": [
+      "DyadGround"
+    ],
+    "EdgeWeighted": [
+      "DyadExpose",
+      "EdgePressure"
+    ],
+    "EdgeWindow": [
+      "EdgeEquality",
+      "WindowFingerprint"
     ],
     "EditorMaps": [
       "ReverseDistance"
@@ -33701,6 +35964,122 @@
       "declarations": 7,
       "theorems": 6
     },
+    "BendAverage": {
+      "declarations": 11,
+      "theorems": 10
+    },
+    "BendCeiling": {
+      "declarations": 14,
+      "theorems": 8
+    },
+    "BendClip": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "BendCount": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "BendDamage": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "BendDefect": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "BendEdgeSum": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "BendError": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "BendEvent": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "BendExposure": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "BendForce": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "BendInteger": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "BendJoint": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "BendLedger": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "BendMatrix": {
+      "declarations": 11,
+      "theorems": 10
+    },
+    "BendMultiplicity": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "BendPacking": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "BendPaths": {
+      "declarations": 17,
+      "theorems": 11
+    },
+    "BendPerron": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "BendRound": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "BendSlack": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "BendSlope": {
+      "declarations": 11,
+      "theorems": 9
+    },
+    "BendSpectral": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "BendTangent": {
+      "declarations": 16,
+      "theorems": 15
+    },
+    "BendTime": {
+      "declarations": 23,
+      "theorems": 15
+    },
+    "BendTrace": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "BendTwo": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "BendUniform": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "BendWorst": {
+      "declarations": 6,
+      "theorems": 5
+    },
     "Bernoulli": {
       "declarations": 15,
       "theorems": 12
@@ -35385,25 +37764,181 @@
       "declarations": 5,
       "theorems": 4
     },
+    "EdgeBarrier": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "EdgeBilinear": {
+      "declarations": 10,
+      "theorems": 9
+    },
+    "EdgeBlocks": {
+      "declarations": 19,
+      "theorems": 8
+    },
+    "EdgeBounds": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "EdgeCeiling": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "EdgeComponent": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "EdgeContact": {
+      "declarations": 4,
+      "theorems": 3
+    },
     "EdgeControl": {
       "declarations": 6,
       "theorems": 5
+    },
+    "EdgeConvex": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "EdgeCritical": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "EdgeCutoff": {
+      "declarations": 24,
+      "theorems": 21
     },
     "EdgeDecay": {
       "declarations": 3,
       "theorems": 3
     },
+    "EdgeDensity": {
+      "declarations": 19,
+      "theorems": 17
+    },
+    "EdgeEarly": {
+      "declarations": 12,
+      "theorems": 12
+    },
     "EdgeEnvelope": {
       "declarations": 5,
       "theorems": 4
+    },
+    "EdgeEquality": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "EdgeExact": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "EdgeFull": {
+      "declarations": 7,
+      "theorems": 7
     },
     "EdgeGame": {
       "declarations": 11,
       "theorems": 9
     },
+    "EdgeKernel": {
+      "declarations": 26,
+      "theorems": 22
+    },
+    "EdgeLate": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "EdgeLedger": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "EdgeLog": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "EdgeMotion": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "EdgeNeighbors": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "EdgeOccupied": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "EdgeOutside": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "EdgePartition": {
+      "declarations": 11,
+      "theorems": 9
+    },
+    "EdgePressure": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "EdgeRates": {
+      "declarations": 13,
+      "theorems": 9
+    },
+    "EdgeRectangle": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "EdgeRemove": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "EdgeRoom": {
+      "declarations": 13,
+      "theorems": 11
+    },
+    "EdgeRound": {
+      "declarations": 2,
+      "theorems": 2
+    },
     "EdgeSamples": {
       "declarations": 10,
       "theorems": 8
+    },
+    "EdgeScalar": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "EdgeSeries": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "EdgeSlack": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "EdgeSlope": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "EdgeSquare": {
+      "declarations": 16,
+      "theorems": 15
+    },
+    "EdgeTime": {
+      "declarations": 13,
+      "theorems": 12
+    },
+    "EdgeToss": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "EdgeWeighted": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "EdgeWindow": {
+      "declarations": 6,
+      "theorems": 6
     },
     "EditorMaps": {
       "declarations": 4,
@@ -44737,6 +47272,375 @@
     "Flagship.Containers.Routing.Precision.Best": "PeakDiscount",
     "Flagship.Containers.Routing.Precision.Cert": "PeakFraction",
     "Flagship.Containers.Routing.Precision.Costly": "ConfidenceBudget",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Blocks": "EdgeBlocks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Blocks.exact_law": "EdgeEquality",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs": "EdgeRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.neighbors": "EdgeComponent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.restrict": "EdgeBlocks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.separate": "EdgeComponent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.discount": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.floor": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.limit_lo": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.pos": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.spare_early": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.spare_late": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.spare_small": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.time": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small": "BendCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.change": "BendCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.close": "BendCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.degree": "BendCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.floor": "BendCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Small.pos": "BendCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant": "BendExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.bound": "BendExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.cap": "BendExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.forced": "BendExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Tolerant.relax": "BendExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.absorb": "BendSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.adjacency": "BendMatrix",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.allowance": "BendSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.average_mark": "BendLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.both": "BendMultiplicity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.both_sum": "BendJoint",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.boxes": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.bracket": "BendWorst",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.budget": "BendDamage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.charge_error": "BendError",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_cost": "BendPacking",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_le": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_mul": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clip_pos": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.clipped_gap": "BendInteger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.closed": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.closed_le": "BendDefect",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common_flip": "BendMatrix",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common_mono": "BendEdgeSum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.common_nn": "BendEdgeSum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.correction": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.correction_pos": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.cost_loss": "BendDamage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.cost_mark": "BendLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.count": "BendCount",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.damage": "BendDamage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.defects": "BendInteger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.defects_nn": "BendInteger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.deficit": "BendDefect",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.dev": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.dev_info": "BendDefect",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.dev_nn": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.deviation": "BendDamage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.diagonal_lower": "BendAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.drop": "BendDamage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.drop_nn": "BendDamage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edgeSum": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edge_total": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_both": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_le": "BendEdgeSum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_mono": "BendEdgeSum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_nn": "BendEdgeSum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_rows": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.edges_symm": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.evidence": "BendEvent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.evidence_pos": "BendEvent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.exp_half": "BendError",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.first_line": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.force_trace": "BendForce",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.forced_legal": "BendTwo",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.forced_pair": "BendTwo",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.fourth": "BendTrace",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.fourth_loss": "BendDefect",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_le": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_lip": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_nn": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_pos": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_shift": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_step": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.gap_zero": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.global_error": "BendError",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.higher": "BendSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.hood": "BendTwo",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.hood_mass": "BendTwo",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.hood_sub": "BendTwo",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.increment": "BendSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.increment_pos": "BendSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.inherit_bound": "BendExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.interval_loss": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.joint_lower": "BendJoint",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.last_line": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.limit": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.limit_eq": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.line_two": "BendEvent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.log_floor": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.lossGap": "BendWorst",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.lost_rows": "BendDamage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mark": "BendAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mark_eq": "BendLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.max_bound": "BendPerron",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.max_ratio": "BendPerron",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mean_cross": "BendAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mean_diag": "BendAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mean_mark": "BendAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.mix": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.multiplicity": "BendMultiplicity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.openPaths": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.order": "BendWorst",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.packing": "BendPacking",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.paid_slack": "BendLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.path_three": "BendMatrix",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.path_total": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.path_two": "BendMatrix",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.paths_mono": "BendEdgeSum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.paths_nn": "BendEdgeSum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.penalty": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.penalty_le": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.penalty_nn": "BendRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.price_gap": "BendInteger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.product": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.rectangle": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.reduction": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.restrict_law": "BendForce",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.robust": "BendSlack",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.root": "BendCount",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.rounded": "BendPerron",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.row": "BendMatrix",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.rowSum": "BendPaths",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.row_bound": "BendCount",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.row_budget": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.sampled": "BendWorst",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.saved_change": "BendSlack",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.scale": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.scale_ge": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.scale_pos": "BendClip",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.second": "BendTrace",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.short_trace": "BendMultiplicity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.site": "BendError",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.small_at": "BendSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.spare": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.spare_pos": "BendTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.strain_change": "BendSlack",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.strict_bound": "BendWorst",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.symmetric": "BendMatrix",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.target": "BendExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.third": "BendTrace",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.threshold": "BendSpectral",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.traceOn": "BendForce",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_edge": "BendTrace",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_integer": "BendSpectral",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_nn": "BendForce",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.trace_power": "BendSpectral",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.two_sided": "BendWorst",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.uniform": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.union_mass": "BendTwo",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.weighted_test": "BendPacking",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.width": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.width_le": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.width_nn": "BendTangent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.windowSize": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.window_large": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.window_lo": "BendUniform",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.witness": "BendEvent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.witness_cost": "BendEvent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.witness_sum": "BendMultiplicity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.UnitDegrees": "EdgeRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.above": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.advance": "EdgePartition",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_cdf": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_d": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_full": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.after_zero": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.balance": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barGap": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barSlope": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barTest": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.barrier": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.below": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.bill": "EdgeRemove",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.block_cost": "EdgeEquality",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.block_law": "EdgeEquality",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.blocked_by": "EdgeRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.boost": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_d": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_du": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_full": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_mono": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cdf_zero": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ceiling": "EdgeCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_d": "EdgeBounds",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_hi": "EdgeBounds",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_lo": "EdgeBounds",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.change_pool": "EdgePartition",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.charge": "EdgePressure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.charge_mean": "EdgePressure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.clearance": "EdgeCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.clearance_nn": "EdgeCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.compare": "EdgeExact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.complete_mem": "EdgeComponent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.component": "EdgeComponent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.contains": "EdgeExact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cost_bound": "EdgeLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cost_time": "EdgeLog",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.crossCost": "EdgeBilinear",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_eq": "EdgeBilinear",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_split": "EdgeBilinear",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_symm": "EdgeBilinear",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.cross_total": "EdgeBilinear",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.curve_d": "EdgePressure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.curve_pos": "EdgeEquality",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.degree_cost": "EdgeOutside",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.degree_log": "EdgeOutside",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.degree_split": "EdgeBilinear",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.demand": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.demand_anti": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.demand_low": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.den": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.den_pos": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.density": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.derivative_hi": "EdgeBounds",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.derivative_lo": "EdgeBounds",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.diagonal": "EdgeBilinear",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.difference": "EdgeNeighbors",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount_bounds": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount_hi": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.discount_lo": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.early": "EdgeEarly",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.early_gap": "EdgeEarly",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.early_shift": "EdgeEarly",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.econt": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ederiv": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.end_shift": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.equality": "EdgeEquality",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.evenPart": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.even_one": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.exp_end": "EdgeLog",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.exp_two": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.globalGap": "EdgeLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.global_mean": "EdgeOutside",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.half_extra": "EdgeExact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.hit_d": "EdgeDensity",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.increasing": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.increasing_test": "EdgeMotion",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.independent": "EdgeWeighted",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.integer": "EdgeExact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.interval": "EdgeExact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kcont": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kdec": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kderiv": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.keep_neighbors": "EdgeBlocks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.keq": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kernel": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kline": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kmean": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.kzero": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.lastDrop": "EdgeSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.late": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.late_algebra": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.legal_at": "EdgeNeighbors",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.lipschitz": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.localGap": "EdgeLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.local_eq": "EdgeNeighbors",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.local_mean": "EdgeNeighbors",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.local_square": "EdgeSquare",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.loss": "EdgeWeighted",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.margin": "EdgeCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.margin_d": "EdgeCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.margin_nn": "EdgeCeiling",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.mean_charge": "EdgePressure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.mid_shift": "EdgeLate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.middle_time": "EdgeLog",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.mixed_charge": "EdgeLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.occupied": "EdgeOccupied",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.offset": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.ok_nn": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pair_curve": "EdgeExact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pair_flip": "EdgeComponent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pair_in": "EdgeRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.point_eq": "EdgeContact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.poly_high": "EdgeSeries",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.poly_low": "EdgeSeries",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pool": "EdgePartition",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pool_d": "EdgePartition",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pool_zero": "EdgePartition",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.pressure": "EdgePressure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.quadratic": "EdgeSquare",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_dec": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_discount": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_id": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_line": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_pos": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rate_shift": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rates": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate0": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_d": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_exp": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_hi": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_large": "EdgeLog",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_le": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_lo": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rebate_pos": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.removal": "EdgeRemove",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve": "EdgeSquare",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve_id": "EdgeSquare",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve_nn": "EdgeSquare",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.reserve_test": "EdgeSquare",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.riccati": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.rising": "EdgeSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_down": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_eq": "EdgeNeighbors",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_nn": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.room_none": "EdgeRoom",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.round_cost": "EdgeRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.safe_den": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.safe_time": "EdgeTime",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.sample_cost": "EdgeRound",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.sampling": "EdgeExact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.saving": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.scalar": "EdgeScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.scalar_slack": "EdgeScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.scale_pool": "EdgePartition",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.separated_neighbors": "EdgeComponent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.single_legal": "EdgeRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slack": "EdgeSlack",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slack_bound": "EdgeSlack",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slack_nn": "EdgeSlack",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slope": "EdgeKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slope_hi": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.slope_lo": "EdgeConvex",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.sparse_of_full": "EdgeFull",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.split_blocks": "EdgeBlocks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.strain": "EdgeRates",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.strain_nn": "EdgeScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tangent": "EdgeBarrier",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.testValue": "EdgeOccupied",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.test_advance": "EdgeOccupied",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.test_step": "EdgeOccupied",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.test_value_nn": "EdgeOccupied",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight": "EdgeContact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.each": "EdgeSlack",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.exposed": "EdgeContact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.full": "EdgeFull",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.local_form": "EdgeRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.loopless": "EdgeFull",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.paid_eq": "EdgeContact",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.tight.point": "EdgeFull",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss": "EdgeToss",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_all": "EdgeToss",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_nn": "EdgeToss",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_one": "EdgeToss",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.toss_site": "EdgeToss",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.up": "EdgeSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.varying": "EdgePartition",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.weighted": "EdgeWeighted",
     "Flagship.Containers.Routing.Precision.Dyad.absorb_derivative": "DyadScales",
     "Flagship.Containers.Routing.Precision.Dyad.attach": "DyadCopies",
     "Flagship.Containers.Routing.Precision.Dyad.box_construction": "DyadBoxes",
@@ -46813,6 +49717,29 @@
     "Flagship.Containers.Routing.Universality.spanning": "OneUniversal",
     "Flagship.Containers.Routing.Universality.tail_error": "SpanningEstimate",
     "Flagship.Containers.Routing.Window.AllPrices": "WindowThin",
+    "Flagship.Containers.Routing.Window.Binary.at_root": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.cells": "EdgeCritical",
+    "Flagship.Containers.Routing.Window.Binary.critical": "EdgeWindow",
+    "Flagship.Containers.Routing.Window.Binary.crosses": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.cutoff": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.cutoff_pos": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.enclosed": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.enclosure": "EdgeCritical",
+    "Flagship.Containers.Routing.Window.Binary.estimate": "EdgeWindow",
+    "Flagship.Containers.Routing.Window.Binary.failure": "EdgeCritical",
+    "Flagship.Containers.Routing.Window.Binary.fixed": "EdgeWindow",
+    "Flagship.Containers.Routing.Window.Binary.multiplier": "EdgeWindow",
+    "Flagship.Containers.Routing.Window.Binary.necessary": "EdgeWindow",
+    "Flagship.Containers.Routing.Window.Binary.optimal": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.optimal_thin": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.polynomial": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.root": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.root_pos": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.sharp": "EdgeCritical",
+    "Flagship.Containers.Routing.Window.Binary.sign": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.sufficient": "EdgeWindow",
+    "Flagship.Containers.Routing.Window.Binary.test": "EdgeCutoff",
+    "Flagship.Containers.Routing.Window.Binary.test_increasing": "EdgeCutoff",
     "Flagship.Containers.Routing.Window.Estimate": "WindowEquivalent",
     "Flagship.Containers.Routing.Window.Thin": "WindowThin",
     "Flagship.Containers.Routing.Window.bill_ratio": "WindowScale",
@@ -47975,6 +50902,35 @@
     "BatchGates",
     "BatchVerify",
     "BelowScale",
+    "BendAverage",
+    "BendCeiling",
+    "BendClip",
+    "BendCount",
+    "BendDamage",
+    "BendDefect",
+    "BendEdgeSum",
+    "BendError",
+    "BendEvent",
+    "BendExposure",
+    "BendForce",
+    "BendInteger",
+    "BendJoint",
+    "BendLedger",
+    "BendMatrix",
+    "BendMultiplicity",
+    "BendPacking",
+    "BendPaths",
+    "BendPerron",
+    "BendRound",
+    "BendSlack",
+    "BendSlope",
+    "BendSpectral",
+    "BendTangent",
+    "BendTime",
+    "BendTrace",
+    "BendTwo",
+    "BendUniform",
+    "BendWorst",
     "Bernoulli",
     "BilinearTest",
     "BinaryCalibration",
@@ -48396,11 +51352,50 @@
     "DyadThin",
     "DyadUniform",
     "DyadUnion",
+    "EdgeBarrier",
+    "EdgeBilinear",
+    "EdgeBlocks",
+    "EdgeBounds",
+    "EdgeCeiling",
+    "EdgeComponent",
+    "EdgeContact",
     "EdgeControl",
+    "EdgeConvex",
+    "EdgeCritical",
+    "EdgeCutoff",
     "EdgeDecay",
+    "EdgeDensity",
+    "EdgeEarly",
     "EdgeEnvelope",
+    "EdgeEquality",
+    "EdgeExact",
+    "EdgeFull",
     "EdgeGame",
+    "EdgeKernel",
+    "EdgeLate",
+    "EdgeLedger",
+    "EdgeLog",
+    "EdgeMotion",
+    "EdgeNeighbors",
+    "EdgeOccupied",
+    "EdgeOutside",
+    "EdgePartition",
+    "EdgePressure",
+    "EdgeRates",
+    "EdgeRectangle",
+    "EdgeRemove",
+    "EdgeRoom",
+    "EdgeRound",
     "EdgeSamples",
+    "EdgeScalar",
+    "EdgeSeries",
+    "EdgeSlack",
+    "EdgeSlope",
+    "EdgeSquare",
+    "EdgeTime",
+    "EdgeToss",
+    "EdgeWeighted",
+    "EdgeWindow",
     "EditorMaps",
     "EncodingSpace",
     "EnergyControl",
@@ -51753,6 +54748,35 @@
     "research/lean/projection/WitnessBook.lean": "7b61b958e96165a072aff4d810c1e5513f4c3a72d472afb85df1c4eb5a19ce63",
     "research/lean/projection/WitnessSlices.lean": "760fcf406417f2951afd18c54a530efca1a47f710599db916b309fca09484080",
     "research/lean/projection/WordTables.lean": "622666064409c090b0ed1b4644bc4a1a44b66b23133b0d8060fd7ff596367f61",
+    "research/lean/ranktwo/BendAverage.lean": "2deed7f81d37b5e03e00acf0d2689d02b9b8d6a953ce76fb2428769fbffb7579",
+    "research/lean/ranktwo/BendCeiling.lean": "8a928d800b6ea04f2f0950244a5427245e7308d5daf85d4c9849da43295db01d",
+    "research/lean/ranktwo/BendClip.lean": "52bac51187e7f129e1d01e4aee87f6f5f0442e3b3dcdb715778e8acd9a1f5148",
+    "research/lean/ranktwo/BendCount.lean": "b4710d5873e86e2a7036d7bb6f45b1d805ef5ff5f7e7ec9f4e8be78c86cb9a36",
+    "research/lean/ranktwo/BendDamage.lean": "2cd9636ce45e0887c00a4556dc07a9c59f0369c7631bc817f7acefc6844c2b13",
+    "research/lean/ranktwo/BendDefect.lean": "65366a41a991a7c103dbf8ca2b82ffae305ddb7df83a65c26b690202fc0080c5",
+    "research/lean/ranktwo/BendEdgeSum.lean": "0852715d6ec1beef597660af247320101d5f3457fcb65c65b05fd96df889512e",
+    "research/lean/ranktwo/BendError.lean": "707062d2155cdd22462e685243682c8368596571a06d34517ce05ed35d07cbe5",
+    "research/lean/ranktwo/BendEvent.lean": "3d5ebdfe2d48a633307267552c4b3380a82aa6301d9cfd2d5590ca1a57ad6c1e",
+    "research/lean/ranktwo/BendExposure.lean": "b3dc93077b1c373b0f9791747e49ce7f35e8b58d47987b6115d34c83c9d50eb5",
+    "research/lean/ranktwo/BendForce.lean": "1024faf8fd48fc882797ed842670762cbfd18560c54ee591a5b73d7b878e527f",
+    "research/lean/ranktwo/BendInteger.lean": "7bd358b0a9a380e9a979cf3113ad7db5a98fa49107d96634e866fd605c4b7dcb",
+    "research/lean/ranktwo/BendJoint.lean": "c1c9ada8b7f367a668d0292a4daeeb05b14fa97edd0ac2e01993c0ecdf538f8b",
+    "research/lean/ranktwo/BendLedger.lean": "e2cfeb47f0b3bf2594f370860f0a020213c3091c0117f4fe4b317c2c7e25539a",
+    "research/lean/ranktwo/BendMatrix.lean": "5ef44c3d3ac1e5c58b2f26e27da1890b299a30b8a14afa852625cdc58aeaf70b",
+    "research/lean/ranktwo/BendMultiplicity.lean": "f4cdf1abeb1934f4c62009329684d91dd684202d3ca62c23c921df2b6d705c0f",
+    "research/lean/ranktwo/BendPacking.lean": "9415883518cd5ea53312123ceda99a6367208ce2672a9827194c29fda1058536",
+    "research/lean/ranktwo/BendPaths.lean": "beb3bab877ce3f4ff8ff151ae3c76ec1fa265ee82664ce5d9d8c4c1786f6946d",
+    "research/lean/ranktwo/BendPerron.lean": "180f309a7cd34980422ad8b5b8b58ba71f1e62a0f63a87a6771a85592a88e4e6",
+    "research/lean/ranktwo/BendRound.lean": "4c384bd95273d276f6b98c4eac28378b3711d347e581131091c30fe342449c4e",
+    "research/lean/ranktwo/BendSlack.lean": "353bd85646f3d2aea69e1ace76fae49224e3702ea5195590e5ae2cdd71b33b59",
+    "research/lean/ranktwo/BendSlope.lean": "046948909cad6779e36d77af198f5d7f9661964ba4488e1a1ef500b4c9ea8901",
+    "research/lean/ranktwo/BendSpectral.lean": "34aed33ada2eb43720a6d73c697bf7ee6a761d2ad2f69d9d3e635fd1e9e03e74",
+    "research/lean/ranktwo/BendTangent.lean": "6c628716b07b94b076a10ea41f38bdc516f9f944803fac4e3991e4f966046014",
+    "research/lean/ranktwo/BendTime.lean": "83a10b3250bd50d6699188390b8693032227846b26cfb24cb13002950f1ea540",
+    "research/lean/ranktwo/BendTrace.lean": "2528beb1cc760d28db3b0bcf8296a58a197713b67283b241659613b123752216",
+    "research/lean/ranktwo/BendTwo.lean": "3d7514ce9f01df9a5d0dc09efbadb3649d084e1c59c2b8288ceb27181c698a55",
+    "research/lean/ranktwo/BendUniform.lean": "c8f6d5c1729629d3e35fd7968665af6e1800031353a17cd7c02a019f22dcaa9e",
+    "research/lean/ranktwo/BendWorst.lean": "bc659aa66e2dfe19fdca4be29153c843bc0cfc260b65604d0557e4a25066f8e9",
     "research/lean/ranktwo/CapacityBest.lean": "6f47ea2a3904f81a0731c4e2af33770192e7347f96f51a7988d01f80edbcbecc",
     "research/lean/ranktwo/CapacityCut.lean": "3251bc20210a3830ca1fc1630e9459b7ce9011951e9dceb850a05a891cb81433",
     "research/lean/ranktwo/CapacityExchange.lean": "113207dba6a3bc0c42ee169959a24d5d916d4b08c66bed10a849f69c4df9bfe5",
@@ -51781,6 +54805,45 @@
     "research/lean/ranktwo/DyadThin.lean": "15000332b27589da56977b97e91f710d71726a49fbef90913fbd07dd741eb3ba",
     "research/lean/ranktwo/DyadUniform.lean": "7e42f42a93aaa78337ca9a5947a55e84905367e415b8dd6483287be94336080d",
     "research/lean/ranktwo/DyadUnion.lean": "900f273a7f0a0a5a552a4423a24dab5c2144110a2e7dfbe111f0f7a9b7e8cd24",
+    "research/lean/ranktwo/EdgeBarrier.lean": "c371326482eb9eaa56744ed06d0ef2ea49fa982c471705516ffc97ef42a9c2f4",
+    "research/lean/ranktwo/EdgeBilinear.lean": "e873f51a219e0308cf7cca803aca92a5bfaadfeb9a89665958a60b2c6c3d99c0",
+    "research/lean/ranktwo/EdgeBlocks.lean": "6d252e9955a81f81f561c00ca9d4d51240aa1ba1fe9c2a4208b67427c38d6a8c",
+    "research/lean/ranktwo/EdgeBounds.lean": "b96c69c3d831ec589b046213d2a87e9b0d43338be445e163317c26b7bcdaae15",
+    "research/lean/ranktwo/EdgeCeiling.lean": "e5433b3ee7dea64fefc2bf55281ef8d171fe62b0814bea1fadebb8371c3ae875",
+    "research/lean/ranktwo/EdgeComponent.lean": "0b139bd1a1f5284e185284443f89b385e5d32054ac7ef8b64c54e64af9613737",
+    "research/lean/ranktwo/EdgeContact.lean": "042baf5ce27df75d3be602df9c710273887b0f7a56ba1677f9608120020eb64c",
+    "research/lean/ranktwo/EdgeConvex.lean": "57c43c78a99b4f548331e65d83ab4e61b7361515d784f9e02bfd155327465b01",
+    "research/lean/ranktwo/EdgeCritical.lean": "876b52997c6147bb335abaa0cc16b0a1cb4d402614ceff3bd18fdb6c9bc29ea3",
+    "research/lean/ranktwo/EdgeCutoff.lean": "9323304b99726c2411086251b38df22136129d972c91a7d3e2ef87408f8a5d79",
+    "research/lean/ranktwo/EdgeDensity.lean": "2c54d6ed3597bc927722d69cb0c9c0cf14f8f93fe326176237a4aaf151358558",
+    "research/lean/ranktwo/EdgeEarly.lean": "24f0936b78a033af8c4c6a0a26813629a43ad213d26c8783a8310076c3eae4f9",
+    "research/lean/ranktwo/EdgeEquality.lean": "4d6697f09863a99c77bfec435336ca980957dd0beb82995b9d73d09f13de7f1a",
+    "research/lean/ranktwo/EdgeExact.lean": "87b8c4e41f3b3932a38ca5464d23c5e4c07ad67ab5b33b7604d9deb8cea51dae",
+    "research/lean/ranktwo/EdgeFull.lean": "4937c75ec32cfd14a0aeb2ec40b014c3a0b4479f6540dfad3e5929109aaaadb0",
+    "research/lean/ranktwo/EdgeKernel.lean": "aa8ec06fc53e5abaff8354e3519c51fec955b049203b5fd6efd5cd9072764200",
+    "research/lean/ranktwo/EdgeLate.lean": "6859338bacf8432f15bb214d0d9c5d52e6a1f943216a5b4177e7aa65d87eb7df",
+    "research/lean/ranktwo/EdgeLedger.lean": "4c1924aac852377db934aba3c7a55b6e44d7d65e902420342cc71dc4cd1c5299",
+    "research/lean/ranktwo/EdgeLog.lean": "0f89147ca369ce41477758a182e7013b9d998bdaee77c25c5f8a9cb2eb4c968a",
+    "research/lean/ranktwo/EdgeMotion.lean": "031c732a8cbcae7d96e7022a9aee157510de3c22596fdc60974cdfd562ab036a",
+    "research/lean/ranktwo/EdgeNeighbors.lean": "2343301137f76eba9f55ff2fe3fb2b0c4abf3a8ebdb85e6e628eaeb9cbcbb8ff",
+    "research/lean/ranktwo/EdgeOccupied.lean": "61642c1398a445071533438e46b92c8e871f63ecf49d90258fa9365e381523ac",
+    "research/lean/ranktwo/EdgeOutside.lean": "32ae451427e7cb9deb06748058402eedb74e4aefb78b262ec9e5999533479377",
+    "research/lean/ranktwo/EdgePartition.lean": "9cd88376187d96e8507ef7b11baad88e3aee0da5263f0868889819e86947c69a",
+    "research/lean/ranktwo/EdgePressure.lean": "d98e12df50ad3457fb5d96abcf6ec91108fad05db045ea0b4559d2efdb1ac892",
+    "research/lean/ranktwo/EdgeRates.lean": "0abb5c8069bfe455409ea9ae39aa6dca9bad8fd71605e420a36dc15a29341d56",
+    "research/lean/ranktwo/EdgeRectangle.lean": "950c1077fed51e104eafce9d976a0b6135617dc8503c673a7428e79ff587f64f",
+    "research/lean/ranktwo/EdgeRemove.lean": "ee83de40c9299676ae4723629922dd05f8ae32f1997805a36b7b2fc3e9b7f43a",
+    "research/lean/ranktwo/EdgeRoom.lean": "9497a3c5748183376c4f2eb354fe3abc52218c91450630a7993f48420422f781",
+    "research/lean/ranktwo/EdgeRound.lean": "d15da5b8571def5270ab722e9de8dcc55ee71621dee04694c2523a415a3ab142",
+    "research/lean/ranktwo/EdgeScalar.lean": "29b29d5ac59ee9efd6402e44bafca0b7c76f175c05127d455365fd16768d3281",
+    "research/lean/ranktwo/EdgeSeries.lean": "bb0e9d774716c4e5ec43cfea683e8978069d62cac62d59c486c346c4b37257c8",
+    "research/lean/ranktwo/EdgeSlack.lean": "44d3736a07a427bbd35aefd841a068af4d83d527b9025963db49774ffdfc66e2",
+    "research/lean/ranktwo/EdgeSlope.lean": "43dacfefa93aab3a5a2a931ddcb6f694b17e03f31b958955f292c9f99add4be9",
+    "research/lean/ranktwo/EdgeSquare.lean": "929515f815c284a253234d6d0cbe8f576ed0f8b1611cbce1b379ae74dcbda1f0",
+    "research/lean/ranktwo/EdgeTime.lean": "2f2c68ba034ff8a7a8eab24675384af1d518bb23b914acc25c72895484a53725",
+    "research/lean/ranktwo/EdgeToss.lean": "3f554912e001adada8237f14cc71fc2289a8b8723091ec5f1fdbb2719b565d8e",
+    "research/lean/ranktwo/EdgeWeighted.lean": "981eef5a35204e3163cb4b0e6f157cba0ffdabb727d1edd29cfc3f7b9c88c726",
+    "research/lean/ranktwo/EdgeWindow.lean": "9a10cf22651e81f62485a4206c90e8e7340fe6dc4c1aa66358d0e67942e90bbc",
     "research/lean/ranktwo/PairAverage.lean": "ddc4bf122833ab3877a2369611ce1cb58708c1ec8d49c71c0006c20d798ed4bf",
     "research/lean/ranktwo/PairBipartite.lean": "9889e0915a2d00497628f4ba6b267dab17d75bd7697ab808e6c1796d8e9314c1",
     "research/lean/ranktwo/PairBoxes.lean": "aae53d6e1852de39bb57ffe1c3ada7f0b6fe7e0d12a45125d3efb35fc5baf0b9",

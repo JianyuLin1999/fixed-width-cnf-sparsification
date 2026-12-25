@@ -70,7 +70,7 @@ The time requirement is large. The estimate leaves a gap for moving costs just b
 
 For $h\ge12$, $r\le 2^h$ and $d_h=4h+O(1)$ as specified in [the delay estimate](lean/confidence/PeakDelay.lean), the [all-time estimate](lean/confidence/PeakPolynomial.lean) gives $Z(t)\le e^{-t\tau_w(H)}+e^{4d_h-t}$ for every $t\ge0$. The absolute constant is large. For $\tau_w(H)\gg1$ the error can dominate the first term, so this gives no uniform large-cost exponent.
 
-For rank at most two, [a complementary argument](rank-two.md) controls arbitrarily large costs. It determines the leading coefficient at each positive integer cost and the sharp logarithmic correction per unit for growing costs.
+For rank at most two, [the exact bound at every positive time](rank-two.md) gives $A_2(m,t)=(2e^{-t}-e^{-2t})^m$ at each nonnegative integer $m$. At a noninteger threshold $T$ the logarithmic deficit from the same formula with exponent $T$ has order $\operatorname{dist}(T,\mathbb Z)$ at fixed $t$.
 
 ## Context and limitations
 
