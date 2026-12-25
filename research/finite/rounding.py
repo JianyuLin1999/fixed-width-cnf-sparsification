@@ -3,7 +3,7 @@
 from collections import Counter
 from fractions import Fraction as Q
 from functools import lru_cache
-from itertools import product
+from itertools import combinations_with_replacement, product
 from math import factorial, prod
 
 from restriction import bits, integral, tests
@@ -146,6 +146,60 @@ def sample(q, b, stats, enumerate_draws=False):
     stats["instances"] += 1
 
 
+def absence_cost(numerators, denominator):
+    """Return common-denominator masses of all subsets of the ground set."""
+    return [prod(b if x & (1 << i) else denominator - b
+                 for i, b in enumerate(numerators))
+            for x in range(1 << len(numerators))]
+
+
+def fractional_events():
+    """Six half-weight events, including repeats, with exact probabilities."""
+    sets = range(8)
+    edges = range(1, 8)
+    systems = [()]
+    for e in edges:
+        systems += [h + (e,) for h in systems
+                    if all(e & f != f and e & f != e for f in h)]
+    assert len(systems) == 19
+    vote = [tuple(int(any(x & e == e for e in h)) for x in sets) for h in systems]
+    checks = 0
+    for ps in [(1, 3, 6), (0, 2, 5)]:
+        weights = absence_cost(ps, 7)
+        z = [sum(w for w, hit in zip(weights, row) if not hit) for row in vote]
+        assert z[0] == sum(weights) == 7**3
+        for choice in combinations_with_replacement(range(len(systems)), 6):
+            targets = [e for e in edges if sum(vote[i][e] for i in choice) >= 2 * e.bit_count()]
+            left = sum(weights[x] for x in sets if not any(e & x == e for e in targets))
+            # Square to remove the half powers in the product comparison.
+            assert left**2 * z[0]**4 >= prod(z[i] for i in choice)
+            checks += 1
+    print("Fractional event comparisons", checks)
+
+
+def word_example(r, m, missed):
+    """Exhaust all candidate independent sets and all coordinate slices."""
+    words = list(product(range(r), repeat=m))
+    n = len(words)
+    zero = [sum(1 << i for i, w in enumerate(words) if w[j] == 0) for j in range(m)]
+    assert all(r * mask.bit_count() == n for mask in zero)
+    h = [x for x in range(1, 1 << n)
+         if x.bit_count() <= r and sum(not (x & mask) for mask in zero) <= missed]
+    parts = [[e for e in h if e & mask] for mask in zero]
+    assert min(sum(e in g for g in parts) for e in h) == m - missed
+    weights = absence_cost([1] * n, 3)
+    total = sum(weights)
+    safe = [x for x in range(1 << n) if not any(e & x == e for e in h)]
+    alpha = max(x.bit_count() for x in safe)
+    assert alpha * missed**2 <= r**2 * m * n
+    z = sum(weights[x] for x in safe)
+    values = [sum(w for x, w in enumerate(weights) if not any(e & x == e for e in g))
+              for g in parts]
+    assert all(u * 3**(n // r) >= total * 2**(n // r) for u in values)
+    assert z**(m - missed) * total**(r * m - m + missed) >= prod(values)**r
+    print("Words", r, m, missed, "edges", len(h), "alpha", alpha, "avoidance", Q(z, total))
+
+
 def run():
     stats = Counter()
     for w in product(range(3), repeat=7):
@@ -179,3 +233,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions.")
     run()
+    fractional_events()
+    for args in [(2, 3, 1), (2, 4, 1), (2, 4, 2), (3, 2, 1)]:
+        word_example(*args)

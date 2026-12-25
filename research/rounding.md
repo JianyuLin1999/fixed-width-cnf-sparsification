@@ -32,3 +32,17 @@ The [counting lemma](lean/rounding/RoundCount.lean) bounds the number of possibl
 Take all $r$-subsets of $N$ vertices at a common price $0\lt t\le1$. Weight $1/r$ on each singleton gives fractional cost $Nt/r$. From an independent $t$-sample delete one vertex per purchased test contained in the sample. At most $r-1$ vertices remain, so the [integral cost](lean/rounding/RoundComplete.lean) is at least $Nt-r+1$. The [ratio](lean/rounding/RoundGap.lean) can approach $r$ as $N$ grows. For singleton solutions one can always round by buying every point of weight at least $1/r$. For general tests these bounds leave a logarithmic gap.
 
 [Pham, Theorem 1.7](https://arxiv.org/pdf/2412.03540v2#page=5) and [OpenAI, Theorem 1.1](https://github.com/openai/math/blob/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/paper.pdf) compare the price parameters at a fixed budget of $1/2$. Changing a vertex price by a factor $C$ changes the price of a $j$-set by $C^j$. The two comparisons answer different questions. The rank factor here also limits a direct application to [exponential avoidance](avoidance.md#open-range).
+
+## Fractional comparisons for log avoidance
+
+Write $D(H)=-\ln\Pr(X\text{ contains no edge of }H)$ for independent vertex sampling at fixed probabilities $0\le p_v\lt1$. Suppose subfamilies $H_i$ of a hypergraph $H$ of rank at most $r$ have weights $a_i\ge0$ with $\sum_{i:E\in H_i}a_i\ge1$ on every edge. Then
+
+$$
+D(H)\le r\sum_i a_i D(H_i).
+$$
+
+The [factor is sharp](lean/rounding/MixSharp.lean) for every fixed positive common sampling rate below one. The [stronger comparison](lean/rounding/MixGlobal.lean) permits a family to contribute whenever one of its edges is contained in the target. With demand $|E|$ on each target, the factor drops to one. The proof [exposes one coordinate](lean/rounding/MixWitness.lean) at a time. In the branch where that coordinate is present, [less than one unit of exceptional weight](lean/rounding/MixThreshold.lean) may keep the weaker constraint.
+
+**What almost complete retention guarantees.** Suppose a random subfamily keeps each edge with probability at least $\alpha\gt0$. Then $\mathbb E D(H_i)\ge(\alpha/r)D(H)$. As $\alpha$ approaches one from below, the worst ratio can still approach $1/r$. On $r$-letter words of length $n^3$, take edges of one to $r$ words showing a zero in all but at most $n^2$ positions. Keep edges showing a zero at a random position. Each part has a vertex cover of density $1/r$, yet the original [independent sets](lean/rounding/MixSmall.lean) have density at most $r^2/n$.
+
+The [same construction](lean/rounding/MixExamples.lean) also gives a factor approaching $r$ for integral test prices at every fixed common price in $(0,1]$. For those prices the upper bound for general fractional covers still contains the logarithmic factor. See [Theorems 5 and 6](../manuscripts/containers/rounding.pdf#page=9) and the [rational checks](finite/rounding.py).

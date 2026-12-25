@@ -16798,6 +16798,385 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Rounding.Mixture.Word": [],
+    "Flagship.Containers.Routing.Rounding.Mixture.around": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.average_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.average_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.average_distance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.average_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.centered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.choose_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.choose_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.coin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.coin_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.cube_variance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.dist_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.distance_function": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.down.partial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.down.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.down_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.exceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.fractional_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.free_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.free_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.inc_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.inc_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.increment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.loss_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.loss_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.lower_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.lower_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.masked_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.mem_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.occurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.oscillation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.paid.force": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.paid.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.part_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.pins_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.price_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.price_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.proportional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.retention": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.rotate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.rotate_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.scale_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.sharp_examples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.slice_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.slice_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.small_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.space_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.strict_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.test_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.value_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.votes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.votes_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.votes_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Rounding.Mixture.witness_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Rounding.Pure": [
       "Classical.choice",
       "Quot.sound",
@@ -29161,6 +29540,28 @@
     "MissedFace",
     "MissedLabels",
     "Misses",
+    "MixAverage",
+    "MixCoordinate",
+    "MixExamples",
+    "MixForce",
+    "MixGlobal",
+    "MixLaw",
+    "MixLoss",
+    "MixLower",
+    "MixMasked",
+    "MixParts",
+    "MixSharp",
+    "MixSlope",
+    "MixSmall",
+    "MixThreshold",
+    "MixTilt",
+    "MixTransport",
+    "MixUpper",
+    "MixValue",
+    "MixVariance",
+    "MixVotes",
+    "MixWitness",
+    "MixWords",
     "MomentBound",
     "MoonLadder",
     "MoonMoser",
@@ -30650,7 +31051,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "23e85f6c05e0b944352da95b6c5b5b9a6bef44db1a1f5ef994a51cd70dd0ae2c",
+    "research/endpoints.txt": "073eef69d8b7a4f3acfdfb5f1fa5ea22a6b4c97bf21bc8be231f43e861236612",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -34891,6 +35292,80 @@
     ],
     "Misses": [
       "StackPins"
+    ],
+    "MixAverage": [
+      "Dual",
+      "MixGlobal"
+    ],
+    "MixCoordinate": [
+      "MixValue"
+    ],
+    "MixExamples": [
+      "MixLower",
+      "MixUpper"
+    ],
+    "MixForce": [
+      "MixVotes"
+    ],
+    "MixGlobal": [
+      "MixWitness"
+    ],
+    "MixLaw": [
+      "RoundLinear"
+    ],
+    "MixLoss": [
+      "MixTilt"
+    ],
+    "MixLower": [
+      "MixLoss",
+      "MixParts",
+      "MixSmall"
+    ],
+    "MixMasked": [
+      "MixThreshold"
+    ],
+    "MixParts": [
+      "MixWords"
+    ],
+    "MixSharp": [
+      "MixExamples"
+    ],
+    "MixSlope": [
+      "RoundLinear"
+    ],
+    "MixSmall": [
+      "MixTransport"
+    ],
+    "MixThreshold": [
+      "MixSlope"
+    ],
+    "MixTilt": [
+      "MixGlobal",
+      "RoundDeletion"
+    ],
+    "MixTransport": [
+      "MixVariance",
+      "MixWords"
+    ],
+    "MixUpper": [
+      "MixParts",
+      "MixTilt"
+    ],
+    "MixValue": [
+      "MixMasked"
+    ],
+    "MixVariance": [
+      "MixAverage"
+    ],
+    "MixVotes": [
+      "MixLaw"
+    ],
+    "MixWitness": [
+      "MixCoordinate",
+      "MixForce"
+    ],
+    "MixWords": [
+      "MixGlobal"
     ],
     "MomentBound": [
       "Overlap",
@@ -44963,6 +45438,94 @@
       "declarations": 9,
       "theorems": 5
     },
+    "MixAverage": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "MixCoordinate": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "MixExamples": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixForce": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixGlobal": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "MixLaw": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "MixLoss": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixLower": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "MixMasked": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixParts": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "MixSharp": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixSlope": {
+      "declarations": 3,
+      "theorems": 2
+    },
+    "MixSmall": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixThreshold": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixTilt": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "MixTransport": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixUpper": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "MixValue": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "MixVariance": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "MixVotes": {
+      "declarations": 9,
+      "theorems": 6
+    },
+    "MixWitness": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "MixWords": {
+      "declarations": 9,
+      "theorems": 5
+    },
     "MomentBound": {
       "declarations": 24,
       "theorems": 21
@@ -54293,6 +54856,83 @@
     "Flagship.Containers.Routing.Rounding.Captured": "RoundClass",
     "Flagship.Containers.Routing.Rounding.Critical": "RoundTrace",
     "Flagship.Containers.Routing.Rounding.Critical.split": "RoundSplit",
+    "Flagship.Containers.Routing.Rounding.Mixture.Word": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.around": "MixUpper",
+    "Flagship.Containers.Routing.Rounding.Mixture.average_add": "MixAverage",
+    "Flagship.Containers.Routing.Rounding.Mixture.average_const": "MixAverage",
+    "Flagship.Containers.Routing.Rounding.Mixture.average_distance": "MixTransport",
+    "Flagship.Containers.Routing.Rounding.Mixture.average_shift": "MixAverage",
+    "Flagship.Containers.Routing.Rounding.Mixture.centered": "MixAverage",
+    "Flagship.Containers.Routing.Rounding.Mixture.choose_low": "MixValue",
+    "Flagship.Containers.Routing.Rounding.Mixture.choose_parameters": "MixExamples",
+    "Flagship.Containers.Routing.Rounding.Mixture.coin": "MixTilt",
+    "Flagship.Containers.Routing.Rounding.Mixture.coin_valid": "MixTilt",
+    "Flagship.Containers.Routing.Rounding.Mixture.coordinate": "MixCoordinate",
+    "Flagship.Containers.Routing.Rounding.Mixture.covered": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.cube_variance": "MixVariance",
+    "Flagship.Containers.Routing.Rounding.Mixture.density": "MixSmall",
+    "Flagship.Containers.Routing.Rounding.Mixture.dist_cons": "MixVariance",
+    "Flagship.Containers.Routing.Rounding.Mixture.distance_function": "MixTransport",
+    "Flagship.Containers.Routing.Rounding.Mixture.down": "MixLaw",
+    "Flagship.Containers.Routing.Rounding.Mixture.down.partial": "MixLaw",
+    "Flagship.Containers.Routing.Rounding.Mixture.down.start": "MixLaw",
+    "Flagship.Containers.Routing.Rounding.Mixture.down_shift": "MixVotes",
+    "Flagship.Containers.Routing.Rounding.Mixture.exceptional": "MixThreshold",
+    "Flagship.Containers.Routing.Rounding.Mixture.family": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.fractional_loss": "MixGlobal",
+    "Flagship.Containers.Routing.Rounding.Mixture.free": "MixGlobal",
+    "Flagship.Containers.Routing.Rounding.Mixture.free_down": "MixGlobal",
+    "Flagship.Containers.Routing.Rounding.Mixture.free_empty": "MixGlobal",
+    "Flagship.Containers.Routing.Rounding.Mixture.inc_nonneg": "MixSlope",
+    "Flagship.Containers.Routing.Rounding.Mixture.inc_slope": "MixSlope",
+    "Flagship.Containers.Routing.Rounding.Mixture.increment": "MixSlope",
+    "Flagship.Containers.Routing.Rounding.Mixture.loss": "MixGlobal",
+    "Flagship.Containers.Routing.Rounding.Mixture.loss_mono": "MixGlobal",
+    "Flagship.Containers.Routing.Rounding.Mixture.loss_part": "MixUpper",
+    "Flagship.Containers.Routing.Rounding.Mixture.lower_cost": "MixLower",
+    "Flagship.Containers.Routing.Rounding.Mixture.lower_loss": "MixLower",
+    "Flagship.Containers.Routing.Rounding.Mixture.masked_sum": "MixMasked",
+    "Flagship.Containers.Routing.Rounding.Mixture.mem_family": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.missing": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.occurrence": "MixParts",
+    "Flagship.Containers.Routing.Rounding.Mixture.oscillation": "MixAverage",
+    "Flagship.Containers.Routing.Rounding.Mixture.paid": "MixVotes",
+    "Flagship.Containers.Routing.Rounding.Mixture.paid.force": "MixForce",
+    "Flagship.Containers.Routing.Rounding.Mixture.paid.restrict": "MixForce",
+    "Flagship.Containers.Routing.Rounding.Mixture.part": "MixParts",
+    "Flagship.Containers.Routing.Rounding.Mixture.part_hit": "MixParts",
+    "Flagship.Containers.Routing.Rounding.Mixture.pins_part": "MixUpper",
+    "Flagship.Containers.Routing.Rounding.Mixture.price_bound": "MixLoss",
+    "Flagship.Containers.Routing.Rounding.Mixture.price_part": "MixUpper",
+    "Flagship.Containers.Routing.Rounding.Mixture.prob": "MixLaw",
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_nonneg": "MixLaw",
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_pos": "MixLaw",
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_shift": "MixWitness",
+    "Flagship.Containers.Routing.Rounding.Mixture.prob_step": "MixLaw",
+    "Flagship.Containers.Routing.Rounding.Mixture.proportional": "MixGlobal",
+    "Flagship.Containers.Routing.Rounding.Mixture.ratio": "MixTilt",
+    "Flagship.Containers.Routing.Rounding.Mixture.retention": "MixLower",
+    "Flagship.Containers.Routing.Rounding.Mixture.rotate": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.rotate_zero": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.scale_value": "MixValue",
+    "Flagship.Containers.Routing.Rounding.Mixture.sharp": "MixSharp",
+    "Flagship.Containers.Routing.Rounding.Mixture.sharp_examples": "MixExamples",
+    "Flagship.Containers.Routing.Rounding.Mixture.shift": "MixVotes",
+    "Flagship.Containers.Routing.Rounding.Mixture.slice": "MixParts",
+    "Flagship.Containers.Routing.Rounding.Mixture.slice_real": "MixUpper",
+    "Flagship.Containers.Routing.Rounding.Mixture.slice_size": "MixParts",
+    "Flagship.Containers.Routing.Rounding.Mixture.small_independent": "MixSmall",
+    "Flagship.Containers.Routing.Rounding.Mixture.space_bound": "MixLoss",
+    "Flagship.Containers.Routing.Rounding.Mixture.strict_ratio": "MixSharp",
+    "Flagship.Containers.Routing.Rounding.Mixture.test_loss": "MixTilt",
+    "Flagship.Containers.Routing.Rounding.Mixture.threshold": "MixThreshold",
+    "Flagship.Containers.Routing.Rounding.Mixture.transport": "MixWords",
+    "Flagship.Containers.Routing.Rounding.Mixture.value": "MixValue",
+    "Flagship.Containers.Routing.Rounding.Mixture.value_pos": "MixValue",
+    "Flagship.Containers.Routing.Rounding.Mixture.votes": "MixVotes",
+    "Flagship.Containers.Routing.Rounding.Mixture.votes_add": "MixVotes",
+    "Flagship.Containers.Routing.Rounding.Mixture.votes_drop": "MixVotes",
+    "Flagship.Containers.Routing.Rounding.Mixture.witness_bound": "MixWitness",
     "Flagship.Containers.Routing.Rounding.Pure": "RoundColor",
     "Flagship.Containers.Routing.Rounding.Valid": "RoundProduct",
     "Flagship.Containers.Routing.Rounding.absent": "RoundProductMean",
@@ -57820,6 +58460,28 @@
     "MissedFace",
     "MissedLabels",
     "Misses",
+    "MixAverage",
+    "MixCoordinate",
+    "MixExamples",
+    "MixForce",
+    "MixGlobal",
+    "MixLaw",
+    "MixLoss",
+    "MixLower",
+    "MixMasked",
+    "MixParts",
+    "MixSharp",
+    "MixSlope",
+    "MixSmall",
+    "MixThreshold",
+    "MixTilt",
+    "MixTransport",
+    "MixUpper",
+    "MixValue",
+    "MixVariance",
+    "MixVotes",
+    "MixWitness",
+    "MixWords",
     "MomentBound",
     "MoonLadder",
     "MoonMoser",
@@ -61006,6 +61668,28 @@
     "research/lean/regular/CoreStatement.lean": "89e85be6207a079c6a99ebc1e29d15dd77b1f1cf3a94117d24dc416b3d15c4d5",
     "research/lean/regular/CoreTransfer.lean": "820a982221390a63b081658c4b4ff5223cb8aff44d8344bdc57a9b88d2a7e27d",
     "research/lean/regular/CoreTwoScales.lean": "9b3c13329dc811b7d5b6e2abd5ef308d6cc4e8588cd1ab97455d4508f4736bb8",
+    "research/lean/rounding/MixAverage.lean": "c79e8d2b72773a369435799c064b254592687a4420661766cc8b5cefbf8c2d6c",
+    "research/lean/rounding/MixCoordinate.lean": "f23b01af49b63fbdd60570b5aa5f0d85800e0cf83e2382b88d1a2803949e132e",
+    "research/lean/rounding/MixExamples.lean": "32f7a9d509675ce91dc331d8bc9908a1d3d00bea82b2b15602103ff67516d4d4",
+    "research/lean/rounding/MixForce.lean": "9f8726fe1c848df0d6ecd97af7b621d2b882437fc0acb62f9e9af0f159371d98",
+    "research/lean/rounding/MixGlobal.lean": "c150db9c0cdf4d571648499be22aeb4ba5146d84fe882ed1dc1836c8c6d3ba3e",
+    "research/lean/rounding/MixLaw.lean": "3426b1695319d9231ec39ec0c0fb94ae406a833f888c6b30651a2df39e23eaa8",
+    "research/lean/rounding/MixLoss.lean": "22e0da9c8da5033ada8f78743016088c7dd77a406d77cbe2bb1924c5a9457821",
+    "research/lean/rounding/MixLower.lean": "25c429db377fda455619c14200df6295c5231d051fb69c625fe46f4768cb86f8",
+    "research/lean/rounding/MixMasked.lean": "3ce6d53488d9e11f46d40b6eaeb4c995d66c84fc2da515e4b2feac18be1bf408",
+    "research/lean/rounding/MixParts.lean": "f10523678a0dd22f5a10e9d655e7ef1fbb82cef18d93c265e03a8b8f81db57e7",
+    "research/lean/rounding/MixSharp.lean": "9361ad416fc099c9f4e93fd459d286e976e157767cc9ec113d09d63a0314f142",
+    "research/lean/rounding/MixSlope.lean": "c24e68facd50f5957989b4c83880a523640e8227814251c2c7b2aa921e9d4e43",
+    "research/lean/rounding/MixSmall.lean": "f45c8865afb163812f3d698a78db262054e6f2d15ffc12b34bd59b56116e33e0",
+    "research/lean/rounding/MixThreshold.lean": "574746c6454b46d1ac5fdb6493b477175b786c8ec5d116af01cdcfad45f907a7",
+    "research/lean/rounding/MixTilt.lean": "b628a7ad3f742d7437c88fec3b9b4984303be220d613d3b5435890ef04f8e787",
+    "research/lean/rounding/MixTransport.lean": "774bdd651ec4e07183533751ef27d228e8177d1811998ccf4752ab3f5e728d1f",
+    "research/lean/rounding/MixUpper.lean": "80df14c08de2ea3040aaea78fc9fd0cf814600389594274bb1cb94d354a06eba",
+    "research/lean/rounding/MixValue.lean": "b01df516e8ac08e78f7bc8bda8fee6a8cb7dc9de5b32dd0396f65441118f4ffc",
+    "research/lean/rounding/MixVariance.lean": "d7553c33737662b793e1087ea2bd0fa5e9d3549088e6c8ecdd6dc31d88f82fff",
+    "research/lean/rounding/MixVotes.lean": "9975c668115906129c52fb1eb6cd674021fc2e2d280294587e087d06b7d10668",
+    "research/lean/rounding/MixWitness.lean": "f7c50cc3cd0a8680c0473fce29b1227299d8a5af646ed13f1bfa35098e4b2c49",
+    "research/lean/rounding/MixWords.lean": "b13cb23da68c3bfa1a35a91af0d7ad520683e8f9edfc31beae36719ee362c3f3",
     "research/lean/rounding/RoundArithmetic.lean": "e82dbda1cdd222c423a7289db149f432c0e15d80710512f2c93f0f1a84155315",
     "research/lean/rounding/RoundAssemble.lean": "185374bc4c7cf32812e669e7b8cdcadb4363ab293096b4856b4864747f9900b5",
     "research/lean/rounding/RoundBilling.lean": "bf5827280806dc141144e3f58f11a7ac748e8616b075152a628731e3422b7313",

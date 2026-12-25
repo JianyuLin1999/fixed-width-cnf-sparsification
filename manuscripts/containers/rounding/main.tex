@@ -41,11 +41,13 @@
 \newcommand{\f}{\varphi}
 \newcommand{\lean}[1]{{\small\texttt{#1}}}
 \newcommand{\named}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/rounding/Round#1.lean}{\lean{#2}}}
+\newcommand{\mixproof}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/rounding/Mix#1.lean}{\lean{#2}}}
+\newcommand{\mixend}[1]{\vfill{\footnotesize\color{shade}\raggedright\textsf{Lean}\quad #1\par}}
 {\small\color{accent}\textsf{\textbf{EXTREMAL COMBINATORICS}\quad/\quad FRACTIONAL COVERS}}\par
 {\LARGE\bfseries\color{ink}\raggedright Rounding fractional covers\\at the original prices\par}
 \vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
 
-How much more does an integral cover cost if the prices stay fixed? For targets of rank $r$ and fractional tests of size at most $k$, we give an upper bound of order $r\ln(2k)$, independent of the number of vertices and the budget. Examples with only singleton fractional tests require a factor approaching $r$. The upper bound comes from a count of minimal sets after a random deletion.
+How much more does an integral cover cost if the prices stay fixed? For targets of rank $r$ and fractional tests of size at most $k$, we give an upper bound of order $r\ln(2k)$, independent of the number of vertices and the budget. Examples with only singleton fractional tests require a factor approaching $r$. For the negative logarithm of the avoidance probability, the corresponding fractional comparison has exact factor $r$, even when the parts retain almost every edge in probability.
 
 \section{1. The comparison}
 
@@ -298,7 +300,116 @@ For the complete uniform example the fractional cost of the singleton solution i
 The difference $S\setminus X$ and its recovery from $X\cup T$ are related to the fragment method of \href{https://arxiv.org/abs/2203.17207}{Park and Pham}. In (8) the object to recover is a minimal set defined by a sum of weights. Lemma 3 bounds its multiplicity by merging color classes.
 
 \newpage
-\section{9. Checking the statements}
+\section{9. A sharp comparison for log avoidance}
+
+There is a second way to distribute the cost. Instead of buying individual tests, one can pay for whole subfamilies. Fix independent inclusion probabilities $0\le p_v<1$. For a family $\Hh$ of nonempty sets let
+\[
+ Z(\Hh)=\Prob(X\text{ contains no member of }\Hh),\qquad
+ D(\Hh)=-\ln Z(\Hh).
+\]
+The ground set and the probabilities are the same throughout a comparison.
+
+\parhead{Theorem 5.}
+Let $\G_i$ be finitely many families of nonempty sets with weights $a_i\ge0$. If
+\[
+ \sum_{i:\,\exists S\in\G_i,\ S\subseteq E}a_i\ \ge |E|
+     \qquad(E\in\Hh), \tag{9}
+\]
+then $D(\Hh)\le\sum_i a_i D(\G_i)$. In particular, if all target sizes are at most $r$ and each target belongs to families of total weight at least one, then
+\[
+      \boxed{\displaystyle D(\Hh)\le r\sum_i a_i D(\G_i).} \tag{10}
+\]
+The factor $r$ is best possible, even for a common positive inclusion probability fixed in advance and subfamilies $\G_i\subseteq\Hh$.
+
+Indeed, multiplying the weights by $r$ reduces (10) to (9). Condition (9) also gives the assertion with each individual test charged its log avoidance cost $-\ln(1-\prod_{v\in S}p_v)$.
+
+For a random subfamily $\G\subseteq\Hh$ retaining each edge with probability at least $\alpha>0$, scale its law by $1/\alpha$. This gives
+\[
+      \Exp D(\G)\ \ge\ (\alpha/r) D(\Hh).
+\]
+Section~12 shows that even as $\alpha$ tends to one from below the factor $1/r$ cannot be improved uniformly. At $\alpha=1$ the subfamily equals $\Hh$ almost surely.
+
+\mixend{\mixproof{Global}{proportional, fractional\_loss} and \mixproof{Sharp}{sharp}.}\newpage
+\section{10. The one-coordinate inequality}
+
+Expose a coordinate with inclusion probability $0<p<1$. Suppose the $i$th event has conditional probabilities $A_i>0$ when this coordinate is absent and $A_i x_i$ when it is present, with $0\le x_i\le1$. Put
+\[
+    h(x)=-\ln(1-p+p x),\qquad d=\sum_i a_i h(x_i).
+\]
+The product of the unconditional probabilities raised to the powers $a_i$ is $\e^{-d}\prod_i A_i^{a_i}$.
+
+If $\e^{-d}\le1-p$, the absent branch alone gives the required estimate below. Otherwise, there is a unique $0<y\le1$ with $1-p+p y=\e^{-d}$. Set $B=\{i:h(x_i)>d\}$. Then
+\[
+ \sum_{i\in B}a_i<1,\qquad
+ \e^{-d}\le 1-p+p\prod_{i\notin B}x_i^{a_i}. \tag{11}
+\]
+For the first claim, weight at least one on $B$ would contribute more than $d$. For the second, each retained ratio $x_i$ is at least $y$. If $y=1$ the result follows at once. Otherwise write $x_i=y^{u_i}$ for $0\le u_i\le1$. Concavity of $z^{u_i}$ gives
+\[
+ 1-p+p x_i\le(1-p+p y)^{u_i},\qquad
+ h(x_i)\ge u_i d .
+\]
+Thus $\sum_{i\notin B}a_i u_i\le1$, whence $\prod_{i\notin B}x_i^{a_i}\ge y$ as required.
+
+The choice of $B$ permits some of the events to keep their absent-branch constraint when the coordinate is present. The total weight of these exceptions is strictly less than the unit of demand saved by deleting one label of a target.
+
+\mixend{\mixproof{Slope}{inc\_slope}, \mixproof{Threshold}{exceptional, threshold}, \mixproof{Masked}{masked\_sum}, \mixproof{Value}{choose\_low} and \mixproof{Coordinate}{coordinate}.}\newpage
+\section{11. The witness argument}
+
+Call an event decreasing if it is closed under taking subsets. Let $F_i$ be decreasing events containing the empty set. Let $F$ be an event such that for every $X\notin F$ there exists a nonempty $E\subseteq X$ satisfying
+\[
+                 \sum_{i:\,E\notin F_i}a_i\ge |E|. \tag{12}
+\]
+We prove $\Prob(F)\ge\prod_i\Prob(F_i)^{a_i}$. Applying this to the avoidance events in Section~9 proves Theorem~5.
+
+\parhead{Proof by induction.}
+The claim is immediate on an empty ground set. At a coordinate $v$ write $F^0,F^1$ for the sections obtained by setting $v$ absent and present. Use the same notation for the $F_i$. Set $A_i=\Prob(F_i^0)>0$ and $x_i=\Prob(F_i^1)/A_i\le1$.
+
+The absent sections satisfy (12) without any change, so $\Prob(F^0)\ge\prod_i A_i^{a_i}$. This suffices if $p_v=0$ or $\e^{-d}\le1-p_v$ in Section~10. In the remaining case use (11) with $p=p_v$. Compare $F^1$ to $F_i^0$ for $i\in B$ and $F_i^1$ otherwise. All these events have positive probability and are decreasing, hence contain the empty set.
+
+Given $X\notin F^1$, take a witness $E\subseteq X\cup\{v\}$ in (12). If $v\notin E$, it still works since $F_i^1\subseteq F_i^0$. If $v\in E$, take $E\setminus\{v\}$. Among the original contributors only indices in $B$ can be lost. The remaining weight is strictly greater than $|E|-1$. In particular the new witness cannot be empty.
+
+By induction $\Prob(F^1)\ge\prod_i A_i^{a_i}\prod_{i\notin B}x_i^{a_i}$. Combining the two branches and using (11) finishes the proof. \hfill$\square$
+
+\mixend{\mixproof{Law}{prob\_step}, \mixproof{Votes}{votes\_drop}, \mixproof{Force}{paid.force} and \mixproof{Witness}{witness\_bound}.}\newpage
+\section{12. Subfamilies that keep almost every edge}
+
+\parhead{Theorem 6.}
+Fix $r\ge1$, a common vertex price $0<q\le1$, an intensity $t>0$ and $0<\epsilon<1$. Sample at $p=1-\e^{-t}$. There are a family $\Hh$ of rank at most $r$ on $N$ vertices and a uniform choice among subfamilies $\G_1,\ldots,\G_m$ which retains each edge with probability at least $1-\epsilon$. They satisfy
+\[
+\begin{array}{ll}
+ \tau_q(\Hh)\ge (1-\epsilon)qN,& D(\Hh)\ge (1-\epsilon)tN,\\
+ \tau_q(\G_j)\le qN/r,& D(\G_j)\le tN/r\qquad(1\le j\le m).
+\end{array}
+\tag{13}
+\]
+Thus using $a_j=1/((1-\epsilon)m)$ in (10) requires a factor at least $r(1-\epsilon)^2$. The example gives the same lower bound for the analogous fractional comparison of integral prices.
+
+\parhead{Construction.}
+Take $m=n^3$ and $N=r^m$. The vertices are words of length $m$ over the cyclic group of order $r$. Call a coordinate missed by $E$ if none of its words has a zero there. The edges are the sets of one to $r$ words missing at most $n^2$ coordinates. Let $\G_j$ consist of the edges that do not miss $j$. The retention probability is at least $1-1/n$. The $N/r$ words with zero at $j$ meet every edge of $\G_j$. Buying these singletons gives the first upper bound, and avoiding all these words gives the second.
+
+To prove the lower bounds it suffices to show that every independent set $A$ has size at most $r^2 N/n$. We give the argument next, including how to pass from a small independence number to each cost in (13).
+
+\mixend{\mixproof{Words}{family}, \mixproof{Parts}{occurrence, slice\_size}, \mixproof{Upper}{pins\_part, price\_part, loss\_part} and \mixproof{Examples}{sharp\_examples}.}\newpage
+\section{13. From distance to the two lower bounds}
+
+For nonempty independent $A$, write $f(z)$ for the minimum Hamming distance from $z$ to $A$. Take $z$ uniformly at random. Then
+\[
+               \operatorname{Var}(f)\le m,\qquad r\Exp f> n^2.
+\]
+For the variance, condition on the first symbol. The remaining variance is at most $m-1$ by induction and the conditional means differ by at most one. For the second claim take all $r$ words obtained by adding a common offset to each letter of $z$. They miss no coordinate. Replace each by a closest word in $A$. At most the sum of the $r$ distances can now be missed. Independence forces this sum to exceed $n^2$. Each shifted word is uniform.
+
+Since $f=0$ on $A$, we have $(|A|/N)(\Exp f)^2\le m$, proving the size bound. Put $\delta=r^2/n$. The deletion argument of Section~7 now gives $\tau_q(\Hh)\ge (q-\delta)N$.
+
+For log avoidance compare with intensity $s>0$. A set of size $l\le\delta N$ has probability $\e^{-tN}(\e^t-1)^l$ at intensity $t$. The ratio of this probability to its counterpart at $s$ is at most
+\[
+     \exp\big((s-t)N+(t+1/s)l\big),
+\]
+since $\e^s-1\ge s$ and $1/s\le\e^{1/s}$. Sum over independent sets to get $D(\Hh)\ge(t-s-(t+1/s)\delta)N$. Take $s=\epsilon t/2$ and then $n$ large enough for both bounds and $1/n\le\epsilon$. \hfill$\square$
+
+The losses in this example compare different families under the same law. They leave open the comparison between probability and integral price for a single family.
+
+\mixend{\mixproof{Variance}{cube\_variance}, \mixproof{Transport}{distance\_function}, \mixproof{Small}{density}, \mixproof{Tilt}{ratio}, \mixproof{Lower}{lower\_loss, lower\_cost} and \mixproof{Examples}{choose\_parameters}.}\newpage
+\section{14. Checking the statements}
 
 The formalization uses the namespace \lean{Flagship.Containers.Routing.Rounding}. The files below are in \lean{research/lean/rounding}. The price in the statements is the sum of products used in Section 1.
 
@@ -321,8 +432,8 @@ Proposition 4 & \named{Complete}{lower}, \named{Gap}{gap}\\
 The formal cover predicate also requires that every purchased test be contained in some target. Filtering the purchases gives this property without increasing price. In \lean{dense} the weight function is nonnegative on all subsets. In \lean{rounding} it only needs to be nonnegative on the listed tests, as the proof extends it by zero. The function \lean{factor} is $L_k$ after expanding \lean{time} and \lean{scale}.
 
 \parhead{Independent checks.}
-The program \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/rounding.py}{\lean{research/finite/rounding.py}} uses half-integral weights. The chance of omitting $S$ is then the rational number $(288k^6)^{-2b_S}$. The checks include all $3^7$ assignments of $0,1/2,1$ to the nonempty subsets of three points, six four-point instances, and 63 complete families with constant prices.
+The program \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/rounding.py}{\lean{research/finite/rounding.py}} uses half-integral weights. The chance of omitting $S$ is then the rational number $(288k^6)^{-2b_S}$. The checks include all $3^7$ assignments of $0,1/2,1$ to the nonempty subsets of three points, six four-point instances, and 63 complete families with constant prices. For Theorem~5 the program checks 269,192 products using six half-weight events on three points. It enumerates the independent sets of four small word examples.
 
 \parhead{Reproduction.}
-See the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/verification.md}{verification guide}. The Lean results concern Sections~1--7 through Proposition~4. The comparisons and open question in Sections~7--8 are explanatory.
+See the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/verification.md}{verification guide}. The Lean results concern Theorems~1, 5 and 6, Corollary~2 and Proposition~4. Sections~9--13 link to the proofs in the subnamespace \lean{Mixture}.
 \end{document}

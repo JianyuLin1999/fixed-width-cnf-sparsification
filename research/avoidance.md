@@ -242,6 +242,8 @@ For all $r$-sets on $N$ points, weight $1/r$ on each singleton gives fractional 
 
 [Selection of an inner downset](regular.md) controls the mean number of blocked vertices together with all individual insertion probabilities. It reduces both questions to a sufficient condition on the links of minimal forbidden sets. The condition is verified at rank two only. The selection lemma does not change the general bounds above.
 
+**A limit on averaging over subfamilies.** Let $D(H)=-\ln Z_H(p)$ for fixed $0\lt p\lt1$. If a random subfamily $G$ retains each edge with probability at least $\alpha\gt0$, then $\mathbb E D(G)\ge(\alpha/r)D(H)$. The [rank factor is sharp](rounding.md#fractional-comparisons-for-log-avoidance) even as $\alpha$ tends to one from below. A rank reduction based on retaining edges separately would need further information about their simultaneous survival.
+
 ## Minimal differences after thinning
 
 Given an independent set $Y$, remove points independently to obtain $X$. Among the inclusion-minimal differences $E\setminus Y$, which ones are still minimal differences at $X$? The [persistence estimate](persistence.md) compares their total weight with the logarithmic derivative of the avoidance probability. Its loss is controlled by exchanges that replace one point by two blocked insertions. To obtain a cover one would also have to pay for the edges whose differences disappear during thinning.

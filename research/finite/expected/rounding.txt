@@ -3,3 +3,8 @@ Changes under color merging 37105
 Samples, transfers, transfers above test width 17592 22742 8
 Second samples inspected separately 20992
 Complete families with constant prices 63
+Fractional event comparisons 269192
+Words 2 3 1 edges 29 alpha 2 avoidance 320/2187
+Words 2 4 1 edges 97 alpha 5 avoidance 14336/531441
+Words 2 4 2 edges 127 alpha 2 avoidance 32768/4782969
+Words 3 2 1 edges 115 alpha 4 avoidance 32/243

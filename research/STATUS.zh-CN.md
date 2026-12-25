@@ -172,6 +172,14 @@ $$
 
 由所有 $r$ 元子集构成的[完全超图](lean/rounding/RoundGap.lean)使费用比任意接近 $r$，即便每点价格固定在任意小的正概率。上下界还差一个对数因子。这是[同价覆盖比较](../manuscripts/containers/rounding.pdf)，与固定预算下比较期望阈值的问题不同。
 
+**几乎保留每条边时的损失。** 记 $D(H)$ 为独立采样避开所有边的概率取负对数。设 $H$ 的秩至多为 $r$，随机子图 $G$ 保留每条边的概率都至少是 $\alpha\gt0$。则有[精确的秩因子](lean/rounding/MixGlobal.lean)
+
+$$
+\mathbb E D(G)\ge(\alpha/r)D(H).
+$$
+
+即使预先固定采样概率，并让 $\alpha$ 从下方趋近一，[构造出的比值](lean/rounding/MixExamples.lean)仍可逼近 $1/r$。同一构造在整数覆盖费用上也能损失接近 $r$ 倍，目前只给出了这个损失的下界。[证明](../manuscripts/containers/rounding.pdf#page=9)解释了为什么只控制各条边的保留率不足以解决一般秩的避边问题。
+
 ## 极小差集在删点后能否保留
 
 对任意有限超图，设所有边非空。取各点入样概率为 $1-e^{-a}$，其中 $a\gt0$。记避开所有边的概率为 $e^{-D(a)}$，在避边的条件下取样 $Y$。再以概率 $d$ 独立删除 $Y$ 中各点，得到 $X$。把所有 $E\setminus Y$ 中按包含关系极小的集合记为 $\mathcal M(Y)$，重复只算一次。令 $z=e^a-1$。

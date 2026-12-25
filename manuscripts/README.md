@@ -111,7 +111,7 @@ Minimal remainders that persist after independent deletions have total weight bo
 
 ### [Rounding Fractional Covers at the Original Prices](containers/rounding.pdf)
 
-At arbitrary nonnegative vertex prices, an integral cover of targets of size at most $r$ costs at most $O(r\ln(2k))$ times a fractional cover supported on tests of size at most $k$. A merging argument counts minimal sets by total weight. Complete families require a factor approaching $r$.
+At arbitrary nonnegative vertex prices, an integral cover of targets of size at most $r$ costs at most $O(r\ln(2k))$ times a fractional cover supported on tests of size at most $k$. A merging argument counts minimal sets by total weight. Complete families require a factor approaching $r$. For fractional comparisons of negative log avoidance probabilities, the optimal factor is exactly $r$.
 
 [TeX](containers/rounding/main.tex) · [Details](../research/rounding.md) · Lean [`Rounding.rounding`](../research/lean/rounding/RoundUnit.lean)
 

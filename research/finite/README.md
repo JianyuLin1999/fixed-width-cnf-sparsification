@@ -30,7 +30,7 @@ The driver reruns twenty-nine programs and compares their output with the [refer
 | [formulas](formulas.py) | Projection of covers to repeated variables, followed by examples with structured neighbourhoods |
 | [twotime](twotime.py) | Two sampling intensities and the fingerprint decoder |
 | [persistence](persistence.py) | Independent deletions, weighted corrections, matroid augmentation, linear hypergraphs and equality for fixed vertex parameters |
-| [rounding](rounding.py) | Merging colors, the inverse sample map, exact second-round prices and complete uniform families |
+| [rounding](rounding.py) | Merging colors, the inverse sample map, exact second-round prices, complete families, 269,192 fractional event comparisons and four word examples |
 | [codegrees](codegrees.py) | Shortest witnesses with all ties, a reduced array with 17 edges and the exact pointwise test after coloring on four vertices |
 | [degree](degree.py) | Weighted packing inequalities on five points, payment for dense restrictions and one fingerprint across two constraints |
 | [intervals](intervals.py) | Exact cells, the worst induced restriction on five points and a single decoder for all ordered pairs of nonempty downsets on four points |
