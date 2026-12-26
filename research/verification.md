@@ -9,6 +9,10 @@ Run the commands at the repository root. Use Python 3.10 or later with assertion
 ~~~sh
 python3 research/lookup.py Paper.constants --imports
 python3 research/lookup.py EdgeOrders.process --paths
+python3 research/lookup.py Delay.power_shift
+python3 research/lookup.py Erasure.sharp_regime
+python3 research/lookup.py Erasure.full_weight
+python3 research/lookup.py WeightedCells.cover_everywhere
 python3 research/lookup.py Precision.bernoulli
 python3 research/lookup.py Spectrum.exponential
 python3 research/lookup.py Spectrum.all_prices
@@ -43,6 +47,9 @@ To check one topic, use its [directory name](index.md#directory-map) with `--tra
 ~~~sh
 lake env python3 research/verify.py --track binary --jobs 2
 lake env python3 research/verify.py --track universality --jobs 2
+lake env python3 research/verify.py --track erasure --jobs 2
+lake env python3 research/verify.py --track delay --jobs 2
+lake env python3 research/verify.py --track weightedcells --jobs 2
 lake env python3 research/verify.py --track ranktwo --jobs 2
 lake env python3 research/verify.py --track persistence --jobs 2
 lake env python3 research/verify.py --track rounding --jobs 2
@@ -57,10 +64,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,568 | 2,810 |
-| Declarations | 5,891 | 23,263 | 29,154 |
-| Theorems | 3,942 | 18,417 | 22,359 |
-| Selected names | 27 | 5,661 | 5,688 |
+| Modules | 242 | 2,729 | 2,971 |
+| Declarations | 5,891 | 24,589 | 30,480 |
+| Theorems | 3,942 | 19,505 | 23,447 |
+| Selected names | 27 | 6,550 | 6,577 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -77,7 +84,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 29 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 30 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

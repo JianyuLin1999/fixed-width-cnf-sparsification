@@ -1,6 +1,8 @@
-# CNF 精确稀疏化
+# CNF 精确稀疏化与超图容器
 
-[英文首页](../README.md) · [主论文 PDF](../manuscripts/cnf/sparsification.pdf) · [全部论文与 TeX](../manuscripts/README.md) · [Lean 定理索引](index.md) · [复现方法](verification.md)
+[英文首页](../README.md) · [CNF 论文](../manuscripts/cnf/sparsification.pdf) · [超图论文](../manuscripts/containers/logarithmic.pdf) · [全部论文与 TeX](../manuscripts/README.md) · [Lean 定理索引](index.md) · [复现方法](verification.md)
+
+两项主要结论可以独立阅读。第一项给出宽度二精确稀疏化的最优首项。第二项证明[超图的避边概率与指纹](#超图的避边概率与指纹)都只需要对数阶的秩因子，并刻画何时避边指数的首项系数趋于一。
 
 把一个 CNF 的解集写成若干个较稀疏 CNF 的解集之并，要求所有原解都保留，也不能引入新解。允许的片数越多，每片所需的子句可以越少。**每片最少需要多少子句？允许增加辅助变量能省下多少？**
 
@@ -87,12 +89,44 @@ $$
 
 ## 超图的避边概率与指纹
 
-对 $N$ 个点、秩至多 $r$ 的超图，选择若干非空测试集，要求每条边包含其中至少一个。测试集 $F$ 的费用为 $q^{|F|}$，最小总费用记为 $\tau_q$。各点以概率 $p$ 独立入样。
+在 $N$ 个点上考虑秩至多 $r$ 的超图，每条边非空。购买非空测试集 $F$ 的费用为 $q^{|F|}$。每条边需包含至少一个买下的测试集，最小总费用记为 $\tau_q$。每个点以概率 $p$ 独立入样，记 $t=p/q$，其中 $q\gt0$。
 
-[Campos 与 Cheng](https://arxiv.org/pdf/2612.07914v1#page=3) 的两个问题要求对 $0\lt q\lt \delta\lt 1/2$ 分别控制以下对象。
+**让避边概率降至 $e^{-x}$ 需要多少采样时间？** 设 $L_r=2^{58}\max(1,\lceil\log_2 r\rceil)$。若 $\tau_q\ge T\gt0$，则 $t\ge x/T+64L_r$ 足够。第一项的系数一最优，第二项的常数很大。具体地，[对所有时间和费用](lean/delay/DelaySpectrum.lean)都有
 
-1. **概率。** 若 $\tau_q\ge4\delta qN$，希望 $p\ge Cq\log r$ 即可保证避开所有边的概率至多为 $e^{-\delta pN}$。
-2. **指纹。** 对每个独立集 $I$，用一对固定映射选出 $S\subseteq I$ 并仅由 $S$ 恢复容器 $A\supseteq I$。要求 $|S|\le C qN\log r/\delta$ 且 $\tau_q(H[A])\le\delta q|A|$。见[猜想 5.2](https://arxiv.org/pdf/2612.07914v1#page=18)。
+$$
+\Pr(\text{样本不包含任何一条边})\le\exp(-(t-64L_r)\tau_q).
+$$
+
+当 $t\ge L_r$ 时，还可以用 $\exp(-t\tau_q/3)$。对 $r\ge2$，使 $\exp(-(t-d)\tau_q)$ 成为统一上界的[最小损失](lean/delay/DelayGraph.lean)在 $\min(t,\ln r)/2$ 与 $\min(t,64L_r)$ 之间。下界只需考察一条边。
+
+这里和下文的 $\ln$ 都是自然对数。取所有秩至多 $r$ 且 $\tau_q\ge T$ 的有限实例，允许 $q$ 和点数变化，记避边概率的上确界为 $A_r(T,t)$。当 $t\to\infty$ 时，[以下三项等价](lean/erasure/LogRankCriterion.lean)。
+
+1. $\ln r=o(t)$。
+2. 对所有 $T\gt0$ 一致地有 $-\ln A_r(T,t)=(1+o(1))tT$。
+3. 仅在 $T=1$ 就有 $-\ln A_r(1,t)=(1+o(1))t$。
+
+第二项允许费用趋于零或任意快地增大。[加权版本](lean/delay/DelayPower.lean)允许每个顶点有自己的非负价格 $w_v$，测试集费用为各点价格的乘积，入样概率为 $1-e^{-tw_v}$。记避边概率为 $Z(t)$，对所有 $s\ge L_r$ 及 $t\ge0$ 有 $Z(t+96s)\le e^{-t\tau_w}Z(s)^{96}$。[论文第 1–4 页](../manuscripts/containers/logarithmic.pdf)列出显式误差、常数和假设。
+
+**Campos 与 Cheng 的两项猜想。** 设 $0\lt q\lt\delta\lt1/2$。
+
+- [猜想 1.3](https://arxiv.org/pdf/2612.07914v1#page=3) 要求在 $\tau_q\ge4\delta qN$ 时，由 $p\ge Cq\ln r$ 推出避边概率至多为 $e^{-\delta pN}$。[形式化定理](lean/erasure/LogRankAll.lean)可取 $C=2^{60}$。
+- [猜想 5.2](https://arxiv.org/pdf/2612.07914v1#page=18) 要求一对映射对所有独立集 $I$ 给出 $S=f(I)\subseteq I\subseteq C=g(S)$，且 $\tau_q(H[C])\le\delta q|C|$。[指纹长度](lean/erasure/LogRankIntensity.lean)至多为 $3\cdot 2^{60}qN\ln r/\delta$。秩一时直接取空指纹，容器取所有允许的点。
+
+[Han 与 Zhan 第 6.6 节](https://arxiv.org/pdf/2612.26620v1#page=33)已宣布将另文给出避边猜想的证明。这里不主张该猜想的优先权。对于 [Campos 与 Samotij 的问题 7.1](https://arxiv.org/pdf/2408.06617v2#page=18)，使避边概率至多为 $\exp(-\tau_{p/K})$ 的通用除数 $K$ [上下界同为对数阶](lean/erasure/LogRankQuestion.lean)。充分常数仍很大，临界尺度上的最优系数未知。
+
+**共享一枚指纹。** 允许在同一有限点集上指定任意多组超图、价格及容许误差，输入须对所有组同时独立。设每组 $0\lt\delta_i\lt3$。若存在有限的共同上界 $b_v\ge (3-\delta_i)L_{r_i}w_{iv}/\delta_i$，则[一对映射](lean/weightedcells/FlexSimultaneous.lean)保证
+
+$$
+|S|\le\sum_{v\notin C} b_v,\qquad
+\tau_{w_i}(H_i[A])\le\delta_i\sum_{v\in A\setminus S} w_{iv}
+\quad (A\subseteq C).
+$$
+
+每个覆盖都可以只用 $A\setminus S$ 中的测试集，且 $S$ 与 $C$ 之间所有共同独立集都编码为 $S$。例如给每点指定价格上限，一对映射就能同时应对所有低于上限的定价。长度按从容器中删去的点付费，无须乘上定价方案数。
+
+**证明思路。** 仅把独立采样限制在独立集上，可能让合法插入的概率过小。新证明在向下封闭的子族及其上的概率分布中，同时优化一个相对熵表达式。这样可以在两个不同的采样强度之间比较长残差的出现概率，缩减秩时也能控制累计损失。见[证明导读](erasure.md#how-the-proof-works)。
+
+## 哪些结构可以降低采样倍率
 
 **只看一条边内部的交集。** 保留所有极小边。对一条极小边的任意子集 $C$，把它与各极小边相交，记不同的二元交集数为 $m_2(C)$。例如完全图在整个点集上给出二次量级的二元交集，在一条边上只有一对。
 
@@ -152,11 +186,7 @@ $$
 
 各个 $U$ 可以分别选择覆盖，测试集都可避开指纹 $S$。因此，若第一个猜想的倍率为 $B\ln r$，第二个猜想可用 $4B\ln r$。
 
-**无条件结果。** [局部划分定理](lean/intervals/DecisionCells.lean)对所有有限超图成立。结合已有的有限规模估计，[同一枚指纹](avoidance.md#one-fingerprint-for-many-constraints)可处理秩、价格和容许费用不同的多组约束。输入须对各组同时独立，长度系数只需取各组系数的共同上界。见[论文第 16–22 节](../manuscripts/containers/bounds.pdf#page=19)。
-
-[一般界](avoidance.md)在 $\ln(2+\delta qN)=O(\sqrt{\ln r})$ 时同时达到两项目标阶，允许密度趋零。取 $\delta qN=r$ 时，这里的充分倍率仍为对数平方阶。[逐条计算残余边费用的反例](../manuscripts/containers/barrier.pdf)说明该证明方法的局限。[局部选择引理](regular.md)把两项问题归约到一个充分条件，该条件在秩二成立。
-
-本组证明没有覆盖两项猜想的全部参数。[Han 与 Zhan 第 6.6 节](https://arxiv.org/pdf/2612.26620v1#page=33) 提到避边概率猜想的证明将另文给出。该节没有给出证明，也未声称解决指纹问题。
+[双强度估计](avoidance.md#general-estimates)在小费用时可以给出更具体的常数。[逐条计算残余边费用的反例](../manuscripts/containers/barrier.pdf)说明该方法的局限。[局部选择引理](regular.md)是另一种归约，它需要一个仅在秩二得到验证的附加条件。一般秩的对数界不依赖该条件。
 
 ## 价格不变时，分数覆盖能省多少
 
@@ -262,6 +292,6 @@ $$
 
 对任意实数 $T\ge0$，设 $g(t)=-\ln(2e^{-t}-e^{-2t})$。固定 $t\gt0$ 时，[对数差额](lean/ranktwo/BendWorst.lean) $-\ln A_2(T,t)-g(t)T$ 与 $T$ 到最近整数的距离同阶，比较常数只依赖 $t$。非整数门槛的精确值仍待确定。在 $T=3/2$ 处，[六环](lean/ranktwo/PairSixLaw.lean)对每个正时间都严格优于两个完全双部图的矩形构造。
 
-**秩二的避让乘数。** 在 Campos–Cheng 的密度条件 $\tau_q(H)\ge4\delta qN$ 下，记 $\kappa$ 为 $p\ge\kappa q$ 中的整个乘数。秩至多二时，避让估计对所有实例成立，当且仅当 $\kappa$ 不小于方程 $4g(\kappa)=\kappa$ 的唯一正根。该根[严格位于](lean/ranktwo/EdgeCritical.lean) $0.33105960$ 与 $0.33105961$ 之间。[只检验任意小价格](lean/ranktwo/EdgeCutoff.lean)也得到相同门槛。这个推论没有给出一般秩的对数乘数。
+**秩二的避让乘数。** 在 Campos–Cheng 的密度条件 $\tau_q(H)\ge4\delta qN$ 下，记 $\kappa$ 为 $p\ge\kappa q$ 中的整个乘数。秩至多二时，避让估计对所有实例成立，当且仅当 $\kappa$ 不小于方程 $4g(\kappa)=\kappa$ 的唯一正根。该根[严格位于](lean/ranktwo/EdgeCritical.lean) $0.33105960$ 与 $0.33105961$ 之间。[只检验任意小价格](lean/ranktwo/EdgeCutoff.lean)也得到相同门槛。[一般秩的结果](erasure.md)给出对数阶，尚未确定所有秩的最优乘数。
 
 [查找对应声明](index.md) · [检验小规模实例](finite/README.md) · [复核 Lean 证明及外部前提](verification.md)

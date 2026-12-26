@@ -7,16 +7,20 @@ From the repository root, use a standard Python 3.10+ installation with assertio
 ~~~sh
 cd research/finite
 python3 run.py --only confidence
+python3 run.py --only erasure
+python3 run.py --only delay
 python3 run.py
 ~~~
 
-The driver reruns twenty-nine programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns thirty programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
 | [test_folded](test_folded.py) | Direct enumeration vs the [generator](folded.py), local equations and DIMACS formatting on four toy blocks |
 | [implicants](implicants.py) | Minimal hitting sets at nonuniform probabilities, prime implicants by truth table, sharp weight, equality, products of gains and two-clause estimates |
 | [lifts](lifts.py) | All binary clauses on four coordinates, the two marginal bounds for a section, and whole-packet grouping on a cycle |
+| [delay](delay.py) | Shared copies, discounted purchases, conditional availability and the common initial sample |
+| [erasure](erasure.py) | Two exposure probabilities, long residuals, weighted query intervals, local prices, the rank recurrence and a nine-leaf star |
 | [confidence](confidence.py) | All 167 antichains without an empty edge on four points and 81 weight profiles, including every optimal cover at the rescaled weights |
 | [spectrum](spectrum.py) | Minimum test costs and simultaneous optimal vertex covers on five vertices, row compression, a two-event lower bound, moving examples, the first shared point at ranks 3 to 6 and the nine-cover inequalities |
 | [correction](correction.py) | Residual switching identities at unequal sampling probabilities and every discounted optimum for three singleton discounts |
@@ -63,6 +67,10 @@ The [discount transcript](expected/correction.txt) covers 80,160 identities inde
 The [multiplicity transcript](expected/multiplicity.txt) counts labelled graphs without isolated vertices. A strict reduction uses fewer clauses per piece than the input. Within each pair of numbers the first minimum allows overlap, and the second requires a partition. Zero denotes impossibility. The twelve-variable run only verifies the displayed constructions. It does not enumerate all signed formulas on twelve variables.
 
 The [second width-two test](expected/stars.txt) compares the Hall condition to direct representability. First, compute disjoint covers from all signed relations at budget three. Second, count unions of two such covers by subset inversion. All remaining targets have a point missed by every sound piece, even with unbounded load. On twenty variables the program checks the given boxes by packed truth tables. The [Lean checker for the boxes](../lean/multiplicity/TilingCertificate.lean) uses a recursive partition test independent of the Python calculation.
+
+**Additive time loss.** The [replication checks](expected/delay.txt) compute the original and replicated cover prices independently for every split of four vertices. They also evaluate the change in the 96th power of the conditional avoidance probability after every prefix, including illegal prefixes. Raising both sides to a common integer power avoids floating point comparisons. The times in this test are much smaller than the sufficient time in the [general theorem](../../manuscripts/containers/logarithmic.pdf#page=1). The computations concern only these examples.
+
+**Two exposures and weighted containers.** The [switch and query checks](expected/erasure.txt) enumerate the input and output records of the [logarithmic proof](../../manuscripts/containers/logarithmic.pdf#page=16), then follow the weighted decoder on single systems and triples. They recompute all covers on each restriction. Integer odds allow comparisons of logarithmic quantities by rational powers. One scale is below the sufficient threshold and only tests the listed examples. The star checks why conditioning on independence alone cannot guarantee the insertion bound.
 
 **Simultaneous optima.** The [spectrum transcript](expected/spectrum.txt) uses one representative per orbit of rank-at-most-two and rank-at-most-three antichains on five vertices. For each representative it tries all $3^5$ assignments of weights $1/2,1,3/2$. Whenever there is an optimal vertex cover, the script compresses all of them simultaneously and recomputes the minimum cost allowing every test. For each rank from 3 to 6 it checks 67 choices of price and time by summing all sample probabilities and by conditioning on the number of absent unit-weight vertices. The two exact rational values must agree. For the larger tables at ranks 5 and 6, a projected subfamily gives a matching lower certificate for the column costs. The script also sums the charge at the first shared point over all orders for 1,080 private and shared weight profiles.
 

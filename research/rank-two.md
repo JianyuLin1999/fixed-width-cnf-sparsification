@@ -1,6 +1,6 @@
 # Sharp avoidance bounds for graphs at a given cover price
 
-[Paper](../manuscripts/probability/rank-two.pdf) · [TeX](../manuscripts/probability/rank-two/main.tex) · [Proof index](index.md) · [Finite checks](finite/ranktwo.py) · [Higher ranks](avoidance.md)
+[Paper](../manuscripts/probability/rank-two.pdf) · [TeX](../manuscripts/probability/rank-two/main.tex) · [Proof index](index.md) · [Finite checks](finite/ranktwo.py) · [Higher ranks](erasure.md) · [Structural cases](avoidance.md)
 
 What is the largest probability that a random set contains no edge, given a lower bound on the cost of covering the edges? In rank two, the answer at each integer threshold is the probability for independent unit pairs. There is a uniform deficit between consecutive integers.
 

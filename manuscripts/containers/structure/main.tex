@@ -32,7 +32,7 @@
 We partition the independent sets of a hypergraph into exact cells. A local overlap argument controls the degree of every link by the insertion deficit at its center. This gives the absolute parameter $19/4$ in a weighted codegree bound. We determine the exact threshold at which an exponential insertion test alone forces bounded link loads. We also compare the minimum cost of an integral cover with avoidance probabilities. A bound in terms of sampled neighborhood size applies without intersection assumptions. Several structured classes admit estimates independent of that size.
 
 \section{How to read this report}
-The questions of \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Conjecture 5.2} ask for a sampling multiplier and a fingerprint multiplier of order $\ln r$ for rank at most $r$. We give partial results for both. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a separate proof for avoidance. We use only integral covers and distinguish conditional implications from bounds.
+The questions of \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{Conjecture 5.2} ask for a sampling multiplier and a fingerprint multiplier of order $\ln r$ for rank at most $r$. See our \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{logarithmic theorem} for both. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a separate proof for avoidance. Here we study structure and limitations of particular methods.
 
 \begingroup
 \small
@@ -398,7 +398,7 @@ The conclusion concerns an implication from a particular insertion
 test to a local degree bound. A cheaper family covering the edges may
 exist even if the links of the tested hypergraph are unbounded.
 For example, either entire matching covers the hypergraph above.
-The examples do not disprove the general integral-cover conjecture.
+The examples concern this particular sufficient condition.
 
 \section{6. Implication for signed exact CNF partitions}\label{implication-for-signed-exact-cnf-partitions}
 
@@ -548,7 +548,7 @@ Here $s\ge64$ and $\ln s\le s$. This proves the first inequality of (U3). For th
 using $B\ge1+q/4$. Taking logarithms proves (U3).\hfill$\square$
 
 \paragraph{Consequence and limitation.}
-For any fixed $K>0$, $\tau_{Kq}(H_s)\le K^3s^{-7}$ by buying all triples. The ratio in (U3) to this upper bound grows at least as $s/(16K^3)$. Even the negative logarithm of the probability of avoiding the triples at sampling probability $Kq$ is at most $2K^3s^{-7}$ for large $s$, by the union bound. This rules out controlling the optimized increment by that logarithm with a universal factor. It leaves open the general avoidance conjecture of Campos and Cheng, \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Conjecture 1.3}.
+For any fixed $K>0$, $\tau_{Kq}(H_s)\le K^3s^{-7}$ by buying all triples. The ratio in (U3) to this upper bound grows at least as $s/(16K^3)$. Even the negative logarithm of the probability of avoiding the triples at sampling probability $Kq$ is at most $2K^3s^{-7}$ for large $s$, by the union bound. This rules out controlling the optimized increment by that logarithm with a universal factor. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{general avoidance theorem} uses a different objective.
 \section{8. Avoidance at a prescribed distance}\label{sec:resist}
 
 We give a sufficient condition for the general integral-cover conclusion.
@@ -953,7 +953,7 @@ $m=2j^2$, using $\rho^{2j}\ge2$. Then $(1+2d)^m\le e<3$.
 Substitution gives \eqref{eq:link-price}.
 
 \paragraph{Limits of this argument.}
-Two issues prevent a deduction of the general conjecture.
+Two issues limit this route to the general statement.
 First, a fixed proportional rank reduction in \eqref{eq:marked}
 would leave a large binomial factor when $k$ is small compared with
 $r$. Our choice of $s$ takes order $(\log r)^2$ rounds.
@@ -1180,7 +1180,7 @@ against \emph{every} advance assignment, including those that change
 the designated row from one transversal to the next. The same example
 does not give the same obstruction with fixed $d>1$. At intensity $da$
 an empty row has probability $r^{-d}$, so $D_H(da)\ge(d-1)\ln r$
-by a union bound. This example leaves the original conjecture undecided.
+by a union bound. The obstruction concerns the assignment condition.
 \clearpage
 \section{13. Intersections of local matroid constraints}\label{sec:local}
 
@@ -1424,7 +1424,7 @@ The sharp constant concerns the sampling condition for the tail,
 with natural logarithms. We do not know the optimal fingerprint
 constant. The lower example is also a necessary test for general
 hypergraphs. The upper bound here uses the disjoint children at
-every gate and leaves both general conjectures open.
+every gate. The general bound uses a different argument.
 
 \subsection{15.1. A scalar estimate for the AND gate}
 
@@ -1847,7 +1847,7 @@ In particular the requested orders follow if $\ln^3(2+qL)=O(\ln r)$, with consta
 \parhead{Scope.}
 One can always take $L=N$. For $qN=(\ln N)^a$ with $a>0$ fixed the multiplier is then $O_a((1+\ln\ln N)^3)$, with no structural hypothesis. There is also a gain when neighborhoods overlap heavily but are small compared to $W$. For instance, take a cyclically ordered sequence of blocks of size $b$ and allow arbitrary edges in each pair of consecutive blocks. Then $L=3b$ works for any number of blocks, even for a connected hypergraph. There is no requirement that these local constraints form matroids.
 
-For $qL$ polynomially large in $r$ our estimate can still cost three logarithms in $r$. At fixed small rank an estimate linear in the rank can be better. For uniform large edges with $qL$ small, the direct argument of Section A.6 can suffice. The main use of the recursion is to handle short and intermediate edges. Neither general conjecture follows.
+For $qL$ polynomially large in $r$ our estimate can still cost three logarithms in $r$. At fixed small rank an estimate linear in the rank can be better. For uniform large edges with $qL$ small, the direct argument of Section A.6 can suffice. The main use of the recursion is to handle short and intermediate edges. See the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{rank-only bound} for unrestricted costs.
 
 \parhead{Setup.}
 Use the independent sample $R_t=V_{v(t)}$ at intensity $t$, with $v(t)=1-\exp(-t)$. For independent $X$ define
@@ -2106,7 +2106,7 @@ The tilt, the minimal differences and the decoding step also occur in our compan
 {\LARGE\bfseries\color{ink}\raggedright The cost of forbidding suppressed sets\par}
 \vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
 \textbf{Abstract.}
-We test a possible simplification of a rank reduction in our work on hypergraph avoidance. A short set may be extremely unlikely inside an independent sample. Forbidding all such sets at once can increase both the minimum cover cost and the negative logarithm of the avoidance probability by a factor linear in the rank. The example uses uniform families before and after the reduction. It leaves both conjectures of Campos and Cheng open.
+We test a possible simplification of a rank reduction in our work on hypergraph avoidance. A short set may be extremely unlikely inside an independent sample. Forbidding all such sets at once can increase both the minimum cover cost and the negative logarithm of the avoidance probability by a factor linear in the rank. The example uses uniform families before and after the reduction. The obstruction concerns only this simplification.
 
 \subsection{B.1. A proposed reduction}
 On a finite set $W$ of $M$ vertices, let $H$ consist of nonempty edges. A cover is a family of nonempty sets such that each edge contains a member. Its cost at $q>0$ is the sum of $q^{|F|}$ over its members. Write $\tau_q$ for the minimum cost. Let $R_t$ include points independently with probability $v(t)=1-\exp(-t)$. Put
@@ -2533,7 +2533,7 @@ The routing and the capped comparison are also used in our general work on integ
 {\LARGE\bfseries\color{ink}\raggedright Integral covers from pivotal deletions\\and a limit of one round of sampling\par}
 \vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{4pt}
 \textbf{Abstract.}
-For a hypergraph of rank at most $r$ we give a comparison of the probability of independence with the minimum cost of an integral cover. In Question~7.1 of Campos and Samotij one may take $K=(1+o(1))r/\ln r$. The order of this upper estimate follows already by summing a switching inequality of Campos and Cheng. We give an exact identity and prove a matching lower bound for the particular method of using the mean cost of all minimal differences at a single intensity. For the stronger exponent in the avoidance conjecture, this method requires a multiplier of order $r$. We do not determine the optimal comparison over all integral covers.
+For a hypergraph of rank at most $r$ we give a comparison of the probability of independence with the minimum cost of an integral cover. In Question~7.1 of Campos and Samotij one may take $K=(1+o(1))r/\ln r$. The order of this upper estimate follows already by summing a switching inequality of Campos and Cheng. We give an exact identity and prove a matching lower bound for the particular method of using the mean cost of all minimal differences at a single intensity. For the stronger exponent in the avoidance conjecture, this method requires a multiplier of order $r$. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{general bound} gives $K=O(\ln r)$.
 
 \subsection{D.1. The comparison for arbitrary hypergraphs}
 Let $H$ be a hypergraph of nonempty edges of size at most $r$ on a finite set $W$, where $r\ge1$. An integral cover $G$ consists of nonempty subsets of $W$ such that every edge of $H$ contains a member of $G$. We may discard unused sets. Write

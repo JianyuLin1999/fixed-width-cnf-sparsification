@@ -1,0 +1,4 @@
+Shared copies: 167 systems, 2672 exact optimum comparisons, 13527 sections, 6250 gates
+Pointwise drift: 10688 prefixes, 5376 legal
+Time shift: 668 integer comparisons, exponent 96
+Dyadic prices and recursive penalties: first 32 levels

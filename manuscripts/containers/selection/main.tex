@@ -82,7 +82,7 @@ For every nonempty downset $\sm\subseteq\dset$ one also has
 \]
 
 \parhead{Scope.}
-We use (1) to reduce the general avoidance and fingerprint questions of Campos and Cheng to a sufficient condition about links. We prove the condition for edges of size at most two. Its validity for general rank at logarithmic intensity is open in this note.
+We use (1) to reduce the questions of Campos and Cheng to a sufficient condition about links, proved here in rank two. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{logarithmic theorem} at all ranks uses a different optimization.
 
 \ep{Lean entry points in \lean{Flagship.Containers.Routing.Regular} include \lean{selection}, \lean{Interior.gain} and \lean{Interior.local\_bound}. The proof represents a downset by its forbidden sets.}
 \newpage
@@ -237,7 +237,7 @@ The proposition tests all constants and the use of minimality in the reduction. 
 The script \lean{core\_cases.py} visits all $7\,580$ nonempty downsets on five labelled points. It uses $q=1/10$, $\exp(p/8)=9/8$, and $t=hp/8$ for $h=5,6,7,8$. Maximizing $\exp(-\fee)$ over the inner downsets uses integer comparisons of rational numbers. In each case it tests (2), (3) for insertion sections, and (6) for full links. No finite calculation is used as a premise of a theorem.
 
 \parhead{Context.}
-Campos and Samotij \href{https://arxiv.org/pdf/2408.06617v2\#page=6}{[Theorem E]} already use conditional inclusion bounds in a container construction. Our selection fixes one inner downset and gives (1)--(3) together. Campos and Cheng \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{[Conjecture 1.3]} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{[Conjecture 5.2]} are the two target questions. A counterexample to (6) would rule out this sufficient condition at the chosen parameters. It would leave the target questions undecided.
+Campos and Samotij \href{https://arxiv.org/pdf/2408.06617v2\#page=6}{[Theorem E]} already use conditional inclusion bounds in a container construction. Our selection fixes one inner downset and gives (1)--(3) together. Campos and Cheng \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{[Conjecture 1.3]} and \href{https://arxiv.org/pdf/2612.07914v1\#page=18}{[Conjecture 5.2]} are the two target questions. A counterexample to (6) would rule out this sufficient condition at the chosen parameters. The general proof is independent of (6).
 
 \ep{The formal names are \lean{Interior.pins}, \lean{binary} and \lean{pair\_check}. The accompanying Lean package includes the exact dependencies for both the conditional implications and the proved cases.}
 \end{document}

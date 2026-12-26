@@ -1,6 +1,10 @@
-# Exact CNF sparsification
+# Exact CNF sparsification and hypergraph containers
 
-[Read the paper](manuscripts/cnf/sparsification.pdf) · [中文](research/STATUS.zh-CN.md) · [All papers](manuscripts/README.md) · [Theorems by topic](research/README.md) · [Lean proofs](research/index.md)
+[CNF paper](manuscripts/cnf/sparsification.pdf) · [Hypergraph paper](manuscripts/containers/logarithmic.pdf) · [中文](research/STATUS.zh-CN.md) · [All papers](manuscripts/README.md) · [Theorems by topic](research/README.md) · [Lean proofs](research/index.md)
+
+Two main results have independent proofs. The [CNF theorem](research/cnf.md) determines the leading constants for exact sparsification at width two. The [hypergraph theorem](research/erasure.md) gives logarithmic sampling and fingerprint bounds at every rank, and determines when the avoidance exponent has leading coefficient one.
+
+## Exact sparsification
 
 How sparse can each piece be if a union of CNFs must describe **exactly the satisfying assignments** of the input?
 
@@ -23,6 +27,22 @@ For each fixed $k\ge2$, the optimal clause density has order $\Theta_k(S^{k-1})$
 
 When $k$ grows, the choice $\varepsilon=k^{-k}$ forces $C$ to grow at least as fast as $\ln k$ in a proposed budget $(C/\varepsilon)^k$. This rules out a common constant across widths on a shared interval of rates. [The precise quantifiers](research/cnf.md#growing-width) matter if the interval shrinks with $k$. These bounds concern exact representation of the solution set. They give no running-time lower bound for deciding satisfiability.
 
+## Hypergraph containers and avoidance
+
+For a hypergraph of rank at most $r$, cover every edge by buying a nonempty subset of it. One purchase may cover many edges. Let $\tau_q$ be the minimum total cost when a set of size $j$ costs $q^j$. Include vertices independently with probability $p$ and write $t=p/q$.
+
+**How much sampling time does rank cost?** At any price and any $t\gt0$, the probability of missing every edge is at most
+
+$$
+\exp\bigl(-(t-C\ln r)\tau_q\bigr)\qquad(r\ge 2).
+$$
+
+One absolute constant works for all ranks and ground sets. The [smallest possible loss](research/lean/delay/DelayGraph.lean) at rank $r$ and time $t$ has order $\min(t,\ln r)$. A single edge gives the lower bound. At $t\ge 2^{60}\ln r$ there is also the bound $\exp(-t\tau_q/3)$. The constants are large.
+
+The exponent is asymptotic to $t\tau_q$ in the worst case, uniformly over positive prices as $t\to\infty$, **if and only if** $\ln r=o(t)$. The bounds extend to unequal vertex prices. One fingerprint can encode independent sets for many systems at once, with a cheap cover on every subset of the decoded container.
+
+These results imply [Campos and Cheng's two conjectures](research/erasure.md#two-conjectures-and-a-question) and determine the order of the divisor in Campos and Samotij's Question 7.1. [Probability theorem](manuscripts/containers/logarithmic.pdf) · [Sharp regime in Lean](research/lean/erasure/LogRankCriterion.lean) · [Simultaneous containers](research/lean/weightedcells/FlexSimultaneous.lean) · [Literature and scope](research/erasure.md#comparison-and-limits)
+
 ## Related results
 
 | Question | Result |
@@ -31,7 +51,7 @@ When $k$ grows, the choice $\varepsilon=k^{-k}$ forces $C$ to grow at least as f
 | [How much overlap is necessary?](research/multiplicity.md) | When any number of pieces is allowed, a [Hamming-neighbour criterion](research/partition.md) characterizes when a given set of assignments can be covered using at most $n-1$ clauses per piece at a prescribed multiplicity. |
 | [What do projection and typical inputs change?](research/representations.md) | Bounds quantify the tradeoffs among clauses, auxiliary variables and approximation error. At width two, unique witnesses can eliminate the savings for typical positive inputs. |
 | [When does a random graph contain every bounded-degree target?](research/universality.md) | A count of vertices outside all cliques of the critical size determines the hitting time and the limiting window, allowing bounded omissions. The proof assumes the [clique-factor hitting theorem](research/lean/universality/OrdersFactor.lean). |
-| [When is a random set unlikely to avoid every edge?](research/avoidance.md) | If intersections on each minimal edge are nested or disjoint, the [avoidance and fingerprint multipliers](research/avoidance.md#local-traces) are $4$ and $16$ at every rank. [Bounded pair codegree](research/avoidance.md#pair-codegrees) also gives constant multipliers even when the [pointwise trace method](research/avoidance.md#cost-of-the-pointwise-trace-method) has unbounded cost. |
+| [When can the sampling multiplier be constant?](research/avoidance.md) | If intersections on each minimal edge are nested or disjoint, the [avoidance and fingerprint multipliers](research/avoidance.md#local-traces) are $4$ and $16$ at every rank. [Bounded pair codegree](research/avoidance.md#pair-codegrees) also gives constant multipliers even when the [pointwise trace method](research/avoidance.md#cost-of-the-pointwise-trace-method) has unbounded cost. |
 | [What does rounding cost at fixed prices?](research/rounding.md) | For rank $r$ and fractional tests of size at most $k$, an integral cover costs at most $O(r\ln(2k))$ times as much, with no budget limit. The lower bound is $r$. For comparisons of negative log avoidance probabilities, the exact factor is $r$. |
 | [Which minimal remainders persist under thinning?](research/persistence.md) | The loss relative to the weighted boundary starts with one-for-two exchanges. It vanishes exactly for matroid independence. At fixed positive parameters, spanning stars maximize the ratio to the cubic term. |
 | [Can one edge predict the cost after sampling?](research/restriction.md) | When $r/2^m\to c\in(0,\infty)$, a single edge underestimates the price needed for all families of rank at most $r$ by a factor of order $\ln m$. |

@@ -1,8 +1,8 @@
 # Selection of an inner downset and a conditional reduction
 
-[General bounds](avoidance.md) · [Formal index](index.md) · [Finite calculation](finite/core_cases.py) · [PDF](../manuscripts/containers/selection.pdf) · [TeX](../manuscripts/containers/selection/main.tex)
+[General theorem](erasure.md) · [Structural bounds](avoidance.md) · [Formal index](index.md) · [Finite calculation](finite/core_cases.py) · [PDF](../manuscripts/containers/selection.pdf) · [TeX](../manuscripts/containers/selection/main.tex)
 
-The **selection lemma** holds for every nonempty downset. The reduction uses an additional hypothesis on each link. The proof below verifies the hypothesis at rank two. It gives no improvement to the general range of [the existing estimates](avoidance.md#open-range).
+The **selection lemma** holds for every nonempty downset. The reduction uses an additional hypothesis on each link. The proof below verifies the hypothesis at rank two. The [logarithmic bound at all ranks](erasure.md) uses a different selection argument, which also optimizes the probability law.
 
 ## One downset and one time
 
@@ -65,4 +65,4 @@ See [`integral`](lean/regular/CoreCover.lean). Monotonicity gives the desired pr
 
 When $\pi_v\lt 1/2$, the singleton $\lbrace v\rbrace$ is allowed. Apply the second comparison to it to get $(1-\pi_v)\exp(u|B_K(\lbrace v\rbrace)|)\le1$. Therefore $q|B_K(\lbrace v\rbrace)|\le2\pi_v$ for $q\le u$. Every relevant pair has its other vertex in that set. Buying these points proves [`binary`](lean/regular/CoreBinary.lean). At higher rank a link may require several sites to occur together.
 
-The [five-point calculation](finite/expected/core_cases.txt) checks admissibility, insertion estimates and the link prices for fixed intensities using rational arithmetic. This is a small-case test. A counterexample to the additional hypothesis at some parameters would leave the original conjectures undecided.
+The [five-point calculation](finite/expected/core_cases.txt) checks admissibility, insertion estimates and the link prices for fixed intensities using rational arithmetic. This is a small-case test. The additional hypothesis is used only for this particular reduction.

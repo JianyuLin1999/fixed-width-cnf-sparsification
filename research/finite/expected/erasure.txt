@@ -1,0 +1,5 @@
+switch: 560 ordered instances, 654 decreasing tests
+records: 4240 exposures, 890 long residuals, 1952 output records
+weights 1/2305843009213693952: 1002 systems, 7756 inputs, 2082 cells, 16123 local covers, 76680 entropy inequalities, 1544 charges
+weights 1/16: 1002 systems, 7756 inputs, 2082 cells, 16123 local covers, 76680 entropy inequalities, 1544 charges
+constants: rank through 256, rational exponent and nine-leaf obstruction

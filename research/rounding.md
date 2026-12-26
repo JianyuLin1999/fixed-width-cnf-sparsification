@@ -31,7 +31,7 @@ The [counting lemma](lean/rounding/RoundCount.lean) bounds the number of possibl
 
 Take all $r$-subsets of $N$ vertices at a common price $0\lt t\le1$. Weight $1/r$ on each singleton gives fractional cost $Nt/r$. From an independent $t$-sample delete one vertex per purchased test contained in the sample. At most $r-1$ vertices remain, so the [integral cost](lean/rounding/RoundComplete.lean) is at least $Nt-r+1$. The [ratio](lean/rounding/RoundGap.lean) can approach $r$ as $N$ grows. For singleton solutions one can always round by buying every point of weight at least $1/r$. For general tests these bounds leave a logarithmic gap.
 
-[Pham, Theorem 1.7](https://arxiv.org/pdf/2412.03540v2#page=5) and [OpenAI, Theorem 1.1](https://github.com/openai/math/blob/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/paper.pdf) compare the price parameters at a fixed budget of $1/2$. Changing a vertex price by a factor $C$ changes the price of a $j$-set by $C^j$. The two comparisons answer different questions. The rank factor here also limits a direct application to [exponential avoidance](avoidance.md#open-range).
+[Pham, Theorem 1.7](https://arxiv.org/pdf/2412.03540v2#page=5) and [OpenAI, Theorem 1.1](https://github.com/openai/math/blob/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/paper.pdf) compare the price parameters at a fixed budget of $1/2$. Changing a vertex price by a factor $C$ changes the price of a $j$-set by $C^j$. The two comparisons answer different questions. The [logarithmic avoidance bound](erasure.md) uses an integral cover throughout. Applying the rounding theorem here would introduce a rank factor.
 
 ## Fractional comparisons for log avoidance
 

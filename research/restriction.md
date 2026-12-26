@@ -65,4 +65,4 @@ For all families, the intermediate formula [extends](lean/methods/WalkUnified.le
 
 ## The small-price question
 
-The moment proof uses $u_i\ge1$. At lower prices it can be cheaper to buy a test containing several points than any of its singletons. The [hypothesis on page 18](../manuscripts/containers/restriction.pdf#page=18) asks for an estimate covering that range. The [implication for avoidance](lean/methods/HalfTransfer.lean) assumes this hypothesis. See the [unconditional bounds and remaining gap](avoidance.md#open-range).
+The moment proof uses $u_i\ge1$. At lower prices it can be cheaper to buy a test containing several points than any of its singletons. The [hypothesis on page 18](../manuscripts/containers/restriction.pdf#page=18) asks for an estimate covering that range. The [implication for avoidance](lean/methods/HalfTransfer.lean) assumes this hypothesis. See the [logarithmic avoidance theorem](erasure.md) for a proof independent of that hypothesis.

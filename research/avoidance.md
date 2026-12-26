@@ -1,6 +1,6 @@
-# Integral covers, avoidance and containers
+# Structural bounds for integral covers and containers
 
-[Research guide](README.md) · [Application to universality](universality.md) · [High-confidence spectrum](confidence.md) · [Bounds](../manuscripts/containers/bounds.pdf) · [Supplements](../manuscripts/README.md#integral-covers-and-containers)
+[General theorem](erasure.md) · [Research guide](README.md) · [Application to universality](universality.md) · [High-confidence spectrum](confidence.md) · [Bounds](../manuscripts/containers/bounds.pdf) · [Supplements](../manuscripts/README.md#integral-covers-and-containers)
 
 Let $H$ be a hypergraph on $W$, with $N=|W|$, no empty edge, and edges of size at most $r$. A test is a nonempty set of vertices. A cover is a family of tests such that every edge contains at least one test. For $q\gt 0$ let
 
@@ -9,6 +9,8 @@ $$
 $$
 
 This is an integral cost, with no truncation at one. Tests contained in no edge can be discarded. [`Covers`](lean/containers/FragmentCover.lean) makes that convention explicit. Write $W_p$ for independent sampling at probability $p$, and $Z_H(p)$ for the probability that $W_p$ contains no edge.
+
+For arbitrary hypergraphs the [logarithmic bound](erasure.md) depends only on rank. The results here can lower the required sampling rate, even to a constant times $q$, under additional assumptions. The [direct estimates](#general-estimates) also give explicit constants at small cost.
 
 ## Local traces
 
@@ -218,23 +220,17 @@ $$
 
 For [a collection of such problems](lean/intervals/DecisionFamilies.lean) on the same ground set, take independent sets common to them all. A single pair of maps works with any common upper bound on their coefficients $K$. Each problem can have its own rank, price and tolerance. The fingerprint recovers all earlier steps because it still lies in each preceding interval. The [composition lemma](lean/intervals/DecisionCompose.lean) requires strict shrinkage and charges each step against a single function of the container. See the [integer examples](finite/intervals.py).
 
-## Open range
+## Comparison with the logarithmic bound
 
-[Campos and Cheng, Conjectures 1.3 and 5.2](https://arxiv.org/pdf/2612.07914v1#page=3) seek a multiplier of order $\log r$ for avoidance and [fingerprints](https://arxiv.org/pdf/2612.07914v1#page=18), with $0\lt q\lt \delta\lt 1/2$. Their probability hypothesis is $\tau_q(H)\ge4\delta qN$.
+The [two-intensity estimates](#general-estimates) depend on the prescribed cost scale. Choose the smallest valid $h,\ell$. Since $C_{\ell,h}\le h+\ell\min(\ell,h)$, both multipliers are $O(\ln r)$ for $r\ge2$ if $\ln(2+\delta qN)\le A\sqrt{\ln r}$ for fixed $A$. At $\delta qN=r$ this formula costs order $(\ln r)^2$. The [variational proof](erasure.md) gives logarithmic order at all costs.
 
-**Scope of the avoidance claim.** [Han and Zhan, Section 6.6](https://arxiv.org/pdf/2612.26620v1#page=33) announce a proof of Conjecture 1.3 and defer the argument to separate work. The announcement concerns the avoidance probability. Conjecture 5.2 asks for two maps that work for every independent set. Neither full statement is established by the proofs in this repository. The gap below refers to these proofs.
+[Le, Theorem 1.1](https://hexagonmath.org/pdf/2612.04122v8#page=3) gives a density-independent estimate with logarithmic dependence on rank at bounded degree, and at polynomial degree when each component has at most $\exp(O(\ln^2(er)))$ minimal edges. [Proposition 6.1](https://hexagonmath.org/pdf/2612.04122v8#page=25) gives covers outside the fingerprint. Theorems 7 and 8 of the [structural paper](../manuscripts/containers/bounds.pdf#page=26) use only degree or total long-edge count.
 
-[Le, Theorem 1.1](https://hexagonmath.org/pdf/2612.04122v6#page=3) also obtains a density-independent probability estimate. Its multiplier has logarithmic order at bounded degree and, more generally, at polynomial degree if each component contains at most $\exp(O(\ln^2(er)))$ minimal edges. [Proposition 6.1](https://hexagonmath.org/pdf/2612.04122v6#page=25) gives containers with tests outside the fingerprint. Theorem 7 here gives a multiplier depending only on degree with a smaller leading coefficient in the basic bound. Theorem 8 uses the total number of long edges. The [general estimates](#general-estimates) instead use the requested cost scale $\delta qN$. The local formulation also gives exact cells, a bound for each restriction and a single fingerprint for a collection.
+## The two-intensity argument
 
-- Choose the smallest valid $h,\ell$. Since $C_{\ell,h}\le h+\ell\min(\ell,h)$, both estimates have the requested order for $r\ge2$ if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, with a constant depending on fixed $A$. Density may tend to zero.
-- At $\delta qN=r$ with $r$ growing, the general formula still costs order $(\ln r)^2$. This is a gap in the sufficient condition. It supplies no lower bound for the general conjectures.
-- The [other Conjecture 5.2](https://arxiv.org/pdf/2612.11595v2#page=33) is a separate avoidance question in the universality paper by Campos, P. Morris, R. Morris and Riordan.
+The argument compares two sampling intensities on the **same** downward-closed continuation family. Maximizing that ratio makes every sufficiently costly one-point extension forbidden throughout an optimizer. The resulting loss controls all these forbidden points at once. See the [local ratio](lean/avoidance/RatioLocal.lean), [cost comparison](lean/avoidance/RatioGate.lean), [inductive bound](lean/avoidance/RatioTail.lean) and [finite checks of the maximizing score](finite/optimal.py). The argument uses the residual-edge method of [Park and Pham](https://arxiv.org/abs/2203.17207) and [Campos and Cheng](https://arxiv.org/pdf/2612.07914v1#page=8).
 
-## What the proof changes
-
-The main improvement compares two sampling intensities on the **same** downward-closed continuation family. Maximizing that ratio makes every sufficiently costly one-point extension forbidden throughout an optimizer. The resulting loss controls all these forbidden points at once. See the [local ratio](lean/avoidance/RatioLocal.lean), [cost comparison](lean/avoidance/RatioGate.lean), [inductive bound](lean/avoidance/RatioTail.lean) and [finite checks of the maximizing score](finite/optimal.py). The argument uses the residual-edge method of [Park and Pham](https://arxiv.org/abs/2203.17207) and [Campos and Cheng](https://arxiv.org/pdf/2612.07914v1#page=8).
-
-One remaining expense comes from charging every large minimal residual separately after sampling. [`Barrier.repeated`](lean/methods/BarrierStatement.lean) gives instances where even a global cap on this charge fails to rescue the proposed mean estimate in its stated parameter range. The examples themselves satisfy a strong avoidance bound. A promising test for a new proof is to allow many residual edges to share an integral test, then bound the price of a cover chosen after observing the sample. A fractional relaxation alone cannot give a uniform linear estimate at unbounded cost, even allowing a fixed change of price.
+One remaining expense comes from charging every large minimal residual separately after sampling. [`Barrier.repeated`](lean/methods/BarrierStatement.lean) gives instances where even a global cap on this charge fails to rescue the proposed mean estimate in its stated parameter range. The examples themselves satisfy a strong avoidance bound. In the [logarithmic proof](erasure.md#how-the-proof-works), the sampling law changes before the residuals are priced. A fractional relaxation alone cannot give a uniform linear estimate at unbounded cost, even allowing a fixed change of price.
 
 For all $r$-sets on $N$ points, weight $1/r$ on each singleton gives fractional cost $CqN/r$ at price $Cq$. At price $0\lt q\le1$, delete one point per purchased test contained in a random $q$-sample. At most $r-1$ points remain. Thus [every integral cover](lean/rounding/RoundComplete.lean) costs at least $qN-r+1$. For fixed $C$ the gap can grow linearly with rank. At $C=1$ the [general upper bound](rounding.md) is $O(r\ln(2r))$ times the fractional cost. The [comparison of expectation thresholds](https://github.com/openai/math/blob/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/paper.pdf) fixes the budget.
 

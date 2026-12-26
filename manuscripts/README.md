@@ -77,7 +77,11 @@ A sharp inequality at every positive time for arbitrary weighted graphs, its equ
 
 ## Integral covers and containers
 
-The [general bounds and their scope](../research/avoidance.md#open-range) address two questions of Campos and Cheng. The avoidance question asks for a probability estimate. The fingerprint question asks for a pair of maps that works for every independent set. The results below cover restricted ranges and structural cases.
+### [Logarithmic hypergraph containers and the full avoidance exponent](containers/logarithmic.pdf)
+
+At cover price $T\gt0$ the probability of missing every edge is at most $e^{-x}$ after sampling time $x/T+O(\ln r)$ for rank $r\ge2$. The [least time loss](containers/logarithmic.pdf#page=39) has order $\min(t,\ln r)$. This gives both conjectures of Campos and Cheng and the order of the divisor in Campos and Samotij's Question 7.1. [Theorem 5](containers/logarithmic.pdf#page=4) gives one fingerprint for an arbitrary collection of weighted systems.
+
+[TeX](containers/logarithmic/main.tex) · [Details](../research/erasure.md) · Lean [`Delay.power_shift`](../research/lean/delay/DelayPower.lean) · [`Erasure.sharp_regime`](../research/lean/erasure/LogRankCriterion.lean) · [`WeightedCells.cover_everywhere`](../research/lean/weightedcells/FlexSimultaneous.lean)
 
 ### [Integral Covers, Containers and Exponential Avoidance](containers/bounds.pdf)
 

@@ -7,6 +7,9 @@ Start with the [directory map](#directory-map) or search the [selected names](en
 ~~~sh
 cd research
 python3 lookup.py Paper.constants
+python3 lookup.py Delay.power_shift
+python3 lookup.py Erasure.sharp_regime
+python3 lookup.py WeightedCells.cover_everywhere
 python3 lookup.py Binary.Lift.constants
 python3 lookup.py Folded.field_curve
 ~~~
@@ -26,6 +29,9 @@ python3 lookup.py Folded.field_curve
 | [containers](lean/containers) | Cover definitions, sampling, insertion tests and local bounds. [Integral cover](lean/containers/FragmentCover.lean) and [local volume](lean/containers/ReachMaps.lean) |
 | [degree](lean/degree) | [Pair codegrees](lean/degree/SoftResults.lean), [weighted criterion](lean/degree/SoftWeighted.lean), [fractional cost](lean/degree/SoftOrder.lean), [lower construction](lean/degree/SoftSeparation.lean), [maximum degree](lean/degree/DegreeTail.lean), [total number of long edges](lean/degree/DegreeDensity.lean), [local fingerprints](lean/degree/DegreeTotal.lean), [shared costs](lean/degree/DegreeRoute.lean), [connected examples](lean/degree/DegreeFanSharp.lean) and [restricted tests](lean/degree/HubCriterion.lean) |
 | [intervals](lean/intervals) | [Equivalent estimates](lean/intervals/WindowEquivalent.lean), [conditional transfer](lean/intervals/WindowFingerprint.lean), [exact intervals](lean/intervals/DecisionCells.lean) and [simultaneous covers](lean/intervals/DecisionFamilies.lean) |
+| [delay](lean/delay) | [Two prices](lean/delay/FiberPrices.lean), [availability](lean/delay/DelayWeighted.lean), [time shift inequality](lean/delay/DelayPower.lean), [matching order in rank and time](lean/delay/DelayGraph.lean) and [counting optima](lean/delay/DelaySpectrum.lean) |
+| [erasure](lean/erasure) | [Weighted avoidance](lean/erasure/LogRankPower.lean), [sharp growth criterion](lean/erasure/LogRankCriterion.lean), [price divisor](lean/erasure/LogRankQuestion.lean), [Conjecture 1.3](lean/erasure/LogRankAll.lean) and [Conjecture 5.2](lean/erasure/LogRankMaps.lean) |
+| [weightedcells](lean/weightedcells) | [Vertex thresholds](lean/weightedcells/FlexTheorem.lean), [arbitrary index families](lean/weightedcells/FlexFamily.lean) and [one decoding with local covers](lean/weightedcells/FlexSimultaneous.lean) |
 | [avoidance](lean/avoidance) | Rank reduction, two sampling intensities and optimal continuation families. [Fingerprint construction](lean/avoidance/ExpandMaps.lean), [score](lean/avoidance/RatioEarly.lean) and [probability bound](lean/avoidance/RatioScale.lean) |
 | [persistence](lean/persistence) | [Observation law](lean/persistence/KeepMeasure.lean), [matroids](lean/persistence/KeepMatroid.lean), [exchange bounds](lean/persistence/KeepBounds.lean), [extremal stars](lean/persistence/KeepProfile.lean), [fixed total](lean/persistence/KeepRatios.lean) and [fixed size](lean/persistence/KeepFixed.lean) |
 | [rounding](lean/rounding) | [Critical sets](lean/rounding/RoundCount.lean), [proportional demand](lean/rounding/RoundDense.lean), [unit fractional covers](lean/rounding/RoundUnit.lean), [gap at constant prices](lean/rounding/RoundGap.lean), [log avoidance](lean/rounding/MixGlobal.lean) and [sharpness](lean/rounding/MixSharp.lean) |

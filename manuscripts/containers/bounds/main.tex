@@ -122,7 +122,7 @@ In \cc, Theorem 1.2, the hypotheses include $0<q<\delta<1/2$ and $\tau_q(H)\ge4\
 \[
        \delta^{-1}\ln(1/\delta)(\ln N)(\ln r).
 \]
-For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted $\delta qN$ we obtain partial results for both questions. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. For bounds using component sizes or degrees, see \href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{Le, Theorem~1.1}, and Section~52 below.
+For (B) the multiplier depends on $r$ and $\delta qN$ alone. In particular if $\ln(2+\delta qN)\le A\sqrt{\ln r}$, then the conclusion of Conjecture 1.3 holds with a constant depending only on $A$. For unrestricted cost see our \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{logarithmic theorem}, Corollaries~3 and 4. \href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3 to appear separately. For bounds using component sizes or degrees, see \href{https://hexagonmath.org/pdf/2612.04122v8\#page=3}{Le, Theorem~1.1}, and Section~52 below.
 
 \parhead{Method.}
 For each prefix we optimize a ratio of two survival probabilities over all downsets of admissible continuations. Optimality forces every allowed insertion to preserve a definite fraction of this ratio. A single reference intensity works at every stage. The logarithmic loss then controls both the next target and the cost of the current step. The proof starts in Section~9.
@@ -154,7 +154,7 @@ For $q>0$ and $0<\delta<4$, the same fingerprint and container work for all rest
 The tests can be chosen inside $A\setminus S$ and may depend on $A$. With $\kappa=B\ln r$ this implies Conjecture~5.2 with constant $4B$.
 
 \parhead{Unconditional conclusions.}
-Theorem~4 gives a partition with a probability guarantee on every restriction. Theorem~5 applies the finite-volume bound of Section~20 to obtain local integral covers. Theorem~6 combines different constraints with one fingerprint. Theorems~7--9 and 11 give both conclusions of \cc\ with multipliers $O(\ln r/\ln\ln r)$ when any of the maximum degree, pair codegree or number of minimal edges per vertex on average is polynomial in $r$. Theorem~10 reduces (C) to a sparse uniform class. The unrestricted logarithmic bound remains open here.
+Theorem~4 gives a partition with a probability guarantee on every restriction. Theorem~5 applies the finite-volume bound of Section~20 to obtain local integral covers. Theorem~6 combines different constraints with one fingerprint. Theorems~7--9 and 11 give both conclusions of \cc\ with multipliers $O(\ln r/\ln\ln r)$ when any of the maximum degree, pair codegree or number of minimal edges per vertex on average is polynomial in $r$. Theorem~10 reduces (C) to a sparse uniform class. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{general bound} uses a variational argument.
 
 \newpage
 \section{1. Scale and comparison}
@@ -1646,9 +1646,9 @@ The formal construction in Section~43 uses \lean{Cross.Dense.boards}, proved by 
 \pp\ J. Park and H. T. Pham, \emph{A proof of the Kahn--Kalai conjecture}, \href{https://arxiv.org/abs/2203.17207}{arXiv:2203.17207}. The rank reduction here uses their method of reducing edges by random samples.
 
 \parhead{Other probability estimates.}
-\href{https://hexagonmath.org/pdf/2612.04122v6\#page=3}{L.\,V.\,H. Le, Theorem~1.1}, gives a density-independent estimate with a multiplier depending on the minimal edges. It has logarithmic order at bounded degree, and also at polynomial degree if every component has at most $\exp(O(\ln^2(er)))$ minimal edges. \href{https://hexagonmath.org/pdf/2612.04122v6\#page=25}{Proposition~6.1} gives containers with tests outside the fingerprint. Our size parameter in (B) is the requested cost scale $\delta qN$. Theorem~7 uses only the maximum degree and has coefficient $1/4$ in (30). Theorem~8 permits unbounded maximum degree but needs density for (31). Theorem~10 explains the distinction. Theorem~11 controls incidences of pairs on long edges.
+\href{https://hexagonmath.org/pdf/2612.04122v8\#page=3}{L.\,V.\,H. Le, Theorem~1.1}, gives a density-independent estimate with a multiplier depending on the minimal edges. It has logarithmic order at bounded degree, and also at polynomial degree if every component has at most $\exp(O(\ln^2(er)))$ minimal edges. \href{https://hexagonmath.org/pdf/2612.04122v8\#page=25}{Proposition~6.1} gives containers with tests outside the fingerprint. Our size parameter in (B) is the requested cost scale $\delta qN$. Theorem~7 uses only the maximum degree and has coefficient $1/4$ in (30). Theorem~8 permits unbounded maximum degree but needs density for (31). Theorem~10 explains the distinction. Theorem~11 controls incidences of pairs on long edges.
 
-\href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3. Only the first row of Theorem~5 and applications using that row require the full probability hypothesis.
+\href{https://arxiv.org/pdf/2612.26620v1\#page=33}{Han and Zhan, Section~6.6}, announce a proof of Conjecture~1.3. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/containers/logarithmic.pdf}{logarithmic theorem} supplies the hypothesis in the first row of Theorem~5.
 
 \parhead{Companion results.}
 The companion paper on averaging individual differences proves the capped schedule in Section~20. Its logarithmic estimate \lean{RatioBound.Barrier.comparison} lets us use (25) directly in \lean{Decision.clipped}.

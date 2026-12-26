@@ -1,0 +1,1327 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Logarithmic hypergraph containers and the full avoidance exponent}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Logarithmic hypergraph containers and the full avoidance exponent\hfil\textsf{HYPERGRAPHS}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}Integral cover cost\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{1.3ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.70em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.30}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\e}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\clg}{\lceil\log_2 r\rceil}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\ud}{\,\Vert\,}
+\newcommand{\law}{\mathcal L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cc}{\href{https://arxiv.org/pdf/2612.07914v1}{[CC]}}
+\newcommand{\cs}{\href{https://arxiv.org/pdf/2408.06617v2}{[CS]}}
+\newcommand{\pp}{\href{https://arxiv.org/abs/2203.17207}{[PP]}}
+\newcommand{\bell}{\href{https://arxiv.org/abs/2210.03691}{[B]}}
+\newcommand{\hz}{\href{https://arxiv.org/pdf/2612.26620v1\#page=33}{[HZ]}}
+\newcommand{\lepaper}{\href{https://hexagonmath.org/pdf/2612.04122v8\#page=3}{[L]}}
+\newcommand{\mos}{\href{https://arxiv.org/abs/1108.1210}{[MOS]}}
+\newcommand{\repo}{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main}
+\newcommand{\paper}[2]{\href{\repo/manuscripts/#1.pdf}{#2}}
+\newcommand{\guide}[1]{\vfill{\raggedright\footnotesize\color{shade}\textsf{Lean}\quad#1\par}}
+\newcommand{\prf}[2]{\href{\repo/research/lean/erasure/#1.lean}{\texttt{#2}}}
+\newcommand{\cprf}[2]{\href{\repo/research/lean/weightedcells/Flex#1.lean}{\texttt{#2}}}
+\newcommand{\other}[2]{\href{\repo/research/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\dprf}[2]{\href{\repo/research/lean/delay/#1.lean}{\texttt{#2}}}
+{\small\color{accent}\textsf{\textbf{PROBABILISTIC COMBINATORICS}\quad/\quad INTEGRAL COVERS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Logarithmic hypergraph containers\\and the full avoidance exponent\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+How long must we sample until the probability of missing every edge of a hypergraph is at most $\e^{-x}$? If the rank is at most $r\ge2$ and the minimum cover price is $\tau>0$, then time $x/\tau+O(\ln r)$ suffices. The coefficient of $x/\tau$ is one. A single edge forces a logarithmic delay. We also construct one fingerprint for many systems of prices.
+
+\section{1. Avoidance at every price}
+
+Let $H$ be a family of nonempty subsets of a finite set $V$, of size at most $r\ge1$ each. A cover $\GG$ consists of nonempty tests, each edge containing at least one test. Give each vertex a weight $w_v\ge0$. Set
+\[
+ \tau=\tau_w(H)=\min_{\GG}\sum_{F\in\GG}\prod_{v\in F}w_v,\qquad
+ Z(t)=Z_{H,w}(t)=\Prob(X\in\Ind(H)),
+\]
+where $\Ind(H)$ consists of sets containing no edge and $X$ includes each $v$ independently with probability $1-\e^{-tw_v}$. Put
+\[
+                  L_r=2^{58}\max(1,\clg).
+\]
+
+\parhead{Theorem 1.}
+For $t\ge0$ and $s\ge L_r$,
+\[
+ \begin{aligned}
+    Z(t+96s)&\le \e^{-t\tau} Z(s)^{96},\\
+         Z(t)&\le \exp\{-(t-64L_r)\tau\}.
+ \end{aligned}
+ \tag{1}
+\]
+Also $Z(t)\le\e^{-t\tau/3}$ for $t\ge L_r$. The price is unrestricted. One singleton of weight $\tau$ has $Z(t)=\e^{-t\tau}$, so no smaller coefficient of $x/\tau$ works uniformly in $x$. The constants multiplying $\ln r$ are large.
+
+Section~3 gives consequences for both conjectures of Campos and Cheng. See Section~29 for the local estimate behind the time shift.
+
+\guide{\dprf{DelayPower}{power\_shift}, \dprf{DelayBound}{weighted, third} and \dprf{DelayGraph}{log\_order}.}
+
+\newpage
+\section{2. Ordinary sampling and the sharp regime}
+
+For constant weight $q>0$ write $\tau_q(H)$ for the price. Let $P_H(p)$ be the avoidance probability at common inclusion probability $p$. With $t=p/q$ and $0\le p\le1$,
+\[
+ \begin{aligned}
+ P_H(p)&\le\exp\{-(t-64L_r)\tau_q(H)\},\\
+ P_H(p)&\le\exp\{-t\tau_q(H)/3\}\qquad(t\ge L_r).
+ \end{aligned}
+ \tag{2}
+\]
+Indeed $1-\e^{-tq}\le p$. For $p<1$ we can replace $t$ by the larger time $-\ln(1-p)/q$ since then the two sampling laws agree exactly.
+
+\parhead{The extremal problem.}
+Write $A_r(T,t)$ for the supremum of $P_H(tq)$ over all rank-at-most-$r$ systems with $0<tq\le1$ and $\tau_q(H)\ge T$. Both $q$ and the number of vertices may vary. Section~22 shows that strict cost $>T$ and weighted sampling give the same supremum at positive prices.
+
+\parhead{Theorem 2.}
+Along any sequence $t\to\infty$, $r=r(t)\ge1$, the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{.28em}
+\item[(i)] $\ln r=o(t)$.
+\item[(ii)] Uniformly over $T>0$, $-\ln A_r(T,t)=(1+o(1))\,tT$.
+\item[(iii)] $-\ln A_r(1,t)=(1+o(1))\,t$.
+\end{enumerate}
+More precisely, let $d_r(t)$ be the least $d$ with $A_r(T,t)\le\e^{-(t-d)T}$ for every $T>0$. For $r\ge2$ and $t>0$,
+\[
+   \tfrac12\min(t,\ln r)\le d_r(t)\le\min(t,64L_r).
+\]
+The lower bound uses only $T=1$. We have $d_1(t)=0$.
+
+\guide{\dprf{DelaySpectrum}{ordinary, spectrum}, \prf{LogRankCriterion}{sharp\_regime} and \dprf{DelayOptimal}{best, order, single}.}
+
+\newpage
+\section{3. Three consequences for covers}
+
+\parhead{Corollary 3 (Campos--Cheng, Conjecture 1.3).}
+Let $n=|V|$, $0<q<\delta<1/2$ and $\tau_q(H)\ge 4\delta qn$. If $p\ge 2^{60}(\ln r)q$ and $p\le1$, then
+\[
+                          P_H(p)\le\e^{-\delta pn}.
+ \tag{3}
+\]
+For $r\ge2$, $L_r\le2^{60}\ln r$. Thus (2) in fact gives $\exp(-4\delta pn/3)$. If $r=1$ and $m$ vertices are forbidden, the price is $mq$ and the probability is $(1-p)^m$. The conclusion also holds when $H$ contains the empty edge, in which case the avoidance probability is zero.
+
+\parhead{Corollary 4 (Campos--Cheng, Conjecture 5.2).}
+In the same range of $q,\delta$, without any price premise, one pair of maps $f,g$ works for all $I\in\Ind(H)$. Writing $S=f(I)$ and $C=g(S)$, we have
+\[
+ S\subseteq I\subseteq C,\qquad
+ |S|\le 3\cdot 2^{60}(\ln r)qn/\delta,\qquad
+ \tau_q(H[C])\le\delta q|C|.
+\]
+Here $H[C]$ consists of edges contained in $C$. One may take the fingerprint family to be the image of $f$. In rank one take just the empty fingerprint and all allowed vertices as the container. For higher ranks this follows from Theorem~5 below.
+
+\parhead{Question 7.1 of Campos--Samotij.}
+Call $K>0$ admissible if every such $H$ and $p\in[0,1]$ satisfy $P_H(p)\le\exp\{-\tau_{p/K}(H)\}$. Then $K=L_r$ is admissible. Every admissible $K$ satisfies
+\[
+                      K\ge \ln r+\ln(\e-1).
+\]
+We prove this in Section~23. As in the question, this concerns ordinary covers of hypergraphs without empty edges.
+
+\guide{\prf{LogRankAll}{one\_three}, \prf{LogRankMaps}{five\_two}, \prf{LogRankIntensity}{attained} and \prf{LogRankQuestion}{divisor, divisor\_lower}.}
+
+\newpage
+\section{4. One fingerprint for many price systems}
+
+\parhead{Theorem 5.}
+Let $(H_i)_{i\in J}$ be any collection of hypergraphs on $V$ of ranks at most $r_i\ge1$. Each has its own nonnegative vertex weights $w_{iv}$ and tolerance $0<\delta_i<3$. Choose $b_v\ge0$ satisfying
+\[
+ b_v\ge\frac{3-\delta_i}{\delta_i} L_{r_i}w_{iv}
+                 \qquad\text{for all }i,v .
+\]
+There are maps $f,g$ on subsets of $V$ with the following properties. For every common independent set $I$, put $S=f(I)$ and $C=g(S)$. Then
+\[
+ S\subseteq I\subseteq C,\qquad
+ |S|\le\sum_{v\in V\setminus C} b_v .
+ \tag{4}
+\]
+All common independent sets between $S$ and $C$ have fingerprint $S$. For each $i$ and every $A\subseteq C$, there is a cover $\GG$ of $H_i[A]$ by nonempty tests contained in $A\setminus S$ with
+\[
+             \sum_{F\in\GG}\prod_{v\in F}w_{iv}
+                      \le\delta_i\sum_{v\in A\setminus S} w_{iv}.
+ \tag{5}
+\]
+The cover may depend on $i$ and $A$. The maps are shared across all indices. This includes infinite index sets whenever the indicated bounds are finite.
+
+\parhead{An example.}
+For one rank-$r$ hypergraph and $0<\delta<3$, prescribe vertex caps $u_v\ge0$. Take one index for every vector $0\le w\le u$. A single decoding works for all these prices. Its size bound uses $(3-\delta)L_r u_v/\delta$ on each removed vertex. Its local cover bound always uses the actual prices, which may vanish on most of $V$. Taking all caps equal to $q$ gives Corollary~4.
+
+Section~26 gives an inequality that also allows a different tolerance at each vertex. The method uses only finite optimization and asks one membership question at a time.
+
+\guide{\cprf{Theorem}{vertex\_thresholds}, \cprf{Family}{simultaneous} and \cprf{Simultaneous}{cover\_everywhere}.}
+
+\newpage
+\section{5. Context and scope}
+
+\parhead{From a threshold to an exponent.}
+The Park--Pham theorem \pp\ controls the threshold for finding an edge using the cost of a cover. Bell \bell\ gives a high-confidence form with logarithmic dependence on the rank and the inverse failure probability at a fixed cost threshold. Here the exponent must continue to grow linearly with the cost even if the cost is much larger than the rank. At a fixed price $T$ the same exponential scale can conceal a nontrivial prefactor. We study that finer question separately in \paper{probability/confidence}{The high-confidence spectrum of hypergraph containment}.
+
+\parhead{Containers and avoidance.}
+Campos and Samotij \cs\ relate fingerprints to independent-set probabilities. Campos and Cheng \cc\ obtain a $\log n\,\log r$ bound for integral-cover containers. Their switching argument ranks the edges that can account for a residual set. We use this ordering after optimizing both the law of an independent set and the downset supporting it. We compare records at two exposure probabilities, a step that will use a reverse moment inequality.
+
+Le \lepaper, Theorem~1.1, obtains a density-independent exponent, including a near-one coefficient, with conditions involving rank, component sizes or degree. These conditions can give better bounds on structured inputs. In (1) the only parameter in the time scale is the rank. Time $64L_r/\eps$ suffices to give exponent $(1-\eps)t\tau$ for $0<\eps<1$.
+
+\parhead{Priority.}
+Han and Zhan \hz, Section~6.6, announce a proof of Conjecture~1.3 via polynomial transfer and defer that argument to a separate paper. We make no priority claim for this conjecture. Our proofs below are self-contained and include the full-price time shift, the sharp uniform regime and the simultaneous container statement.
+
+\parhead{Two extremal questions.}
+Section~39 determines the order of the smallest loss at every time. The best constant at $t$ comparable to $\ln r$ remains open. Section~40 bounds the number of minimum vertex covers that can coexist at the integral test price.
+
+\newpage
+\section{6. Why optimize the law?}
+
+\parhead{The obstacle.}
+Let $\nu_p$ be Bernoulli product measure. Write $X+Y=X\cup Y$ and $X+v=X\cup\{v\}$. Conditioning $\nu_p$ on $\Ind(H)$ costs $-\ln P_H(p)$ in relative entropy. One might expose part of a sample $X$ from this conditional law, cover the residual edges of size at most half the rank recursively and buy all larger residuals directly. The problem is that a legal insertion can have arbitrarily small conditional probability.
+
+For instance, in a star with $m$ leaves, the center alone is legal. Its conditional probability of inclusion is
+\[
+             \frac{p(1-p)^m}{1-p+p(1-p)^m}.
+\]
+Ordering the possible preimages of an insertion does little if there is almost no mass on its image. A large disjoint union can also make the initial conditioning event exponentially rare.
+
+\parhead{The choice of a law.}
+We allow the supporting downset $K\subseteq\Ind(H)$ to shrink. The objective in Section~8 subtracts the entropy of a thinning and the loss of $K$ at a lower sampling rate. Its minimum has three properties.
+\begin{enumerate}\setlength{\itemsep}{.25em}
+\item Every legal set $S$ has inclusion probability at least $(p/256)^{|S|}$. A set too costly to insert has already been removed from $K$.
+\item A reverse moment estimate lets us combine insertion with an arbitrary decreasing event, by reducing the exposure probability by a constant factor.
+\item After an exposure, the expected objective for the remaining colors is at most the current one. Thus the loss factor does not compound with rank.
+\end{enumerate}
+
+\parhead{Where to read the proofs.}
+Sections~7--20 and 22 give the factor $1/3$. Section~21 gives a refinement using the two subtracted terms. Sections~23--28 finish the divisor and fingerprint arguments. The full shift in (1) uses two different prices on replicated systems. Its proof in Sections~29--38 needs the factor $1/3$ and the rank argument, independently of the refinement in Section~21.
+
+\newpage
+\section{7. Erasure and entropy}
+
+For a law $\mu$ on $2^V$, let $\mu\Rr_b$ be the law after retaining each point of the input independently with probability $b$. Write $T_b h(X)$ for the conditional expectation of $h$ given the input $X$. Thus $T_b T_c=T_{bc}$ and $\nu_p\Rr_b=\nu_{pb}$. In this part $0<p<1$. For finite distributions put
+\[
+ D(\mu\ud\nu)=\sum_{\mu(x)>0}\mu(x)\ln\frac{\mu(x)}{\nu(x)}
+\]
+with value $+\infty$ if absolute continuity fails. We use the chain rule, convexity and data processing for relative entropy. Each follows by expanding this sum and using Jensen's inequality. The variational formula
+\[
+ \ln\Exp_\nu \e^h=\sup_\eta\{\Exp_\eta h-D(\eta\ud\nu)\}
+\]
+follows by subtracting the relative entropy to the normalized exponential tilt. Restriction to an event $B$ costs at least $-\ln\nu(B)$, attained by conditioning.
+
+\parhead{Lemma 6 (product contraction).}
+For every $\mu$,
+\[
+             D(\mu\Rr_b\ud\nu_{pb})\le bD(\mu\ud\nu_p).
+ \tag{6}
+\]
+Reveal an independent random set $J$ of coordinates of density $b$, then the original bits on $J$. In a fixed order, expand the divergence of the marginal on $J$ by the chain rule. The expected divergence for a revealed coordinate, given the earlier revealed bits, is at most its expected divergence given all earlier bits by convexity. Its reference law is unchanged because the reference is a product. Sum and average over $J$, then forget $J$ to get (6).
+
+The Lean proof tensorizes the dual inequality
+\[
+ \ln\Exp_{\nu_p}\exp(b^{-1}T_b h)
+          \le b^{-1}\ln\Exp_{\nu_{pb}}\exp h\qquad (0<b<1).
+\]
+For one bit it reduces to $b\ln u\le\ln(1-b+bu)$ with $u=1-p+p\e^{h(1)-h(0)}$. Conditioning on one bit and applying H\"older gives the induction.
+
+\guide{\prf{LogRankContract}{bit\_rate, tensor\_rate, ent\_rate}.}
+
+\newpage
+\section{8. A potential on laws and downsets}
+
+Fix a final inclusion probability $0<P<1$ and put
+\[
+       \beta=1/8,\qquad u=P/16,\qquad 3P/4\le p\le P.
+\]
+A downset is a family closed under taking subsets. For a nonempty downset $K$ write $Z_K(v)=\nu_v(K)$ and $D_K(v)=-\ln Z_K(v)$. A trial consists of $K$ and a probability law $\mu$ supported on $K$. Set
+\[
+ \begin{aligned}
+ D_p(\mu)&=D(\mu\ud\nu_p),\\
+ J_p(\mu,K)&=D_p(\mu)-2D_{p\beta}(\mu\Rr_\beta)-2D_K(u).
+ \end{aligned}
+ \tag{7}
+\]
+The parameters $P,u,\beta$ stay fixed throughout a rank induction. There is no restriction on the sizes of the minimal nonmembers of $K$.
+
+\parhead{Basic bounds.}
+Thinning by $u/p$ keeps the law in $K$, so (6) gives $D_K(u)\le(u/p)D_p(\mu)$. Hence
+\[
+       J_p(\mu,K)\ge\left(\frac34-\frac{P}{8p}\right)D_p(\mu)
+                   \ge\tfrac12 D_p(\mu).
+ \tag{8}
+\]
+At $p=P$, the law $\nu_P$ conditioned on $K$ gives $J_P\le D_K(P)$.
+
+\parhead{Selection.}
+Given any trial, minimize (7) over all nonempty downsets inside its $K$ and all laws supported on the chosen downset. This minimum exists since the choices of downset are finite and the objective is continuous on each compact probability simplex. Relabel the selected trial $(\mu,K)$. Every further restriction of $K$ is still eligible in this comparison.
+
+In a selected trial $K$ is the downward closure of $\supp\mu$. Indeed replacing $K$ by that closure preserves both law terms, and strictly decreases (7) for a proper replacement since $\nu_u$ has full support.
+
+\guide{\prf{VaryAction}{action, Trial, Chosen}, \prf{LogRankSlope}{Trial.sharp}, \prf{VaryCut}{local\_min} and \prf{VarySelection}{select\_trial, Chosen.full}.}
+
+\newpage
+\section{9. What the selected law satisfies}
+
+Let $(\mu,K)$ be selected and put $f=\mu/\nu_p$, $g=(\mu\Rr_\beta)/\nu_{p\beta}$. Both vanish outside $K$, and $g>0$ throughout $K$ by the support property. All logarithms of densities below are used only where defined.
+
+\parhead{The Gibbs equation.}
+For any law $\eta$ on $K$,
+\[
+ D_{p\beta}(\eta\Rr_\beta)\ge\Exp_\eta T_\beta\ln g,
+\]
+with equality at $\eta=\mu$. The difference is $D(\eta\Rr_\beta\ud\mu\Rr_\beta)$. Thus $\mu$ minimizes $D_p(\eta)-2\Exp_\eta T_\beta\ln g$ over laws on $K$, since this expression majorizes the first two terms of (7) and agrees there at $\mu$. Exponential tilting gives $f>0$ on $K$ and
+\[
+             \ln f(X)=c+2T_\beta\ln g(X)\qquad(X\in K)
+ \tag{9}
+\]
+for a normalizing constant $c$.
+
+\parhead{Two consequences.}
+For any nonempty downset $B\subseteq K$ and law $\eta$ supported there, expand $J_p(\eta,B)-J_p(\mu,K)\ge0$ using (9). The terms linear in the two log densities cancel, leaving
+\[
+ D(\eta\ud\mu)\ge
+  2D(\eta\Rr_\beta\ud\mu\Rr_\beta)+2\ln\frac{Z_K(u)}{Z_B(u)}.
+ \tag{10}
+\]
+First take $B=K$. The variational formula of Section~7 gives, for any $h>0$ on $K$,
+\[
+          \left(\Exp_\mu \exp(2T_\beta\ln h)\right)^{1/2}
+                         \le\Exp_{\mu\Rr_\beta}h .
+ \tag{11}
+\]
+Indeed the logarithm on the left is bounded by the supremum of $\Exp_{\eta\Rr_\beta}\ln h-D(\eta\Rr_\beta\ud\mu\Rr_\beta)$. Next take $\eta=\mu(\,\cdot\mid B)$ in (10) and discard the first term on the right. This yields
+\[
+                         \mu(B)\le [Z_B(u)/Z_K(u)]^2 .
+ \tag{12}
+\]
+\guide{\prf{VaryLinear}{Chosen.linear}, \prf{VaryForm}{Chosen.form}, \prf{VaryComparison}{Chosen.compare}, \prf{VaryDual}{Chosen.contract} and \prf{VarySquare}{Chosen.square}.}
+
+\newpage
+\section{10. Every legal insertion has positive weight}
+
+Write $K_S=\{X:X+S\in K\}$. The downset $K_S$ is nonempty exactly when $S\in K$.
+
+\parhead{Monotonicity.}
+Conditioning the original product sample on its thinned set shows that
+\[
+ g(Y)=\Exp_{Z\sim\nu_\ell} f(Y+Z),\qquad
+             \ell=\frac{p(1-\beta)}{1-p\beta}.
+\]
+Let $M$ be the maximum of zero and all $\ln f(X+v)-\ln f(X)$ with $X+v\in K$. Then $f(X+v)\le\e^M f(X)$ everywhere, including outside $K$. The formula for $g$ transfers the same bound to $g$. Couple the thinnings of $X$ and $X+v$ by a common thinning of $X$. Equation (9) gives $M\le2\beta M$, so $M=0$. Both densities are decreasing.
+
+\parhead{Lemma 7.}
+If $S\in K$ and $d=|S|$, then
+\[
+     A:=\Exp_{\nu_p} f(X+S)=\frac{\mu(S\subseteq X)}{p^d}
+                       \ge16^{-2d}.
+ \tag{13}
+\]
+It suffices to take $d>0$. Put $B=Z_{K_S}(u)/Z_K(u)>0$. Monotonicity of $f$ and (12) give $A\le\mu(K_S)\le B^2$. Apply (12) again, now to $K$ with all supersets of $S$ removed. Forcing $S$ under product measure costs $u^d$, so
+\[
+            1-p^d A\le(1-u^d B)^2\le 1-u^d B .
+\]
+Consequently $A\ge(u/p)^d B\ge16^{-d}B$. Together the two bounds give $B\ge16^{-d}$ and prove (13).
+
+The function $w_S(X)=f(X+S)/f(X)$ on $K$ lies in $[0,1]$ and has $\mu$-mean $A$. We use $w_S$ only for this density ratio until Section~21.
+
+\guide{\prf{VaryMonotone}{Chosen.union\_le}, \prf{VaryInsert}{Chosen.section\_lower, Chosen.insert\_lower} and \prf{VaryShift}{Chosen.shift}.}
+
+\newpage
+\section{11. A reverse moment inequality for erasure}
+
+\parhead{Lemma 8.}
+Suppose $\mu$ is supported on a downset $K$ and satisfies (11) for some $\beta\in(0,1)$. For positive decreasing $h$ on $K$, let $\rho=\beta/(2\e^2)$. Then
+\[
+              \Exp_\mu h\cdot\Exp_\mu (T_\rho h)^{-1}\le1 .
+ \tag{14}
+\]
+One can extend $h$ to the full cube by setting it equal to its positive minimum off $K$. The law $\mu$ can have dependent coordinates. This is a one-sided erasure operation, and its output law need not equal the input law. For background on reverse hypercontractivity see \mos. We give the details of the estimate used here.
+
+\parhead{One coordinate.}
+Let $-1\le z\le1$, $s'=s\e^{-z}$ and $0<s,s'\le1/2$. For $0<V'\le U$ we claim
+\[
+ \begin{aligned}
+ &(1-\beta)U^z+\beta\big((1-s)U+sV'\big)^z\\
+ &\hspace{20mm}\le \exp\!\left(z\big[(1-\beta)\ln U+
+                \beta\ln((1-s')U+s'V')\big]\right).
+ \end{aligned}
+ \tag{15}
+\]
+Indeed, put $x=s(1-V'/U)$ and $L=-\ln(1-x)\in[0,1]$. We have
+\[
+ \e^{-zL}-1\le -zL\e^{-zL}\le -zL\e^{-z}
+                      \le z\ln(1-x\e^{-z}).
+\]
+The first inequality is $1-y\le\e^{-y}$ with $y=-zL$. The second uses $L\le1$ with the sign of $-z$ taken into account. For $z\ge0$, concavity gives $\ln(1-x\e^{-z})\ge\e^{-z}\ln(1-x)$. For $z<0$ the inequality reverses by writing $1-x$ as a convex combination of $1$ and $1-x\e^{-z}$, and multiplying by $z$ reverses it again.
+
+Multiply by $\beta$, add one, and use $1+y\le\e^y$ on the right. Multiplication by $U^z$ gives (15) for both signs.
+
+\guide{\prf{EraseLog}{log\_dilate, exp\_gain} and \prf{EraseBit}{power\_bit}.}
+
+\newpage
+\section{12. Passing through exponent zero}
+
+\parhead{Tensorizing (15).}
+For the same parameters,
+\[
+        T_\beta[(T_s h)^z](X)
+            \le \exp\{z\, T_\beta\ln(T_{s'} h)(X)\}.
+ \tag{16}
+\]
+Induct on $|X|$, the empty case being equality. Pick $v\in X$. On subsets $Y$ of $X\setminus\{v\}$ let $h_0(Y)=h(Y)$ and $h_1(Y)=h(Y+v)$. First draw the outer $\beta$-thinning $Y$ of the remaining coordinates. Conditional on $Y$, the two inner values are $U=T_s h_0(Y)$ and $(1-s)U+sV'$ with $V'=T_s h_1(Y)\le U$.
+
+Apply (15), then average and use H\"older with weights $1-\beta,\beta$. The result is bounded by the geometric mean, with those weights, of the two left sides of (16) on the smaller set for $h_0$ and $(1-s')h_0+s'h_1$. Both functions are decreasing. Applying induction to each gives exactly the right side of (16).
+
+\parhead{Interpolation.}
+Set $s(z)=\e^{z-1}/2$ for $-1\le z\le1$ and
+\[
+            F(z)=\ln\Exp_\mu\exp\{z T_\beta\ln(T_{s(z)}h)\}.
+\]
+The function is differentiable at zero with $F(0)=0$, since the state space is finite and $h>0$. Use (11) with the function $(T_{s(z)}h)^{z/2}$ and then (16) with exponent $z/2$. Since $s(z)\e^{-z/2}=s(z/2)$, we get
+\[
+                 F(z)\le2F(z/2).
+\]
+Iterating at both endpoints yields $F(1)\le F'(0)$ and $F(-1)\le-F'(0)$.
+
+For $Y\subseteq X$, $T_{1/2}h(Y)\ge h(X)$, so $\e^{F(1)}\ge\Exp_\mu h$. Jensen and $T_\beta T_{s(-1)}=T_\rho$ give $\e^{F(-1)}\ge\Exp_\mu(1/T_\rho h)$. Multiplication proves Lemma~8.
+
+\guide{\prf{EraseTensor}{power\_avg}, \prf{EraseCurve}{curve\_smooth}, \prf{EraseContract}{halve\_curve, endpoints} and \prf{EraseReverse}{reverse\_thinning}.}
+
+\newpage
+\section{13. Forcing a set while keeping a decreasing event}
+
+Return to a selected trial. For nonnegative decreasing $h$ and $S\in K$, Cauchy--Schwarz and $0\le w_S\le1$ give, first for positive $h$,
+\[
+ \big(\Exp_\mu w_S\big)^2
+          \le\Exp_\mu[w_S\,T_\rho h]\cdot\Exp_\mu(1/T_\rho h).
+\]
+Combining (13) and (14), then replacing $h$ by $h+\eps$ and sending $\eps$ down to zero, gives
+\[
+  16^{-4|S|}\Exp_\mu h\le\Exp_\mu[w_S\, T_\rho h] .
+ \tag{17}
+\]
+This estimate needs no positive association of the selected law.
+
+\parhead{Lemma 9 (change of exposure).}
+Take $0<a<p$, $\alpha=a/p$ and
+\[
+          X\sim\mu\Rr_\alpha,\qquad Y\sim\mu\Rr_{\rho\alpha}.
+\]
+Suppose $R\subseteq S\in K$ and $h\ge0$ is decreasing with $h(Z+S)=h(Z)$ for all $Z$. Then
+\[
+ (a/2^{23})^{|S|}\Exp[\one_{R\subseteq X}h(X)]
+        \le a^{|R|}\Exp[\one_{S\subseteq Y}h(Y)].
+ \tag{18}
+\]
+
+\parhead{Proof.}
+For any $U\subseteq S$, $0<\lambda<1$ and $B\sim\mu\Rr_\lambda$, forcing $U$ first into the product sample and then through the thinning gives
+\[
+ \Exp[\one_{U\subseteq B}h(B)]
+   =(\lambda p)^{|U|}\Exp_{\nu_p}[f(Z+U)T_\lambda h(Z)].
+\]
+Here $h$ ignores changes on $S$. At $U=R$ use $f(Z+R)\le f(Z)$, then apply (17) to $T_\alpha h$. At $U=S$ use the identity in reverse. This proves (18) since $T_\rho T_\alpha=T_{\rho\alpha}$ and $\rho=1/(16\e^2)\ge 2^{-7}$.
+
+\guide{\prf{VaryShift}{Chosen.shift}, \prf{VaryPin}{red\_pin, Chosen.move} and \prf{VaryMove}{Chosen.pin\_transport}.}
+
+\newpage
+\section{14. Exposing two colors}
+
+Let $(\mu,K)$ be any trial at $p$ and $0<a<p$. Set $b=(p-a)/(1-a)$, so $p=a+(1-a)b$. Under a reference law, take independent red and blue sets with product laws $\nu_a,\nu_b$. Their union has law $\nu_p$.
+
+\parhead{The joint law.}
+Draw $W\sim\mu$ and split it into red $X$ and blue $Z$ by the reference conditional law given $X+Z=W$. Overlap is allowed. Equivalently the joint density relative to $\nu_a\otimes\nu_b$ is $f(X+Z)$, where $f=\mu/\nu_p$. Then $X\sim\mu\Rr_{a/p}$. Write $\xi$ for its law and $\eta_X$ for the conditional law of $Z$ given $X$. The latter is supported on $K_X$. By the chain rule
+\[
+      D_p(\mu)=D_a(\xi)+\Exp_X D_b(\eta_X).
+ \tag{19}
+\]
+
+\parhead{Splitting the thinned law.}
+Independently thin the red and blue sets at rates
+\[
+       \gamma=\frac{\beta(1-b)}{1-\beta b}\le\beta,\qquad \beta ,
+\]
+respectively. Under the reference law the thinned union has inclusion probability $\gamma a(1-\beta b)+\beta b=\beta p$. Conditional on the original union each of its points is therefore retained independently at rate $\beta$. Independence here is conditional across vertices, since the original union is obtained by a separate operation on each pair of bits. This conditional statement persists after changing the law of $W$.
+
+Data processing from the pair of thinned colors to their union and the chain rule on the pair give
+\[
+ D_{p\beta}(\mu\Rr_\beta)
+   \le\gamma D_a(\xi)+\Exp_X D_{b\beta}(\eta_X\Rr_\beta).
+ \tag{20}
+\]
+Indeed the red term uses (6). Given only the thinned red set, the conditional thinned blue law is a mixture of the laws $\eta_X\Rr_\beta$. Convexity bounds its mean divergence from $\nu_{b\beta}$ by the second term on the right.
+
+\guide{\prf{KernelDisintegrate}{Split.joint, Split.after}, \prf{KernelChain}{Split.chain, Split.observed} and \prf{KernelConditional}{Split.thin\_chain}.}
+
+\newpage
+\section{15. What an exposure can cost}
+
+\parhead{Lemma 10 (passing to a section).}
+In the notation of Section~14, if $b\ge3P/4$, then
+\[
+                        \Exp_X J_b(\eta_X,K_X)\le J_p(\mu,K).
+ \tag{21}
+\]
+Indeed $b\le p\le P$ and $K_X\subseteq K$. In (19) subtract twice (20). The red contribution is bounded below by $(1-2\gamma)D_a(\xi)\ge0$. The last term of (7) can only decrease on passage to $K_X$. This proves (21), including for a trial that was never minimized. Sections of red probability zero may be ignored.
+
+\parhead{A boundary estimate.}
+Define the vertices blocked by a set $Y$ as
+\[
+                       \partial_KY=\{v\in V:Y+v\notin K\}.
+\]
+For $0<c\le P/4$ let $Y\sim\mu\Rr_{c/p}$. Then
+\[
+                    P\Exp|\partial_KY|\le 4J_p(\mu,K).
+ \tag{22}
+\]
+To see this, perform the two-color split with red rate $c$ and blue rate $b'=(p-c)/(1-c)\ge P/2$. Given $Y$, the blue law must avoid every vertex of $\partial_KY$. The reference probability of doing so is $(1-b')^{|\partial_KY|}$. Thus its divergence is at least $b'|\partial_KY|$. Average and use (19) followed by (8).
+
+\parhead{Two uses of red.}
+The exposure that passes to the next rank has rate $a$. The exposure to which (22) is applied has the smaller rate $\rho a$. Their distributions come from the same selected trial. We compare expectations under the two laws, so no choice of a joint realization is required.
+
+\guide{\prf{KernelCarry}{Split.carry, Split.future\_ent}, \prf{KernelAbsent}{missing\_cost} and \prf{KernelBoundary}{Trial.boundary\_le}.}
+
+\newpage
+\section{16. Residual edges and their records}
+
+Suppose $H$ has rank at most $2k$, $k\ge1$, and $(\mu,K)$ is selected with $K\subseteq\Ind(H)$. Let $G$ consist of the minimal nonmembers of $K$ contained in some edge of $H$. Every edge contains a member of $G$, all members of $G$ are nonempty and deleting any one of their vertices gives a member of $K$. Rank at most $2k$ is guaranteed for $G$ even if some other minimal nonmembers of $K$ are much larger.
+
+For $X\in K$ form the family of inclusion-minimal differences $E\setminus X$, $E\in G$, keeping one copy of each distinct set. Split it into $\FF_X$ of sizes at most $k$ and $\mathcal B_X$ of sizes above $k$. With $w_q(\mathcal B)=\sum_{F\in\mathcal B}q^{|F|}$,
+\[
+ K_X\subseteq\Ind(\FF_X),\qquad
+ \tau_q(H)\le\tau_q(\FF_X)+w_q(\mathcal B_X).
+ \tag{23}
+\]
+Both claims follow from containment of a minimal difference in every difference. No difference is empty.
+
+\parhead{A decreasing test.}
+Fix a total order on $G$. A record $(v,F,E)$ has $E\in G$, $v\in F\subseteq E$, $j=|F|>k$. Write $R=E\setminus F$ and $S=E\setminus\{v\}$. For a set $Z$ put $U=R\cup(Z\setminus F)$. Let $h(Z)$ be the indicator of two conditions.
+\begin{enumerate}\setlength{\itemsep}{.2em}
+\item[(a)] Every $D\in G$ with $D\subseteq U\cup F$ contains $F$.
+\item[(b)] Among the $D\in G$ with $F\subseteq D$ and $D\setminus F\subseteq U$, the first is $E$.
+\end{enumerate}
+The set $E$ is always a candidate in (b). Both tests are preserved on decreasing $U$. Thus $h$ is decreasing and ignores every coordinate of $E$. This last feature will let us use exactly the same test on both sides of (18).
+
+\guide{\prf{PivotEraseFamily}{inner\_frontier, inner\_cover}, \prf{LogRankSection}{next\_price, next\_safe} and \prf{PivotEraseEvent}{valid, test\_decreasing, test\_ignore}.}
+
+\newpage
+\section{17. Counting the records backwards}
+
+For each record define two indicators, with $h,R,S$ as in Section~16,
+\[
+          I_{\rm in}(X)=\one_{R\subseteq X}h(X),\qquad
+          I_{\rm out}(Y)=\one_{S\subseteq Y}h(Y).
+\]
+
+\parhead{Input coverage.}
+Given $F\in\mathcal B_X$, choose any $v\in F$ and the first $E\in G$ with $E\setminus X=F$. Then $R\subseteq X$, $X\cap F=\varnothing$ and $U=X$. Minimality of $F$ gives (a). Since $X$ is disjoint from $F$, the candidates in (b) are precisely the edges with difference $F$. This record has $I_{\rm in}(X)=1$. Hence
+\[
+              w_q(\mathcal B_X)\le\sum_{(v,F,E)}q^{|F|}I_{\rm in}(X).
+ \tag{24}
+\]
+It is harmless if other records also pass.
+
+\parhead{Output multiplicity.}
+Suppose a record contributes to $I_{\rm out}(Y)$. Then $E\subseteq Y+v$, so $v\in\partial_KY$. Also $R\subseteq Y\setminus F$, whence $U=Y\setminus F$. Since $F\setminus\{v\}\subseteq Y$, condition (a) says that \emph{every} $D\in G$ contained in $Y+v$ contains $F$.
+
+For fixed $Y,v$ admitting a record, choose one such $D$, for example the first in the fixed order. Every possible $F$ is a subset of this same $D$. Given $F$, condition (b) determines $E$ uniquely from $Y\setminus F$. Therefore
+\[
+              \sum_{(v,F,E)}I_{\rm out}(Y)
+                            \le 2^{2k}|\partial_KY|.
+ \tag{25}
+\]
+In particular there is no factor for the degree of $v$. The order matters because many edges may contain $F$ and have their remaining vertices already present.
+
+\guide{\prf{PivotEraseCost}{source\_cost}, \prf{PivotEraseOutput}{observed.subset}, \prf{PivotEraseFibers}{observed.unique, output\_fiber} and \prf{PivotEraseCount}{target\_charge}.}
+
+\newpage
+\section{18. The cost of long residuals}
+
+\parhead{Lemma 11.}
+Choose an auxiliary price $d>0$, set $a=2^{56}d\le P/4$ and $q=\lambda d$ with $0<\lambda\le1$. For $X\sim\mu\Rr_{a/p}$ as above,
+\[
+        P\Exp w_q(\mathcal B_X)
+               \le q\,\frac{\lambda}{2^{k+2}}\,J_p(\mu,K).
+ \tag{26}
+\]
+
+\parhead{Proof.}
+Start at price $d$. For each record write $m=|S|$, $n=|R|$, $j=|F|$. We have $R\subseteq S\in K$, $m=n+j-1\le2k$ and $j-1\ge k$. Lemma~9 compares the input to the output at $Y\sim\mu\Rr_{\rho a/p}$. The factor after multiplication by $d^j$ satisfies
+\[
+ \frac{d^j a^n}{(a/2^{23})^m}
+     = d\,2^{23m-56(j-1)}\le d\,2^{-10k}.
+\]
+Equations (24), (18), (25) and (22), in that order, now give
+\[
+ \begin{aligned}
+ P\Exp w_d(\mathcal B_X)
+  &\le d\,2^{-10k} P\Exp\sum_{(v,F,E)} I_{\rm out}(Y)\\
+  &\le d\,2^{-8k} P\Exp|\partial_K Y|\\
+  &\le 4d\,2^{-8k}J_p(\mu,K)
+   \le \frac{d}{2^{k+2}}J_p(\mu,K).
+ \end{aligned}
+\]
+Every long residual has size at least two, so $w_q(\mathcal B_X)\le\lambda^2 w_d(\mathcal B_X)$. This proves (26).
+
+\parhead{Why change the price?}
+The main term in the recursive bound scales linearly in $q$. The long residuals gain at least two powers of $\lambda$. The additional factor can be made small at high time, at the expense of spending a larger red exposure $a$.
+
+\guide{\prf{PivotEraseFactor}{long\_factor}, \prf{PivotEraseTransfer}{record\_transfer}, \prf{PivotEraseLong}{long\_bill} and \prf{LogRankRescale}{big\_scale, big\_gain}.}
+
+\newpage
+\section{19. Halving the rank}
+
+Keep $d=q/\lambda$ and $a=2^{56}d$. For $m\ge1$ put
+\[
+ B=P\big(\tfrac58-\tfrac{3\lambda}{16}\big),\qquad
+ s_m=1+\lambda\big(\tfrac14-2^{-(m+1)}\big).
+\]
+We have $s_1=1$, $s_m\le1+\lambda/4$, and $s_k+\lambda 2^{-(k+2)}\le s_{2k}$ for $k\ge1$.
+
+\parhead{Proposition 12.}
+For any trial $(\mu,K)$ with $K\subseteq\Ind(H)$, if $H$ has rank at most $m=2^n$ and $P(1-\lambda/4)+na\le p\le P$, then
+\[
+                     B\tau_q(H)\le q s_m J_p(\mu,K).
+ \tag{27}
+\]
+
+\parhead{Base case.}
+For $n=0$, let $h$ be the number of singleton edges. Then $\tau_q(H)\le qh$ and $D_p(\mu)\ge-h\ln(1-p)\ge ph$. By (8),
+\[
+                  J_p(\mu,K)\ge(3p/4-P/8)h\ge Bh.
+\]
+
+\parhead{Induction.}
+For $m=2k$, first select a minimizing trial inside $K$. It suffices to prove the claim for that trial. The time condition implies $a\le P/4$. Split as in Section~14, using $b=(p-a)/(1-a)\ge p-a$. Apply the induction hypothesis to $\FF_X$ of (23) with trial $(\eta_X,K_X)$ at $b$. Average, then use (21). This gives
+\[
+                 B\Exp\tau_q(\FF_X)\le q s_k J_p(\mu,K).
+\]
+Since $B\le P$, adding (26) and applying (23) proves (27). The same $P$ and the same smaller reference rate $u=P/16$ have been used at all ranks. Only the ambient probability $p$ changes.
+
+\guide{\prf{LogRankSlope}{base\_rate}, \prf{LogRankSchedule}{roomLeft, surcharge\_step} and \prf{LogRankRate}{rate\_short, rate\_double, rate\_power}.}
+
+\newpage
+\section{20. Recovering both entropy terms}
+
+Let $D(v)=-\ln P_H(v)$, $0<v<1$, and put $T=\tau_q(H)$. Assume $L_r q\le P<1$. For any $0<\lambda\le1$ with $L_r q\le P\lambda^2$, take
+\[
+             n=\clg,\qquad p=P,\qquad a=2^{56}q/\lambda .
+\]
+Then $na\le P\lambda/4$, as required in Proposition~12. Start with $K=\Ind(H)$ and $\mu=\nu_P(\,\cdot\mid K)$. From (27) and (8),
+\[
+  qD(P)\ge qJ_P(\mu,K)
+      \ge \frac{5/8-3\lambda/16}{1+\lambda/4}\,PT.
+ \tag{28}
+\]
+Taking $\lambda=1$ gives $qD(P)\ge PT/3$. This already yields the second inequality of (2).
+
+\parhead{A recurrence.}
+The initial thinned law is supported on $\Ind(H)$, hence its divergence at rate $P/8$ is at least $D(P/8)$. The downset term is exactly $D(P/16)$. Use these two facts in (7) and the second inequality of (28). Since
+\[
+           \frac{5/8-3\lambda/16}{1+\lambda/4}
+                         \ge\tfrac58-\tfrac{3\lambda}{8},
+\]
+we obtain
+\[
+ qD(P)\ge \left(\tfrac58-\tfrac38\lambda\right)PT
+                         +2qD(P/8)+2qD(P/16).
+ \tag{29}
+\]
+The three leading contributions add to $5/8+2/8+2/16=1$ after scaling by $PT$. The time in this recurrence changes only after the rank induction is complete. At smaller times we can therefore choose a fresh value of the parameter $P$.
+
+\guide{\prf{LogRankGain}{room\_start, remove\_surcharge, action\_rate}, \prf{LogRankRecursion}{entropy\_recursion} and the direct constant-factor proof \prf{LogRankPrice}{price}.}
+
+\newpage
+\section{21. Solving the recurrence}
+
+Set $z=L_rq/P\in(0,1]$ and choose $\lambda=\sqrt z$. Define
+\[
+        E(z)=5z^\theta-2\sqrt z,\qquad \theta=5/12.
+\]
+We majorize the relative loss of exponent by $E(z)$. The square-root term is chosen to pay for the error $3\sqrt z/8$ when using the two shorter times in (29). More precisely,
+\[
+           \frac{3\sqrt z}{8}+\frac{E(8z)}4+\frac{E(16z)}8
+                               \le E(z).
+ \tag{30}
+\]
+To see this, compare the coefficients of $z^\theta$ and $\sqrt z$ separately. For the power term we need $8^\theta/4+16^\theta/8\le1$. Raise positive numbers to the twelfth power to verify $8^\theta\le119/50$ and $16^\theta\le159/50$. The square-root term follows from $\sqrt8\ge11/4$.
+
+\parhead{A scalar refinement.}
+We claim $qD(P)\ge (1-E(z))PT$. For $z\ge1/16$, $E(z)\ge3\sqrt z\ge3/4$, and the constant bound from (28) suffices. For $z<1/16$, apply the claim first at $P/8$ and $P/16$. Their arguments are $8z$ and $16z$, both at most one. Substitution into (29) gives the claim by (30). Formally one can induct on an integer $j$ with $P\le8^j L_r q$.
+
+Thus at $P=tq\le1$, $t\ge L_r$, we have $P_H(P)\le\e^{-c_r(t)t T}$ with
+\[
+  c_r(t)=\max\left\{1/3,1-E(L_r/t)\right\}.
+\]
+At $P=1$ the avoidance probability is zero unless $H$ is empty.
+
+For instance, at $t=96L_r$ this gives $c_r(t)>0.44$, while the additive bound in (1) gives $1/3$. For sufficiently large $t/L_r$ the additive bound is stronger.
+
+\guide{\prf{LogRankExponent}{admissible, twelfths, error\_step}, \prf{LogRankBootstrap}{bootstrap} and \prf{LogRankLeading}{high\_time, uniform\_leading}.}
+
+\newpage
+\section{22. Cloning and unequal weights}
+
+\parhead{Lemma 13.}
+For $r\ge1$ and $t,T>0$, the supremum $A_r(T,t)$ from Section~2 agrees with the supremum of $Z_{H,w}(t)$ at price $\tau_w(H)\ge T$. Both suprema are unchanged if we require price strictly greater than $T$.
+
+\parhead{Proof.}
+For constant weights $q$, $1-\e^{-tq}\le tq$. Thus any ordinary avoidance probability is bounded above by its weighted counterpart.
+
+Conversely take a weighted instance and $\eta>0$. Choose a small $q>0$ with $tq<1$ and replace each vertex $v$ by
+\[
+           m_v=\max\{1,\lceil(1+\eta)w_v/q\rceil\}
+\]
+copies. Replace each edge by all choices of one copy of each of its vertices. The resulting hypergraph $H'$ has the same rank and
+\[
+                 \tau_q(H')=\tau_{w'}(H),\qquad w'_v=m_vq .
+ \tag{31}
+\]
+For the upper bound lift every purchased test to all its copies. For the reverse, fix an ordinary cover of $H'$ and choose a uniform representative of each vertex independently. Retain tests contained in this transversal and project them back. They cover $H$. A test using distinct vertex classes $F$ survives with probability $\prod_{v\in F}m_v^{-1}$, canceling the multiplicity in its projected cost. Tests using a class twice never survive. Taking expectations proves (31).
+
+Every test is nonempty, so the new price is at least $(1+\eta)T>T$. At sampling probability $tq$ the classes are hit independently, with probabilities $1-(1-tq)^{m_v}$. Let $q\downarrow0$ and then $\eta\downarrow0$ to obtain the given weighted law on the finite ground set. This proves the lemma.
+
+Section~20 gives $P_H(tq)\le\e^{-t\tau_q(H)/3}$ for $t\ge L_r$, including $tq=1$ by direct inspection. Lemma~13 transfers this bound and the refinement of Section~21 to $Z(t)$ with the same coefficients. Zero price is immediate.
+
+\guide{\other{confidence/SpectrumStrict}{conventions, weighted\_lub}, \prf{LogRankWeighted}{weighted} and \prf{LogRankPower}{full\_weight}.}
+
+\newpage
+\section{23. Matching the regime and the price divisor}
+
+\parhead{Proof of Theorem 2.}
+A singleton of weight $T$ gives $A_r(T,t)\ge\e^{-tT}$ by Lemma~13. Under (i), $L_r/t\to0$. Thus Section~21 and Lemma~13 give (ii) uniformly even if $T$ tends to zero or infinity. Condition (ii) implies (iii). We prove the quantitative estimate for $d_r(t)$ in Section~39.
+
+Take one edge of size $r$ with unit weights. Its price is one and, writing $y=\e^{-t}$,
+\[
+             A_r(1,t)\ge 1-(1-y)^r
+                        \ge \frac{ry}{1+ry}.
+ \tag{32}
+\]
+The last inequality follows from $(1-y)^r\le\e^{-ry}\le1/(1+ry)$. If (iii) holds, then for any fixed $0<\eps<1$ and all sufficiently large $t$,
+\[
+       \frac{ry}{1+ry}\le\e^{-(1-\eps)t}\le\tfrac12,\qquad
+       \ln r\le\eps t+\ln 2.
+\]
+Since $\eps$ is arbitrary, dividing by $t$ gives (i).
+
+\parhead{Proof of the divisor bounds.}
+At $p>0$ take $q=p/L_r$. By (2) the negative log probability is at least $(L_r/3)\tau_q(H)$ whenever the probability is positive. This proves the upper bound on the required divisor. At $p=0$ every nonempty test costs zero.
+
+Conversely if $K$ is admissible, use its inequality at $p=Kq$ for each ordinary instance defining $A_r(1,K)$. This gives $A_r(1,K)\le\e^{-1}$. Applying (32) at $t=K$ yields $r\e^{-K}\le1/(\e-1)$, proving the bound in Section~3.
+
+The two uses of (32) involve different parameters. The first tests relative error as $t$ grows. The second tests a bound with exponent one at the divisor itself.
+
+\guide{\other{confidence/SpectrumZero}{advantage}, \prf{LogRankNecessary}{transversal, necessary}, \prf{LogRankCriterion}{sharp\_regime} and \prf{LogRankQuestion}{divisor, divisor\_lower}.}
+
+\newpage
+\section{24. Weighted questions on independent sets}
+
+We turn to containers. Fix $t>0$, weights $w_v\ge0$ and numbers $0\le\beta_v<1$. Write $a_v=tw_v$, $m_v=\e^{a_v}-1$. For an independent set $S$ of forced vertices and a disjoint set $U$ of available vertices put
+\[
+        M(S,U)=\sum_{\substack{X\subseteq U\\ S+X\in\Ind(H)}}
+                           \prod_{v\in X}m_v .
+\]
+Thus $M(S,U)\ge1$. For any $A\subseteq U$, let $H_S[A]$ consist of $E\setminus S$ for $E\in H$ contained in $S+A$. It has no empty edge. Then
+\[
+         Z_{H_S[A],w}(t)=\exp\Big(-\sum_{v\in A}a_v\Big)M(S,A).
+ \tag{33}
+\]
+
+\parhead{Lemma 14.}
+Write $M=M(S,A)$ and $M_v=M(S+v,A\setminus\{v\})$, using zero for an impossible section. Then
+\[
+                  \sum_{v\in A}a_v\e^{a_v}M_v\le M\ln M .
+ \tag{34}
+\]
+
+\parhead{Proof.}
+Induct on $|A|$. We may allow impossible inputs, with $0\ln0=0$. Split at $v$, writing $M=M_0+mM_1$ for the absent and present sections with $m=m_v$. Downward closure gives $0\le M_1\le M_0$. The contributions of the other vertices split with the same coefficients. By induction it suffices to check
+\[
+ M_0\ln M_0 + m M_1\ln M_1+(1+m)\ln(1+m)M_1
+                      \le M\ln M.
+\]
+Put $D=mM_1$. The increment of $x\ln x$ over length $D$ at $M_0$ is at least the increment at $M_1$, by convexity. Expanding gives this inequality. The empty case and the case $M_1=0$ are immediate.
+
+\guide{\cprf{Mass}{part\_insert}, \cprf{Prices}{section\_eq} and \cprf{Entropy}{incident\_step, entropy}.}
+
+\newpage
+\section{25. Choosing the next question}
+
+Let $B(A)=\sum_{v\in A}(1-\beta_v)a_v$, and let
+\[
+      Y(S)=\sum_{v\in S}\big[a_v-\ln(1-\beta_v)\big].
+\]
+At state $(S,U)$ define
+\[
+ \Phi(S,U)=Y(S)+B(U)+
+      \min_{A\subseteq U}\big(\ln M(S,A)-B(A)\big).
+ \tag{35}
+\]
+The minimum is at most zero by taking $A=\varnothing$. Stop if it equals zero. Otherwise fix a minimizing $A$. By (34), there is $v\in A$ with
+\[
+              \e^{a_v} M_v\le (1-\beta_v)M(S,A).
+ \tag{36}
+\]
+Indeed if the reverse strict inequality held at every vertex, multiplication by $a_v$ and summation would give $M\ln M\ge B(A)M$, contradicting the choice of $A$.
+
+Ask whether $v$ is in the independent input. In either case remove $v$ from $U$. On a positive answer also add $v$ to $S$. On possible branches $\Phi$ never increases. To see this, test $A\setminus\{v\}$ at the new state. The difference $B(U)-B(A)$ stays the same. On the positive branch (36) pays for the increase $a_v-\ln(1-\beta_v)$ in $Y$. On the negative branch the section sum can only decrease.
+
+\parhead{Decoding.}
+Fix all choices of minimizing set and question in advance. At a leaf let $T$ be the final forced set and $C$ its union with the remaining available vertices. The initial forced set is included in $T$. From $T$ alone all answers can be replayed, since a queried point belongs to $T$ exactly when the answer was positive. Every independent $J$ with $T\subseteq J\subseteq C$ gives the same answers. Thus these intervals, restricted to independent sets, are the exact cells of the encoding.
+
+\guide{\cprf{Split}{pivot, branch\_yes}, \cprf{Intervals}{Admits, split} and \cprf{Local}{minimum, build}.}
+
+\newpage
+\section{26. A separate tolerance at each vertex}
+
+Let $t\ge L_r$ and $c=c_r(t)$ from Section~21. Define the loss and the fee
+\[
+ \begin{aligned}
+ D(A)&=-\ln Z_{H[A],w}(t),\\
+ F(T)&=Y(T)-B(T)
+      =\sum_{v\in T}\big[\beta_v a_v-\ln(1-\beta_v)\big].
+ \end{aligned}
+\]
+For a weighted subset write $w_\beta(A)=\sum_{v\in A}\beta_v w_v$.
+
+\parhead{Theorem 15.}
+Start the procedure of Section~25 at $(\varnothing,V)$. For every reached pair $(T,C)$,
+\[
+ F(T)+\max_{A\subseteq V}\{D(A)-t w_\beta(A)\}
+                         \le B(V\setminus C).
+ \tag{37}
+\]
+For every $A\subseteq C$ there is a cover $\GG$ of $H[A]$ by nonempty tests in $A\setminus T$ satisfying
+\[
+                         c\sum_{G\in\GG}\prod_{v\in G}w_v
+                                \le w_\beta(A\setminus T).
+ \tag{38}
+\]
+
+\parhead{Proof.}
+By (33) the minimum in (35) at the root is the negative of the maximum in (37). At the leaf $\Phi=Y(T)+B(C\setminus T)=F(T)+B(C)$. This gives (37). Put $U=A\setminus T$. Stopping implies $\ln M(T,U)\ge B(U)$. Thus (33) gives
+\[
+          -\ln Z_{H_T[U],w}(t)\le t w_\beta(U).
+\]
+The estimate of Section~22 applied to the residual family bounds its minimum price by $w_\beta(U)/c$. A cover of that family covers every edge contained in $A$, since deleting $T$ from such an edge leaves a residual edge in $U$. Remove unused tests if necessary. This proves (38) even when some weights vanish.
+
+\guide{\cprf{Prices}{residual\_cost}, \cprf{Induced}{hereditary}, \cprf{Charge}{priced} and \cprf{Theorem}{vertex\_thresholds}.}
+
+\newpage
+\section{27. Refining an interval that fails a constraint}
+
+Consider a current interval $[S,C]$ for common independent inputs. For one of the systems, let $t,\beta,w,c$ have the meanings of Section~26. Suppose (38) fails for $T=S$ at some $A\subseteq C$. By the argument proving (38) we have
+\[
+               \ln M(S,A\setminus S)<B(A\setminus S).
+\]
+Run Section~25 from $(S,C\setminus S)$ for this system alone. On every nonempty output cell $[T,C']$ we have
+\[
+        F(T)+B(C')\le \Phi(S,C\setminus S)<F(S)+B(C).
+ \tag{39}
+\]
+The second inequality is strict because the initial minimum in (35) is negative. Thus a violated constraint can be converted into strict progress.
+
+\parhead{A common bound.}
+Allow $t_i\ge L_{r_i}$ and individual tolerances $0\le\beta_{iv}<1$. The weights $w_{iv}$ can differ across systems. Write $F_i(v),B_i(v)$ for the singleton fees and base costs from Section~26 in system $i$. Suppose $h_v,b_v\ge0$ and for each $i$ there is a scalar $\sigma_i>0$ such that
+\[
+                h_v\le\sigma_i F_i(v),\qquad
+                \sigma_i B_i(v)\le b_v
+                 \qquad(v\in V).
+ \tag{40}
+\]
+Since $S\subseteq T$ and $C'\subseteq C$, (39) now implies
+\[
+              \sum_{v\in T\setminus S}h_v
+                      <\sum_{v\in C\setminus C'} b_v .
+\]
+In particular $C'$ is a proper subset of $C$. This argument uses the strict decrease for the system chosen at this stage. The other systems may have different worst restrictions. Their losses need not be monotone under this refinement.
+
+\guide{\cprf{Common}{Compatible, decrease, strict\_subset} and \cprf{Step}{refine\_one}.}
+
+\newpage
+\section{28. A common decoder}
+
+\parhead{Proof of Theorem 5.}
+Start with $[\varnothing,V]$. If a system fails (38), choose one such system and refine as in Section~27. Each branch has at most $|V|$ strict refinements, even for an infinite index set. Choices are made as functions of the interval. At termination all systems satisfy (38).
+
+To see why one fingerprint suffices, let $T_*$ be the final forced set for an input $I$. It is itself common independent. It contains every earlier forced set and lies in every earlier container. Therefore feeding $T_*$ into the first stage recovers the first cell of $I$. Inductively it recovers each later choice of system and every subsequent cell. This defines a decoder on all attained fingerprints, extended arbitrarily elsewhere. Each common independent set between $T_*$ and the final container $C_*$ passes through those cells. Summing the bounds of Section~27 gives
+\[
+              \sum_{v\in T_*}h_v\le\sum_{v\in V\setminus C_*} b_v.
+ \tag{41}
+\]
+
+Use $t_i=L_{r_i}$, $\beta_{iv}=\delta_i/3$, $\sigma_i=3/\delta_i$ and $h_v=1$. For the first part of (40),
+\[
+        \sigma_i F_i(v)\ge-\frac{3}{\delta_i}\ln(1-\delta_i/3)\ge1 .
+\]
+The second part is exactly the premise on $b_v$ in Theorem~5. Now (41) gives (4), and (38) gives (5) because $c_{r_i}(t_i)\ge1/3$.
+
+\parhead{Where the gain comes from.}
+Even with many systems, a removed vertex is counted in exactly one difference of containers along a branch. This permits a common upper bound per vertex in (40). Summing separate fingerprint bounds over systems would miss this property.
+
+\guide{\cprf{Compose}{Partition, compose, iterate}, \cprf{Family}{simultaneous}, \cprf{Cap}{compatible\_one, bounded\_card} and \cprf{Simultaneous}{cover\_everywhere}.}
+
+\newpage
+\section{29. The cost of blocked vertices}
+
+We now prove the time shift in (1). Its key ingredient is a local statement at a single time $s$. Write $\mu_s$ for the sampling law with weights $w$, conditioned on independence. Let
+\[
+        a_v(s)=\Prob_{X\sim\mu_s}(X+v\in\Ind(H)).
+\]
+This is the conditional probability that $v$ can be added, including the case $v\in X$.
+
+\parhead{Theorem 16 (availability).}
+If $s\ge L_r$, then
+\[
+                \tau_w(H)\le\sum_v w_v(1-a_v(s)^{96}).
+ \tag{42}
+\]
+The right hand side is the expected weight of vertices blocked in at least one of 96 independent samples from $\mu_s$. Those vertices need not form a cover in a given outcome.
+
+\parhead{Why the power is useful.}
+For $X\subseteq V$ let $H_X$ consist of the differences $E\setminus X$, $E\in H$. Put
+\[
+                F(X)=Z_{H_X,w}(s)^{96}.
+\]
+For illegal $X$, $H_X$ has an empty edge and $F(X)=0$. Otherwise $H_X$ has rank at most $r$, and $\tau_w(H_X)\ge\tau_w(H)$ because a test covering a difference also covers its parent edge. The availability at $v$ in $H_X$ is $Z_{H_{X+v},w}(s)/Z_{H_X,w}(s)$ by conditioning. Multiplying (42) for $H_X$ by $F(X)$ gives
+\[
+         \sum_v w_v\big(F(X+v)-F(X)\big)\le-\tau_w(H)F(X).
+ \tag{43}
+\]
+For illegal $X$ both sides are zero.
+
+Thus one static estimate controls every legal prefix of an independent arrival process. Section~30 integrates (43). Sections~31--38 prove (42).
+
+\guide{\dprf{DelayWeighted}{weighted\_drift, weighted\_static}, \dprf{DelayPrefix}{live\_drift, failed} and \dprf{DelayPower}{pointwise}.}
+
+\newpage
+\section{30. Adding independent time intervals}
+
+Let $X_t$ have the unconditioned sampling law at time $t$. Its union with an independent sample of duration $h$ has the law of $X_{t+h}$. For any function $F$ on subsets,
+\[
+ \frac{\dd}{\dd t}\Exp F(X_t)
+    =\Exp\sum_v w_v\big(F(X_t+v)-F(X_t)\big).
+\]
+For a direct proof, in the extra interval of length $h$ each point arrives with probability $h w_v+O(h^2)$ and two or more arrivals have probability $O(h^2)$. All sums are finite and the expectations are smooth in $t$.
+
+Use the function in Section~29 and write $\tau=\tau_w(H)$. By (43), $\e^{t\tau}\Exp F(X_t)$ is nonincreasing. At time zero it equals $Z(s)^{96}$. Add 96 independent samples of duration $s$ to $X_t$. For their entire union to be independent, the union of $X_t$ with each sample separately must be independent. Given $X_t$, these 96 events are independent, with joint probability $F(X_t)$. Therefore
+\[
+            Z(t+96s)\le\Exp F(X_t)\le\e^{-t\tau} Z(s)^{96}.
+ \tag{44}
+\]
+
+\parhead{The additive loss.}
+Take $s=L_r$ and use $Z(L_r)\le\e^{-L_r\tau/3}$ from Section~22. For $u\ge96L_r$, apply (44) at $t=u-96L_r$ to get
+\[
+                  Z(u)\le\e^{-(u-64L_r)\tau}.
+\]
+For $L_r\le u\le96L_r$, the same estimate follows from the factor $1/3$, since $u/3\ge u-64L_r$. Below $L_r$ it follows from $Z(u)\le1$. This proves Theorem~1 assuming (42).
+
+The use of a common prefix matters. Independent disjoint intervals alone give a product of unconditioned avoidance probabilities, with no mechanism for adding time at the full rate $\tau$.
+
+\guide{\other{weights/ProfileRate}{rate}, \dprf{DelayFlow}{flow\_bound, later\_le}, \dprf{DelayPower}{expect, power\_shift} and \dprf{DelayBound}{advance, weighted}.}
+
+\newpage
+\section{31. From common to unequal prices}
+
+\parhead{Proposition 17.}
+Let $q>0$, $L_r q\le p<1$. Under the ordinary sampling law of parameter $p$, conditioned on independence, let $a_v$ denote the probability that $v$ can be added. Then
+\[
+             (1-p)\tau_q(H)\le q\sum_v(1-a_v^{96}).
+ \tag{45}
+\]
+We prove this in Sections~32--38. The factor $1-p$ disappears upon cloning.
+
+\parhead{Proof of Theorem 16 from Proposition 17.}
+Use the copies of Section~22 with $m_v=\max(1,\lceil w_v/q\rceil)$ and weights $w'_v=m_vq$. At any $s\ge L_r$ let $c=\e^{-sq}$ and $p=1-c$. Then
+\[
+                 L_r qc\le sqc\le 1-c
+\]
+by $\e^{sq}\ge1+sq$. Each useful test on the copies has at most $r$ points. Changing its price parameter from $q$ to $qc$ leaves at least a fraction $c^r$ of its cost. By (31),
+\[
+         \tau_{qc}(H')\ge c^r\tau_q(H')\ge c^r\tau_w(H).
+\]
+At inclusion probability $p$, the hit classes have exactly the weighted law for $w'$ at time $s$. Forcing a given copy of $v$ is equivalent to forcing the class of $v$. Applying (45) at price $qc$ and dividing by $c$ gives
+\[
+       c^r\tau_w(H)\le\sum_v w'_v\big(1-a'_v(s)^{96}\big),
+\]
+where the prime denotes the weighted system with prices $w'$. Let $q\downarrow0$. The conditioning probability stays positive, since the empty sample has positive probability even in the limit. This proves (42).
+
+One may also omit classes of weight zero. In that case all edges meeting such a class are covered for free by its singleton and cannot occur. This is the convention in the formal proof.
+
+\guide{\dprf{DelayGrid}{scale\_bill, ordinary\_drift}, \dprf{DelayQuote}{quote\_score, quote\_drift}, \dprf{DelayDrift}{finite\_drift} and \dprf{DelayWeighted}{weighted\_drift}.}
+
+\newpage
+\section{32. A different probability at each vertex}
+
+We need the rank argument with vertex-dependent rates and a cost that need not be a product. We detail the changes. Write $0<P_v<1$, $u_v=P_v/16$, $3P_v/4\le p_v\le P_v$. In (7) replace $\nu_p,\nu_u$ by the product laws for these vectors, retaining the scalar $\beta=1/8$.
+
+\parhead{Trial estimates.}
+Contraction (6) with a common retention holds with unequal product rates by the same proof. To thin from $p$ to $u$, first retain at rate $1/12$ and then thin by $12u_v/p_v$ at each site. Data processing bounds $D_K(u)$ by $D_p(\mu)/12$, so $J_p\ge D_p(\mu)/2$. Selection and (9)--(12) use only positivity of the reference laws, the same thinning kernel and the downset property. The formula for $g$ in Section~10 uses $\ell_v=p_v(1-\beta)/(1-p_v\beta)$. Thus the maximum-increment proof is unchanged. In (13) replace $p^d,u^d$ by products over $S$. Each $u_v/p_v\ge1/16$.
+
+\parhead{Transport.}
+Take red probabilities $0<e_v<p_v$. For $X,Y$ obtained by thinning at rates $e_v/p_v,\rho e_v/p_v$, respectively, (18) becomes
+\[
+ \left(\prod_{i\in S}\frac{e_i}{2^{23}}\right)\Exp[\one_{R\subseteq X}h(X)]
+ \le\left(\prod_{i\in R}e_i\right)\Exp[\one_{S\subseteq Y}h(Y)].
+ \tag{46}
+\]
+In (17) use the decreasing function obtained by thinning $h$ at rates $e_v/p_v$. Its thinning commutes with the scalar $\rho$.
+
+Split the colors coordinatewise as in Section~14. In (20) bound the red coefficient by $\beta$, using a common thinning at $\beta$ followed by extra thinning to $\gamma_v$. This proves (21) when every blue rate is at least $3P_v/4$. At rates $e_v\le P_v/4$, (22) for the smaller exposure gives
+\[
+                       \Exp\sum_{v\in\partial_KY}P_v\le4J_p.
+ \tag{47}
+\]
+Indeed a blocked vertex costs at least $P_v/2$ in conditional blue divergence.
+
+\guide{\dprf{ClockTrial}{Trial.lower}, \dprf{ClockStationary}{Chosen.compare}, \dprf{ClockMove}{Chosen.pin\_transport}, \dprf{ClockSection}{Split.carry} and \dprf{ClockBoundary}{Trial.boundary\_le}.}
+
+\newpage
+\section{33. Nonmultiplicative test costs}
+
+\parhead{Lemma 18.}
+Let $l(F)\ge0$ be test costs and $\tau_l$ their minimum cover cost. Choose $0<\eta\le1$, $d_i>0$, $e_i=2^{56}d_i$ and $n=\clg$ with $ne_i\le P_i/4$. Put $B=5/8-3\eta/16$. Assume
+\[
+ \begin{aligned}
+ B l(\{i\})&\le 3(P_i-ne_i)/4-P_i/8,\\
+ l(F)&\le\eta P_i\prod_{j\in F\setminus\{i\}}d_j
+                &&(i\in F,\ |F|\ge2).
+ \end{aligned}
+ \tag{48}
+\]
+Then at $p=P$ every trial supported on $K\subseteq\Ind(H)$ satisfies
+\[
+                   (5/8-3\eta/8)\tau_l(H)\le J_P(\mu,K).
+ \tag{49}
+\]
+
+\parhead{Proof.}
+At rank $m=2^h$, $h\le n$, prove $B\tau_l\le s_m J_p$ for $P_i-(n-h)e_i\le p_i\le P_i$, with $s_m$ from Section~19 at $\lambda=\eta$. For a singleton edge $i$ the coordinate is forced absent. Its contribution to (7) is
+\[
+ -\ln(1-p_i)+2\ln(1-p_i/8)+2\ln(1-P_i/16)\ge 3p_i/4-P_i/8
+\]
+by convexity of $-\ln(1-x)$. Removing all forced coordinates leaves a nonnegative trial objective, proving the base case.
+
+For $m=2k$, use the records of Sections~16--17 and (46). The input coefficient after multiplying by $l(F)$ is bounded by
+\[
+      \frac{2^{23|S|}l(F)}{\prod_{j\in F\setminus\{v\}} e_j}
+                  \le 2^{-10k}\eta P_v .
+\]
+By (25) for each fixed $v$ and then (47), the expected cost of long residuals is at most $4\cdot2^{-8k}\eta J_p\le2^{-k-2}\eta J_p$. The blue rates lose at most $e_i$. Use (21) for the short family and add as in (27), since $B\le1$. Finally $B/(1+\eta/4)\ge5/8-3\eta/8$.
+
+\guide{\dprf{ClockSingleton}{Trial.forced}, \dprf{ClockTransfer}{record\_transfer}, \dprf{ClockReserve}{long\_charge} and \dprf{ClockRank}{rank\_power, action\_price}.}
+
+\newpage
+\section{34. Copies with a shared set of vertices}
+
+Partition the ground set into $A,B$. Take $L_r q\le p<1$ with $q>0$. For $Y\subseteq B$ put
+\[
+       h(Y)=\Prob_{X\sim\nu_p^A}(X+Y\in\Ind(H)).
+\]
+Here $\nu_p^A$ samples just $A$. Let $K$ be any nonempty downset on $B$ and assume $h(Y)\ge\e^{-M}$ throughout $K$, with $M\ge0$.
+
+\parhead{Lemma 19 (two prices).}
+For an integer $k\ge1$ put $\eta=2^{-k}$, $\delta=\eta^6$ and $m=\eta^{-7}$. Pay $q$ on $A$ and $\delta q$ on $B$. Write $T$ for the corresponding minimum product-test price. Then
+\[
+        (1-2\eta)\frac{pT}{\delta q}
+                    \le D_K(p)+\eta^{-9}M.
+ \tag{50}
+\]
+There is no rank assumption on the minimal nonmembers of $K$.
+
+\parhead{Replication.}
+Make $m$ disjoint copies of $A$ and leave $B$ shared. Repeat each edge once per copy, retaining its original vertices in $B$. If $F$ is a test in the resulting system, let $a$ count its vertices outside $B$ and $b$ its vertices in $B$. Use the cost
+\[
+            \pi(F)=q^a(\delta q)^b m^{-\one_{\{a>0\}}}.
+ \tag{51}
+\]
+Every cover has $\pi$-cost at least $T$. Restrict to tests contained in a given copy together with $B$ and project down. This covers $H$ and costs at least $T$ at the two prices. In the average over copies, a test in $B$ is charged at full price and every other test at most once, divided by $m$. The reverse inequality follows by replicating a minimum cover, merging repeated tests.
+
+At rate $p$ on the copies and $y$ on $B$, condition on the shared input $Y$. The probability of avoiding every edge in the replicated system is exactly $h(Y)^m$. The construction keeps the cover price and amplifies the dependence on $Y$.
+
+\guide{\dprf{FiberProjection}{projected}, \dprf{FiberTariff}{pile\_lower}, \dprf{FiberPower}{repeated} and \dprf{FiberGate}{safe\_mass}.}
+
+\newpage
+\section{35. Recovering the cost on the shared side}
+
+\parhead{Proof of Lemma 19.}
+Use the rates and prices below for $\eta^4p\le y\le p$.
+\[
+ \begin{array}{c|cc}
+                     &\text{each copy of }A&B\\ \hline
+              P_i & p & y\\
+              d_i & q & \eta^5 q
+ \end{array}
+ \qquad
+                l(F)=\frac{y}{\delta q}\pi(F).
+\]
+For (48) we have $ne_i\le p/4$ on the copies and $ne_i\le\eta y/4$ on $B$. The singleton costs are $\eta y$ on the copies and $y$ on $B$. Thus (48) for singletons uses $\eta\le1/2$ on the copies and holds with the stated margin on $B$.
+
+For a larger test divide $l(F)$ by $\prod_{j\in F\setminus\{i\}} d_j$. If $F$ meets a copy, the quotient is at most $y/(m\delta)=\eta y$ for $i$ in a copy and at most $y/m$ for $i\in B$. If $F\subseteq B$ the quotient is $y\eta^{|F|-1}$. This verifies (48) for every pivot.
+
+Condition the product law on $Y\in K$ and independence on every copy. This is a nonempty downset of mass at least $\nu_y^B(K)\e^{-mM}$. The first term of (7) is at most $D_K(y)+mM$. The thinned law still has its shared part in $K$. The downset at the lower reference rates also requires this. Thus (49) gives
+\[
+ D_K(y)+mM\ge(5/8-3\eta/8)\frac{yT}{\delta q}
+                         +2D_K(y/8)+2D_K(y/16).
+ \tag{52}
+\]
+Iterate $k$ levels starting at $p$. No rate is below $16^{-k}p=\eta^4p$. Drop the nonnegative final losses. The coefficient of $pT/(\delta q)$ is
+\[
+ (5/8-3\eta/8)\sum_{j=0}^{k-1}(3/8)^j
+                =(1-3\eta/5)(1-(3/8)^k)\ge1-2\eta .
+\]
+The total penalty is at most $4^kmM=\eta^{-9}M$. This proves (50).
+
+\guide{\dprf{FiberDiscount}{fees}, \dprf{FiberRoom}{remaining}, \dprf{FiberLoss}{bill\_upper}, \dprf{FiberStep}{step, recurse} and \dprf{FiberPrices}{two\_prices}.}
+
+\newpage
+\section{36. Cutting off the costly sections}
+
+In Proposition~17 write $\mu=\nu_p(\,\cdot\mid\Ind(H))$, $\ell=-\ln(1-p)$ and
+\[
+        b(U)=\sum_{v\in U}(1-a_v),\qquad
+        R=|V|-(1-p)\tau_q(H)/q.
+\]
+For $X\sim\mu$, the expected divergence of the law on $U$ given the outside, relative to $\nu_p^U$, is at most $\ell b(U)$. Indeed, reveal the bits of $U$ in order. The expected divergence of each bit can only increase on revealing all the other bits, by convexity. With all other bits fixed, a bit is either free with cost zero or forced absent with cost $\ell$. The latter case has probability $1-a_v$.
+
+Fix disjoint $A,B\subseteq V$ and apply Section~34 on $H[A+B]$. Write $X_B=X\cap B$. The preceding bound on $A$ gives
+\[
+                 \Exp_\mu[-\ln h(X_B)]\le\ell b(A).
+ \tag{53}
+\]
+Indeed given the outside, the legal completions form a subset of those allowed by $X_B$ alone. The divergence is at least their negative log probability.
+
+Take $\eta=2^{-k}$, $k\ge4$, and set
+\[
+ M=\ell(b(A)+1)/\eta,\qquad K=\{Y\subseteq B:h(Y)\ge\e^{-M}\}.
+\]
+By monotonicity and Markov's inequality this is a downset of $\mu$-probability at least $1-\eta$. Its product cost satisfies
+\[
+                 (1-\eta)D_K(p)\le\ell b(B)+1 .
+ \tag{54}
+\]
+In fact the divergence of the marginal on $B$ is at most $\ell b(B)$ by convexity. Restricting to the yes-or-no observation $X_B\in K$ gives (54), since binary entropy is at most $\ln2<1$. The constants in (53)--(54) will leave only a bounded error before we take disjoint powers.
+
+\guide{\dprf{FiberEntropy}{log\_section}, \dprf{FiberMarginal}{average\_cost}, \dprf{FiberThreshold}{good\_ideal, good\_hit} and \dprf{FiberCut}{cut\_scalar, cut\_loss}. The formal proof averages over full outside inputs.}
+
+\newpage
+\section{37. Trading singletons for cheaper tests}
+
+Use $T$ from Lemma~19 on $H[A+B]$ and put $c=(1-\eta)(1-2\eta)$. Combine (50) and (54), substitute $M$, divide by $\ell$ and use $(1-p)\ell\le p$. This gives
+\[
+             c\,\frac{(1-p)T}{\delta q}
+        \le b(B)+\ell^{-1}+\eta^{-10}(b(A)+1).
+ \tag{55}
+\]
+We also have
+\[
+       \tau_q(H)\le q|V\setminus(A+B)|+(1-\delta)q|B|+T.
+ \tag{56}
+\]
+Buy all vertices outside $A+B$. Buy each vertex of $B$ independently with probability $1-\delta$. In a fixed optimal two-price cover keep precisely the tests containing no purchased vertex. Each test with $b$ points of $B$ is kept with probability $\delta^b$. Its expected cost at common price $q$ is exactly its two-price cost.
+
+\parhead{One level of availability.}
+If $a_v\ge6\eta$ on $B$, then $b(B)\le(1-6\eta)|B|$. Since $c\ge1/2$ and $c(1-3\eta)\ge1-6\eta$, (55) implies
+\[
+ \frac{(1-p)T}{\delta q}
+     \le (1-3\eta)|B|+2/\ell+2\eta^{-10}(b(A)+1).
+\]
+Multiply by $\delta=\eta^6$ and use (56) to obtain
+\[
+       R+2/\ell\ge |A|+3\eta^7|B|-2\eta^{-4}(b(A)+1).
+ \tag{57}
+\]
+
+\parhead{The initial estimate.}
+We also have $R\ge |A|-3b(A)$. Indeed $-\ln P_{H[A]}(p)\le\ell b(A)$ by the same completion bound as (53) with $B=\varnothing$. By Section~20, $p\tau_q(H[A])\le3q\ell b(A)$. Buy all vertices outside $A$ and use $(1-p)\ell\le p$ again.
+
+\guide{\dprf{FiberBuying}{ticket\_mean, kept\_mean}, \dprf{FiberBalance}{trade, discounted}, \dprf{FiberLevel}{one\_level} and \dprf{FiberBaseline}{baseline}.}
+
+\newpage
+\section{38. Combining the levels}
+
+Let $A=\{v:a_v\ge7/10\}$. For $k\ge4$ use $\eta_k=2^{-k}$ and $B_k=\{v\notin A:a_v\ge6\eta_k\}$. Give (57) weight $\eta_k^5$ and give the remaining weight to the initial estimate, writing $R+2/\ell$ on its left as well. Since $\sum\eta_k^5\le1$ and $2\sum\eta_k=1/4$,
+\[
+ R+2/\ell+1/4\ge |A|-\tfrac{13}4 b(A)
+                          +\sum_{k\ge4}3\eta_k^{12}|B_k|.
+ \tag{58}
+\]
+One may truncate after any finite number of terms, giving unused weight to the initial estimate.
+
+\parhead{Inside $A$.}
+For $7/10\le x\le1$,
+\[
+ 1-x^{96}\ge1-x^{16}
+      =(1-x)(1+x)(1+x^2)(1+x^4)(1+x^8)\ge\tfrac{13}4(1-x).
+\]
+For the last bound evaluate the four increasing factors at $7/10$.
+
+\parhead{Outside $A$.}
+For $0<x<7/10$ take the first $k\ge4$ with $6\eta_k\le x$. Then $x/12\le\eta_k$, including when $k=4$. Since $(7/10)^7\le1/12$,
+\[
+                   x^{96}=(x^8)^{12}\le\eta_k^{12}.
+\]
+That single level pays for the vertex. Vertices with $a_v=0$ contribute nothing. Thus (58) gives $R+2/\ell+1/4\ge\sum_v a_v^{96}$.
+
+\parhead{Removing the error.}
+Apply this to $m$ disjoint copies. Every useful nonempty purchase is in one copy, so the optimum adds. Conditioned samples on the copies are independent with unchanged availability. Both $R$ and the sum of powers are multiplied by $m$. Divide by $m$ and let $m\to\infty$ to obtain $R\ge\sum_v a_v^{96}$. This is (45), completing the proof of (1).
+
+\guide{\dprf{FiberDyad}{high\_power, low\_power}, \dprf{FiberStatic}{raw}, \dprf{FiberRepeat}{page\_price}, \dprf{FiberTensor}{page\_moment} and \dprf{FiberAvailability}{static}.}
+
+\newpage
+\section{39. The optimal order for every time}
+
+For $t>0$ the smallest delay of Section~2 can be written as
+\[
+        d_r(t)=\sup_{T>0}\left(t+\frac{\ln A_r(T,t)}{T}\right).
+\]
+It is nonnegative by the singleton example. From (1) and $Z(t)\le1$, $d_r(t)\le\min(t,64L_r)$. In rank one the forbidden vertices give the exact rate $d_1(t)=0$.
+
+\parhead{Lower bounds from a single edge.}
+For $r\ge2$ and $u=\e^{-t}$, (32) gives
+\[
+        \e^{d_r(t)}\ge \e^t A_r(1,t)
+           \ge \frac{1-(1-u)^r}{u}
+           =\sum_{i=0}^{r-1}(1-u)^i .
+ \tag{59}
+\]
+The sum increases with time. For $t\le\ln r$ we have $ru\ge1$, so Bernoulli's inequality gives
+\[
+         (1-u)^{-(r-1)}
+             \ge1+\frac{(r-1)u}{1-u}\ge2.
+\]
+Consequently $1-(1-u)^r\ge(1+u)/2\ge\sqrt{u}$. At larger times use monotonicity of the sum from $t=\ln r$ onward. Thus
+\[
+     \tfrac12\min(t,\ln r)\le d_r(t)\le 2^{66}\min(t,\ln r).
+ \tag{60}
+\]
+When $t-\ln r\to\infty$, (32) gives the more precise lower bound $d_r(t)\ge\ln r-\ln(1+r\e^{-t})$. The loss order is already forced at unit price, although the upper bound allows unbounded price.
+
+\parhead{Rank two.}
+The \paper{probability/rank-two}{graph inequality} gives $Z(t)\le(2\e^{-t}-\e^{-2t})^\tau$. Thus $d_2(t)=\ln(2-\e^{-t})$, with equality in (59) at every time. Whether a single edge gives the exact delay in higher ranks is a separate question.
+
+\guide{\dprf{DelayOptimal}{delay, best, order, single}, \dprf{DelayGraph}{edge\_loss, graph, log\_order} and \prf{LogRankNecessary}{transversal}.}
+
+\newpage
+\section{40. Counting simultaneous optima}
+
+Assume for this paragraph that all vertex weights are strictly positive. A vertex cover is a set $S\subseteq V$ meeting every edge. It has weight $\sum_{v\in S}w_v$. We count vertex covers of weight exactly $T$ in a \emph{single} system of test price at least $T$. The price condition still includes all nonsingleton tests.
+
+\parhead{Corollary 20.}
+If $T>0$ and $r\ge2$ the number of such covers is at most
+\[
+                   \exp(64 L_r T)\le r^{2^{66}T}.
+ \tag{61}
+\]
+Indeed, for each such cover $S$ the event of missing $S$ has probability $\e^{-tT}$ and implies independence. The intersection for any two distinct covers costs strictly more than $T$, since their union has larger weight. For $N$ covers, the first two inclusion-exclusion terms give
+\[
+             N\le\liminf_{t\to\infty}\e^{tT}Z_{H,w}(t).
+\]
+Theorem~1 proves (61), regardless of the smallest difference in weights between a cover and a larger set. The strict positivity assumption excludes arbitrary changes on zero-weight vertices.
+
+\parhead{The extremal coefficient.}
+Let $N_r(T)$ be the maximum count. The \paper{probability/confidence}{high-confidence spectrum theorem} identifies it with $\lim_{t\to\infty}\e^{tT}A_r(T,t)$. The present bound is uniform before the limit, covering arbitrarily large $T$ and varying rank simultaneously. For integral $T$, take $T$ disjoint rank-$r$ edges of unit vertex weights. Each costs one and gives $r$ choices, so $N_r(T)\ge r^T$.
+
+\parhead{Questions.}
+Does $N_r(T)\le r^T$ hold for every real $T>0$? It would suffice for the single-edge lower bound in (59) to be exact at all ranks and times. A second problem is to determine the optimal constant in the divisor bound of Section~3 as $r$ grows.
+
+\guide{\dprf{DelaySpectrum}{scaled, bound\_index, rank\_power}, \other{confidence/SpectrumLimit}{limit} and \other{confidence/SpectrumProduct}{powers}.}
+
+\newpage
+\section{41. Scope of the formal proofs}
+
+The Lean statements use finite vertex supports. A hypergraph is a finite family of finite sets. Rank hypotheses include nonempty edges and containment in the support. Removing unused purchases preserves coverage and cannot raise the cost.
+
+\parhead{Locating the results.}
+The common namespace is \texttt{Flagship.Containers.Routing}. The links lead to the files containing the named declarations.
+
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}p{.25\linewidth}p{.32\linewidth}p{.36\linewidth}@{}}
+Namespace & Statement & Declaration\\ \hline
+\texttt{Delay} & Time shift and delay & \dprf{DelayPower}{power\_shift}, \dprf{DelayBound}{weighted}\\
+ & Ordinary sampling & \dprf{DelaySpectrum}{ordinary}\\
+ & Optimal order & \dprf{DelayGraph}{log\_order}\\
+ & Counting optima & \dprf{DelaySpectrum}{rank\_power}\\
+\texttt{Vertex} & Test costs in (48) & \dprf{ClockRank}{action\_price}\\
+\texttt{Fibers} & Two prices & \dprf{FiberPrices}{two\_prices}\\
+ & Availability & \dprf{FiberAvailability}{static}\\
+\texttt{Erasure} & Sharp regime & \prf{LogRankCriterion}{sharp\_regime}\\
+ & Price divisor & \prf{LogRankQuestion}{divisor, divisor\_lower}\\
+ & Both conjectures & \prf{LogRankAll}{one\_three}, \prf{LogRankMaps}{five\_two}\\
+\texttt{WeightedCells} & Local prices & \cprf{Theorem}{vertex\_thresholds}\\
+ & Many systems & \cprf{Simultaneous}{cover\_everywhere}
+\end{tabular}}
+
+The statement \texttt{five\_two} also follows by a probability-to-container transfer with factor four. The bound with factor three is \prf{LogRankIntensity}{attained}. In (42) the formal proof first clears the positive denominator and proves the resulting polynomial inequality.
+
+\parhead{Verification.}
+The \href{\repo/research/verification.md}{verification guide} covers compilation, kernel replay and the axiom audit. The \href{\repo/research/erasure.md}{theorem guide} connects the sampling models. Separate finite checks exercise the \href{\repo/research/finite/erasure.py}{records and decoder} and the \href{\repo/research/finite/delay.py}{shared inputs and time shift}. These examples certify only the listed computations. Literature comparisons and open questions are outside the formal statements.
+
+\newpage
+\section{References}
+
+\parhead{[B]}
+T. Bell. \href{https://arxiv.org/abs/2210.03691}{\emph{The Park--Pham theorem with optimal convergence rate}}. See Theorem~3 for a high-confidence bound.
+
+\parhead{[CC]}
+M. Campos and X. Cheng.
+\href{https://arxiv.org/abs/2612.07914v1}{\emph{Containers meets Park--Pham}}.
+See Theorems~1.1--1.2, Conjectures~1.3 and 5.2, and the switching argument.
+
+\parhead{[CS]}
+M. Campos and W. Samotij.
+\href{https://arxiv.org/abs/2408.06617v2}{\emph{Towards an optimal hypergraph container lemma}}.
+The numbering of Question~7.1 is that of the linked version.
+
+\parhead{[HZ]}
+J. Han and F. Zhan.
+\href{https://arxiv.org/abs/2612.26620v1}{\emph{Universality thresholds in random graphs via polynomial transfer}}.
+See Section~6.6 for the announcement concerning Conjecture~1.3.
+
+\parhead{[L]}
+L. V. H. Le.
+\href{https://hexagonmath.org/pdf/2612.04122v8}{\emph{A $\delta$-free cover-probability inequality and spanning 1-density universality in random graphs}}. HexagonMath, version~8. See Theorem~1.1.
+
+\parhead{[MOS]}
+E. Mossel, K. Oleszkiewicz and A. Sen.
+\href{https://arxiv.org/abs/1108.1210}{\emph{On reverse hypercontractivity}}.
+
+\parhead{[PP]}
+J. Park and H. T. Pham.
+\href{https://arxiv.org/abs/2203.17207}{\emph{A proof of the Kahn--Kalai conjecture}}.
+
+\subsection{Related results in this collection}
+
+The \paper{probability/confidence}{high-confidence spectrum} treats fixed costs and describes the transition between competing optimal covers. The \paper{probability/rank-two}{rank-two analysis} gives the sharp bound at graph rank. The \paper{containers/bounds}{structural estimates} address settings where the rank alone is a poor predictor of the sampling rate.
+
+\parhead{Acknowledgment.}
+AI tools contributed to the mathematical exploration, formalization and writing.
+\end{document}

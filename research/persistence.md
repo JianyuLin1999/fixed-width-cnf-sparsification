@@ -74,4 +74,4 @@ For each illegal set $Z$ take the intersection of all edges in $Z$. The [exact c
 
 The [weighted hitting bound](implicants.md) gives a lower estimate by exchanges of every size. A union bound gives the upper estimate. The [upper formula](lean/persistence/KeepBounds.lean) is exact for graphs, and a [separate identity](lean/persistence/KeepIdentity.lean) holds for linear hypergraphs even with unequal probabilities.
 
-These estimates concern the remainders visible at both observations. Edges whose remainders disappear still require tests in the [integral covering problem](avoidance.md#open-range).
+These estimates concern the remainders visible at both observations. Edges whose remainders disappear still require tests in the [integral covering problem](erasure.md).
