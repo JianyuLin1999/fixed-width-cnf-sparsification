@@ -44,9 +44,9 @@ The [lower estimate on the deficit](lean/ranktwo/BendUniform.lean) holds already
 
 **Why the rectangular example is insufficient.** At $T=3/2$ a six-cycle of weights $1/2$ has the same price. Its probability exceeds that of the two rectangles by $u^4(1-u)^3$ with $u=e^{-t/2}$. [Cloning](lean/ranktwo/PairUniform.lean) transfers this [strict improvement](lean/ranktwo/PairSixLaw.lean) to ordinary sampling for every $t\gt0$.
 
-The exact value at noninteger thresholds remains undetermined here. The constants in the deficit estimate depend on $t$. For real $T,t\to\infty$, the [logarithmic correction per unit price](lean/ranktwo/DyadLimits.lean) tends to $\ln 2$. For fixed noninteger $T\gt1$ the bounds above leave the leading constant at large $t$ open.
+The exact value at noninteger thresholds remains undetermined here. The constants in the deficit estimate depend on $t$. For real $T,t\to\infty$, the [logarithmic correction per unit price](lean/ranktwo/DyadLimits.lean) tends to $\ln 2$.
 
-**Large time at a fixed price.** For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
+**Large time at a fixed price.** For every nonnegative integer $m$ and $0\le s\le2/5$, the limit of $e^{t(m+s)}A_2(m+s,t)$ is $2^m$ by the [uniform interval theorem](lean/confidence/SplitGraph.lean). For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. At integer price $m$, attaining the full count of $2^m$ in one weighted graph is [equivalent to equality at any fixed positive time](lean/confidence/SplitEquality.lean). The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
 
 ## Sharp avoidance multiplier
 

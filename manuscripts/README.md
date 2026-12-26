@@ -64,7 +64,7 @@ A simultaneous criterion at every step with bounded omissions. The process and c
 
 ### [The High-Confidence Spectrum of Hypergraph Containment](probability/confidence.pdf)
 
-The integer leading coefficient at every fixed price, a uniform finite optimization for moving prices and two explicit transition laws. At cost one half, the natural logarithm of inverse failure probability has optimal coefficient two in the sampling ratio.
+The integer leading coefficient at every fixed price, a uniform finite optimization for moving prices and two explicit transition laws. For graphs, [Theorem E](probability/confidence.pdf#page=32) gives an interval of length two fifths after every integer and classifies equality. At cost one half, the natural logarithm of inverse failure probability has optimal coefficient two in the sampling ratio.
 
 [TeX](probability/confidence/main.tex) · [Details](../research/confidence.md) · Lean [`Spectrum.all_prices`](../research/lean/confidence/SpectrumEnvelope.lean)
 

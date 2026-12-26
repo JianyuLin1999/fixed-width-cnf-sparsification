@@ -280,7 +280,12 @@ $$
 
 取 $T=\theta_r-x/t$，固定实数 $x$，则[极限](lean/confidence/JumpCritical.lean)为 $r+e^{-(r-1)\max(x,0)}$。从左边接近跳点时，最后一个覆盖比其他覆盖多花 $r-(r-1)T$，这决定了它能贡献的概率。秩三时[右端点](lean/confidence/SpectrumTransition.lean)可取 $11/7$。
 
-**秩二的渐近系数。** 对所有实数 $0\le T\le4$，有 $N_2(T)=2^{\lfloor T\rfloor}$。难点是证明[同一系统中有九个不同的最优点覆盖时，费用至少为四](lean/confidence/NineIndex.lean)。[论文第 23.1 至 23.5 节](../manuscripts/probability/confidence.pdf#page=27)给出了八份整数证书和覆盖全部情况的分类证明。三个互不相交的单位权边加上补足费用的必选点，在 $3\le T\lt4$ 上达到八。该公式对任意非负整数也成立，大于四的一般非整数费用仍待解决。
+**秩二的渐近系数。** 令 $T=m+s$，其中 $m$ 为非负整数，且 $0\le s\lt1$。以下两个范围内都精确得到 $N_2(T)=2^m$。
+
+- $0\le T\le4$。关键是[九个不同的最优点覆盖要求费用至少为四](lean/confidence/NineIndex.lean)，证明见[第 23.1 至 23.5 节](../manuscripts/probability/confidence.pdf#page=27)。
+- 任意 $m$，只要 $0\le s\le2/5$。[统一证明](../manuscripts/probability/confidence.pdf#page=32)选取两个互不相交、合计标签数最多的遗漏集合。若仍有标签落在两者之外，它会同时压低两侧的可用上界。见 [Lean 区间定理](lean/confidence/SplitGraph.lean)。例如 $T=100.4$ 时首项系数恰为 $2^{100}$。
+
+在费用至少为 $m$ 的同一张正权图中，权重为 $m$ 的点覆盖[达到上界](lean/confidence/SplitEquality.lean) $2^m$ 个，当且仅当除孤立点外整张图由 $m$ 个互不相交的完全二部图组成，每侧总权重均为一。这也等价于在任意给定正时间达到避边概率上界。对 $m\ge4$ 且 $2/5\lt s\lt1$ 的一般首项系数，以及非整数费用下的有限时间精确概率，仍缺少完整公式。
 
 **秩二的有限时间精确值。** 允许单点边和二元边，按 $p=tq$ 独立采样，对有限图与公共价格 $q$ 一起取上确界。固定任意 $t\gt0$，无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，每个非负整数门槛 $m$ 都满足
 
@@ -288,9 +293,9 @@ $$
 A_2(m,t)=(2e^{-t}-e^{-2t})^m.
 $$
 
-[加权定理](rank-two.md)允许不同的正顶点权重，顶点 $v$ 以概率 $1-e^{-tw_v}$ 入样。费用为 $\tau_w$ 时，避边概率至多为 $(2e^{-t}-e^{-2t})^{\tau_w}$。[等号条件](lean/ranktwo/EdgeEquality.lean)是去掉孤立点后，各连通分量均为完全双部图，且每一侧的总权重都等于 $1$。
+[加权定理](rank-two.md)允许不同的正顶点权重，顶点 $v$ 以概率 $1-e^{-tw_v}$ 入样。费用为 $\tau_w$ 时，避边概率至多为 $(2e^{-t}-e^{-2t})^{\tau_w}$。[等号条件](lean/ranktwo/EdgeEquality.lean)是去掉孤立点后，各连通分量均为完全二部图，且每一侧的总权重都等于 $1$。
 
-对任意实数 $T\ge0$，设 $g(t)=-\ln(2e^{-t}-e^{-2t})$。固定 $t\gt0$ 时，[对数差额](lean/ranktwo/BendWorst.lean) $-\ln A_2(T,t)-g(t)T$ 与 $T$ 到最近整数的距离同阶，比较常数只依赖 $t$。非整数门槛的精确值仍待确定。在 $T=3/2$ 处，[六环](lean/ranktwo/PairSixLaw.lean)对每个正时间都严格优于两个完全双部图的矩形构造。
+对任意实数 $T\ge0$，设 $g(t)=-\ln(2e^{-t}-e^{-2t})$。固定 $t\gt0$ 时，[对数差额](lean/ranktwo/BendWorst.lean) $-\ln A_2(T,t)-g(t)T$ 与 $T$ 到最近整数的距离同阶，比较常数只依赖 $t$。非整数门槛的精确值仍待确定。在 $T=3/2$ 处，[六环](lean/ranktwo/PairSixLaw.lean)对每个正时间都严格优于两个完全二部图的矩形构造。
 
 **秩二的避让乘数。** 在 Campos–Cheng 的密度条件 $\tau_q(H)\ge4\delta qN$ 下，记 $\kappa$ 为 $p\ge\kappa q$ 中的整个乘数。秩至多二时，避让估计对所有实例成立，当且仅当 $\kappa$ 不小于方程 $4g(\kappa)=\kappa$ 的唯一正根。该根[严格位于](lean/ranktwo/EdgeCritical.lean) $0.33105960$ 与 $0.33105961$ 之间。[只检验任意小价格](lean/ranktwo/EdgeCutoff.lean)也得到相同门槛。[一般秩的结果](erasure.md)给出对数阶，尚未确定所有秩的最优乘数。
 

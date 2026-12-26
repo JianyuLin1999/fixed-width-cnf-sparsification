@@ -18,6 +18,8 @@ python3 research/lookup.py Spectrum.exponential
 python3 research/lookup.py Spectrum.all_prices
 python3 research/lookup.py Spectrum.uniform_second
 python3 research/lookup.py Spectrum.critical
+python3 research/lookup.py Split.plateau
+python3 research/lookup.py Split.exact_time
 python3 research/lookup.py Walk.transition
 python3 research/lookup.py Traces.Rows.gap
 python3 research/lookup.py Soft.Families.sharp
@@ -64,10 +66,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,729 | 2,971 |
-| Declarations | 5,891 | 24,589 | 30,480 |
-| Theorems | 3,942 | 19,505 | 23,447 |
-| Selected names | 27 | 6,550 | 6,577 |
+| Modules | 242 | 2,758 | 3,000 |
+| Declarations | 5,891 | 24,763 | 30,654 |
+| Theorems | 3,942 | 19,641 | 23,583 |
+| Selected names | 27 | 6,652 | 6,679 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 

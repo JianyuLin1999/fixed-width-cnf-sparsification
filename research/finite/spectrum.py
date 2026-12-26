@@ -1,4 +1,4 @@
-"""Exact checks of cover multiplicities, compression, moving prices and nine optima.
+"""Exact checks of cover multiplicities, compression, moving prices and graph counts.
 
 Vertices and tests use bit masks. All vertex weights have denominator d.
 The set-cover calculation uses units of 1/d**r. At time d*log(2) the
@@ -371,6 +371,120 @@ def nine():
     print("nine two blocks", n, "pairs of triple families")
 
 
+def unit_components(h, w, d):
+    """Count the complete bipartite components or reject an incorrect side."""
+    adj = [set() for _ in w]
+    for edge in h:
+        if edge.bit_count() != 2:
+            return None
+        i, j = bits(edge)
+        adj[i].add(j)
+        adj[j].add(i)
+    active = {i for i in range(len(w)) if adj[i]}
+    count = 0
+    while active:
+        i = min(active)
+        left, right = adj[i], adj[min(adj[i])]
+        if left & right:
+            return None
+        for side, other in ((left, right), (right, left)):
+            if sum(w[v] for v in side) != d or any(adj[v] != other for v in side):
+                return None
+        active -= left | right
+        count += 1
+    return count
+
+
+def integer_cases():
+    # At time 2 log(2), one unit pair contributes 7/16 to avoidance.
+    cases = exact = positive = 0
+    for h, _ in systems(5, 2):
+        vc = covers(h, 5)
+        for w in product((1, 2, 3), repeat=5):
+            m, rest = divmod(price(h, costs(w, 2, 2)), 4)
+            if rest:
+                continue
+            mu = masses(w)
+            n = sum(mu[s] == 2*m for s in vc)
+            z = legal_numerator(vc, w)
+            assert (n == 2**m) == (unit_components(h, w, 2) == m)
+            assert (n == 2**m) == (z * 16**m == (1 << sum(w)) * 7**m)
+            cases += 1
+            exact += n == 2**m
+            positive += n == 2**m and m > 0
+    print("integer graph cases", cases, "full count", exact, "positive price", positive)
+
+
+def row_families():
+    # Independent of the graph test. A row is the set of labels omitting a site.
+    # Try every support with four labels and a common weight 1/d on its rows.
+    valid = unequal = pairs = gaps = 0
+    full = 15
+    for mask in range(1, 1 << 14):
+        rows = [i+1 for i in bits(mask)]
+        columns = [sum(1 << j for j, p in enumerate(rows) if (p >> i & 1) == 0)
+                   for i in range(4)]
+        if len(set(columns)) < 4:
+            continue
+        # Every restriction only weakens the unit condition.
+        dmax = min(sum((p & q) == 0 and q >> i & 1 for q in rows)
+                   for p in rows for i in bits(full ^ p))
+        if not dmax:
+            continue
+        weights = [c.bit_count() for c in columns]
+        disjoint = [(p, q) for p in rows for q in rows if (p & q) == 0]
+        largest = max((p | q).bit_count() for p, q in disjoint)
+        for d in range(1, dmax + 1):
+            valid += 1
+            unequal += min(weights) != max(weights)
+            z = max(weights)
+            assert 4**d <= 2**z
+            if largest < 4:
+                # Square and raise to d to remove all roots from the gap estimate.
+                assert 8**(2*d) * 2**(3*d) <= 5**(2*d) * 2**(2*z)
+                gaps += 1
+            for p, q in disjoint:
+                if (p | q).bit_count() != largest:
+                    continue
+                x = sum((r & p) == 0 for r in rows)
+                b = q.bit_count()
+                assert 4*d <= p.bit_count()*d+x*b
+                if largest < 4:
+                    y = sum((r & q) == 0 for r in rows)
+                    # Real-exponent intersection bound in Section 23.7.
+                    lhs = max(0, (2*d-x)*b)
+                    assert lhs**d * 2**(y+d) <= d**d * 2**z
+                pairs += 1
+    assert unequal and gaps
+    print("row families", valid, "unequal costs", unequal,
+          "largest ordered pairs", pairs, "no complementary pair", gaps)
+
+
+def plateau_samples():
+    # Use disjoint edges of two points, and a compulsory singleton when needed.
+    cases = 0
+    for m in range(9):
+        for d in (5, 7, 10):
+            for extra in range(2*d//5+1):
+                h = tuple(3 << (2*i) for i in range(m))
+                optimum = {sum(1 << (2*i+j) for i, j in enumerate(word))
+                           for word in product((0, 1), repeat=m)}
+                w = (d,)*(2*m)
+                if extra:
+                    bit = 1 << len(w)
+                    h += (bit,)
+                    optimum = {c | bit for c in optimum}
+                    w += (extra,)
+                # Each component has its own tests. Enumerate them locally.
+                base = (d, d)
+                bill = sum(price((3,), costs(base, 2, d)) for _ in range(m)) + extra*d
+                assert bill == (m*d+extra)*d and len(optimum) == 2**m
+                assert all(all(c & e for e in h) and sum(w[i] for i in bits(c)) == m*d+extra
+                           for c in optimum)
+                cases += 1
+    print("integer intervals", cases, "through price 42/5")
+
+
 if __name__ == "__main__":
     inspect(5, 2)
     inspect(5, 3)
@@ -378,4 +492,7 @@ if __name__ == "__main__":
         moving(rank)
         shared(rank)
     nine()
+    integer_cases()
+    row_families()
+    plateau_samples()
     print("PASS")
