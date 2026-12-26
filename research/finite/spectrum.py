@@ -126,7 +126,82 @@ def compress(opt, w, r, d, value, witness=()):
         assert sum(u[i] for i in bits(col)) * d ** (r - 1) == value
 
 
+def light_checks(h, w, r, value, vertex, stats):
+    """At t = 2 log(2) check the power law and the actual projected example."""
+    light = sum(1 << i for i, a in enumerate(w) if a < 2)
+    depth = max(((e & light).bit_count() for e in h), default=0)
+    if depth > 2:
+        return
+    scale = 2**r
+    z = Fraction(legal_numerator(vertex, w), 1 << sum(w))
+    q = 1 - Fraction(3, 4)**r
+    if depth <= 1:
+        assert z**scale <= q**value
+        stats["power"] += 1
+        if value <= scale:
+            # Compare with a single edge of weights value/scale, 1, ..., 1.
+            u = Fraction(3, 4)**(r-1)
+            a = (z-1+u)/u
+            assert a <= 0 or a**(scale//2) * 2**value <= 1
+            stats["fractional"] += 1
+    if value <= scale:
+        assert z**scale <= q**value
+        stats["two"] += 1
+    for d in range(max(1, depth), r):
+        # Light projections, completed by nested prefixes of d fresh unit points.
+        def project(e):
+            p = e & light
+            return p | (((1 << (d-p.bit_count()))-1) << len(w))
+
+        reduced = tuple(sorted({project(e) for e in h}))
+        weights = w + (2,)*d
+        cost = price(reduced, costs(weights, d, 2))
+        assert cost * scale >= min(value, scale) * 2**d
+        num = legal_numerator(covers(reduced, len(weights)), weights)
+        projected = Fraction(num, 1 << sum(weights))
+        assert 1-z >= Fraction(3, 4)**(r-d) * (1-projected)
+        stats["nested"] += 1
+        stats["strict"] += cost * scale > min(value, scale) * 2**d
+
+
+def domination():
+    """List independent sets directly on each labelled simple graph through n=6."""
+    graphs = tests = substantial = 0
+    for n in range(7):
+        pairs = list(combinations(range(n), 2))
+        full = (1 << n) - 1
+        members = [list(bits(s)) for s in range(full+1)]
+        for mask in range(1 << len(pairs)):
+            adj = [0]*n
+            for j in bits(mask):
+                a, b = pairs[j]
+                adj[a] |= 1 << b
+                adj[b] |= 1 << a
+            freq = [[0]*(n+1) for _ in range(n+1)]
+            for s in range(full+1):
+                if any(adj[v] & s for v in members[s]):
+                    continue
+                t = min(((adj[v] & s).bit_count() for v in members[full ^ s]),
+                        default=n)
+                for k in range(1, t+1):
+                    freq[k][n-len(members[s])] += 1
+            for k in range(1, n+1):
+                count = 0
+                for d in range(n+1):
+                    count += freq[k][d]
+                    # The floor estimate for k above the proved range is a test.
+                    assert count <= 2**(d//k)
+                    tests += 1
+                assert count**k * 100**n <= 179**n
+                substantial += count >= 2
+            graphs += 1
+    assert graphs == 33868
+    print("simple graphs", graphs, "complement tests", tests,
+          "order tests with at least two sets", substantial)
+
+
 def inspect(n, r):
+    stats = Counter()
     d = 2
     samples = []
     for w in product((1, 2, 3), repeat=n):
@@ -139,6 +214,7 @@ def inspect(n, r):
         for w, bill, mu in samples:
             instances += 1
             value = price(h, bill)
+            light_checks(h, w, r, value, vertex, stats)
             cheap = min(mu[s] for s in vertex)
             assert cheap * d ** (r - 1) >= value
             if cheap * d ** (r - 1) > value:
@@ -151,9 +227,7 @@ def inspect(n, r):
             if cheap < d:
                 assert m == 1
             if r == 2:
-                assert m**d <= 2**cheap
-                if cheap < 3 * d:
-                    assert m <= 2 ** (cheap // d)
+                assert m <= 2 ** (cheap // d)
             if r == 3 and d <= cheap and 7 * cheap <= 11 * d:
                 assert m <= (3 if 2 * cheap < 3 * d else 4)
                 if m == 4 and 2 * cheap == 3 * d:
@@ -171,6 +245,7 @@ def inspect(n, r):
           "weighted representatives", instances)
     print("mixed strictly cheaper", mixed, "compressed", compressed,
           "multiple pure optima", many, "max multiplicity", peak)
+    print("light vertices", dict(sorted(stats.items())))
 
 
 def moving(r):
@@ -420,7 +495,7 @@ def row_families():
     # Try every support with four labels and a common weight 1/d on its rows.
     valid = unequal = pairs = gaps = 0
     full = 15
-    triples = traces = 0
+    triples = traces = restrictions = drops = 0
     for mask in range(1, 1 << 14):
         rows = [i+1 for i in bits(mask)]
         columns = [sum(1 << j for j, p in enumerate(rows) if (p >> i & 1) == 0)
@@ -439,6 +514,29 @@ def row_families():
             valid += 1
             unequal += min(weights) != max(weights)
             z = max(weights)
+            # Measure cap and variation from the columns independently.
+            # The joint exponent is (10*z(S)+V(S))/12, in weight units.
+            joint = {}
+            for s in parts(full):
+                union, common = 0, (1 << len(rows)) - 1
+                for i in bits(s):
+                    union |= columns[i]
+                    common &= columns[i]
+                cap = z - common.bit_count()
+                living = (union ^ common).bit_count()
+                exponent = 10*cap + living
+                assert s.bit_count()**(12*d) <= 2**exponent
+                joint[s] = cap, exponent
+                restrictions += 1
+            for s, (cap, exponent) in joint.items():
+                for p, copies in Counter(r & s for r in rows).items():
+                    if p == 0 or p == s:
+                        continue
+                    subcap, subexponent = joint[p]
+                    cost = sum(not (p & r) and bool(s & r) for r in rows)
+                    assert cap - subcap == cost >= d
+                    assert subexponent + 11*cost + copies <= exponent
+                    drops += 1
             # Count the extra common mass of a triple intersection directly.
             for p, q, r in permutations(rows, 3):
                 common = p & q & r
@@ -473,6 +571,7 @@ def row_families():
                     assert lhs**d * 2**(y+d) <= d**d * 2**z
                 pairs += 1
     assert unequal and gaps and triples and traces
+    print('joint exponent restrictions', restrictions, 'row drops', drops)
     print('trace tests', traces, 'cyclic intersections', triples)
     print("row families", valid, "unequal costs", unequal,
           "largest ordered pairs", pairs, "no complementary pair", gaps)
@@ -513,4 +612,5 @@ if __name__ == "__main__":
     integer_cases()
     row_families()
     plateau_samples()
+    domination()
     print("PASS")

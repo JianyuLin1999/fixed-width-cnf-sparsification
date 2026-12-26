@@ -47,7 +47,36 @@ The exact value is $2^m$ for $s\le 4/9$. A disjoint union of $m$ unit edges with
 
 [Theorem E](../manuscripts/probability/confidence.pdf#page=32) uses only a [condition on sets](lean/confidence/SplitFamily.lean). Label the covers. For a vertex, let $P$ consist of the labels omitting it. If an outside label exists and $P$ is nonempty, that outside cover must omit weight at least one from the intersection of the covers labeled by $P$. Use two disjoint omission sets with [largest total size](lean/confidence/SplitMatch.lean). Either they partition the labels or an [outside label](lean/confidence/SplitLoss.lean) forces a loss on both sides. A [piecewise linear bound](lean/confidence/SplitCurved.lean) controls the count just below an integer. For two low-cost rows, [following the outside label](lean/confidence/SplitThird.lean) can force a third charge. Three rows with cyclic differences force three [disjoint sets of witnesses](lean/confidence/SplitCyclic.lean), even if the third intersection does not shrink.
 
+**Exact doubling.** For every integer $m\ge137$ and $0\le s\lt1$, [Theorem H](../manuscripts/probability/confidence.pdf#page=40) gives
+
+$$
+N_2(m+1+s)=2N_2(m+s),\qquad
+\frac{N_2(m+s)}{2^m}=\frac{N_2(137+s)}{2^{137}}.
+$$
+
+Thus an [extremizer](lean/confidence/SplitCapTail.lean) at $137+s$ with $m-137$ additional disjoint unit edges suffices. For the upper bound, assume the count more than doubles. If a subfamily of covers saves $j$ units after deletion of its common intersection, add $j-1$ unit edges to the residual graph. Comparing with the count one level below shows that such a subfamily contains strictly less than a $2^{-j}$ fraction of all the covers. The [cutoff](domination.md#one-cutoff-for-real-weights) rules this out above level $137$. See the [graph proof](lean/confidence/SplitCapDouble.lean).
+
+Let $b_m$ be the distance from $m$ to the first price with more than $2^m$ optimal vertex covers. One disjoint edge gives $b_{m+1}\le b_m$. The distances [stabilize](lean/confidence/SplitCapStable.lean) at $b_{137}\in(4/9,1]$. Consequently the formula $N_2(T)=2^{\lfloor T\rfloor}$ for every real $T\ge0$ is equivalent to the single equality
+
+$$
+\min\lbrace T:N_2(T)\ge 2^{137}+1\rbrace=138.
+$$
+
+The [finite criterion](../manuscripts/probability/confidence.pdf#page=10) does not give the value of this minimum.
+
+**A grid condition on all vertex weights.** For each integer $1\le k\le5$, if every vertex weight is a multiple of $1/k$, the bound of $2^m$ holds up to $T\lt m+1$ for [all unit families](../manuscripts/probability/confidence.pdf#page=39). At attainable grid prices the same disjoint pairs and compulsory vertex give equality. The [companion paper](domination.md) relates this result to independent sets with a domination threshold. Passing the [finite test](lean/confidence/SplitFiniteTest.lean) at arbitrarily large thresholds would imply the unrestricted graph formula. The grid restriction concerns every vertex, so the denominator of $T$ alone does not suffice.
+
 **Equality on one graph.** At test price at least $m$, a positive weighted graph has $2^m$ vertex covers of weight $m$ if and only if its nontrivial components are $m$ complete bipartite graphs with weight one on each side. Thus attaining the leading count forces equality in the [probability bound](rank-two.md) at every positive time. See the [proof](../manuscripts/probability/confidence.pdf#page=38) and [equivalence in Lean](lean/confidence/SplitEquality.lean). The [finite-time stability theorem](rank-two.md#near-equality) measures proximity to these blocks from the probability deficit at a fixed positive time.
+
+**Stability from counts.** Write $n$ for the number of vertex covers of weight $T$ in one positive weighted graph with test price at least $T$. Write $\rho$ for the [minimum edit cost](rank-two.md#near-equality) of this graph. [Theorem I](../manuscripts/probability/confidence.pdf#page=75) gives
+
+$$
+n\le 2^{T-\rho/72}.
+$$
+
+If $n\ge 2^{T-\delta}$, then $\rho\le72\delta$ at every graph order and price. The [proof](lean/confidence/CountStable.lean) subtracts the residual edit cost divided by $72$ from the remaining price in the induction on covers. At a complementary split, keeping a [nearly complete block](lean/confidence/CountJoin.lean) avoids a fixed loss even at very large prices.
+
+The [finite-time consequence](lean/confidence/CountTransfer.lean) bounds the logarithmic probability deficit by $72(t^2+4t)\delta$ for each positive time. A single edge with weights $1,1+\varepsilon$ has price one and edit cost at most $\varepsilon$, yet only one minimum vertex cover for every $\varepsilon\gt0$. Small edit cost therefore cannot ensure a nearly maximal count.
 
 The function is nondecreasing and [constant on a right neighborhood](lean/confidence/SpectrumRight.lean) of each price. There are only finitely many jumps on a bounded interval. The [first price](lean/confidence/JumpThreshold.lean) at which $r+1$ optima coexist is $\theta_r=r/(r-1)$ for every $r\ge2$. For graphs, the [sharp finite-time theorem](rank-two.md) gives the exact value at every integer threshold.
 
@@ -143,6 +172,28 @@ $$
 [`Precision.stability`](lean/confidence/ConfidenceStability.lean) describes near equality under additional separation and slack inequalities. It supplies a set of singletons, bounds the price of covering what remains and controls the probability of a mismatch with simply missing those singletons. Inspect the finite hypotheses before passing to a limit. The statement does not classify all equality cases at cost one.
 
 For $h\ge12$, $r\le 2^h$ and $d_h$ as in the [delay estimate](lean/confidence/PeakDelay.lean), the [all-time estimate](lean/confidence/PeakPolynomial.lean) gives $Z(t)\le e^{-t\tau_w}+e^{4d_h-t}$. This additive error suffices for the local estimates in the finite reduction, even though it can dominate the main term at large prices.
+
+## Critical sampling with few light vertices per edge
+
+Call a vertex light if its weight is less than one. Write $M_{r,d}(T,t)$ for the supremum over weighted examples of rank at most $r$, price at least $T$ and at most $d$ light vertices in each edge. This restriction concerns the weighted model. Cloning can change the number of light vertices.
+
+For $1\le d\le r$, $0\lt T\le1$ and $t\gt0$, the [rank reduction](../manuscripts/probability/confidence.pdf#page=73) is exact.
+
+$$
+1-M_{r,d}(T,t)=(1-e^{-t})^{r-d}(1-A_d(T,t)).
+$$
+
+[Keep the light part](lean/confidence/HeavyNest.lean) of each edge and complete it to size $d$ with a prefix of the same list of unit vertices. For the reverse bound [append a common set](lean/confidence/HeavyNestSpectrum.lean) of $r-d$ unit vertices to every edge of an example of rank at most $d$. The proof uses $T\le1$ when a test consists entirely of new vertices.
+
+Put $t=\ln r+c$. If $e^{-tT}\to x$ with $0\lt T\le1$, then for fixed $d$ the [limit](lean/confidence/HeavyProfile.lean) is
+
+$$
+M_{r,d}(T,t)\longrightarrow1-\exp(-e^{-c})(1-x).
+$$
+
+In particular, fixed positive $T$ gives $x=0$ and $T=\lambda/t$ gives $x=e^{-\lambda}$ for $\lambda\gt0$. A [uniform error bound](lean/confidence/HeavyWindow.lean) gives the same limit with varying $d$ whenever $t-4d_h\to\infty$ for $h\ge12$, $d\le2^h$ and [delay](lean/confidence/PeakDelay.lean) $d_h=4h+O(1)$. This includes $d=o(r^{(\ln 2)/16})$. At $d=r$ the rank identity is tautological and the unrestricted critical problem remains open.
+
+For one light vertex per edge at most, [Theorem F](../manuscripts/probability/confidence.pdf#page=69) also treats all integer prices. With $Q_r=1-(1-e^{-t})^r$, the [exact maximum](lean/confidence/HeavyExact.lean) is $Q_r^m$ at integer $m\ge0$ and $1-(1-e^{-tT})(1-e^{-t})^{r-1}$ on $0\le T\le1$. At price one, [two light vertices](lean/confidence/HeavyPairExact.lean) per edge still give the maximum $Q_r$.
 
 ## Context and limitations
 

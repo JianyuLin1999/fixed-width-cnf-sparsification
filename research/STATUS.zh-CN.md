@@ -287,6 +287,40 @@ $$
 
 在费用至少为 $m$ 的同一张正权图中，权重为 $m$ 的点覆盖[达到上界](lean/confidence/SplitEquality.lean) $2^m$ 个，当且仅当除孤立点外整张图由 $m$ 个互不相交的完全二部图组成，每侧总权重均为一。这也等价于在任意给定正时间达到避边概率上界。对 $m\ge4$ 且 $4/9\lt s\lt1$ 的一般首项系数，以及非整数费用下的有限时间精确概率，仍缺少完整公式。
 
+**每个顶点的权重都在同一张网格上时。** 若存在正整数 $k\le5$，使每个顶点的权重都是 $1/k$ 的整数倍，则对所有 $m\ge0$ 和 $T\lt m+1$，权重为 $T$ 且达到测试费用下界的点覆盖至多有 $2^m$ 个。这个条件约束每个顶点。只知道总费用是 $4.8$，不能推出所有点权都在五分之一网格上。
+
+**秩二的倍增定理。** 记 $N_2(T)$ 为费用 $T$ 处的首项系数。[定理 H](../manuscripts/probability/confidence.pdf#page=40) 说明，对任意整数 $m\ge137$ 和任意 $0\le s\lt1$，
+
+$$
+N_2(m+1+s)=2N_2(m+s).
+$$
+
+例如，费用 $138.8$ 的首项系数恰为 $137.8$ 处的两倍。两个系数的具体值仍未确定。由[归一化公式](lean/confidence/SplitCapTail.lean)，从第 137 层起，区间内每个跳点的位置和相对增幅都一样。给图添一条独立的单位边，就能把任一层的反例传到下一层。因此完整猜想等价于[一个阈值等式](lean/confidence/SplitCapStable.lean)
+
+$$
+\min\lbrace T:N_2(T)\ge 2^{137}+1\rbrace=138.
+$$
+
+[证明](../manuscripts/probability/domination.pdf#page=17)先研究满足单位条件的一般集合族。若删去某个子族的公共部分能省下 $j$ 个单位的费用，且该子族保留了至少 $2^{-j}$ 比例的标签，就能把反例降到更低一层。对无法再降层的反例，比较不同遗漏频率的点所需的总权重，可证层数至多为 $137$。对图还要证明[删除公共部分保留最优性](lean/confidence/SplitWidthGraph.lean)。一般集合族的命题蕴含图的猜想，反向推论尚不清楚。
+
+**从最优点覆盖数推断图的结构。** 在同一张正权图中，设最小测试费用至少为 $T$，权重正好为 $T$ 的点覆盖有 $n$ 个。用 $\rho$ 表示把图改成若干完全二部图与孤立点所需的[最小编辑代价](rank-two.md#near-equality)，其中也计入两侧权重偏离一的代价。[定理 I](../manuscripts/probability/confidence.pdf#page=75) 给出
+
+$$
+n\le 2^{T-\rho/72}.
+$$
+
+例如，费用为 $m+0.001$ 时，如果有至少 $2^m$ 个最优点覆盖，[编辑代价](lean/confidence/CountLaw.lean)至多为 $0.072$，与 $m$ 多大无关。这也能控制[每个正时间的避边概率](lean/confidence/CountTransfer.lean)。反过来，即使编辑代价任意小，最优点覆盖数也可能只有上界的一半。把一条单位边的一端稍微加重，就只剩另一端是最优选择。
+
+**独立集计数。** 设独立集外的每个点都至少有 $k$ 个邻点在集合内。对于 $k\le5$，若最多允许漏掉 $d$ 个点，则在所有简单图中，这类独立集的[最大个数](domination.md)恰为 $2^{\lfloor d/k\rfloor}$。例如 $k=5,d=14$ 时，两个不相交的完全二部图 $K_{5,5}$ 各选一侧，给出四种选择。任意大图也给不出第五种。固定 $k$ 后，所有 $d$ 上的公式都能归结为[有限检验](../manuscripts/probability/domination.pdf#page=14)。若能对无界多个 $k$ 证明检验通过，就能[推出实权完整谱](lean/confidence/SplitUniversal.lean)。目前缺少这一步。另一个问题固定全图点数 $N$，此时对每个正整数 $k$ 都有[上界](lean/confidence/SplitDominating.lean) $1.79^{N/k}$。
+
+**一般秩的临界窗。** 把权重小于一的点称作轻点。若每条边至多含 $d$ 个轻点，记秩至多 $r$、费用至少 $T$ 时加权避边概率的上确界为 $M_{r,d}(T,t)$。当 $1\le d\le r$ 且 $0\lt T\le1$、 $t\gt0$ 时，[精确降秩公式](../manuscripts/probability/confidence.pdf#page=73)为
+
+$$
+1-M_{r,d}(T,t)=(1-e^{-t})^{r-d}(1-A_d(T,t)).
+$$
+
+令 $t=\ln r+c$，允许 $T$ 随 $r$ 变化且 $e^{-tT}\to x$。对固定的 $d$，[上确界趋于](lean/confidence/HeavyProfile.lean) $1-\exp(-e^{-c})(1-x)$。例如固定正预算时 $x=0$，预算为 $\lambda/t$ 时 $x=e^{-\lambda}$。结论也允许 $d$ 在[误差界](lean/confidence/HeavyWindow.lean)规定的范围内增长。取 $d=r$ 时公式两边相同，无限制情形仍然开放。若每条边至多含一个轻点，则对所有非负整数预算 $m$，还能给出[精确最大值](lean/confidence/HeavyExact.lean) $[1-(1-e^{-t})^r]^m$。
+
 **秩二的有限时间精确值。** 允许单点边和二元边，按 $p=tq$ 独立采样，对有限图与公共价格 $q$ 一起取上确界。固定任意 $t\gt0$，无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，每个非负整数门槛 $m$ 都满足
 
 $$
@@ -306,6 +340,14 @@ $$
 其中 $c(t)$ 在任一正的闭有界时间区间上都有正下界。若某个正时间的对数差额很小，则[所有有界正时间](lean/ranktwo/RepairTransfer.lean)的对数差额也小。对普通采样，固定 $t$ 且 $0\lt p=tq\le1/2$ 时，[对数差额](lean/ranktwo/RepairOrdinary.lean)与 $\rho+q\tau_q(H)$ 同阶。即使图的结构已经达到等号条件，有限的采样价格仍会带来损失。
 
 [对数差额上界中的最优系数](lean/ranktwo/RateUpperOrder.lean)介于 $(t+t^2)/45$ 和 $t^2+4t$ 之间。当 $t$ 很小时，单个强制顶点就能说明一次项不可省。当 $t$ 很大时，取一条两端权重都是 $1/t$ 的边，便可说明二次项不可省。
+
+把对所有正权图都成立的最大下界系数记为 $L(t)$。当 $0\lt t\le1$ 时，[双向估计](lean/ranktwo/RateOrder.lean)给出
+
+$$
+\frac{e^{-8}}{3072000000000}t^6\le L(t)\le\frac{t^6}{18}.
+$$
+
+因此六次方无法统一改成更小的幂。左侧来自对短时间区间内加权度数的控制。右侧需要构造一族[由字符串定义的图](../manuscripts/probability/rank-two.pdf#page=36)，在修复费用很高的同时，让对数差额保持足够小。两个常数相距很远，最优首项常数仍未知。
 
 **秩二的避让乘数。** 在 Campos–Cheng 的密度条件 $\tau_q(H)\ge4\delta qN$ 下，记 $\kappa$ 为 $p\ge\kappa q$ 中的整个乘数。秩至多二时，避让估计对所有实例成立，当且仅当 $\kappa$ 不小于方程 $4g(\kappa)=\kappa$ 的唯一正根。该根[严格位于](lean/ranktwo/EdgeCritical.lean) $0.33105960$ 与 $0.33105961$ 之间。[只检验任意小价格](lean/ranktwo/EdgeCutoff.lean)也得到相同门槛。[一般秩的结果](erasure.md)给出对数阶，尚未确定所有秩的最优乘数。
 

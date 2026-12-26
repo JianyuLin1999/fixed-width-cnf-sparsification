@@ -1,7 +1,9 @@
 rank 2 vertices 5 labelled 1450 orbits 53 weighted representatives 12879
 mixed strictly cheaper 726 compressed 12153 multiple pure optima 2987 max multiplicity 6
+light vertices {'fractional': 1149, 'nested': 9230, 'power': 9230, 'strict': 6195, 'two': 1867}
 rank 3 vertices 5 labelled 6893 orbits 179 weighted representatives 43497
 mixed strictly cheaper 4372 compressed 39125 multiple pure optima 11296 max multiplicity 10
+light vertices {'fractional': 2879, 'nested': 66367, 'power': 25506, 'strict': 27976, 'two': 7774}
 rank 3 moving prices 67 exact rational comparisons
 rank 3 private and shared profiles 27 all orders 6
 rank 4 moving prices 67 exact rational comparisons
@@ -23,7 +25,9 @@ nine opposite refinements 16
 nine one block 1024 triple families
 nine two blocks 4096 pairs of triple families
 integer graph cases 6147 full count 286 positive price 43
+joint exponent restrictions 29760 row drops 80740
 trace tests 183144 cyclic intersections 40824
 row families 1984 unequal costs 1786 largest ordered pairs 11208 no complementary pair 43
 integer intervals 153 through price 76/9
+simple graphs 33868 complement tests 1408366 order tests with at least two sets 35574
 PASS

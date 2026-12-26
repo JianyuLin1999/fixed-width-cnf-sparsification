@@ -113,7 +113,7 @@ On a triangle of unit weights, however, the maximum packing mass is $3/2$, where
 
 \parhead{Relation to independent-set bounds.} The sharp regular graph bounds of Kahn and \href{https://arxiv.org/abs/0909.3354}{Zhao} and the irregular graph theorem of \href{https://arxiv.org/pdf/1805.04021\#page=3}{Sah, Sawhney, Stoner and Zhao, Theorem 1.5}, compare to complete bipartite graphs using degrees. On the unit triangle their degree bound is the legal probability for $K_{2,2}$ raised to the power $3/4$, again of rate $3/2$. In the other direction, on $K_{2,2}$ with unit vertex weights the degree bound is exact, whereas (1) is strict.
 
-\parhead{Plan.} At a hypothetical failure of (1), induction controls the probability of missing every set of vertices. A second estimate compares samples that meet a neighbourhood to those that miss it. Together they pay for changes to an integral cover. To prove (3) we retain the surplus and convert it to distance from an integer by rounding the spectrum of a weighted adjacency matrix. For Theorem C we use the same surplus to construct disjoint bipartite blocks directly.
+\parhead{Plan.} At a hypothetical failure of (1), induction controls the probability of missing every set of vertices. A second estimate compares samples that meet a neighbourhood to those that miss it. Together they pay for changes to an integral cover. To prove (3) we retain the surplus and convert it to distance from an integer by rounding the spectrum of a weighted adjacency matrix. For Theorem C we use the surplus to construct bipartite blocks. Theorem D gives the optimal order of the lower coefficient at short times.
 
 \ep{The test prices also occur in the expectation-threshold problem. See \href{https://arxiv.org/abs/2203.17207}{Park and Pham} and the avoidance question in \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3}.}
 
@@ -731,7 +731,7 @@ The middle term charges twice the product of the endpoint weights for each added
    \boxed{\quad c_-(t)\rho\le D(t)-g(t)\tau\le c_+(t)\rho,\qquad
                c_+(t)=t^2+4t.\quad}
 \]
-The constants can be chosen uniformly on each compact subinterval of $(0,\infty)$. Sections 32--34 give explicit coefficients, transfer between times and the correction for ordinary sampling.
+The constants can be chosen uniformly on each compact subinterval of $(0,\infty)$. Sections 32--34 give explicit bounds and the correction for ordinary sampling. By Theorem D in Section 35, the largest lower coefficient has order $t^6$ at zero.
 
 In particular, $Z(t)\ge e^{-\delta}e^{-g(t)\tau}$ gives a deletion and partition of total cost at most $\delta/c_-(t)$. Any such edit also bounds the deficit at every other positive time. For a threshold $T\le\tau$, add $g(t)(\tau-T)$ to all three terms in the inequality.
 
@@ -1058,6 +1058,184 @@ Thus $E$ is comparable to $\rho+q\tau$ with constants depending only on $t$. Eve
 \ep{See \prooflink{RepairClock}{Edit.actual\_law}, \prooflink{RepairCoarse}{Edit.coarse\_cover} and \prooflink{RepairOrdinary}{Edit.ordinary\_stability, Edit.small\_draws}.}
 
 \newpage
+\section{35. The optimal lower coefficient at short times}
+
+Let $L(t)$ be the infimum of $(D(t)-g(t)\tau)/\rho$ over all finite weighted instances with $\rho>0$. By Theorem C the deficit vanishes at $\rho=0$, so $L(t)$ is the largest valid lower coefficient.
+
+\parhead{Theorem D.} For $0<t\le1$,
+\[
+       \boxed{\quad \frac{e^{-8}}{3\,072\,000\,000\,000}\,t^6
+                      \le L(t)\le\frac{t^6}{18}.\quad}
+\]
+The best upper coefficient has order $t$ at zero by Section 33.
+
+\parhead{Lower bound.} For every $T\le\tau$ run the induction of Section 31 on $[a,t]$ with $K=2/t$, $a=1/K$. At time $s$ in this interval take
+\[
+ \eta=\frac1{100000K^2},\quad \xi_0=\frac{e^{-8}}{2K^2},\quad
+ \mu=\frac{\eta\xi_0}{8\cdot30000K},\quad \varepsilon=\mu(s-a).
+\]
+Then $\varepsilon\le\mu\le\eta/(512K^3)\le1/(4K)$. At a descent the argument of Section 19 excludes singletons. It gives $d\le2$ since $d_*(s)\le3/2$ and any excess satisfies $d-d_*(s)\le\eta(d-1)/16$.
+
+In Section 17 the union of the four neighbourhoods now weighs at most eight. Hence the exponential factor there is at least $e^{-8}$, and $s\ge1/K$ gives (22) with $\xi_0$. Section 32 therefore gives
+\[
+ 2T+\eta\xi_0\defect/8\le (2+c)D'(s)+4K\varepsilon\mathcal D.
+\]
+Lemma 3 gives $P_2=13440$, $Q_2=146$ and $(2+K)P_2+4KQ_2\le30000K$. As $c=1/(e^s-1)\le K$, this forces $D'(s)\ge 2T/(2+c)+\mu\rho$, contradicting descent. At $T=\tau$ this gives the coefficient $\mu(t-a)=e^{-8}/(48\,000\,000\,000K^6)$, as claimed.
+
+\ep{See \prooflink{RateSmall}{Edit.Control.short\_degree}, \prooflink{RateMark}{Edit.short\_mean}, \prooflink{RateSpeed}{Edit.short\_speed} and \prooflink{RateSixth}{Edit.sixth\_lower}.}
+
+\newpage
+\section{36. A graph defined by words}
+
+To bound $L(t)$ from above we need a graph with large edit cost and many legal samples. We will make the weight of edges between any two sets nearly proportional to the product of their weights. The graph also permits an explicit count of ways to extend a legal set.
+
+Fix integers $r\ge4$ and $n\ge1$. In each class $i\in\{1,\ldots,n\}$ put one vertex $(i,x)$ for each word $x\in\{0,\ldots,r-1\}^n$. Give every vertex weight $W/(nr^n)$, where $W>0$ is the total weight. There are no edges within a class. For $i<j$ use the rule
+\[
+                      (i,x)\sim(j,y)\quad\Longleftrightarrow\quad x_j=0 .
+\]
+Each vertex is therefore adjacent to all or none of the vertices in each later class.
+
+\parhead{Rectangle estimate.} For the ordered mass of Section 25 and any $A,B$, even overlapping,
+\[
+       \left|m(A,B)-w(A)w(B)/r\right|\le\delta,\qquad
+                       \delta=3W^2/\sqrt n .
+\]
+Write $b_j$ for the weight of $B$ in class $j$. In the part of the sum with $i<j$, the error from replacing adjacency by $1/r$ is
+\[
+ \frac Wn\sum_i\EE_x\left[\1_{\{(i,x)\in A\}}
+                  \sum_{j>i} b_j(\1_{\{x_j=0\}}-1/r)\right].
+\]
+For a uniform word the centred indicators are independent. The inner sum has second moment at most $\sum_j b_j^2\le W^2/n$. Cauchy--Schwarz bounds the total error by $W^2/\sqrt n$. For $i>j$ interchange $A$ and $B$ to get the same bound. For equal indices the omitted prediction is at most $n(W/n)^2/r$. This proves the estimate.
+
+\ep{See \prooflink{RateDesignGraph}{Design.edge\_iff}, \prooflink{RateDesignVariance}{Design.variance} and \prooflink{RateDesignRectangle}{Design.discrepancy}.}
+
+\newpage
+\section{37. What a cover or an edit must pay}
+
+Take $n$ large enough that $\delta\le 1/16$. For these graphs,
+\[
+             \tau\ge W-r/2-\delta/2,\qquad
+             \rho\ge W-r/4-\delta.
+\]
+The difference between the two bounds comes from the factor two in the charge for changing a pair.
+
+\parhead{Covers.} Let $U$ be the vertices that were not purchased and write $v=w(U)$. Every pair in $H[U]$ must be purchased. Section 36 gives the lower bound
+\[
+ W-v+\tfrac12m(U)\ge W-r/2+\frac{(v-r)^2}{2r}-\delta/2.
+\]
+
+\parhead{Edits.} After any deletion, isolating all surviving vertices is optimal. Indeed, installing a block with sides $A,B$ of weights $a,b$ changes the cost of isolation by
+\[
+                    2ab+\phi(a,b)-4m(A,B).
+\]
+Charges between different parts do not change. We show the displayed difference is nonnegative for each block separately.
+
+If $ab\le1/4$, use $m(A,B)\le ab$ and
+\[
+           4ab\le 2\sqrt{ab}\le a+b\le 2ab+\phi(a,b),
+\]
+where the last inequality follows from $|1-z|\ge1-z$ in the definition of $\phi$. If $ab\ge1/4$, the rectangle estimate gives instead
+\[
+              4m(A,B)\le 4ab/r+4\delta\le ab+1/4\le2ab.
+\]
+For any surviving set $U$ the minimum cost including deletion is therefore $W-v+m(U)$. This is at least
+\[
+                   W-r/4+\frac{(v-r/2)^2}{r}-\delta ,
+\]
+which proves the second bound.
+
+\ep{See \prooflink{RateDesignPenalty}{Design.Flat.clear\_bound}, \prooflink{RateDesignBound}{Design.Flat.costly} and \prooflink{RateDesignPrices}{Design.prices\_at}.}
+
+\newpage
+\section{38. Counting legal extensions}
+
+Fix $0\le p\le1$ and write $h=1/(r-1)$. For real $a$, let $F_j(a)$ be the sum of $(pe^a/r^n)^{|X|}$ over legal sets $X$ in the last $j$ classes. Then $F_0(a)=1$ and
+\[
+                   F_{j+1}(a)\ge F_j(a)+pe^a F_j(a-h).
+\]
+Indeed, either keep $X$ or add one word in the preceding class. The word must be nonzero in the coordinate of every occupied class. If there are $\ell$ such classes it has
+\[
+          r^n(1-1/r)^\ell\ge r^n e^{-h|X|}
+\]
+choices since $\log(1+h)\le h$ and $\ell\le|X|$. The added vertex and the original set are recoverable from the extension.
+
+\parhead{Exponential estimate.} Put
+\[
+       T_j(a)=pj(a+1-p)-hp^2j(j-1)/2 .
+\]
+We claim that $F_j(a)\ge e^{T_j(a)}$ for all real $a$. The claim holds for $j=0$. For $x=a-hpj$ the induction hypothesis in the recurrence gives $F_{j+1}(a)\ge e^{T_j(a)}(1+pe^x)$. Convexity gives
+\[
+           e^{p(x+1-p)}\le(1-p)e^p+pe^x\le1+pe^x
+\]
+since $1-p\le e^{-p}$. The exponent on the left is $T_{j+1}(a)-T_j(a)$, proving the induction.
+
+For $t>0$ choose $p,a$ with $tW=npe^a$. The probability of a particular legal set $X$ is $e^{-tW}$ times the product of the odds $e^{tw_i}-1$ over $i\in X$. Each factor is at least $tw_i=pe^a/r^n$. Summing shows
+\[
+                Z(t)\ge e^{-tW}F_n(a),\qquad D(t)\le tW-T_n(a).
+\]
+
+\ep{See \prooflink{RateSelections}{Design.extend}, \prooflink{RateSum}{Design.series\_insert}, \prooflink{RateTilt}{Design.tilted} and \prooflink{RateSample}{Design.sample}.}
+
+\newpage
+\section{39. Choosing the total weight}
+
+Fix $t>0$ and abbreviate $b=b(t)$, $g=g(t)$. Take $k>0$ and $a\in\mathbb R$. Set $W=ke^a/t$ and take $n$ so large that $\delta\le1/16$ and $n\ge\max(k,k^2)$. For $p=k/n$, Section 38 gives
+\[
+             T_n(a)\ge k(a+1)-1-\frac{k^2}{2(r-1)}
+\]
+since $kp\le1$. Using the cover bound of Section 37 we obtain
+\[
+ D(t)-g\tau\le k\left(\frac{be^a}{t}-a-1\right)
+       +\frac{k^2}{2(r-1)}+\frac{gr}{2}+1+\frac g{32}.
+\]
+For fixed $k$ the bracket is smallest at $a=\lambda=\log(t/b)>0$, where it equals $-\lambda$. The quadratic in $k$ is then smallest at $k=(r-1)\lambda$. Thus
+\[
+                  W=(r-1)d_*,\qquad d_*=\lambda/b.
+\]
+This is the same $d_*$ as in Lemma 1. In fact the mean weighted degree of the graph is $(1-1/n)W/r$, approaching $d_*$ as $r,n$ grow.
+
+\parhead{Testing a lower coefficient.} Suppose $C\rho\le D(t)-g\tau$ holds universally for some $C\ge0$. Using $\rho\ge W-r/4-1/16$ in the deficit estimate gives
+\[
+ (r-1)\left[C(d_*-1/4)-\frac{g-\lambda^2}{2}\right]
+                \le 1+\frac{17g}{32}+\frac{5C}{16}.
+\]
+We may take $r$ arbitrarily large, choosing a finite $n$ anew for each $r$. Thus $C(d_*-1/4)\le(g-\lambda^2)/2$. Since $d_*\ge1$ by (16),
+\[
+                          C\le\tfrac23(g-\lambda^2).
+\]
+
+\ep{See \prooflink{RateDesignTilt}{Design.sampled\_loss}, \prooflink{RateDesignTest}{Design.ValidLower.finite} and \prooflink{RateDesignCoefficient}{Design.coefficient\_sharp}.}
+
+\newpage
+\section{40. The cancellation at sixth order}
+
+By (16) both $g=t-b$ and $\lambda^2=\log^2(t/b)$ have order $t^2$ as $t$ tends to zero. To estimate their difference use the midpoint $u=(t+b)/2$ and put $v=1-e^{-t}$. Since $du/dt=e^t/(2e^t-1)>0$, we may differentiate in $u$, obtaining
+\[
+                 \frac{dv}{du}=1-v^2,\qquad \frac{dg}{du}=2v .
+\]
+Both $v$ and $g$ vanish at the origin. First $0\le v\le u$, so $dv/du\ge1-u^2$. Integrating twice gives
+\[
+             u-u^3/3\le v,\qquad u^2-u^4/6\le g\le u^2 .
+\]
+Hence for $q=g/u^2$ we have $0\le q\le1$ and $1-q\le u^2/6$.
+
+\parhead{The cubic term.} For $s\ge0$,
+\[
+      \log(1+s)\ge 2\frac{s}{2+s}+\frac23\left(\frac{s}{2+s}\right)^3 .
+\]
+The difference vanishes at zero and has derivative $s^4/((1+s)(2+s)^4)$. Take $s=t/b-1$, so $s/(2+s)=g/(2u)=qu/2$. This gives $\lambda\ge qu+q^3u^3/12$. Squaring and retaining the cross term yields
+\[
+ \begin{aligned}
+ g-\lambda^2
+ &\le q(1-q)u^2-q^4u^4/6\\
+ &\le q(1-q^3)u^4/6\le u^6/12\le t^6/12 ,
+ \end{aligned}
+\]
+because $1-q^3\le3(1-q)\le u^2/2$ and $u\le t$. Keeping only $\lambda\ge qu$ would have left an error of order $u^4$. The cubic term accounts for its cancellation. Section 39 now gives $C\le t^6/18$. Taking $C=L(t)$ completes Theorem D.
+
+\ep{See \prooflink{RateMeans}{Design.sat\_lower}, \prooflink{RateBounds}{Design.ratio\_log}, \prooflink{RateCancel}{Design.sixth\_cancel} and \prooflink{RateOrder}{Design.lower\_order}.}
+
+\newpage
 \section{Appendix. A bound using column loads}\label{finite}
 
 Suppose $H$ has only pairs joining two parts, with vertex weights $a_i$ on the left and $b_j$ on the right. Consider flows $f_{ij}\ge0$ supported on the edges, with
@@ -1187,13 +1365,15 @@ The main statements are in the \href{https://github.com/JianyuLin1999/fixed-widt
 
 \parhead{Theorem C.} \prooflink{RepairNormal}{Edit.minimum} gives an optimal deletion and partition. \prooflink{RepairStability}{Edit.stability} compares its cost with the deficit. \prooflink{RepairOrdinary}{Edit.ordinary\_stability} also accounts for the change of sampling law.
 
+\parhead{Theorem D.} \prooflink{RateOrder}{Design.lower\_order} gives both bounds using the descent and the word construction.
+
 \parhead{Independent calculations.} The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/ranktwo.py}{finite check} uses integer powers to test (1) and classify equality for $510{,}976$ labelled weighted systems, each at two intensities. It checks (20) on the systems without singleton edges. It tests (9) for every nonempty downset and every $S$ on four sites, with two weight profiles at two times. It also checks $82{,}944$ four-site systems with weights in $\{1/2,1,3/2\}$. Direct enumeration gives the same cost as the recursive operations of Section 25. At $t=2\log 2$ the check verifies
 \[
         (\log 2)\rho/16\le D(t)-g(t)\tau\le 8(\log 2)\rho
 \]
 on this grid. Theorem C uses different constants for arbitrary weights.
 
-\parhead{Open directions.} Determine $A_2(T,t)$ for noninteger $T$, even at $T=3/2$. How does the best lower coefficient in (3) depend on $t$? How large can one take $c_-(t)$ in Theorem C as $t$ tends to zero or infinity?
+\parhead{Open directions.} Determine $A_2(T,t)$ for noninteger $T$, even at $T=3/2$. How does the best lower coefficient in (3) depend on $t$? Does $L(t)/t^6$ have a limit at zero? What is the order of $L(t)$ at infinity?
 
-\ep{The appendix gives an additional, elementary proof of the column inequality by subdivision using Finner's inequality. The formal proof uses the direct row argument.}
+\ep{The Lean proof of the column inequality uses the direct row argument of the appendix.}
 \end{document}

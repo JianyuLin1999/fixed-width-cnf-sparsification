@@ -1,0 +1,527 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt,headsep=17pt,footskip=.40in]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor,array}
+\definecolor{ink}{HTML}{142D3D}
+\definecolor{accent}{HTML}{116966}
+\definecolor{shade}{HTML}{577281}
+\definecolor{ruleline}{HTML}{BCCFD2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,pdftitle={Counting independent sets with a domination threshold}]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{.18em}\setlength{\parskip}{.15em}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{shade}Counting independent sets\hfil\textsf{GRAPH THEORY}}\vspace{4pt}{\color{ruleline}\hrule height .5pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\footnotesize\color{shade}Domination thresholds\hfil\textsf{\thepage}}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.4ex minus -.2ex}{1.3ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}{.7ex}{\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{draft}
+\setlength{\parskip}{.82em plus .1em minus .1em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.30}\selectfont
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\parhead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\e}{\mathrm e}
+\newcommand{\mass}[1]{w[#1]}
+\newcommand{\footentry}[1]{\vfill{\raggedright\footnotesize\color{shade}\textsf{Lean}\quad#1\par}}
+\newcommand{\prf}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/confidence/#1.lean}{\texttt{#2}}}
+\newcommand{\gkmpv}{\href{https://arxiv.org/pdf/1709.04720\#page=4}{Gerbner, Keszegh, Methuku, Patk\'os and Vizer}}
+\newcommand{\nag}{\href{https://arxiv.org/abs/1504.03224}{Nagy}}
+
+{\small\color{accent}\textsf{\textbf{GRAPH THEORY}\quad/\quad EXTREMAL SETS}}\par
+{\LARGE\bfseries\color{ink}\raggedright Counting independent sets\\with a domination threshold\par}
+\vspace{5pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
+
+\section{1. Two counting problems}
+
+Fix a positive integer $k$. An independent set $X$ is $k$-dominating if every vertex outside $X$ has at least $k$ neighbors in $X$. How many such sets can a graph have?
+
+\parhead{Theorem 1.} On $N$ vertices the number is at most
+\[
+                               1.79^{N/k}.
+\]
+Write $\zeta_k$ for the limiting $N$th root of the maximum. Following \nag, \gkmpv\ proved that $\lim_{k\to\infty}\zeta_k^k$ exists and is at least $36^{1/9}$. Their Theorem~9 bounds $\zeta_k^k$ by $2.053^{1/(1.053+1/k)}$ for $k\ge3$. The expression increases to about $1.98$ and exceeds $1.79$ from $k=6$ onwards. Theorem~1 leaves a gap to the lower bound.
+
+\parhead{Theorem 2.} If at most $d$ vertices are allowed outside $X$, the maximum over all finite graphs is exactly
+\[
+                              2^{\lfloor d/k\rfloor}
+                           \qquad (1\le k\le5).
+\]
+For any given $k$, whether this formula holds for every $d$ is decidable by a finite test on fewer than $4k^2$ vertices. The lower bound always holds. Take $\lfloor d/k\rfloor$ disjoint copies of $K_{k,k}$ and choose one side of each copy.
+
+Sections~17--22 give a uniform cutoff for real weights. In rank two, $N_2(T+1)=2N_2(T)$ for every $T\ge137$.
+
+\footentry{\prf{SplitDominating}{DominatingIndependent.order}, \prf{SplitGridIndependent}{DominatingIndependent.two, DominatingIndependent.three}, \prf{SplitQuarterDominating}{DominatingIndependent.four}, \prf{SplitFifthBound}{DominatingIndependent.five} and \prf{SplitGridSharp}{dominating\_sharp}.}
+
+\newpage
+\section{2. The unit condition}
+
+Let $C_i$ be distinct subsets of a finite set $W$ with nonnegative point weights $w$. Write $\mass{C}=\sum_{v\in C} w_v$. For each nonempty set $J$ of labels, put
+\[
+ D(J)=\bigcap_{i\in J} C_i,\qquad P_v=\{i\in J:v\notin C_i\}.
+\]
+A \emph{row} on $J$ is a nonempty proper subset $P$ of $J$ equal to some $P_v$. Its defining point need not be unique. Our assumption is
+\[
+          \mass{D(P)\setminus C_i}\ge1
+           \qquad (P\text{ a row on }J,\ i\in J\setminus P).
+\]
+It suffices to check this for the full label set. Restricting the labels can only enlarge the relevant intersection.
+
+\parhead{From graphs to sets.} Give each vertex weight $1/k$. For a family of $k$-dominating independent sets $X_i$, put $C_i=W\setminus X_i$. If $i\notin P_v$, the vertex $v$ has at least $k$ neighbors in $X_i$. None belongs to any $X_j$ with $j\in P_v$, since $v$ belongs to every such $X_j$. These neighbors lie in $D(P_v)\setminus C_i$. The same argument works for a directed neighbor relation.
+
+\parhead{From sets to graphs.} If each weight is an integer multiple of $1/k$, replace each $v$ by $kw_v$ copies. For each label take all copies of the points it omits. Join distinct copies which never occur together in a chosen set. The unit condition supplies $k$ neighbors for the copies of a point that varies across the labels. Points present in every $C_i$ can be discarded first. Section~6 shows why distinct labels remain distinct.
+
+Thus Theorem~1 concerns the weight of the ground set, whereas Theorem~2 concerns the largest weight of an individual $C_i$.
+
+\footentry{\prf{SplitFamily}{Family}, \prf{SplitGridIndependent}{independent\_family, DominatingIndependent.family} and \prf{SplitFiniteRealize}{GridWitness.dominating}.}
+
+\newpage
+\section{3. Two disjoint rows}
+
+Let $n=|J|>1$ and suppose all sets have weight at most $T$. Write
+\[
+ z(J)=T-\mass{D(J)},\qquad
+ x(P)=\mass{D(P)\setminus D(J)}=z(J)-z(P).
+\]
+The points in $D(P)\setminus D(J)$ define precisely the nonempty rows disjoint from $P$, with multiplicities. Call this set of points the pool of $P$. Each outside label belongs to rows in the pool of total weight at least one, so $x(P)\ge1$.
+
+Distinct sets give a row and its pool gives a disjoint row. Choose $P,Q$ maximizing $|P|+|Q|$ among such pairs. Write $a=|P|$, $b=|Q|$, $x=x(P)\le y=x(Q)$, after interchanging if necessary. Each row in the pool of $P$ has size at most $b$, whence
+\[
+                  n\le a+xb .
+\]
+It follows by induction that $n\le2^{z(J)}$. Indeed each side has size at most $2^{z(J)-x}$ and $1+x\le2^x$ for $x\ge1$.
+
+If $i\in J\setminus(P\cup Q)$, every row in the pool of $P$ through $i$ meets $Q$ in a proper subset. A nonempty intersection is a row on $Q$, so costs at least one further unit. If $B$ bounds each side and $M$ bounds each such intersection, counting on $Q$ gives
+\[
+ b\le (x-1)b+M .
+\]
+The rows through $i$ supply weight at least one with contribution at most $\min(b,M)$ per unit. If $M=B/2$, we obtain
+\[
+ n\le2B F(x),\qquad F(x)=\min\{(1+x)/2,\ x-1/4\},
+\]
+using $xb\le(2x-3/2)B$ for $1\le x\le3/2$.
+
+\footentry{\prf{SplitMatch}{Family.oriented}, \prf{SplitCross}{Family.sides}, \prf{SplitLoss}{Family.loss}, \prf{SplitBinary}{Family.binary} and \prf{SplitFactor}{Family.coefficient}.}
+
+\newpage
+\section{4. An order bound from the varying points}
+
+Let $L(J)$ denote the weight of points for which $P_v$ is nonempty and proper. We prove by induction on $n$ that
+\[
+              n\le c^{L(J)},\qquad c=179/100.
+\]
+Only the case $n>1$ needs proof. Write $L=L(J)$, take the pair of Section~3 and let $u$ be the weight of points with $P_v=Q$ exactly.
+
+On passing to $P$, its pool stops varying. On passing to $Q$, its pool and the points of weight $u$ stop varying. These two sets of points are disjoint. Hence
+\[
+       L(P)\le L-x,\qquad L(Q)\le L-y-u\le L-x-u .
+\]
+Write $A=c^{L-x}$. Induction gives $a\le A$ and $b\le A c^{-u}$.
+
+Consider any row $R$ in the pool of $P$. Unless $R=Q$, it cannot contain $Q$, by maximality of $b$. Thus $R\cap Q$ is empty or a row on $Q$. Its size is at most $c^{L(Q)-1}\le A/c$ by induction and the unit cost of a further restriction. Counting incidences on $Q$, separating off the mass $u$, gives
+\[
+                       b\le ub+(x-u)A/c .
+\]
+This estimate does not require an outside label. In particular it still holds if $P,Q$ partition $J$.
+
+Set $v=b/A$. The two bounds say $vc^u\le1$ and $cv(1-u)\le x-u$. Section~5 shows that $1+xv\le c^x$. Consequently
+\[
+                n\le a+xb\le A(1+xv)\le c^L .
+\]
+For graph families $L\le N/k$, proving Theorem~1. Vertices on which all the sets agree have no effect on the estimate.
+
+\footentry{\prf{SplitActive}{Family.lost}, \prf{SplitRecount}{Family.recount} and \prf{SplitDominating}{Family.living\_bound, Family.ground\_bound}.}
+
+\newpage
+\section{5. The scalar inequality}
+
+Suppose $x\ge1$, $u,v\ge0$, $vc^u\le1$ and $cv(1-u)\le x-u$. We give rational details of the estimate $1+xv\le c^x$. The tangent inequality for the exponential gives
+\[
+       c^x\ge \tfrac{12}5(1+0.5818x-0.877)=:L(x).
+\]
+Here $\ln c\ge0.5818$ and $\ln(12/5)\le0.877$. For instance use $0.69314718<\ln2<0.69314719$ and $\ln(1+s)\le s$ with
+\[
+   2/c\le(1+5567/800000)^{16},\qquad
+   6/5\le(1+1147/100000)^{16}.
+\]
+For $x\ge1.78$ use $v\le1$ and $1+x\le L(x)$. For $cv\le1$ use $1+x/c\le L(x)$ on $x\ge1$.
+
+Otherwise put $d=0.58$. Then
+\[
+        v(1+du)\le1,\qquad cv-x\le(cv-1)u.
+\]
+Multiplying the second inequality by $dv$ and using the first gives $P_x(xv)\le0$, where
+\[
+       P_x(B)=c(1+d)B^2-x(1+c+dx)B+x^2 .
+\]
+For $1\le x\le1.78$ set $B_0=1.4x-0.712$. Direct expansion gives $P_x(B_0)>0$. To check the sign, put $s=(x-1)/0.78$. In the basis $\binom3j s^j(1-s)^{3-j}$, $0\le j\le3$, the coefficients exceed $0.020,0.023,0.151,0.018$, respectively. The derivative in $B$ at $B_0$ is a concave quadratic in $x$, positive at both endpoints. Hence $xv\le B_0$ and $1+B_0\le L(x)$.
+
+\footentry{\prf{SplitRadix}{radix\_tangent}, \prf{SplitQuadratic}{test\_positive, test\_increasing, test\_nonpos} and \prf{SplitCharge}{branch\_ratio, branch\_cost}.}
+
+\newpage
+\section{6. Unit differences and strict separation}
+
+\parhead{Grid bound.} Let $m\ge0$, $k\ge1$ be integers. Suppose all vertex weights are nonnegative integer multiples of $1/k$. For $k=2,3,4,5$ we prove that $T<m+1$ implies $n\le2^m$. Put $s=1-1/k$. All set weights belong to this grid, so we can lower the cap to $m+s$ if needed. It suffices to show that $z(J)\le m+s$ implies $n\le2^m$.
+
+\parhead{A partition from two labels.} Every directed difference $C_i\setminus C_j$ for $i\ne j$ weighs at least one. Indeed, one difference is nonempty by distinctness. A point in it gives a singleton row on the two labels, forcing the opposite difference to weigh at least one. The same argument then applies in reverse.
+
+Suppose $A=C_i\setminus C_j$ weighs exactly one and write $B=C_j\setminus C_i$. Partition $J$ according as $C_h$ contains $B$ or misses some point of $B$. Both classes are nonempty. In the latter class take $v\in B\setminus C_h$. Its row $R$ contains $i,h$ and excludes $j$. Thus $D(R)\setminus C_j$ is a subset of $A$ weighing at least one, hence of full weight in $A$. Every such $C_h$ contains all points of positive weight in $A$.
+
+In each class the intersection therefore gains at least one over $D(J)$, since both $A$ and $B$ avoid $D(J)$. Both budgets drop by at least one. This case is impossible for $m=0$, and otherwise two applications at level $m-1$ suffice by induction on $n$.
+
+\parhead{Separation.} It remains to handle separated families, those with all directed differences weighing strictly more than one. This property passes to every subfamily. In particular $z\le1$ forces $n\le1$.
+
+\footentry{\prf{SplitGridUnit}{directed, unit\_split}, \prf{SplitGridCut}{Separated, cut\_base} and \prf{SplitGridBound}{grid}.}
+
+\newpage
+\section{7. Halves and thirds}
+
+For $k=2,3$ we prove two bounds simultaneously for separated families by induction on $n$. The auxiliary bound at integer budgets will control the step just below the next integer. In the following display the first holds for $m\ge0$ and the second for $m\ge1$.
+\[
+ z\le m+s\ \Longrightarrow\ n\le2^m,\qquad
+ z\le m\ \Longrightarrow\ n\le\tfrac34\,2^m.
+\]
+We may assume $n>1$. Thus $z>1$. Choose $P,Q$ as before. Both budgets are at most $z-x$ and we use $n\le a+xb$.
+
+\parhead{Integer budget.} For $z\le m$ we have $m\ge2$. If $x=1$, then $n\le a+b$ and the second bound at $m-1$ suffices. If $1<x<2$, the grid gives $x\ge2-s$. The first bound at $m-2$ gives $a,b\le2^{m-2}$, so $n\le3\cdot2^{m-2}$. For $x\ge2$ use $n\le(1+x)2^{z-x}\le3\cdot2^{m-2}$.
+
+\parhead{Budget $m+s$.} If $P,Q$ partition $J$, add the first bounds at level $m-1$. Otherwise $a,b\le L=2^{m-1}$ and $(2-x)b\le L/2$ by the outside label estimate at level $m-2$. A negative level here means a negative budget and an empty trace. For $x\le4/3$ we have $xb\le xL/(4-2x)\le L$, giving the desired bound.
+
+The only remaining value below two is $x=1+s$, namely $3/2$ or $5/3$ on the respective grids. Both budgets are at most $m-1$. If $m=1$ then $a,b\le1$ and $n<3$. Otherwise $n\le(8/3)(3/4)2^{m-1}=2^m$.
+
+For $2\le x\le3$ we necessarily have $m\ge2$. Both sizes are at most $2^{m-2}$ by the first bound, so $n\le4\cdot2^{m-2}$. For $x\ge3$, monotonicity gives $n\le4\cdot2^{m+s-3}<2^m$.
+
+\footentry{\prf{SplitGridCut}{grid\_cut}, \prf{SplitGridStep}{grid\_small, grid\_middle, grid\_large} and \prf{SplitGridCosts}{Family.half, Family.third}.}
+
+\newpage
+\section{8. Pairs of omissions on the quarter grid}
+
+Assume separation and $k=4$. For $z<2$ every row is a singleton since its budget is below one. Hence $n\le1+x<3$ if $n>1$. Thus for $z<3$ every row has size at most two. If $n\ge4$ some pair is a row, since otherwise $n\le1+x<4$.
+
+\parhead{Pair weights.} Write $p_{ij}$ for the weight of points whose row is exactly $\{i,j\}$. Continue to assume $z<3$. For a pair row $R$, the set $D(R)\setminus D(J)$ has weight $c\le z-5/4$ by separation. For two distinct labels $i,j$ outside $R$, each omits weight at least one in this set. Their common omissions have row exactly $\{i,j\}$, so
+\[
+                      p_{ij}\ge2-c\ge13/4-z.
+\]
+In particular every pair disjoint from a pair row is a row.
+
+\parhead{Three initial bounds.} We claim $n\le2,3,4$ at $z\le2,9/4,11/4$, respectively. At $z\le2$ a pair row would require $1\le c\le3/4$. Three labels would give two disjoint differences from the same set, costing at least $5/2$ outside $D(J)$.
+
+At $z\le9/4$, given three labels, the two differences from one set must overlap, so every pair is a row. With four labels $i,j,h,l$ we get $p_{jh},p_{jl}\ge1$ by the opposite pairs. They count disjoint parts of $C_i\setminus C_j$, which weighs at most $z-1\le5/4$ since $\{i,j\}$ is a row.
+
+At $z\le11/4$, suppose $n\ge5$. Choose a pair row $\{i,j\}$ and three other labels. The cost $c$ of this pair satisfies $2c\ge n-2$ by counting omissions. For each of the three labels $h$, the two remaining ones form a row disjoint from $\{j,h\}$, so $p_{jh}\ge1/2$. These three disjoint parts of $C_i\setminus C_j$ cost at least $3/2$, yet $\mass{C_i\setminus C_j}\le z-c\le5/4$.
+
+\footentry{\prf{SplitQuarterOverlap}{pair\_common}, \prf{SplitQuarterLevels}{quarter\_three}, \prf{SplitQuarterFour}{quarter\_four} and \prf{SplitQuarterFive}{quarter\_five}.}
+
+\newpage
+\section{9. Three bounds on the quarter grid}
+
+For separated families we prove by induction on $n$ that
+\[
+ z\le m+t\ \Longrightarrow\ n\le C\,2^m,\qquad
+ (t,C)=(0,11/16),\ (1/4,3/4),\ (3/4,1),
+\]
+starting at $m=1,2,0$ respectively. Section~8 and separation settle $m\le2$. Take $m\ge3$, $n>1$ and write $L=2^m$. If $x=1$, add the bounds for the same $t$ at $m-1$. If $x\ge3$, use $n/L\le(1+x)2^{t-x}\le2^{t-1}$, which suffices in all three cases.
+
+\parhead{The two lower budgets.} For $2+t\le x<3$ both sides have size at most $(11/16)L/4$ by the integer bound at $m-2$. For $5/4+t\le x<2+t$ both have size at most $L/4$ by the highest budget at $m-2$. In this latter range the grid gives $1+x\le11/4$ for $t=0$ and $1+x\le3$ for $t=1/4$. In both ranges apply $n\le a+xb$.
+
+Only $t=1/4$, $x=5/4$ remains. The integer bound at $m-1$ gives $a,b\le B=(11/16)L/2$. A partition suffices. With an outside label we have $(3/4)b\le B/2$ by the integer bound at $m-2$. Hence $n\le B+(5/4)(2B/3)<3L/4$.
+
+\parhead{The highest budget.} At $x=5/4$, add the bounds if the rows form a partition. Otherwise the bounds at $m-1,m-2$ are $L/2,L/4$, giving $n\le L F(5/4)=L$. For $x=3/2$ and $7/4$ the respective bounds on $a,b$ are $(3/4)L/2$ and $(11/16)L/2$. Multiplying by $1+x$ gives at most $L$ in each case. For $2\le x<3$ use $a,b\le L/4$.
+
+For $k=1,2,3,4$ consider independent sets missing at most $d$ vertices, with at least $k$ neighbors in the set for each missed vertex. Their complements at weight $1/k$ satisfy the unit condition by these neighbors, so $n\le2^{\lfloor d/k\rfloor}$. For $k=1$ use the half grid, which includes every integer.
+
+\footentry{\prf{SplitQuarterInteger}{quarter\_int}, \prf{SplitQuarterLower}{quarter\_low}, \prf{SplitQuarterUpper}{quarter\_upper} and \prf{SplitQuarterBound}{quarter}.}
+
+\newpage
+\section{10. Excluding five labels below budget three}
+
+\parhead{A real-weight bound.} For any unit family, $z<3$ implies $n\le4$. No separation or grid is required here. For $z<2$ all rows are singletons, giving $n\le1+x<3$ when $n>1$. Thus for $z<3$ every row has size at most two, and for $n\ge5$ some pair must be a row, since otherwise $n\le1+x<4$. For such a pair $\{i,j\}$ write $c_{ij}$ for its cost. Since $\mass{C_i\setminus C_j}\ge1$, we have $c_{ij}\le z-1<2$. Any two labels outside this pair each omit at least one unit in $D(\{i,j\})\setminus D(J)$ and so omit a common point. Thus every disjoint pair is a row as well.
+
+\parhead{Three pairs through one label.} With at least five labels every pair is now a row, since two intersecting pairs admit a common disjoint pair. In fact three rows $\{i,j\},\{i,h\},\{i,l\}$ already force a contradiction. In $C_i\setminus C_h$ we count one unit in $D(\{i,j\})\setminus C_h$, and at least $2-c_{il}$ further units omitted by both $j,h$ in $D(\{i,l\})$. These contributions are disjoint because the first lies in $C_j$ and the second avoids it. Thus
+\[
+     z-c_{ih}\ge \mass{C_i\setminus C_h}\ge 3-c_{il}.
+\]
+Exchange $h,l$ and add to get $z\ge3$.
+
+\parhead{Fifths.} Assume separation and weights in fifths. Every directed difference weighs at least $1.2$. At $z\le2.2$, any two differences from the same set must overlap. With three or more labels this makes every pair a row, so the three pairs argument gives $n\le3$. At $z\le2$ even one pair row is impossible, since its cost is at least one and its remaining budget at least $1.2$. Thus $n\le2$ there.
+
+\footentry{\prf{SplitFiveStar}{star\_bound, four\_below\_three}, \prf{SplitFiveDistance}{three\_below\_twice} and \prf{SplitFifthBase}{fifth\_three}.}
+
+\newpage
+\section{11. The four bounds for fifths}
+
+Induct on $n$ for separated families. We claim $n\le A2^m$ at $z\le m+t$ for
+\[
+ (t,A)=(0,2/3),\quad(.2,3/4),\quad(.4,7/8),\quad(.8,1),
+\]
+starting at $m=1,2,3,0$ respectively. Sections~6 and 10 and the bound for $z<2$ settle $m\le2$. Take $m\ge3$, $n>1$.
+
+\parhead{Cost one.} At $x=1$ add the bounds at $m-1$. Only at $t=.4,m=3$ is this unavailable. If $y\ge1.2$ then $a\le4,b\le3$. Otherwise $n=a+b$ and the projection of Section~12 gives $n\le2^{2.4}<7$.
+
+\parhead{Larger costs.} For $x\ge3$ use $n/2^m\le2^{t-1}\le A$. For $2+t\le x<3$ use the integer bound at $m-2$, giving $n/2^m\le(1+x)/6$. For $1.2+t\le x<2+t$ use the $.8$ bound at $m-2$, giving $n/2^m\le(1+x)/4$. Only $t=0,x=1.8$ needs the $.2$ bound there, or for $m=3$ use $a,b\le2$ to get $n\le5$.
+
+\parhead{Remaining costs.} For $1<x<1.2+t$, use the bound at $m-1$ with offset $t+1-x$ in $n\le a+xb$, except at $t=.8$, $x=1.2,1.4$. For the ordinary cases the largest ratios $n/2^m$ so obtained at $t=.2,.4,.8$ are $11/15,33/40,39/40$ respectively.
+
+In both exceptions a partition suffices by addition. With an outside label use $F(1.2)<1$ for the former. For the latter we have $.6b\le U(m-2+.4)$. At $m=3,4$ the respective bounds on $a$ are $4,7$ and those on the trace are $2,4$. Hence $n\le4+7\cdot2/3<9$ and $n\le7+7\cdot4/3<17$. For $m\ge5$ put $B=(7/8)2^{m-1}$. Then $a\le B$, $.6b\le B/2$, and $n\le13B/6<2^m$.
+
+Section~6 now gives the floor bound for all families on the fifth grid, including $n\le2^{\lfloor d/5\rfloor}$ for independent sets as in Section~9.
+
+\footentry{\prf{SplitFifthMiddle}{fifth\_unit}, \prf{SplitFifthTrace}{fifth\_seven} and \prf{SplitFifthBound}{fifth, five, gridTest\_five}.}
+
+\newpage
+\section{12. A bound for any fixed denominator}
+
+For $k\ge5$ put $\lambda=(2k+1)/(2k+2)$. We claim that every separated family on the grid satisfies
+\[
+      n\le2^{H(z)},\qquad H(t)=\max(t-1,\lambda t).
+\]
+This gives $n\le2^m$ for $z\le m+1-1/k$ as soon as $m\ge2k-1$, since $\lambda(m+1-1/k)\le m$ in this range. The argument uses separation only at a partition with two costs equal to one.
+
+\parhead{Projecting both sides.} Suppose $P,Q$ partition $J$ and $x=y=1$. Delete $D(P)\cup D(Q)$ from every set. The resulting sets weigh at most $z-1$ and remain distinct. Indeed, for two equal images the directed difference before deletion lies in the deleted part outside the second set. The second set contains the intersection on its side, leaving weight at most one. This contradicts separation.
+
+Every positive-weight point of $D(P)\setminus D(J)$ is absent from every label in $Q$, since each must omit weight one there. The same holds with the sides exchanged. For a point still used, its row on $J$ meets both sides. Hence the intersection over that row contains no such positive-weight point. Points of $D(J)$ contribute nothing to any required charge. The condition thus survives deletion, also on subfamilies since restricting a row only enlarges its intersection. The binary bound now gives $n\le2^{z-1}$.
+
+\parhead{Induction.} A singleton satisfies the claim. For $n>1$ use induction on $n$ and put $L=2^{H(z)}$. A proper subfamily of budget at most $z-u$, $u\ge0$, has size at most $L2^{-\lambda u}$ since both slopes of $H$ are at least $\lambda$.
+
+\footentry{\prf{SplitFiniteCore}{pool\_skip, residual\_inj}, \prf{SplitFiniteProject}{project\_bound} and \prf{SplitFiniteCutoff}{separated\_level}.}
+
+\newpage
+\section{13. Closing the induction}
+
+\parhead{A partition with an extra grid step.} If $P,Q$ partition $J$ and the projection case does not apply, $y>1$. Both costs are grid multiples, so $x\ge1$ and $y\ge1+1/k$. Adding the two inductive bounds gives
+\[
+      n/L\le 2^{-\lambda}(1+Y),\qquad Y=2^{-\lambda/k}.
+\]
+To bound this expression by one, put $u=(1-\lambda)\log 2$ and $Z=\e^{-u}$. Then $Y=\e^{-(2+1/k)u}$ and $2Z=2^\lambda$. Since $u\le1/(2k)$ and $Y\ge1/2$,
+\[
+     (1-Z)^2\le u^2\le Yu/k,\qquad Y(1+u/k)\le Z^2.
+\]
+The first estimate uses $1-\e^{-u}\le u$, and the second uses $1+u/k\le\e^{u/k}$. Adding gives $1+Y\le2Z$.
+
+\parhead{An outside label.} Both rows have budget at most $z-x$, so $a,b\le L2^{-\lambda x}$. Each nonempty trace in $Q$ from an outside label has budget at most $z-y-1$. Since $y\ge x$, the incidence estimate for that label gives $(2-x)b\le L2^{-\lambda(x+1)}$. Write $M=L2^{-3\lambda/2}$. Since $\lambda\ge11/12$, we have $2^{-\lambda}\le53/100$ and $2^{3\lambda/2}\ge259/100$, as one checks at $\lambda=11/12$ by raising to powers twelve and eight.
+
+For $x\ge3/2$ the function $(1+x)2^{-\lambda x}$ decreases as $(1+x)\lambda\log2>1$. Hence $n\le(5/2)M<L$. Otherwise the chord bound $2^v\le1+v$ at $v=\lambda(3/2-x)\in[0,1]$ gives
+\[
+       a\le(5/2-x)M,\qquad
+       (2-x)b\le(53/100)(5/2-x)M .
+\]
+Here $(5/2-x)/(2-x)\le2$, so $b\le(106/100)M$. We obtain $n\le a+xb\le(5/2+6x/100)M\le(259/100)M\le L$, completing the induction.
+
+\footentry{\prf{SplitFiniteSlope}{discount\_pair, step\_pair}, \prf{SplitFiniteFactor}{discount\_strict} and \prf{SplitFiniteBound}{discount}.}
+
+\newpage
+\section{14. A finite test for the whole grid}
+
+Suppose the bound fails on the $1/k$ grid. Then $k\ge6$ by Sections~7--11, since the half grid includes the integers. Lower the cap as in Section~6. Choose the least level $m$ admitting a subfamily with $z\le m+1-1/k$ and $n>2^m$, retaining exactly $2^m+1$ labels. Restriction can only lower $z$. Section~6 forces separation and $m\ge1$. Section~12 gives $m\le2k-2$.
+
+Delete the common intersection, unused points and zero weights. Separation and the unit condition persist. Each remaining point is omitted by at most $2^{m-1}$ labels, since its row costs at least one and $m$ is minimal. Replace each point $v$ by $kw_v$ copies with the same incidences. Each resulting set has size at most $d=k(m+1)-1$. Since each copy occurs in more than half the sets, counting incidences gives $N<2d$ copies in total.
+
+\parhead{The test.} For these ranges of $m,N$, look for $2^m+1$ subsets $X$ of $[N]$ with complements of size at most $d$ and every directed difference of size greater than $k$. Join distinct points if no chosen subset contains both. For every $X$ require each point outside it to have at least $k$ neighbors in $X$.
+
+The complements of the copied sets qualify by separation and the unit condition. A point outside $X$ lies in some chosen subset. The unit condition on its row supplies $k$ points in $X$ absent from every subset containing it. Conversely, any such family yields a violation by giving each point weight $1/k$ and taking complements. These sets weigh at most $d/k<m+1$ and the neighbors certify every required charge. This is a finite reduction. For $k=6$ it still allows $N=129$ and $1025$ labels.
+
+\footentry{\prf{SplitFiniteKernel}{finite\_failure}, \prf{SplitFiniteObstruction}{finite\_obstruction} and \prf{SplitFiniteEquivalence}{gridTest\_iff\_assertion}.}
+
+\newpage
+\section{15. From unbounded thresholds to real weights}
+
+There is a useful consequence of the strict inequality $T<m+1$. Consider the following three assertions.
+\begin{enumerate}
+ \item For arbitrary real nonnegative weights, every family satisfying the unit condition with $\mass{C_i}\le T<m+1$ has at most $2^m$ labels.
+ \item For every positive integer $k$ the complement bound of Theorem~2 holds for all simple graphs.
+ \item The finite test succeeds for arbitrarily large positive integers $k$.
+\end{enumerate}
+The first implies the second by Section~2. The finite reduction gives the third from the second.
+
+For the converse let $M=|\bigcup_i C_i|$. Take a successful $k$ so large that $M<k(m+1-T)$, and replace each $w_v$ by $\lceil kw_v\rceil/k$. Each unit inequality is preserved because its left side is a sum of weights of a fixed set. Every set now costs at most $T+M/k<m+1$. The $k$-grid bound gives the assertion. In particular a counterexample for reals would force failure at every sufficiently large integer threshold.
+
+\parhead{Application to minimum covers.} Give each vertex positive weight. A test cover consists of nonempty sets such that each edge contains at least one of them. Its cost is the sum over these tests of the products of their vertex weights. Suppose the minimum cost is $T$. Consider the vertex covers of weight $T$. If a vertex $v$ varies between covers, its neighbors outside any cover containing it weigh at least one. Otherwise replace the singleton $v$ in that cover by the pairs joining it to those neighbors. This strictly lowers the price. The neighbors lie in all covers omitting $v$, so the unit condition holds.
+
+The three equivalent assertions would therefore imply the full graph spectrum $N_2(T)=2^{\lfloor T\rfloor}$. The reverse implication from that spectrum to the unit condition bound is unknown. The tests for $k\le5$ leave the unbounded case open.
+
+\footentry{\prf{SplitAllGrid}{Family.rounded\_family}, \prf{SplitUniversal}{cofinal\_iff, cofinal\_iff\_simple, graph\_of\_cofinal} and \prf{SplitFamily}{of\_optima}.}
+
+\newpage
+\section{16. The weight of the varying points}
+
+\parhead{A joint bound.} Let $V(J)$ be the total weight of points present in some but not all sets of $J$. For all nonnegative real weights we have
+\[
+ n\le2^{H(J)},\qquad H(J)=z-(2z-V(J))/12.
+\]
+In particular the exponent improves on $z$ by one twelfth of the shortfall of $V(J)$ from $2z$ whenever this shortfall is positive. We induct on $n$. For a singleton $H(J)\ge0$. Choose $P,Q$ as in Section~3, with $x\le y$. Write $L=2^{H(J)}$ and $\lambda=11/12$. Let $p,q$ be the weights of points with row exactly $P,Q$, respectively. On restriction to $P$ we lose both the $x$ units becoming common and the $p$ units disappearing. Thus
+\[
+ H(P)\le H(J)-\lambda x-p/12.
+\]
+The same holds for every row. With an outside label this gives $a,b\le L2^{-\lambda x}$ and $(2-x)b\le L2^{-\lambda(x+1)}$. The outside label argument in Section~13 now gives $n\le L$.
+
+\parhead{A partition.} Suppose $a+b>L$. Each size is at most $.53L$ by $2^{-\lambda}<.53$, hence exceeds $.47L$. Thus $x,y<2$ as $2^{-2\lambda}<.29$. Among the $x$ units, weight $q$ has row $Q$. Every other row among these units is a nonempty proper subset of $Q$, so its size is at most $L2^{-\lambda(y+1)}\le.29L$. Counting omissions on $Q$ gives
+\[
+ b\le qb+.29L(x-q),\qquad
+ (1-q)(b-.29L)\le .29L(x-1).
+\]
+Hence $1-q\le2(x-1)$ and likewise $1-p\le2(y-1)$.
+
+Put $u=x-1$, $v=y-1$. Then $2a/L\le2^{-\lambda u+v/6}\le1-\lambda u/2+v/6$, by the chords of $2^t$ on $[-1,0]$ and $[0,1]$. Exchange $u,v$ for $b$ and add. Since $\lambda/2>1/6$ this contradicts $a+b>L$.
+
+\footentry{\prf{SplitSpreadStep}{spread\_drop, spread\_count}, \prf{SplitSpreadSlope}{spread\_pair} and \prf{SplitSpreadBound}{spread}.}
+
+\newpage
+\section{17. Focusing a possible failure}
+
+\parhead{Theorem 3.} For the unit condition with arbitrary nonnegative real weights, the implication
+\[
+                     z(J)<m+1\ \Longrightarrow\ |J|\le2^m
+\]
+holds for all integers $m\ge0$ if it holds for $0\le m\le137$. The cutoff is independent of the weights and of the sizes of the ground set and label set. We make no claim of optimality for $137$.
+
+Suppose there is a failure. One can pass to a subfamily and a possibly lower integer $m$ so that $n>2^m$ and
+\[
+     z(R)\le z(J)-j\quad\Longrightarrow\quad 2^j|R|< n
+\]
+for every nonempty $R\subseteq J$ and every integer $j\ge1$. Indeed start with any failing family. If the implication fails for some $R,j$, replace $J,m$ by $R,m-j$. We have $j\le m$ as $z(R)\ge0$. This preserves the failure and cannot increase $z(J)-m$. The integer level strictly decreases, so this process ends. The cutoff proof below uses only these inequalities and $z(J)<m+1$. By the binary estimate of Section~3, $m<z(J)$.
+
+For a row $P$ put $f_P=|P|/n$, and let $p_P$ be the mass of points with exactly this row. Then $f_P<1/2$. A row is \emph{large} if $f_P>5/12$ and small otherwise. A large row has cost below two. Two distinct large rows intersect in fewer than $n/4$ labels. Indeed if one strictly contains the other then the latter costs at least two, and otherwise any nonempty intersection is a row in a row.
+
+Each large row has at most one disjoint large row. Two such rows would have union of size greater than $(10/12-1/4)n=7n/12$. Write $q_P$ for the mass of this partner, zero when it does not exist. Some label lies outside both, so at least one unit in the pool of $P$ comes from small rows. Thus $x(P)\ge1+q_P$.
+
+\footentry{\prf{SplitWidthMinimal}{focus, row\_half}, \prf{SplitWidthOverlap}{trace\_quarter, opposite\_unique} and \prf{SplitWidthStructure}{largeOpp\_cost}.}
+
+\newpage
+\section{18. Counting small rows in the pools}
+
+Write $z=z(J)$, $S=2z-V(J)$, and let $B,C$ be the total masses of large and small rows, respectively. Averaging the weights of the sets outside their common intersection gives
+\[
+ \sum_P p_P(1-f_P)\le z,\qquad
+ 0\le I_B+I_C:=\sum_P p_P(1-2f_P)\le S ,
+\]
+where $I_B,I_C$ are the corresponding sums on the two classes. Thus
+\[
+         C\le6 I_C,\qquad 2z=B+C+S\le B+7S,\qquad S<12.
+\]
+The last inequality uses Section~16, since $2^m<n$ and $z<m+1$.
+
+\parhead{Two counts.} For a large row $P$ define
+\[
+ b_P=\sum_{\substack{R\text{ small}\\ R\cap P=\varnothing}} p_R f_R,
+ \qquad F=\sum_{P\text{ large}} p_P b_P .
+\]
+Every label outside $P$ receives at least $1-q_P$ in its pool from small rows. Hence $1-q_P\le2b_P$ since $f_P<1/2$. Interchanging the two sums gives
+\[
+       F\le\sum_{R\text{ small}}p_R f_R x(R)\le5I_C.
+\]
+Indeed, if $x(R)<2$, use $f_R\le5/12$. If $x(R)\ge2$, use $f_R<1/4$ by Section~17, and $f_R\le2^{1-x(R)}$ by the binary bound. Since $x\le2^x$ for $x\ge2$, we have $x(R)f_R\le2\le5(1-2f_R)$.
+
+Finally, grouping the disjoint large rows in pairs shows
+\[
+    \sum_{P\text{ large}}p_P(1-p_P)
+      \le\sum_{P\text{ large}}p_P(1-q_P)\le 2F.
+\]
+A pair contributes $(p_P-q_P)^2$ to the difference of the sums, and an unpaired row contributes $p_P^2$.
+
+\footentry{\prf{SplitCapMass}{cost\_balance}, \prf{SplitCapBalance}{minor\_mass}, \prf{SplitSpreadSupply}{supply}, \prf{SplitSpreadCount}{feed\_sum} and \prf{SplitTallBound}{tall\_pair}.}
+
+\newpage
+\section{19. Two estimates for the mass of large rows}
+
+\parhead{When $S$ is large.} For a large row $P$ abbreviate $x=x(P)$, $p=p_P$, $q=q_P$ and $f=f_P$. By Sections~16 and 17,
+\[
+  2^m f<|P|\le 2^{z-S/12-11x/12-p/12}.
+\]
+Use $z<m+1$, $x\ge1+q$ and $-\log_2(2f)\le 2(1-2f)$ for $5/6\le 2f\le1$. The last bound follows by integrating $1/(u\ln2)\le2$ on that interval. Taking logarithms gives
+\[
+           S-1\le11(1-q)+(1-p)+24(1-2f).
+\]
+Multiplying by $p$ and summing over the large rows gives
+\[
+           (S-1)B\le 24 F+24 I_B\le120 S .
+\]
+
+\parhead{When $S$ is small.} Suppose $S\le2$ and there is a large row. Choose a large $P$ minimizing $b_P=M$. Take a label $i$ outside $P$ and its possible partner. The small rows in its pool through $i$ have mass at least one. Their contribution to $I_C$ is at least $1-2M$.
+
+For each large row $Q$ containing $i$, again choose a label outside $Q$ and its possible partner. The small rows in the pool of $Q$ through this label contribute at least $1-2b_Q$ to $I_C$. They all avoid $i$, so the two contributions are disjoint. Therefore
+\[
+                       2-I_C\le2M+2b_Q.
+\]
+Let $D$ be the mass of the large rows containing $i$. Then $D\ge B-z$, since $C_i$ contains all points of the other large rows. Each $b_Q$ is at least $M$. Adding the excess over $M$ from the rows containing $i$ yields
+\[
+             2F\ge2MB+(2-I_C-4M)D .
+\]
+
+\footentry{\prf{SplitTallPrice}{tall\_row}, \prf{SplitCapUpper}{aggregate}, \prf{SplitCapOutside}{second\_witness} and \prf{SplitCapLeast}{minimum\_feed}.}
+
+\newpage
+\section{20. A cutoff for arbitrary real weights}
+
+We finish the small-$S$ estimate. If $4M\ge 2-S$, then $2F\ge 2MB\ge(2-S)(B-z)$ since $B\le2z$. Otherwise, using $I_C\le S$ and $D\ge B-z$ in the last inequality of Section~19 gives
+\[
+ 2F\ge2MB+(2-S-4M)(B-z)\ge(2-S)(B-z).
+\]
+In either case $B\ge2z-7S$ and $F\le5S$ give
+\[
+                     (2-S)(z-7S)\le10S .
+\]
+
+\parhead{Bounding the level.} Suppose $z\ge138$. Then $B\ge2z-7S>0$. If $S\le37/20$, the last display gives a contradiction because
+\[
+             (2-S)(z-7S)\ge(3/20)\cdot125>10S .
+\]
+If $37/20\le S<12$, Section~19 instead gives
+\[
+                    (276-7S)(S-1)\le120S.
+\]
+The left side minus the right side is a concave quadratic, positive at both endpoints. Thus $m<z<138$ as claimed.
+
+\parhead{What is finite.} Deleting the common intersection gives a unit family of cap $z$ with the same number of labels. Thus one can test Theorem~3 at each remaining level $m$ on $2^m+1$ labels. For each possible support of nonconstant rows, assign one nonnegative variable per row. The unit inequalities and the strict bounds on the set weights are linear. Require distinct columns. This gives finitely many real linear feasibility problems, still far too large for direct enumeration.
+
+By Section~15 a positive answer would also settle the complement question for every domination threshold. This argument does not require a choice of common denominator in advance.
+
+\footentry{\prf{SplitCapLower}{low\_side}, \prf{SplitCapBound}{cutoff} and \prf{SplitCapReal}{level\_checks\_iff, level\_checks\_simple}. The last enumeration argument is a consequence of the cutoff. The formal statement gives the reduction in the number of levels.}
+
+\newpage
+\section{21. The first jump above each integer}
+
+Let $N_2(T)$ be the maximum number of vertex covers of weight $T$ in one positive weighted graph with test price at least $T$, allowing singleton edges. Write
+\[
+             b_m=\min\{T:N_2(T)>2^m\}-m .
+\]
+The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/probability/confidence.pdf}{spectrum paper} proves attainment, monotonicity in $T$, and $N_2(m+s)=2^m$ for $0\le s\le4/9$. Thus $b_m>4/9$. Adding a disjoint edge with both weights one doubles the count and raises the price by one. Consequently $b_{m+1}\le b_m\le1$.
+
+\parhead{Theorem 4.} For every $m\ge137$ we have $b_m=b_{137}$. In particular the full integer spectrum is equivalent to $b_{137}=1$.
+
+If $b_m<1$, take an example at $T=m+b_m$ with more than $2^m$ covers. Its labels give a unit family by Section~15. By Sections~17--20 there is a subfamily $R$ with at least $2^\ell+1$ labels for some $\ell\le137$ and
+\[
+         \ell<z(R)=T-\mass{D(R)}\le\ell+b_m .
+\]
+To stay in the graph model we must keep the test price. Delete $D(R)$ and all edges meeting it. The residual covers remain distinct and each weighs $z(R)$. A cheaper test cover of the remaining graph together with the singletons of $D(R)$ would cost less than $T$ in the original graph. This proves $b_{137}\le b_\ell\le b_m$. When $b_m=1$ the same conclusion is immediate. Monotonicity finishes the proof.
+
+The two reductions are different. Theorem~3 concerns all unit families. Theorem~4 applies directly to graph optima even if some unit families cannot occur as such optima. The value of $b_{137}$ is open.
+
+\footentry{\prf{SplitWidthGraph}{count\_restriction, graph\_sub}, \prf{SplitCapJump}{jump\_price, jump\_decreases} and \prf{SplitCapStable}{jump\_stable, stable\_interval, single\_check\_iff}.}
+\newpage
+
+\section{22. Stabilization of the entire profile}
+
+\parhead{Theorem 5.} For every integer $m\ge137$ and $0\le s<1$,
+\[
+ \boxed{\quad N_2(m+1+s)=2N_2(m+s).\quad}
+\]
+Thus $2^{-m}N_2(m+s)$ is the same function of $s$ on every such interval. This statement concerns all increases within the interval.
+
+\parhead{Proof.} Put $t=m+s$. The disjoint unit edge construction gives the lower bound. Suppose some positive weighted graph at price $t+1$ has $n>2N_2(t)$ distinct optimal vertex covers. Take their label family $J$. Since $N_2(t)\ge N_2(m)=2^m$, we have $n>2^{m+1}$ and $z(J)<m+2$.
+
+Consider any nonempty subfamily $R$ with $z(R)\le z(J)-j$ for an integer $j\ge1$. Remove its common intersection as in Section~21. The resulting graph has price $z(R)$ and at least $|R|$ optimal vertex covers. Append $j-1$ disjoint unit edges. This gives at least $2^{j-1}|R|$ optimal vertex covers at a price at most $t$. By monotonicity,
+\[
+                       2^j |R|\le2N_2(t)<n .
+\]
+Thus $J$ itself satisfies all the hypotheses of the cutoff argument of Sections~17--20 at level $m+1$. This forces $m+1\le137$, a contradiction.
+
+\parhead{What remains unknown.} We can realize the exact extremal count for $m+s$ by taking an extremizer at $137+s$ together with $m-137$ unit edges. This gives an existence statement. It does not classify all extremizers. The finite profile at level $137$ might still have additional jumps. Theorem~4 identifies the single threshold that would rule them all out.
+
+\footentry{\prf{SplitCapDouble}{pack\_restriction, above\_double, graph\_double} and \prf{SplitCapTail}{graph\_tail, graph\_profile, all\_levels}.}
+\end{document}

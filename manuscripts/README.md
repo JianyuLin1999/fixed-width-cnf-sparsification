@@ -64,13 +64,19 @@ A simultaneous criterion at every step with bounded omissions. The process and c
 
 ### [The High-Confidence Spectrum of Hypergraph Containment](probability/confidence.pdf)
 
-The integer leading coefficient at every fixed price, a uniform finite optimization for moving prices and two explicit transition laws. For graphs, [Theorem E](probability/confidence.pdf#page=32) gives an interval of length four ninths after every integer and classifies equality. At cost one half, the natural logarithm of inverse failure probability has optimal coefficient two in the sampling ratio.
+The integer leading coefficient at every fixed price, a uniform finite optimization for moving prices and two explicit transition laws. For graphs, [Theorem E](probability/confidence.pdf#page=32) gives an interval of length four ninths after every integer and classifies equality. [Theorem H](probability/confidence.pdf#page=40) proves exact doubling of the leading coefficient on adding one to any price at least $137$. [Theorem I](probability/confidence.pdf#page=75) bounds the distance to unit bipartite blocks from the number of optimal vertex covers. For prices up to one, [Theorem G](probability/confidence.pdf#page=73) reduces the rank to the number of light vertices allowed in each edge. At cost one half, the natural logarithm of inverse failure probability has optimal coefficient two in the sampling ratio.
 
 [TeX](probability/confidence/main.tex) · [Details](../research/confidence.md) · Lean [`Spectrum.all_prices`](../research/lean/confidence/SpectrumEnvelope.lean)
 
+### [Counting Independent Sets with a Domination Threshold](probability/domination.pdf)
+
+A graph on $N$ vertices has at most $1.79^{N/k}$ independent sets that give every outside vertex at least $k$ neighbors inside. With at most $d$ outside vertices, the exact maximum over all graphs is $2^{\lfloor d/k\rfloor}$ for $1\le k\le5$. The complement bound for each fixed $k$ reduces to a finite problem. [Theorem 3](probability/domination.pdf#page=17) bounds the levels needed for real weights independently of the denominator.
+
+[TeX](probability/domination/main.tex) · [Details](../research/domination.md) · Lean [`DominatingIndependent.order`](../research/lean/confidence/SplitDominating.lean) · [`Split.gridTest_five`](../research/lean/confidence/SplitFifthBound.lean) · [`Split.cofinal_iff`](../research/lean/confidence/SplitUniversal.lean) · [`Split.Failure.cutoff`](../research/lean/confidence/SplitCapBound.lean)
+
 ### [Sharp Avoidance Bounds for Graphs at a Given Cover Price](probability/rank-two.pdf)
 
-A sharp inequality at every positive time for arbitrary weighted graphs, the order of the deficit between integer prices, and a [two-sided stability theorem](probability/rank-two.pdf#page=24) in terms of vertex and edge edits. The sharp avoidance multiplier in the density formulation is determined on [page 23](probability/rank-two.pdf#page=23).
+A sharp inequality at every positive time for arbitrary weighted graphs, the order of the deficit between integer prices, and a [two-sided stability theorem](probability/rank-two.pdf#page=24) in terms of vertex and edge edits. The optimal lower coefficient has order $t^6$ by [Theorem D](probability/rank-two.pdf#page=35) as $t$ tends to zero. The sharp avoidance multiplier in the density formulation is determined on [page 23](probability/rank-two.pdf#page=23).
 
 [TeX](probability/rank-two/main.tex) · [Details](../research/rank-two.md) · Lean [`Exact.weighted`](../research/lean/ranktwo/EdgeWeighted.lean) · [`Exact.equality`](../research/lean/ranktwo/EdgeEquality.lean) · [`Exact.integer`](../research/lean/ranktwo/EdgeExact.lean) · [`Gap.order`](../research/lean/ranktwo/BendWorst.lean) · [`Edit.sharp_stability`](../research/lean/ranktwo/RepairStability.lean)
 

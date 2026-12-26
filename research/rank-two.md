@@ -28,6 +28,23 @@ $$
 c(t)\rho\le -\ln Z_H(t)-g(t)\tau_w(H)\le(t^2+4t)\rho.
 $$
 
+One can also start from the number $n$ of vertex covers of weight $T$ when every test cover costs at least $T$. By [Theorem I of the spectrum paper](../manuscripts/probability/confidence.pdf#page=75),
+
+$$
+n\ge 2^{T-\delta}\quad\Longrightarrow\quad
+\rho\le 72\delta,\qquad -\ln Z_H(t)-g(t)T\le 72(t^2+4t)\delta.
+$$
+
+The [edit bound](lean/confidence/CountLaw.lean) does not depend on $T$ or graph size. For instance, at price $m+s$, at least $2^m$ such covers imply $\rho\le72s$ even when $m$ is large. The [probability estimate](lean/confidence/CountTransfer.lean) holds simultaneously for all positive times.
+
+Let $L(t)$ be the largest lower coefficient valid for every weighted graph. Equivalently, take the infimum of the deficit divided by $\rho$ over graphs with $\rho\gt0$. [Theorem D](../manuscripts/probability/rank-two.pdf#page=35) determines its order for $0\lt t\le1$.
+
+$$
+\frac{e^{-8}}{3072000000000}t^6\le L(t)\le\frac{t^6}{18}.
+$$
+
+The [lower estimate](lean/ranktwo/RateSixth.lean) uses the descent on the interval from $t/2$ to $t$, where the relevant weighted degrees are bounded by two. To see why a lower power cannot work uniformly, [construct graphs from words](lean/ranktwo/RateDesignGraph.lean). A [rectangle estimate](lean/ranktwo/RateDesignRectangle.lean) forces large edit cost, while [counting legal extensions](lean/ranktwo/RateSum.lean) keeps the probability large. Optimizing the total weight [cancels the fourth-order loss](lean/ranktwo/RateCancel.lean). The [two bounds](lean/ranktwo/RateOrder.lean) leave the leading constant open.
+
 The [best upper coefficient](lean/ranktwo/RateUpperOrder.lean) lies between $(t+t^2)/45$ and $t^2+4t$. A single compulsory vertex forces the linear term at small time. One pair with both weights $1/t$ forces the quadratic term at large time.
 
 The [lower coefficient](lean/ranktwo/RepairInterval.lean) is bounded away from zero on compact subintervals of positive time. At a threshold $T\le\tau_w(H)$, add $g(t)(\tau_w(H)-T)$ to each term of the [comparison](lean/ranktwo/RepairStability.lean). Small logarithmic deficit at a single positive time implies [small deficit at every bounded positive time](lean/ranktwo/RepairTransfer.lean), with a factor depending on the original time and the chosen upper endpoint.
@@ -62,7 +79,7 @@ The [lower estimate on the deficit](lean/ranktwo/BendUniform.lean) holds already
 
 The exact value at noninteger thresholds remains undetermined here. The constants in the deficit estimate depend on $t$. For real $T,t\to\infty$, the [logarithmic correction per unit price](lean/ranktwo/DyadLimits.lean) tends to $\ln 2$.
 
-**Large time at a fixed price.** For every nonnegative integer $m$ and $0\le s\le4/9$, the limit of $e^{t(m+s)}A_2(m+s,t)$ is $2^m$ by the [uniform interval theorem](lean/confidence/SplitFour.lean). For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. At integer price $m$, attaining the full count of $2^m$ in one weighted graph is [equivalent to equality at any fixed positive time](lean/confidence/SplitEquality.lean). The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
+**Large time at a fixed price.** For every nonnegative integer $m$ and $0\le s\le4/9$, the limit of $e^{t(m+s)}A_2(m+s,t)$ is $2^m$ by the [uniform interval theorem](lean/confidence/SplitFour.lean). For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. At integer price $m$, attaining the full count of $2^m$ in one weighted graph is [equivalent to equality at any fixed positive time](lean/confidence/SplitEquality.lean). For every $T\ge137$ the [leading coefficient doubles](lean/confidence/SplitCapDouble.lean) on increasing $T$ by one. The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
 
 ## Sharp avoidance multiplier
 

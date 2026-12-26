@@ -4,4 +4,6 @@ systems 262144 | nonintegral price 183724 | equality at positive price 211 | com
 vertices 5 singleton patterns 1 numerators (1, 2, 3) d 2
 systems 248832 | nonintegral price 131530 | equality at positive price 660 | comparisons 497664
 repair systems 82944 positive charge 82767 erasure needed without singletons 4018 block needed 13232
+pure optimum counts n=0 3034 | n=1 71693 | n=2 7897 | n=3 306 | n=4 14
+count comparisons 82944 positive 79910 zero 3034 sharp 177 sharp at positive price 96
 PASS

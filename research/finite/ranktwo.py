@@ -1,4 +1,4 @@
-"""Exact finite checks for the rank-two bound, equality, local comparison and stability.
+"""Exact finite checks for the rank-two avoidance, cover counts and stability.
 
 All probabilities are evaluated at t = d log(b) with vertex prices a_i/d.
 No logarithm or floating-point calculation is needed.
@@ -192,6 +192,11 @@ def repairs():
                    if s >> i & 1 and s >> j & 1) for s in subsets]
     allowed = [[s for s in subsets if not (s & f)] for f in subsets]
     total = positive = need_erase = need_block = 0
+    # Both cost and rho are in quarter units. Raising the count bound
+    # to the power 288 clears the denominator 4 * 72.
+    count_powers = [n**288 for n in range(17)]
+    pure = Counter()
+    sharp = sharp_positive = 0
     for a in product((1, 2, 3), repeat=4):
         mass = mass_table(a)
         loops = mass_table([x*x for x in a])
@@ -217,7 +222,20 @@ def repairs():
                         rho + 2*edges[15] + loops[forced])
                     assert rho <= best[s] + 2*mass[15 ^ s]
                 cost = min(2*mass[15 ^ s] + edges[s] for s in valid)
-                survival = sum(odds[s] for s in valid if not edges[s])
+                # A pure cover buys exactly the vertices outside a legal s.
+                # It must attain the minimum over all tests, including pairs.
+                legal = [s for s in valid if not edges[s]]
+                n = sum(2*mass[15 ^ s] == cost for s in legal)
+                pure[n] += 1
+                exponent = 72*cost - rho
+                assert exponent >= 0
+                bound = 1 << exponent
+                assert count_powers[n] <= bound
+                equality = count_powers[n] == bound
+                assert equality == (rho == 0)
+                sharp += equality
+                sharp_positive += equality and cost > 0
+                survival = sum(odds[s] for s in legal)
                 # R = ((7/16)^tau / Z)^4. On this grid test the stronger
                 # bounds rho/16 <= log2(R) <= 8*rho, with rho scaled by 4.
                 num = 7**cost * 2**(4*sum(a))
@@ -231,6 +249,9 @@ def repairs():
                 total += 1
     print("repair systems", total, "positive charge", positive,
           "erasure needed without singletons", need_erase, "block needed", need_block)
+    print("pure optimum counts", " | ".join(f"n={n} {pure[n]}" for n in sorted(pure)))
+    print("count comparisons", total, "positive", total - pure[0], "zero", pure[0],
+          "sharp", sharp, "sharp at positive price", sharp_positive)
 
 
 if __name__ == "__main__":

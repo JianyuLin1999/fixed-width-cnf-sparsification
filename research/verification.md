@@ -20,6 +20,17 @@ python3 research/lookup.py Spectrum.uniform_second
 python3 research/lookup.py Spectrum.critical
 python3 research/lookup.py Split.plateau
 python3 research/lookup.py Split.exact_time
+python3 research/lookup.py DominatingIndependent.order
+python3 research/lookup.py Split.gridTest_five
+python3 research/lookup.py Split.cofinal_iff
+python3 research/lookup.py Split.Failure.cutoff
+python3 research/lookup.py Split.graph_double
+python3 research/lookup.py Split.graph_profile
+python3 research/lookup.py Split.single_check_iff
+python3 research/lookup.py Split.optimum_count
+python3 research/lookup.py Split.deficit_of_count
+python3 research/lookup.py Heavy.light_sup
+python3 research/lookup.py Heavy.window_profile
 python3 research/lookup.py Walk.transition
 python3 research/lookup.py Traces.Rows.gap
 python3 research/lookup.py Soft.Families.sharp
@@ -29,6 +40,7 @@ python3 research/lookup.py Dyad.Exact.Gap.order
 python3 research/lookup.py Edit.sharp_stability
 python3 research/lookup.py Edit.minimum
 python3 research/lookup.py Edit.ordinary_stability
+python3 research/lookup.py Design.two_orders
 python3 research/lookup.py Persistence.top_profile
 python3 research/lookup.py Rounding.rounding
 python3 research/lookup.py Transversal.Stability.equality
@@ -69,10 +81,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,828 | 3,070 |
-| Declarations | 5,891 | 25,254 | 31,145 |
-| Theorems | 3,942 | 20,039 | 23,981 |
-| Selected names | 27 | 6,995 | 7,022 |
+| Modules | 242 | 2,969 | 3,211 |
+| Declarations | 5,891 | 26,142 | 32,033 |
+| Theorems | 3,942 | 20,811 | 24,753 |
+| Selected names | 27 | 7,516 | 7,543 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 

@@ -57,6 +57,7 @@
 \newcommand{\footentry}[1]{\vfill{\raggedright\footnotesize\color{shade}\textsf{Lean}\quad#1\par}}
 
 \newcommand{\prf}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/confidence/#1.lean}{\texttt{#2}}}
+\newcommand{\other}[2]{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\spfile}[2]{\prf{Spectrum#1}{#2}}
 \newcommand{\coste}{\href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf\#page=27}{[C]}}
 \newcommand{\graphpaper}{\href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/probability/rank-two.pdf}{[G]}}
@@ -84,7 +85,7 @@ The coefficient is a right-continuous step function. A finite optimization also 
 \[
        \e^{tT} A_r(T,t)\longrightarrow r+\e^{-(r-1)\max(x,0)}.
 \]
-At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Section~23.6 also characterizes the graphs attaining the integer count.
+At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Appendix~D treats few light vertices per edge. Theorem~I bounds the edit cost from the number of optimal covers.
 
 \footentry{\spfile{Limit}{exponential}, \spfile{Envelope}{all\_prices}, \prf{JumpCritical}{critical}, \spfile{UniformSecond}{uniform\_second} and \prf{ConfidenceProduct}{bernoulli}.}
 
@@ -1059,6 +1060,44 @@ By the equality theorem of \graphpaper, a graph of price at least $m$ has this c
 \footentry{\prf{SplitUnit}{Family.parts, Half.partner}, \prf{SplitComplete}{Half.pair}, \prf{SplitRigid}{Many.blocks} and \prf{SplitEquality}{realized, exact\_time}.}
 
 \newpage
+\section{23.13. A finite problem for each denominator}
+
+For a positive integer $k$, suppose all weights are multiples of $1/k$. The following results hold for every family satisfying the unit condition of Section~23.6. The proof is given in the companion paper \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/probability/domination.pdf}{\emph{Counting independent sets with a domination threshold}}.
+
+\parhead{An entire interval.} If $1\le k\le5$ and $T<m+1$, there are at most $2^m$ labels. For example a graph with quarter-integral weights of test price $m+3/4$ has at most $2^m$ minimum vertex covers of that weight. The example of Section~23.11 attains this count within the prescribed grid.
+
+\parhead{A finite obstruction.} If the bound ever fails on the $k$-grid then $k\ge6$. For some $\ell\le2k-2$ there is a simple graph on fewer than $2(k(\ell+1)-1)$ vertices with $2^\ell+1$ distinct independent sets, each omitting fewer than $k(\ell+1)$ vertices. Each omitted vertex has at least $k$ neighbors in the set. Conversely, the complements of these independent sets, with weights $1/k$, violate the unit-family bound.
+
+A graph for this test need not be supplied. Two distinct vertices can be joined whenever none of the chosen sets uses both. This is the largest permissible neighbor relation, so the test can enumerate just the families of sets.
+
+If the test succeeds for arbitrarily large $k$, rounding the weights of a fixed finite family upwards preserves its unit inequalities and eventually preserves the strict cost bound $T<m+1$. This would give the full rank-two formula. An unrestricted weighted optimum need not have weights on the grid of its price.
+
+\footentry{\prf{SplitGridCosts}{Family.half, Family.third}, \prf{SplitQuarterBound}{Family.quarter}, \prf{SplitFifthBound}{Family.fifth}, \prf{SplitFiniteObstruction}{Family.finite\_obstruction} and \prf{SplitUniversal}{graph\_of\_cofinal}.}
+
+\newpage
+\section{23.14. Doubling above a fixed level}
+
+\parhead{Theorem H.} For every integer $m\ge137$ and $0\le s<1$,
+\[
+          N_2(m+1+s)=2N_2(m+s).
+\]
+Consequently an extremizer at $137+s$ together with $m-137$ disjoint unit edges attains $N_2(m+s)$.
+
+\parhead{Proof.} Set $t=m+s$. A unit edge gives the lower bound. Suppose we have $n>2N_2(t)$ simultaneous optimal covers at $t+1$, indexed by $J$. Then $n>2^{m+1}$. For nonempty $R\subseteq J$ let $z(R)$ be $t+1$ minus the weight of the intersection of these covers.
+
+If $z(R)\le z(J)-j$ for a positive integer $j$, remove the common intersection of $R$ and the edges meeting it. The remaining covers are distinct and optimal at price $z(R)$. A cheaper test cover could be extended by the deleted singletons. Adding $j-1$ disjoint unit edges now gives price at most $t$, so $2^j|R|\le2N_2(t)<n$.
+
+These strict inequalities with $z(J)<m+2$ force $m+1\le137$ by the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/probability/domination.pdf\#page=17}{unit-family cutoff, Sections~17--22}. This contradiction proves the theorem.
+
+\parhead{First jump.} Let $b_m=\min\{T:N_2(T)>2^m\}-m$ and $b_*=b_{137}$. Section~9 and Theorem~E, together with the unit edge, give $4/9<b_{m+1}\le b_m\le1$. Theorem~H yields $b_m=b_*$ for $m\ge137$. Thus the full graph conjecture is equivalent to
+\[
+              \min\{T:N_2(T)\ge2^{137}+1\}=138 .
+\]
+Section~9 gives a finite test. Its outcome is unknown.
+
+\footentry{\prf{SplitCapBound}{cutoff}, \prf{SplitCapDouble}{graph\_double}, \prf{SplitCapTail}{graph\_profile} and \prf{SplitCapStable}{jump\_minimum, jump\_stable, single\_check\_iff}.}
+
+\newpage
 \section{24. Four optima at rank three}
 
 Suppose $C_0,C_1,C_2,C_3$ are distinct optimal vertex covers at rank at most three with $T\le11/7$. Write $s=4/7$. Each pair intersects in weight at most $T-1\le s$. We first prove that one cover lies in the union of the other three. Call such a cover a center.
@@ -1847,6 +1886,266 @@ For fixed $0<T<1$, $h=o(t)$ and $Z_H(t)\ge(1-o(1))\e^{-tT}$, one may choose $1<b
 \footentry{\prf{PeakPolynomial}{shifted, polynomial, polynomial\_half} and \prf{ConfidenceStability}{stable\_sites}.}
 
 \newpage
+\section{D1. A critical window with one light point per edge}
+
+Allow arbitrary positive vertex weights. Call a vertex light if its weight is less than one. In this appendix put $Q_j(t)=1-(1-\e^{-t})^j$, including $Q_0(t)=0$. The price of a test is the product of its weights.
+
+\parhead{Theorem F.} Suppose every edge has size at most $r\ge1$ and contains at most one light vertex. For every $t\ge0$ and $\tau_w(H)\ge T$,
+\[
+                    Z_H(t)\le Q_r(t)^T .
+\]
+For a nonnegative integer $m$, the maximum at threshold $T=m$ is exactly $Q_r(t)^m$. Take $m$ disjoint edges of size $r$ with all weights one. Consequently at $t=\ln r+c$, with $m,c$ fixed, this maximum tends to
+\[
+                        (1-\exp(-\e^{-c}))^m .
+\]
+This follows from $(1-\e^{-c}/r)^r\to\exp(-\e^{-c})$.
+
+For $0\le T\le1$ the exact maximum in the same class is
+\[
+                 1-(1-\e^{-tT})(1-\e^{-t})^{r-1}.
+\]
+For $T>0$ take a single edge with one point of weight $T$ and the others of weight one. For $T=0$ take the empty family.
+
+The condition allows arbitrarily small weights and any number of edges incident to a light vertex. It excludes, for instance, a single edge containing two vertices of weight $1/2$. Section~D4 treats two light vertices at thresholds up to one. These maxima are for restricted classes of weighted systems. Cloning a vertex can violate the restriction.
+
+\footentry{\prf{HeavyMixed}{mixed}, \prf{HeavyExact}{integer\_exact, fractional\_exact} and \prf{HeavyLimit}{critical}.}
+
+\newpage
+\section{D2. Scanning the heavy vertices of an edge}
+
+Write $r=k+1$. Sample heavy vertices at time $t$ and light ones at $s\in[0,t]$. With $Q_j=Q_j(t)$, put
+\[
+              q=Q_k+(1-Q_k)\e^{-s}\ge Q_{k+1}.
+\]
+We prove the bound $q^T$ at these two times by induction on the number of heavy vertices, for all $s,T$ simultaneously. The bound is automatic if $T\le0$.
+
+Suppose some vertices are forced present and an edge still needs just $j$ heavy vertices. Its remaining vertices are sampled as usual. The probability of avoiding all edges is at most $Q_j q^{T-1}$. To see this, induct on $j$, starting from zero when the forced set contains an edge.
+
+Read a remaining vertex of weight $a\ge1$. If it is absent, discard all edges containing it and forget the forced presences. This can only increase the probability of avoidance. The remaining test price is at least $T-a$ since this one vertex covers all discarded edges. The outer induction gives $q^{T-a}$. If present, force the vertex and use the inner induction. It remains to check
+\[
+ \e^{-ta}q^{1-a}+(1-\e^{-ta})Q_{j-1}\le Q_j .
+\]
+Since $q\ge Q_j=\e^{-t}(1-Q_{j-1})+Q_{j-1}$, concavity of the logarithm gives $\ln q\ge-t(1-Q_{j-1})$. By convexity of the exponential,
+\[
+ \exp(-(t+\ln q)(a-1))\le 1-Q_{j-1}+Q_{j-1}\e^{-t(a-1)} .
+\]
+Multiplication by $\e^{-t}$ proves the claim. In particular an entirely heavy edge settles the induction step since $Q_j\le q$.
+
+\footentry{\prf{HeavyScalar}{log\_lower, coordinate}, \prf{HeavyScan}{split, scan} and \prf{HeavyBound}{weighted}.}
+
+\newpage
+\section{D3. Varying the light sampling time}
+
+Assume there is no entirely heavy edge. Each edge contains exactly one light vertex. Let $C$ be the set of light vertices in some edge, and put $M=\mass C$. Buying their singletons covers all edges, so $M\ge T$.
+
+Let $Z(s)$ denote the two-time avoidance probability and $Z_i(s)$ its value when $i$ is forced present. Differentiating the finite product measure in the light coordinates gives
+\[
+ Z'(s)=\sum_{i\in C} w_i\big(Z_i(s)-Z(s)\big).
+\]
+For each $i\in C$ choose an edge through $i$. With $i$ present, at most $k$ heavy vertices remain to be read in this edge. The scanning estimate gives $Z_i(s)\le Q_k q^{T-1}$.
+
+Write $V=q^T$ and $U=Q_k q^{T-1}$. Since $q'=Q_k-q$, we have
+\[
+           Z'\le M(U-Z),\qquad V'=T(U-V),\qquad U\le V.
+\]
+It follows that $\e^{Ms}(V-Z)$ has nonnegative derivative and starts at zero. This completes the outer induction of Section~D2, including the case of no heavy vertices. Taking $s=t$ proves Theorem~F's power bound.
+
+\parhead{A sharper bound below unit price.} Assume $0\le T\le1$. If the sample meets $C$, fixing the light sample leaves a heavy edge of size at most $k$ to avoid. Otherwise bound avoidance by one. Averaging gives
+\[
+         Z(t)\le Q_k+(1-Q_k)\e^{-tM}
+                   \le Q_k+(1-Q_k)\e^{-tT}.
+\]
+An entirely heavy edge by itself gives the smaller bound $Q_{k+1}$. The examples in Section~D1 prove sharpness.
+
+\footentry{\prf{HeavyFlow}{trial\_deriv, slope\_le}, \prf{HeavyActive}{active\_forced}, \prf{HeavyCurve}{compare} and \prf{HeavySmall}{small}.}
+
+\newpage
+\section{D4. Two light vertices at unit price}
+
+Suppose $r=k+2$, with at most two light vertices per edge. Put $p=\e^{-t}$ and $B(x)=Q_k+(1-Q_k)x$. For $0\le T\le1$ we have
+\[
+              Z_H(t)\le B(Q_2^T)\le Q_{k+2}^T .
+\]
+The last inequality uses concavity of $x^T$. At $T=1$ a single unit edge is extremal. An entirely heavy edge gives $Z_H(t)\le Q_{k+2}$ directly.
+
+Otherwise let $C$ consist of all light vertices occurring as the unique light vertex of an edge, and $M=\mass C$. Delete edges meeting $C$ and project the others onto their two light vertices. This gives a graph $G$ disjoint from $C$. A cover of $G$ together with the singletons of $C$ covers $H$. Thus $\tau_w(G)\ge T-a$ for $a=\min(M,T)$.
+
+Fix the light sample $Y$. If it contains a pair of $G$, avoidance is at most $Q_k=B(0)$. If it meets $C$, avoidance is at most $Q_{k+1}=B(p)$. In the remaining case use $1=B(1)$. Independence on the disjoint sets and the affine form of $B$ give
+\[
+       Z_H(t)\le B\big(Z_G(t)[p+(1-p)\e^{-tM}]\big).
+\]
+The sharp graph theorem of \graphpaper\ bounds the first factor by $Q_2^{T-a}$. For the second use
+\[
+            p+(1-p)\e^{-tM}\le p+(1-p)p^a
+                         \le (p+(1-p)p)^a=Q_2^a.
+\]
+This proves the claim. The last concavity argument needs $a\le1$. In particular this argument does not determine all integer prices in the two-light class.
+
+\footentry{\prf{HeavyPairPrice}{pair\_cost}, \prf{HeavyPairCurve}{pair\_product}, \prf{HeavyPairUpper}{two\_light, two\_light\_power} and \prf{HeavyPairExact}{pair\_exact}.}
+
+\newpage
+\section{D5. An exact reduction to lower rank}
+
+Let $M_{r,d}(T,t)$ be the supremum of $Z_H(t)$ for positive weights, rank at most $r$, price at least $T$ and at most $d$ light vertices in each edge. The unrestricted quantity of Section~1 is $A_r(T,t)$.
+
+\parhead{Theorem G.} For $1\le d\le r$, $0<T\le1$ and $t>0$, put $z=1-\e^{-t}$. Then
+\[
+ \boxed{\quad 1-M_{r,d}(T,t)=z^{r-d}(1-A_d(T,t)).\quad}
+\]
+In particular the least probability of containing an edge is multiplied by exactly $z^{r-d}$.
+
+\parhead{Projection.} Replace the heavy vertices in each edge by a prefix of the same list of $d$ fresh unit vertices. If an edge has $j$ light vertices, use the prefix of length $d-j$. The resulting edges all have size $d$.
+
+Any test cover using a test entirely on the list already pays at least $1\ge T$. Otherwise remove the fresh vertices from all tests. This retains a nonempty test in each original edge without increasing cost. Thus the projected family still costs at least $T$.
+
+Fix the sample on the light vertices. Among edges whose light vertices are all present let $j$ be the largest number of light vertices. If there are none, neither family can have a sampled edge. Otherwise the projected event requires exactly the first $d-j$ fresh vertices, by nesting, and has probability $z^{d-j}$. The original event has probability at least $z^{r-j}$ by following one edge with this $j$. Averaging gives the lower bound on $1-M_{r,d}$.
+
+\parhead{Sharpness.} Append the same $r-d$ unit vertices to every edge of any weighted rank-$d$ example. The price argument still applies. Containment requires the original event and all new vertices, independently. Take infima and use Section~1. No maximizer is needed.
+
+\footentry{\prf{HeavyNest}{nested\_price}, \prf{HeavyNestLaw}{nested\_cond}, \prf{HeavyNestUpper}{light\_bound}, \prf{HeavyAppend}{append\_cost} and \prf{HeavyNestSpectrum}{light\_spectrum, light\_sup}.}
+
+\newpage
+\section{D6. A moving price in the critical window}
+
+Let $1\le d\le r$ and $0<T\le1$ as in Theorem~G. Take an integer $h\ge12$ with $d\le2^h$. The estimate of Appendix~C3, now applied at rank $d$, gives for every $t>0$
+\[
+  0\le M_{r,d}(T,t)-[1-z^{r-1}(1-\e^{-tT})]\le\e^{4d_h-t}.
+\]
+Indeed, the expression in brackets is attained by one edge. The difference equals $z^{r-d}$ times the corresponding difference at rank $d$, where the single edge already gives at least $\e^{-tT}$. For $d=2$, the second term in Theorem~C improves the upper error to $C\e^{-(1+\epsilon)t}$ for all sufficiently large $t$, uniformly in $r,T$.
+
+\parhead{Corollary.} Take $t=\ln r+c$ for fixed $c$ and suppose $T=T(r)$ satisfies $\e^{-tT}\to x$. If $d$ is fixed, or more generally $t-4d_h\to\infty$ for some such $h=h(r)$, then
+\[
+              M_{r,d}(T,t)\longrightarrow 1-\exp(-\e^{-c})(1-x).
+\]
+This follows from $z^{r-1}\to\exp(-\e^{-c})$. Since $d_h=4h+O(1)$, the hypothesis allows $d=o(r^{(\ln2)/16})$, by taking $h=\max(12,\lceil\log_2 d\rceil)$. Fixed positive prices give $x=0$. At $T=\lambda/t$ for $\lambda>0$, we get $x=\e^{-\lambda}$.
+
+Theorem~G also gives $0\le M_{r,d}-Q_r\le A_d$ even when $d$ varies. Hence $A_d\to0$ alone suffices for the limit with $x=0$. The identity gives no reduction at $d=r$. At $T>1$ the new unit vertices in the sharpness construction can cover all edges for less than the target.
+
+\footentry{\prf{HeavyWindow}{window\_error}, \prf{HeavyPairError}{pair\_uniform}, \prf{HeavyProfile}{window\_profile, fixed\_critical, fixed\_scale} and \prf{HeavyNestLimit}{light\_transfer}.}
+
+\newpage
+\section{E1. Stability from the number of optimal covers}
+
+Fix a graph $H$ on $W$ with positive vertex weights, allowing singleton edges. Suppose its test price is at least $T$. Let $n$ be the number of its vertex covers of weight $T$. We count only vertex covers. A pair bought as one test can also be optimal.
+
+Use the edit cost $\rho$ of \graphpaper, Section~24. Erase vertices at their weight, including every vertex with a singleton edge. Pay $2w_uw_v$ per changed pair on the remaining vertices to obtain disjoint complete bipartite blocks and isolated vertices. A block of side weights $p,q$ costs a further
+\[
+                    p|1-q|+q|1-p|.
+\]
+Minimize the total over these choices. Write $\rho(U)$ for the cost on the induced graph on $U$, and $\rho=\rho(W)$.
+
+\parhead{Theorem I.} The following bound is uniform in the price and graph order.
+\[
+                   \boxed{\quad n\le 2^{T-\rho/72}.\quad}
+\]
+If $n\ge2^{T-\delta}$, then $\rho\le72\delta$. In particular, at $T=m+s$, attaining at least $2^m$ covers forces $\rho\le72s$. This also applies to a hypothetical counterexample to the floor formula.
+
+For the same graph at any $t>0$, let $Z_H(t)$ be its weighted avoidance probability and put $g(t)=-\ln(2e^{-t}-e^{-2t})$. Since a counted cover realizes the minimum price, Theorem~C of \graphpaper\ gives
+\[
+          0\le -\ln Z_H(t)-g(t)T\le72(t^2+4t)\delta .
+\]
+A converse fails even for one edge. With weights $1,1+\varepsilon$ the price is one, and $\rho\le\varepsilon$, but there is only one optimum vertex cover for every $\varepsilon>0$.
+
+\footentry{\prf{CountLaw}{optimum\_count, edit\_of\_count} and \prf{CountTransfer}{deficit\_of\_count, edit\_at\_integer}.}
+
+\newpage
+\section{E2. Charging edits in the counting induction}
+
+Index the optimal covers by distinct labels. On a subfamily $J$, use the common intersection $D(J)$ and residual price $z(J)=T-\mass{D(J)}$ of Section~23.6. Define
+\[
+ U_J=W\setminus D(J),\qquad h(J)=z(J)-\rho(U_J)/72.
+\]
+We prove $|J|\le2^{h(J)}$ by induction on the number of labels. Erasing $D(J)$ costs its weight, so $h(J)\le T-\rho/72$. A single label leaves an independent set and $h(J)=0$. The empty case is immediate.
+
+\parhead{Restriction.} For a row $P$ of omissions let $B=D(P)\setminus D(J)$, of weight $x\ge1$. We have $U_P=U_J\setminus B$ and $\rho(U_J)\le x+\rho(U_P)$. Consequently
+\[
+              h(P)\le h(J)-71x/72\le h(J)-\lambda x,
+              \qquad\lambda=11/12.
+\]
+Take disjoint rows $P,Q$ of maximum combined size. Write $a,b$ for their sizes and $x\le y$ for their costs. Put $L=2^{h(J)}$.
+
+\parhead{An outside label.} If $P\cup Q\ne J$, induction on each side and on proper traces in $Q$ yields
+\[
+ a,b\le L2^{-\lambda x},\qquad (2-x)b\le L2^{-\lambda(x+1)}.
+\]
+The second inequality follows as in Section~23.7. These bounds imply $a+xb\le L$ by the scalar estimate in the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/probability/domination.pdf\#page=13}{domination paper, Section~13}. Since $|J|\le a+xb$, this case is complete.
+
+When $P,Q$ partition $J$, the coarse estimate can lose a fixed factor even at a unit block. We need to replace the deletion cost by the cost of retaining a block.
+
+\footentry{\prf{CountPotential}{editPrice, edit\_step, edit\_trace}, \prf{CountBasis}{edit\_single, edit\_whole} and \prf{SplitFiniteFactor}{discount\_strict}.}
+
+\newpage
+\section{E3. The cost of keeping a block}
+
+Suppose $P,Q$ partition $J$. Put $U=U_J$, $A=D(Q)\setminus D(J)$ and $B=D(P)\setminus D(J)$. These two sets are disjoint, of weights $y,x$. Let $X,Y$ be the vertices with omission rows exactly $P,Q$, of weights $p,q$. Then $X\subseteq A$, $Y\subseteq B$. Define
+\[
+             R=(x-1)+(y-1)+(x-q)+(y-p).
+\]
+For $x,y\le2$ we claim
+\[
+             \rho(U)\le \rho(U_P)+6R,\qquad
+             \rho(U)\le \rho(U_Q)+6R .
+\]
+
+\parhead{Keeping $X,Y$.} In $U$ all neighbors of a vertex in $X$ belong to $B$. Indeed every cover in $P$ omits the vertex. Each such vertex has neighbor weight at least one in $B$, by replacing its singleton in a cover indexed by $Q$ as in Section~23.6. Thus missing pairs between $X$ and $Y$ have total product weight at most $p(x-1)$, and likewise at most $q(y-1)$. No internal pairs or singleton edges occur. Since $|1-q|\le (x-1)+(x-q)$ and $p\le2$,
+\[
+            p(x-1)+p|1-q|\le4(x-1)+2(x-q).
+\]
+Adding the symmetric estimate bounds the entire block cost by $4R$.
+
+\parhead{The remaining graph.} Erase $A\setminus X$ and $B\setminus Y$. No surviving edge joins the block to $U\setminus(A\cup B)$. To edit this remainder start from $U_P=U\setminus B$. Removing $X$ costs nothing since its vertices are isolated there. Removing $A\setminus X$ increases the optimum by at most $y-p$. The two projection facts are justified in Section~E4. The erasures and this increase cost at most $2R$, proving the claim in both directions.
+
+\footentry{\prf{CountPatchLink}{bloc\_isolated}, \prf{CountPatch}{patch\_four}, \other{ranktwo/CountInstall}{rho\_install} and \prf{CountJoin}{edit\_patch}.}
+
+\newpage
+\section{E4. Projection and the two row sizes}
+
+\parhead{Projecting an edit.} For $F\subseteq U$ we have
+\[
+                 \rho(F)\le \rho(U)+\mass{U\setminus F}.
+\]
+Restrict an optimal edit. Charges for erasing vertices and changing pairs cannot increase. For the imbalance charge on a block of side weights $a,b$, reducing $a$ by $d$ raises the charge by at most $d(b-|1-b|)\le d$. Then reduce the other side. If an entire side disappears, simply leave the other side isolated. For deletion of isolated vertices, the sharper $\rho(F)\le\rho(U)$ follows from the projection inequality of \graphpaper, Section~25, since the ordered edge weight does not change.
+
+\parhead{Recounting.} Suppose $a+b>L$ with the notation of Section~E2. Each size is at most $2^{-\lambda}L<.53L$, hence exceeds $.47L$. This forces $x,y<2$ since $2^{-2\lambda}<.29$. The two numerical bounds follow by taking twelfth powers.
+
+Every vertex of $A$ has its nonempty omission row contained in $P$. The rows from $A\setminus X$ are proper traces within $P$, each of size at most $.29L$ by a second restriction. Each label of $P$ omits at least one unit of weight in $A$. Counting these omissions gives
+\[
+                 a\le pa+.29L(y-p).
+\]
+Thus $(1-p)(a-.29L)\le .29L(y-1)$, and $1-p\le2(y-1)$. Similarly $1-q\le2(x-1)$. In particular
+\[
+                  R\le4\big((x-1)+(y-1)\big).
+\]
+This is where the number of labels controls how much weight the two exact rows can lose.
+
+\footentry{\other{ranktwo/CountProject}{rho\_trim, rho\_unisolated}, \prf{CountPotential}{edit\_count} and \prf{SplitSpreadSlope}{spread\_charge}.}
+
+\newpage
+\section{E5. Balancing the two sides}
+
+Let $u=x-1$ and $v=y-1$. From Section~E3 we get
+\[
+       h(P)\le h(J)-x+R/12
+             \le h(J)-1-2u/3+v/3 .
+\]
+Apply induction to $P$, and likewise to $Q$. We obtain
+\[
+            \frac{2a}{L}\le 2^{-2u/3+v/3},\qquad
+            \frac{2b}{L}\le 2^{-2v/3+u/3}.
+\]
+For $0\le u,v\le1$ we have
+\[
+                      2^{-2u/3+v/3}\le 1-u/3+v/3 .
+\]
+Indeed, write $r=-2u/3+v/3$. If $r\ge0$, convexity between zero and one gives $2^r\le1+r$. If $r\le0$, the chord between $-1$ and zero gives $2^r\le1+r/2$. Each suffices. Exchanging $u$ and $v$ and adding proves $a+b\le L$, contradicting the assumption of Section~E4. This closes the induction and proves Theorem~I.
+
+\parhead{Scope.} The edit bound is uniform even if the price grows. For example, an excess price $s=o(1)$ over an integer $m$ with at least $2^m$ covers forces total edit cost $o(1)$, without division by $m$. The argument gives no optimality claim for the constant $72$. It does not exclude an additional optimum when $s$ is bounded away from zero.
+
+The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/ranktwo.py}{four-vertex check} uses integer powers to compare the bound with exact edit costs in $82\,944$ examples including singleton edges.
+
+\footentry{\prf{CountSlope}{edit\_chord, edit\_pair}, \prf{CountStable}{edit\_restricted} and \prf{CountLaw}{count\_edit}.}
+
+\newpage
 \section{Verification and open questions}
 
 The Lean proofs use the namespace \lean{Flagship.Containers.Routing.Precision}. The table and transition results use its subnamespace \lean{Spectrum}. The Boolean argument of \lean{worst} selects the strict price convention when true.
@@ -1857,7 +2156,7 @@ The Lean proofs use the namespace \lean{Flagship.Containers.Routing.Precision}. 
 
 \parhead{Independent finite checks.} A \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/spectrum.py}{rational calculation} tests minimum prices and simultaneous compression for all $3^5$ weight assignments in $\{1/2,1,3/2\}^5$ on representatives of the 53 rank-at-most-two and 179 rank-at-most-three antichain orbits on five vertices. For each rank from 3 to 6 it checks the construction of Section~31 at 67 choices of price and time. It sums the charges of Section~21.1 over all orders for 1,080 weight profiles. Sections~23.2--23.5 are also checked by direct integer enumeration.
 
-\parhead{Open questions.} Does $N_2(T)=2^{\lfloor T\rfloor}$ hold on the remaining intervals $(m+4/9,m+1)$ for $m\ge4$? Where is the next increase of $N_r$ after $r/(r-1)$ for $r\ge3$? Does any jump require a power strictly larger than one, or two distinct powers? The finite optimization in Theorem~B leaves the sharp uniform error open.
+\parhead{Open questions.} Is $b_*=1$ in Theorem~H? This is equivalent to the full graph spectrum. Where is the next increase of $N_r$ after $r/(r-1)$ for $r\ge3$? Does any jump require a power strictly larger than one, or two distinct powers? The finite optimization in Theorem~B leaves the sharp uniform error open.
 
 \newpage
 \section{Sources}
@@ -1876,6 +2175,6 @@ The Lean proofs use the namespace \lean{Flagship.Containers.Routing.Precision}. 
 
 \coste\ M. Coste, \emph{An introduction to semialgebraic geometry}, Chapter~2, Theorems~2.3 and~2.6. We use closure under projection and real quantification, including the description of semialgebraic subsets of the line.
 
-\graphpaper\ \emph{Sharp avoidance bounds for graphs at a given cover price}, companion paper. The rank-two bound for all times is used in Section~22 only for the integer values. The finite system and moving-price arguments are independent of that sharp inequality.
+\graphpaper\ \emph{Sharp avoidance bounds for graphs at a given cover price}, companion paper. We use the graph bound for the integer values in Section~22 and for the light pairs in Section~D4. Section~E uses the edit cost and stability theorem of the same paper. The finite system and moving-price arguments are independent of that sharp inequality.
 
 \end{document}
