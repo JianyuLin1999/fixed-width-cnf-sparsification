@@ -49,7 +49,7 @@
 {\LARGE\bfseries\color{ink}\raggedright Sharp avoidance bounds for graphs\\at a given cover price\par}
 \vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{5pt}
 
-How likely is it that a random set contains no edge of a graph? We give a sharp upper bound in terms of the least cost of covering the edges by vertices and individual pairs. We characterize all weighted equality cases. For ordinary sampling we determine the supremum at every integer price threshold and the order of the logarithmic deficit between integers.
+How likely is a random set to contain no edge? We give a sharp bound in terms of the cost of covering the edges. The logarithmic deficit measures the cost of editing the graph into the extremal form (Section 24). For ordinary sampling we determine the supremum at integer prices and the order of the deficit between integers.
 
 \section{1. The weighted inequality}
 
@@ -113,7 +113,7 @@ On a triangle of unit weights, however, the maximum packing mass is $3/2$, where
 
 \parhead{Relation to independent-set bounds.} The sharp regular graph bounds of Kahn and \href{https://arxiv.org/abs/0909.3354}{Zhao} and the irregular graph theorem of \href{https://arxiv.org/pdf/1805.04021\#page=3}{Sah, Sawhney, Stoner and Zhao, Theorem 1.5}, compare to complete bipartite graphs using degrees. On the unit triangle their degree bound is the legal probability for $K_{2,2}$ raised to the power $3/4$, again of rate $3/2$. In the other direction, on $K_{2,2}$ with unit vertex weights the degree bound is exact, whereas (1) is strict.
 
-\parhead{Plan.} At a hypothetical failure of (1), induction controls the probability of missing every set of vertices. A second estimate compares samples that meet a neighbourhood to those that miss it. Together they pay for changes to an integral cover. To prove (3) we retain the surplus and convert it to distance from an integer by rounding the spectrum of a weighted adjacency matrix.
+\parhead{Plan.} At a hypothetical failure of (1), induction controls the probability of missing every set of vertices. A second estimate compares samples that meet a neighbourhood to those that miss it. Together they pay for changes to an integral cover. To prove (3) we retain the surplus and convert it to distance from an integer by rounding the spectrum of a weighted adjacency matrix. For Theorem C we use the same surplus to construct disjoint bipartite blocks directly.
 
 \ep{The test prices also occur in the expectation-threshold problem. See \href{https://arxiv.org/abs/2203.17207}{Park and Pham} and the avoidance question in \href{https://arxiv.org/pdf/2612.07914v1\#page=3}{Campos and Cheng, Conjecture 1.3}.}
 
@@ -711,6 +711,353 @@ Indeed multiply the exponential comparison by $(1+z)^4$ and divide by $z$. The p
 \ep{See \prooflink{EdgeWindow}{Binary.estimate}, \prooflink{EdgeCutoff}{Binary.optimal}, \prooflink{EdgeCutoff}{Binary.optimal\_thin} and \prooflink{EdgeCritical}{Binary.enclosure}. This determines the avoidance multiplier. It does not assert a best fingerprint constant.}
 
 \newpage
+\section{24. The cost of approaching equality}
+
+For an integer $m\ge1$, both a matching of $m$ unit pairs and a family of $m$ unit singletons have price $m$. At time $t>0$ their logarithmic deficits in (1) are $0$ and $m b(t)$, respectively. We quantify the role of structure in the weighted model of Section 1.
+
+\parhead{Edit cost.} Delete a set $X$ containing every vertex forbidden by a singleton. On $U=V\sm X$ choose a graph $P$ consisting of isolated vertices and disjoint complete bipartite blocks $(A,B)$. Write $a=w(A)$, $b=w(B)$ within a block and put
+\[
+                  \phi(a,b)=a|1-b|+b|1-a|.
+\]
+Over all such choices, including $X=V$, put
+\[
+ \rho=\min_{X,P}\left\{w(X)+2\sum_{ij\in H[U]\triangle P}w_iw_j
+                        +\sum_{(A,B)}\phi(a,b)\right\}.
+\]
+The middle term charges twice the product of the endpoint weights for each added or removed pair. The minimum is attained since there are finitely many choices. As the weights are positive, $\rho=0$ holds exactly for the equality cases of Theorem A.
+
+\parhead{Theorem C.} For every $t>0$ there is a $c_-(t)>0$ such that
+\[
+   \boxed{\quad c_-(t)\rho\le D(t)-g(t)\tau\le c_+(t)\rho,\qquad
+               c_+(t)=t^2+4t.\quad}
+\]
+The constants can be chosen uniformly on each compact subinterval of $(0,\infty)$. Sections 32--34 give explicit coefficients, transfer between times and the correction for ordinary sampling.
+
+In particular, $Z(t)\ge e^{-\delta}e^{-g(t)\tau}$ gives a deletion and partition of total cost at most $\delta/c_-(t)$. Any such edit also bounds the deficit at every other positive time. For a threshold $T\le\tau$, add $g(t)(\tau-T)$ to all three terms in the inequality.
+
+\ep{See \prooflink{RepairNormal}{Edit.minimum}, \prooflink{RepairStability}{Edit.stability, Edit.zero\_iff}, \prooflink{RepairNormal}{Edit.repair} and \prooflink{RepairNormal}{Edit.reverse\_repair}.}
+
+\newpage
+\section{25. Restricting an edit to a subset}
+
+Write $\rho(U)$ for the minimum on $H[U]$. Put
+\[
+ m(A,B)=\sum_{\substack{i\in A,\ j\in B\\ \{i,j\}\in H}} w_iw_j,
+ \qquad m(A)=m(A,A).
+\]
+The sum is ordered and includes $w_i^2$ for a singleton in $A\cap B$. A disjoint split $U=A\cup B$ gives
+\[
+             \rho(U)\le\rho(A)+\rho(B)+2m(A,B).
+\]
+Indeed the edges between surviving vertices of the two parts cost at most $2m(A,B)$ to remove. Within a part free of singletons, isolating all vertices costs $m(U)$, and making a single block $(A,B)$ costs
+\[
+     m(U)-4m(A,B)+2ab+\phi(a,b).
+\]
+Empty sides may be allowed since isolating the other side costs no more.
+
+These operations and deletion at cost $w(X)$ suffice to attain the minimum. Delete the chosen vertices first, then split off each part of an optimal partition. Conversely, allowing deletions after a split gives no advantage. Move every deletion to the start and restrict all splits to the surviving vertices. This only removes charges on edges incident with a later deletion.
+
+\parhead{Projection.} For $Y\subseteq U$ we have
+\[
+           \rho(Y)+m(Y)\le\rho(U)+m(U).
+\]
+Restrict an optimal edit to $Y$. Deleted mass can only decrease. Terms of $m(U)$ incident with deleted sites can only decrease. The same holds for the cost and ordered mass of edges between distinct parts. On a block the cost plus its internal ordered edge mass is
+\[
+ 2m(A)+2m(B)+a\max(1,2b-1)+b\max(1,2a-1),
+\]
+which is nondecreasing under enlargement of either side. The corresponding expression on isolated sites is twice their internal mass. This proves the claim.
+
+\ep{See \prooflink{RepairPlan}{Edit.Layout}, \prooflink{RepairForest}{Edit.Layout.normalize}, \prooflink{RepairSkew}{Edit.offer\_mono} and \prooflink{RepairProject}{Edit.rho\_restrict}.}
+
+\newpage
+\section{26. Bounding the deficit by the edit cost}
+
+\parhead{One complete block.} Its loss is $F(ta,tb)$ in the notation of Section 21. Its price is at least $\min(a,1)\min(b,1)$ by packing $w_iw_j/(\max(1,a)\max(1,b))$ on each cross edge. The function $F(x,y)$ vanishes on the axes, is concave in each argument and has initial slope $1-e^{-y}\le y$ in $x$. Thus $F(x,y)\le xy$, and $F$ is $1$-Lipschitz in each argument.
+
+If $a$ or $b$ is at most $1/2$, then $ab\le\phi(a,b)$, so the loss is at most $t^2\phi(a,b)$. Otherwise put $z=|1-a|+|1-b|\le2\phi(a,b)$. Since $F(t,t)=g(t)\le t$ and $1-\min(a,1)\min(b,1)\le z$,
+\[
+ F(ta,tb)-g(t)\min(a,1)\min(b,1)\le2tz\le4t\phi(a,b).
+\]
+
+\parhead{Returning to the given graph.} Prices and losses add across disjoint components. Deleting a pair $ij$ from the target can only decrease $D$ and reduces the price by at most $w_iw_j$. Adding a pair can only increase the price and raises $D$ by at most $F(tw_i,tw_j)\le t^2w_iw_j$. Indeed the events of avoiding the current graph and avoiding the pair are decreasing, hence positively correlated under product measure. To see this, condition on the last bit of parameter $p$. Write $a_j,b_j$ for the two conditional probabilities when the bit is $j$. Induction bounds the joint probability below by $(1-p)a_0b_0+p a_1b_1$. This lower bound exceeds the product of the marginals by
+\[
+               p(1-p)(a_0-a_1)(b_0-b_1)\ge0.
+\]
+
+Finally restore $X$ and the edges it meets. The price cannot decrease, and requiring $X$ to be absent raises the loss by at most $tw(X)$. Altogether the deficit is at most
+\[
+      c_+(t)\sum_{(A,B)}\phi(a,b)+(t^2+g(t))
+                 \sum_{ij\in H[U]\triangle P} w_iw_j +tw(X),
+\]
+which is at most $c_+(t)\rho$ for an optimal edit.
+
+\ep{See \prooflink{RepairScalar}{Edit.kernel\_cost}, \prooflink{RepairHarris}{Edit.harris}, \prooflink{RepairEstimate}{Edit.Estimate.edit} and \prooflink{RepairUpper}{Edit.upper}.}
+
+\newpage
+\section{27. Measuring errors around an edge}
+
+We turn to the lower bound. Suppose first that there are no singleton edges and $d_i\le L$ for every $i$, where $L\ge2$. Recall $\defect=G+R+O$ from Section 15. Put
+\[
+ \delta(S)=\max\{0,\rho(V)-\rho(V\sm S)\},\qquad
+ \mathcal D=\sum_i w_i\delta(N_i).
+\]
+Deleting $S$ first gives $\delta(S)\le w(S)$. We need the following two bounds.
+
+\parhead{Lemma 3.} Under these assumptions,
+\[
+ \begin{aligned}
+  \mathcal D&\le Q_L\defect,&Q_L&=2+12L(2L+2),\\
+  \rho(V)&\le P_L\defect,& P_L&=320L(L+1)(2L+3).
+ \end{aligned}
+\]
+The first controls the change in the correction term when we delete a neighbourhood in the induction. The second controls the correction itself.
+
+\parhead{Local errors.} For any two sets put $q(A,B)=w(A)w(B)-m(A,B)$, the mass of missing ordered pairs. Write $h(A)=\sum_{i\in A}w_i|1-d_i|$. For each ordered edge $ij$ set
+\[
+ \begin{aligned}
+ J_{ij}={}&|1-d_i|+|1-d_j|+h(N_i)+h(N_j)\\
+          &+w(N_i\cap N_j)+q(N_i,N_j).
+ \end{aligned}
+\]
+Write $J(U)=\sum_{i,j\in U,\ i\sim j} w_iw_j J_{ij}$, with the errors still computed in $V$. The terms involving the overlap and the missing pairs sum to $R+O$ on $V$. The latter includes $x=y$ when $x\in N_i\cap N_j$. By symmetry,
+\[
+       J(V)=2G+2\sum_i w_i d_i h(N_i)+R+O.
+\]
+Interchanging the two endpoints gives
+\[
+       \sum_i w_i d_i h(N_i)\le L\sum_i w_i h(N_i)
+        =L\sum_j w_j|1-d_j|\,d_j=LG .
+\]
+Consequently $J(V)\le(2L+2)\defect$.
+
+\ep{See \prooflink{RepairFault}{Edit.fault}, \prooflink{RepairAverage}{Edit.debt\_cap}, \prooflink{RepairDrops}{Edit.losses\_cost} and \prooflink{RepairGreedy}{Edit.global\_cost}.}
+
+\newpage
+\section{28. Deleting a neighbourhood}
+
+Fix an edge $ij$ and write $J=J_{ij}$, $A=N_i$, $B=N_j\sm N_i$, $P=A\cup B$, $a=w(A)$, $b=w(B)$ and $q=q(A,B)$. Dropping the overlap from $N_j$ increases the weight error by at most $w(N_i\cap N_j)$. Thus
+\[
+       |1-a|+|1-b|+h(A)+h(B)+q\le J.
+\]
+The ordered mass from $P$ in directions other than the prescribed cross edges is
+\[
+ X=m(A,V\sm B)+m(B,V\sm A)=m(P,V)-2m(A,B).
+\]
+Both $a$ and $b$ are at most $L$. Summing degrees on $P$ gives $m(P,V)\le a+b+h(A)+h(B)$. Hence
+\[
+ X\le h(A)+h(B)+a+b-2ab+2q\le LJ,
+\]
+because $a+b-2ab\le\phi(a,b)\le L(|1-a|+|1-b|)$ and $L\ge2$.
+
+Installing the block requires clearing the two sides, filling the missing pairs and paying for imbalance. The edges to the rest of the graph have mass $m(P,V\sm P)=X-m(A)-m(B)$. Thus
+\[
+ \begin{aligned}
+ \rho(V)-\rho(V\sm P)&\le m(A)+m(B)+2m(P,V\sm P)+2q+\phi(a,b)\\
+                     &\le 2X+2q+\phi(a,b).
+ \end{aligned}
+\]
+By projection, $\rho(V\sm P)-\rho(V\sm A)$ is at most the ordered mass lost on removing $B$ from $V\sm A$. This is at most $2m(B,V\sm A)\le2X$. Adding gives $\delta(N_i)\le 4X+2q+\phi(a,b)\le6LJ$.
+
+If $d_i\ge1/2$, average over $j\in N_i$ with weights $w_j/d_i$ to obtain
+\[
+             \delta(N_i)\le12L\sum_{j\in N_i} w_j J_{ij}.
+\]
+Otherwise use $\delta(N_i)\le d_i\le2d_i|1-d_i|$. Summing with weights $w_i$ gives
+\[
+                  \mathcal D\le2G+12LJ(V)\le Q_L\defect.
+\]
+
+\ep{See \prooflink{RepairFault}{Edit.fault\_ge}, \prooflink{RepairSpill}{Edit.install}, \prooflink{RepairLocal}{Edit.Pivot.drop\_le} and \prooflink{RepairDrops}{Edit.drop\_row}.}
+
+\newpage
+\section{29. Building the blocks successively}
+
+To bound $\rho(V)$, we would like to install the block from Section 28 and repeat on the remaining vertices. Removing one side of an almost complete block can leave the other side with very low degree, even when every original degree was close to one. Recomputing $J$ after each cut would introduce new errors. We keep all errors fixed and account for the edges across the cut.
+
+For $U\subseteq V$, put $G(U)=\sum_{i\in U} w_i d_i|1-d_i|$, still using $d_i=w(N_i)$ in $V$. Set $\beta=16L$ and $\alpha=320L(L+1)$. We claim
+\[
+    \Psi(U):=\rho(U)-\beta\,m(U,V\sm U)\le\alpha\big(G(U)+J(U)\big).
+\]
+At $U=V$ this gives the second bound of Lemma 3, since the boundary vanishes and $G(V)+J(V)\le(2L+3)\defect$.
+
+\parhead{Induction on $|U|$.} For $P'\subseteq U$ and $Y=U\sm P'$, the new boundary loses the edges from $P'$ to $V\sm U$ and gains those from $P'$ to $Y$. Hence
+\[
+ \Psi(U)-\Psi(Y)=\rho(U)-\rho(Y)
+              +\beta\big(m(P',Y)-m(P',V\sm U)\big).
+\]
+
+\parhead{Clearing all edges.} If $J_{ij}\ge1/100$ on every edge of $U$, then $\rho(U)\le m(U)\le100J(U)$. This includes the empty graph.
+
+\parhead{Isolating a vertex.} If a vertex $i\in U$ has residual degree $y=w(N_i\cap U)\le1/4$, take $P'=\{i\}$ and write $x=d_i$. Isolating $i$ costs $2w_i y$. The weights of edges from $i$ into $Y$ and $V\sm U$ are $w_i y$ and $w_i(x-y)$, respectively. Consequently
+\[
+      \Psi(U)-\Psi(Y)\le w_i\big(2y+\beta(2y-x)\big).
+\]
+For $x\ge3/4$, $2y-x\le-y$, so this is nonpositive. For $x<3/4$ we have $y\le x$ and $|1-x|\ge1/4$. The bracket is at most $(8+8\beta)x|1-x|$. As $8+8\beta\le\alpha$ and $J(Y)\le J(U)$, the claim follows from induction on $Y$.
+
+\ep{See \prooflink{RepairBoundary}{Edit.pending\_change}, \prooflink{RepairRows}{Edit.Cheap.clear} and \prooflink{RepairLight}{Edit.light\_step}.}
+
+\newpage
+\section{30. Retaining part of a block}
+
+In the remaining case all residual degrees exceed $1/4$. Choose an ordered edge in $U$ minimizing $J_{ij}$, so $J=J_{ij}<1/100$. Use $A,B,P,a,b,q,X$ from Section 28 and take intersections with $U$ to form $A',B',P'$. Let $a',b'$ be the two remaining weights. Put $Y=U\sm P'$ and $z=m(P',V\sm U)$.
+
+Here $A'$ is the full remaining neighbourhood of $i$. From that of $j$ we have removed overlap of weight at most $J$. Hence $a'\ge1/4$ and $b'\ge1/4-1/100=6/25$. The missing mass is at most $q\le J$, so
+\[
+       m(A',B')\ge a'b'-q\ge 1/20,\qquad J(U)-J(Y)\ge J/20.
+\]
+The last inequality counts just the edges from $A'$ to $B'$, each with error at least $J$. In particular $Y$ is smaller than $U$.
+
+\parhead{Weight lost at the cut.} Each pair from $A\sm U$ to $B'$ is missing or crosses the boundary of $U$. Arguing also with sides interchanged gives
+\[
+           (a-a')b'\le q+z,\qquad (b-b')a'\le q+z .
+\]
+Both remaining weights exceed $1/5$, so $a-a'$ and $b-b'$ are each at most $5(q+z)$. Using $|1-a|+|1-b|+q\le J$ gives
+\[
+ \begin{aligned}
+  \phi(a',b')&\le L\big(|1-a|+|1-b|+(a-a')+(b-b')\big)\\
+              &\le 10L(J+z).
+ \end{aligned}
+\]
+
+Since $U\sm B'\subseteq V\sm B$ and $U\sm A'\subseteq V\sm A$, restricting both terms of $X$ to $U$ can only decrease them. Hence $m(P',Y)\le X\le LJ$. By Section 28 the cost to install the remaining block and cut it off is at most $2X+2q+\phi(a',b')\le\beta(J+z)$. The boundary term in Section 29 cancels $\beta z$, giving
+\[
+        \Psi(U)-\Psi(Y)\le\beta(1+L)J\le\alpha(J(U)-J(Y)).
+\]
+Induction and $G(Y)\le G(U)$ finish the proof of Lemma 3.
+
+\ep{See \prooflink{RepairChoose}{Edit.part\_floor}, \prooflink{RepairMissing}{Edit.Pivot.part\_skew}, \prooflink{RepairBlock}{Edit.Pivot.patch\_step} and \prooflink{RepairGreedy}{Edit.greedy}.}
+
+\newpage
+\section{31. Induction with the edit cost}
+
+We now allow all graphs from Section 1, including singleton edges. Set $\rho=\rho(V)$ and define $\delta(S)$ as in Section 27. Fix $K\ge2$ and $1/K\le a\le K$. Use $\eta,\xi$ from Section 18. Take $\mu>0$ with
+\[
+              \mu\le 1/(4K^2),\qquad \mu\le\eta/(512K^4).
+\]
+Section 32 imposes one more restriction. For every $T\le\tau$ we prove by induction on $|V|$ that
+\[
+       D(t)\ge g(t)T+\varepsilon\rho(V),\qquad
+              \varepsilon=\mu(t-a),\quad a\le t\le K.
+\]
+This holds at $a$ by Theorem A. If it fails, as in Section 4 there is a time $t$ at which $D$ is below the proposed bound and
+\[
+                  B=D'(t)<2T/(2+c)+\mu\rho(V).
+\]
+Here $c=1/(e^t-1)$ and $b=b(t)$. For any nonempty $S\subseteq V$ the price off $S$ is at least $T-w(S)$, since buying $S$ covers all edges meeting it. The induction hypothesis holds for this lower bound even when it is negative. Subtracting the two loss estimates gives
+\[
+ D(t)-D_{H[V\sm S]}(t)
+  \le g(t)w(S)+\varepsilon\big(\rho(V)-\rho(V\sm S)\big).
+\]
+Using $g(t)=t-b$ yields
+\[
+ \PP_t(X\cap S=\nn)
+  =e^{-tw(S)}\frac{Z_{H[V\sm S]}(t)}{Z(t)}
+  \le \exp\big(-bw(S)+\varepsilon\delta(S)\big).
+\]
+This holds also for $S=\nn$. The positive part in $\delta(S)$ allows for the possibility that removing $S$ increases the edit cost.
+
+Since $\delta(S)\le w(S)$, we have (6) with $b-\varepsilon$ in place of $b$. The two smallness requirements of Section 18 follow from $\varepsilon\le K\mu$. Section 19 now excludes all singletons and gives $d_i\le2K$ and (14) with $\eta/2$. Thus both estimates of Lemma 3 apply with $L=2K$. To control the error term it is essential to retain $\delta(N_i)$, since the bound by $w(N_i)$ need not be small even at equality.
+
+\ep{See \prooflink{RepairExposure}{Edit.inherit\_bonus}, \prooflink{RepairExposure}{Edit.Control.bound} and \prooflink{RepairLower}{Edit.interval\_bonus}.}
+
+\newpage
+\section{32. Absorbing the neighbourhood errors}
+
+Returning to the sharper estimate of Section 31 with $S=N_i$, write $d=d_i$ and $z=\delta(N_i)$. Then $a_i\le e^{-bd+\varepsilon z}$ and
+\[
+ d a_i-f_b(d)(1-a_i)
+       \le f_b(d)(e^{\varepsilon z}-1)\le 4K\varepsilon z .
+\]
+Here $f_b(d)\le 2K$ and $0\le\varepsilon z\le\varepsilon d\le1/2$, so the last step follows from $e^x-1\le2x$ in this range. Multiply by $w_i$ and sum. The extra cost in (8) is at most $4K\varepsilon\mathcal D$. The same holds in (13), since (11) needs no missing-set estimate and $0\le\theta\le1$.
+
+Combine (12) and (13) using the modified (14). As in (15), with the mark $M(C)$ defined there, we obtain
+\[
+ 2T+\tfrac12\eta\,\EE_t M(C)\le(2+c)B+4K\varepsilon\mathcal D .
+\]
+By (22) this implies
+\[
+       2T+\frac{\eta\xi}{8}\defect\le(2+c)B+4K\varepsilon\mathcal D .
+\]
+Take
+\[
+ \mu=\mu_K=\min\left\{\frac1{4K^2},\frac{\eta}{512K^4},
+        \frac{\eta\xi/8}{(2+K)P_{2K}+4K^2 Q_{2K}}\right\}.
+\]
+The first two terms give the smallness requirements. By Lemma 3 and the bounds $c\le K$, $\varepsilon\le K\mu$,
+\[
+ \begin{aligned}
+    (2+c)\mu\rho(V)+4K\varepsilon\mathcal D
+      &\le \mu\big((2+K)P_{2K}+4K^2Q_{2K}\big)\defect\\
+      &\le\frac{\eta\xi}{8}\defect.
+ \end{aligned}
+\]
+This forces $B\ge 2T/(2+c)+\mu\rho(V)$, a contradiction. To finish Theorem C at time $t>0$, apply Section 31 with $T=\tau$, $K=\max(2,t,2/t)$ and $a=t/2$. We may take $c_-(t)=\mu_K t/2$.
+
+\ep{See \prooflink{RepairError}{Edit.global\_edit\_error}, \prooflink{RepairLedger}{Edit.paid\_edit\_slack}, \prooflink{RepairSlope}{Edit.edit\_speed} and \prooflink{RepairLower}{Edit.lower}.}
+
+\newpage
+\section{33. Near equality at different times}
+
+For $0<u\le v$, use $a=u/2$ and $K=\max(2,v,2/u)$ throughout Section 31. Since $c_+$ is increasing, the same graph satisfies
+\[
+       \frac{\mu_K u}{2}\rho\le D(t)-g(t)\tau\le c_+(v)\rho
+                       \qquad(u\le t\le v).
+\]
+For fixed $s>0$ and $T\le\tau$, Theorem C gives
+\[
+        E_T(s):=D(s)-g(s)T\ge g(s)(\tau-T)+c_-(s)\rho.
+\]
+The upper bound has the same two terms with $c_+$ in place of $c_-$. Using $0<g(t)\le t$ gives, for every $0<t\le v$,
+\[
+   E_T(t)\le
+     \max\left\{\frac{v}{g(s)},\frac{c_+(v)}{c_-(s)}\right\} E_T(s).
+\]
+For a sequence of graphs, weights and thresholds the condition $E_T(s)\to0$ is therefore equivalent to $\rho\to0$ and $\tau-T\to0$. It implies $E_T(t)\to0$ uniformly over all $0<t\le v$, even if $s$ lies outside this interval.
+
+\parhead{Why allow vertex deletion?} In a star give the centre weight $1/n$ and each of its $n$ leaves weight one. Requiring the centre to be absent gives $D(t)\le t/n$, so the deficit vanishes at fixed $t$. Deleting the centre costs $1/n$. With all vertices retained, isolating the centre costs two in pair changes. If its block has leaves on both sides, even one missing cross edge costs two. In the remaining case the centre forms one side alone and the opposite side has weight at least one, giving $\phi\ge1-1/n$.
+
+\parhead{Order of the upper coefficient.} Let $U(t)$ be any valid upper coefficient in Theorem C. A unit singleton gives $U(t)\ge b(t)\ge t/(1+2t)$ by $e^t\ge1+t$ and $\log(1+x)\ge x/(1+x)$ for $x\ge0$. For one pair of weights $1/t,1/t$, $D(t)=g(1)$. Buying the pair gives $\tau\le1/t^2$ and removing it gives $\rho\le2/t^2$. Hence
+\[
+    2U(t)\ge t^2g(1)-g(t)\ge t^2/3-t,
+\]
+using $\log(2-e^{-1})\le 1-e^{-1}$ and $e\le3$. For $t\ge4$ this gives $U(t)\ge t^2/24$. For $0<t\le4$ the singleton gives $U(t)\ge t/9$. Thus $U(t)\ge(t+t^2)/45$ for all $t>0$.
+
+\ep{See \prooflink{RepairInterval}{Edit.interval}, \prooflink{RepairTransfer}{Edit.transfer} and \prooflink{RepairTransfer}{Edit.simultaneous}.}
+
+\newpage
+\section{34. The additional loss in ordinary sampling}
+
+Give every vertex weight $q>0$, and fix $t>0$ with $p=tq<1$. The ordinary sample is the weighted one at time $s=-\log(1-p)/q\ge t$. Put
+\[
+ E=-\log\PP(W_p\text{ is legal})-g(t)\tau=D(s)-g(t)\tau.
+\]
+The edit cost and the excess time give the following bounds.
+\[
+ \begin{gathered}
+ E\ge\max\{c_-(t)\rho,(1-e^{-t})(s-t)\tau\},\\
+ E\le c_+(2t)\rho+(2+4t)(s-t)\tau.
+ \end{gathered}
+\]
+For the first lower bound use monotonicity of $D$ and Theorem C at $t$. The other follows from Theorem A at $s$ since
+\[
+       1-e^{-t}\le g'(z)=\frac{2(1-e^{-z})}{2-e^{-z}}\le1
+                          \qquad(t\le z\le s).
+\]
+
+\parhead{Upper bound.} If $s\le2t$, apply Theorem C at $s$ and use $g(s)-g(t)\le s-t$. Otherwise $p>1/2$, since $-\log(1-p)\le p/(1-p)$. Choose one vertex in each purchase of a minimum cover. Requiring all chosen vertices to be absent ensures legality. Each chosen vertex costs $sq$ in logarithmic probability, and $q\le(1+2t)q^k$ for a purchase of size $k=1,2$. Thus
+\[
+     D(s)\le s(1+2t)\tau\le(2+4t)(s-t)\tau.
+\]
+
+\parhead{Small sampling probabilities.} Restricting the integral $q(s-t)=\int_0^p z/(1-z)\,dz$ to $z\ge p/2$ gives a lower bound of $p^2/4$. When $p\le1/2$, the integrand is at most $2p$, so
+\[
+                 t^2q/4\le s-t\le 2t^2q.
+\]
+Thus $E$ is comparable to $\rho+q\tau$ with constants depending only on $t$. Even exact unit blocks incur the second loss whenever $\tau>0$.
+
+\ep{See \prooflink{RepairClock}{Edit.actual\_law}, \prooflink{RepairCoarse}{Edit.coarse\_cover} and \prooflink{RepairOrdinary}{Edit.ordinary\_stability, Edit.small\_draws}.}
+
+\newpage
 \section{Appendix. A bound using column loads}\label{finite}
 
 Suppose $H$ has only pairs joining two parts, with vertex weights $a_i$ on the left and $b_j$ on the right. Consider flows $f_{ij}\ge0$ supported on the edges, with
@@ -834,13 +1181,19 @@ Multiplication gives (31). Approximate real $b_j$ from below and use continuity.
 
 The main statements are in the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/tree/main/research/lean/ranktwo}{rank-two Lean sources}. The links at the foot of each page lead to proof modules. Use the \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/verification.md}{verification guide} to inspect full statements, assumptions and dependencies, or to compile and replay the proofs.
 
-\parhead{Theorem A.} \prooflink{EdgeWeighted}{Exact.weighted} uses the loss estimate with an arbitrary lower bound on the price. The proof of \prooflink{EdgeEquality}{Exact.equality} first tests an empty sample at equality. It deduces that buying all pairs is optimal, then obtains the same local conditions as in Section 9. The weighted law and the ordinary Bernoulli law have separate definitions.
+\parhead{Theorem A.} \prooflink{EdgeWeighted}{Exact.weighted} uses the loss estimate with an arbitrary lower bound on the price. At equality, \prooflink{EdgeEquality}{Exact.equality} first uses the empty sample to show that buying all pairs is optimal. It then derives the local conditions of Section 9.
 
-\parhead{Theorem B.} \prooflink{BendUniform}{Gap.uniform} gives a positive correction for the weighted law. \prooflink{BendWorst}{Gap.two\_sided} gives both bounds in the ordinary model. Its Boolean parameter selects strict or weak price comparison. The rectangular estimate in Lean averages the two exponential lower bounds corresponding to the tangents in Section 21.
+\parhead{Theorem B.} \prooflink{BendUniform}{Gap.uniform} gives a positive correction for the weighted law. \prooflink{BendWorst}{Gap.two\_sided} gives both bounds in the ordinary model. Its Boolean parameter selects strict or weak price comparison.
 
-\parhead{Independent calculations.} The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/ranktwo.py}{finite check} uses integer powers to test (1) and classify equality for $510{,}976$ labelled weighted systems, each at two intensities. It checks (20) on the systems without singleton edges. It also tests (9) for every nonempty downset and every $S$ on four sites, with two weight profiles and two choices of time.
+\parhead{Theorem C.} \prooflink{RepairNormal}{Edit.minimum} gives an optimal deletion and partition. \prooflink{RepairStability}{Edit.stability} compares its cost with the deficit. \prooflink{RepairOrdinary}{Edit.ordinary\_stability} also accounts for the change of sampling law.
 
-\parhead{Open directions.} Determine $A_2(T,t)$ for noninteger $T$, even at $T=3/2$. How does the best lower coefficient in (3) depend on $t$? A separate problem is to obtain structural stability for nearly extremal weighted graphs. The price estimate (20) does not by itself give an edit bound.
+\parhead{Independent calculations.} The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/ranktwo.py}{finite check} uses integer powers to test (1) and classify equality for $510{,}976$ labelled weighted systems, each at two intensities. It checks (20) on the systems without singleton edges. It tests (9) for every nonempty downset and every $S$ on four sites, with two weight profiles at two times. It also checks $82{,}944$ four-site systems with weights in $\{1/2,1,3/2\}$. Direct enumeration gives the same cost as the recursive operations of Section 25. At $t=2\log 2$ the check verifies
+\[
+        (\log 2)\rho/16\le D(t)-g(t)\tau\le 8(\log 2)\rho
+\]
+on this grid. Theorem C uses different constants for arbitrary weights.
+
+\parhead{Open directions.} Determine $A_2(T,t)$ for noninteger $T$, even at $T=3/2$. How does the best lower coefficient in (3) depend on $t$? How large can one take $c_-(t)$ in Theorem C as $t$ tends to zero or infinity?
 
 \ep{The appendix gives an additional, elementary proof of the column inequality by subdivision using Finner's inequality. The formal proof uses the direct row argument.}
 \end{document}

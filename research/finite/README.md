@@ -44,7 +44,7 @@ The driver reruns thirty programs and compares their output with the [reference 
 | [core_cases](core_cases.py) | All 7,580 nonempty downsets on five labelled vertices, two-intensity comparisons and link costs for four choices of time |
 | [multiplicity](multiplicity.py) | Every nonempty signed 2-CNF relation on four variables, exact covers and partitions for 41 positive inputs, and concrete product constructions on up to twelve variables |
 | [stars](stars.py) | All 65,536 subsets of the four-cube, star products at every positive saving, and the 382-piece partition on twenty variables |
-| [ranktwo](ranktwo.py) | Integral price, equality components and a walk estimate on weighted graphs, plus the occupied-set inequality on all four-point downsets |
+| [ranktwo](ranktwo.py) | Integral price, equality components, edit costs and a walk estimate on weighted graphs, plus the occupied-set inequality on all four-point downsets |
 | [dyad](dyad.py) | Weighted simple graphs on four and five points, exact test prices, the derivative identity and a finite-intensity comparison |
 | [transport_pairs](transport_pairs.py) | All 512 incidence matrices of size 3 by 3, 51,200 weighted instances, maximum flows, avoidance bounds and the six-cycle identity |
 
@@ -79,6 +79,8 @@ The [second width-two test](expected/stars.txt) compares the Hall condition to d
 **Nine graph optima.** For each of eight inequalities in Sections 23.2–23.4 of the [paper](../../manuscripts/probability/confidence.pdf#page=28), the script tests the coefficient of every compatible subset of nine labels. It then checks the exclusions under relabeling, including 2,048 and 16 refinements for the two rules with extra cases. With one four-set it examines all 1,024 triple families on the other five labels. With two disjoint four-sets it examines all 4,096 pairs of graphs through the remaining label. The [formal proof](../lean/confidence/NineIndex.lean) uses the structure of paths, stars and matchings instead of this last enumeration.
 
 **Rank two.** The [all-graphs calculation](expected/ranktwo.txt) checks the sharp bound and both directions of the equality classification for 510,976 labelled weighted systems at two times. On four points it includes every subset of forbidden singleton sites alongside every graph. On five points it tests pairs only. For graphs without singleton edges it also counts common neighbours and ordered walks that fail to close, including repeated vertices. A separate test makes 10,688 comparisons for arbitrary site sets in nonempty four-point downsets.
+
+The stability check enumerates all 82,944 four-site systems with weights in $\lbrace 1/2,1,3/2\rbrace$, allowing singleton edges. It compares recursive edits with direct minimization over surviving sites and disjoint target blocks. At $t=2\ln 2$ it tests both bounds by integer powers. The numerical constants in this test apply only to this grid.
 
 The [derivative calculation](expected/dyad.txt) uses one representative of each unlabelled simple graph and tries every assignment of the listed weights on that representative. It uses integer arithmetic throughout. The [bipartite calculation](expected/transport_pairs.txt) compares an augmenting-path algorithm with direct enumeration of all sets of singleton purchases. It checks exact powers for both the total flow and individual column loads. See [the rank-two note](../rank-two.md).
 

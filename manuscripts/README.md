@@ -70,9 +70,9 @@ The integer leading coefficient at every fixed price, a uniform finite optimizat
 
 ### [Sharp Avoidance Bounds for Graphs at a Given Cover Price](probability/rank-two.pdf)
 
-A sharp inequality at every positive time for arbitrary weighted graphs, its equality cases, and the order of the deficit between integer prices. The sharp avoidance multiplier in the density formulation is determined on [page 23](probability/rank-two.pdf#page=23).
+A sharp inequality at every positive time for arbitrary weighted graphs, the order of the deficit between integer prices, and a [two-sided stability theorem](probability/rank-two.pdf#page=24) in terms of vertex and edge edits. The sharp avoidance multiplier in the density formulation is determined on [page 23](probability/rank-two.pdf#page=23).
 
-[TeX](probability/rank-two/main.tex) · [Details](../research/rank-two.md) · Lean [`Exact.weighted`](../research/lean/ranktwo/EdgeWeighted.lean) · [`Exact.equality`](../research/lean/ranktwo/EdgeEquality.lean) · [`Exact.integer`](../research/lean/ranktwo/EdgeExact.lean) · [`Gap.order`](../research/lean/ranktwo/BendWorst.lean)
+[TeX](probability/rank-two/main.tex) · [Details](../research/rank-two.md) · Lean [`Exact.weighted`](../research/lean/ranktwo/EdgeWeighted.lean) · [`Exact.equality`](../research/lean/ranktwo/EdgeEquality.lean) · [`Exact.integer`](../research/lean/ranktwo/EdgeExact.lean) · [`Gap.order`](../research/lean/ranktwo/BendWorst.lean) · [`Edit.sharp_stability`](../research/lean/ranktwo/RepairStability.lean)
 
 
 ## Integral covers and containers

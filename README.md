@@ -56,7 +56,7 @@ These results imply [Campos and Cheng's two conjectures](research/erasure.md#two
 | [Which minimal remainders persist under thinning?](research/persistence.md) | The loss relative to the weighted boundary starts with one-for-two exchanges. It vanishes exactly for matroid independence. At fixed positive parameters, spanning stars maximize the ratio to the cubic term. |
 | [Can one edge predict the cost after sampling?](research/restriction.md) | When $r/2^m\to c\in(0,\infty)$, a single edge underestimates the price needed for all families of rank at most $r$ by a factor of order $\ln m$. |
 | [How does cover price affect high-confidence sampling?](research/confidence.md) | At fixed rank and price $T$, the supremum of the avoidance probability is asymptotic to $N e^{-tT}$ as the sampling ratio $t$ grows. The integer $N$ counts simultaneous optima. For every $r\ge3$ it jumps from $r$ to $r+1$ at $T=r/(r-1)$. |
-| [What is the worst avoidance probability for a graph?](research/rank-two.md) | At integer cover price threshold $m$ and any $t=p/q\gt0$, the supremum is $(2e^{-t}-e^{-2t})^m$. At fixed $t$ the log deficit from this curve for real thresholds has order the distance to an integer. |
+| [What is the worst avoidance probability for a graph?](research/rank-two.md) | At integer cover price threshold $m$ and any $t=p/q\gt0$, the supremum is $(2e^{-t}-e^{-2t})^m$. For each weighted graph the [log deficit at its own price](research/rank-two.md#near-equality) is comparable at fixed positive time to the cost of editing it into disjoint bipartite blocks with unit side weights. |
 
 ## Proofs and examples
 

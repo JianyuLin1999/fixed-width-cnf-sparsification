@@ -297,6 +297,14 @@ $$
 
 对任意实数 $T\ge0$，设 $g(t)=-\ln(2e^{-t}-e^{-2t})$。固定 $t\gt0$ 时，[对数差额](lean/ranktwo/BendWorst.lean) $-\ln A_2(T,t)-g(t)T$ 与 $T$ 到最近整数的距离同阶，比较常数只依赖 $t$。非整数门槛的精确值仍待确定。在 $T=3/2$ 处，[六环](lean/ranktwo/PairSixLaw.lean)对每个正时间都严格优于两个完全二部图的矩形构造。
 
+**哪些图接近等号？** 对一张给定的正权图，先按点的总权重付费删点，删去所有单点边。再把余图改成互不相交的完全二部图和孤立点。增删一条边的费用是两端权重乘积的两倍。每个两侧总权重为 $a,b$ 的块，另付 $a\lvert1-b\rvert+b\lvert1-a\rvert$。记[最小总费用](lean/ranktwo/RepairNormal.lean)为 $\rho$。对每个 $t\gt0$，[双向稳定性定理](../manuscripts/probability/rank-two.pdf#page=24)给出
+
+$$
+c(t)\rho\le -\ln Z_H(t)-g(t)\tau_w(H)\le(t^2+4t)\rho.
+$$
+
+其中 $c(t)$ 在任一正的闭有界时间区间上都有正下界。若某个正时间的对数差额很小，则[所有有界正时间](lean/ranktwo/RepairTransfer.lean)的对数差额也小。对普通采样，固定 $t$ 且 $0\lt p=tq\le1/2$ 时，[对数差额](lean/ranktwo/RepairOrdinary.lean)与 $\rho+q\tau_q(H)$ 同阶。即使图的结构已经达到等号条件，有限的采样价格仍会带来损失。
+
 **秩二的避让乘数。** 在 Campos–Cheng 的密度条件 $\tau_q(H)\ge4\delta qN$ 下，记 $\kappa$ 为 $p\ge\kappa q$ 中的整个乘数。秩至多二时，避让估计对所有实例成立，当且仅当 $\kappa$ 不小于方程 $4g(\kappa)=\kappa$ 的唯一正根。该根[严格位于](lean/ranktwo/EdgeCritical.lean) $0.33105960$ 与 $0.33105961$ 之间。[只检验任意小价格](lean/ranktwo/EdgeCutoff.lean)也得到相同门槛。[一般秩的结果](erasure.md)给出对数阶，尚未确定所有秩的最优乘数。
 
 [查找对应声明](index.md) · [检验小规模实例](finite/README.md) · [复核 Lean 证明及外部前提](verification.md)

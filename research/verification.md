@@ -26,6 +26,9 @@ python3 research/lookup.py Soft.Families.sharp
 python3 research/lookup.py Window.Binary.optimal
 python3 research/lookup.py Dyad.Exact.equality
 python3 research/lookup.py Dyad.Exact.Gap.order
+python3 research/lookup.py Edit.sharp_stability
+python3 research/lookup.py Edit.minimum
+python3 research/lookup.py Edit.ordinary_stability
 python3 research/lookup.py Persistence.top_profile
 python3 research/lookup.py Rounding.rounding
 python3 research/lookup.py Transversal.Stability.equality
@@ -66,10 +69,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,758 | 3,000 |
-| Declarations | 5,891 | 24,763 | 30,654 |
-| Theorems | 3,942 | 19,641 | 23,583 |
-| Selected names | 27 | 6,652 | 6,679 |
+| Modules | 242 | 2,808 | 3,050 |
+| Declarations | 5,891 | 25,152 | 31,043 |
+| Theorems | 3,942 | 19,955 | 23,897 |
+| Selected names | 27 | 6,922 | 6,949 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 

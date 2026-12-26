@@ -10011,6 +10011,1356 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.links_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap.bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap.captured": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap.clear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.relax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Estimate.edit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Estimate.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Forest.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Forest.plan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Free.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.induced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.capture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.drop_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.holes_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.part_skew": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.patch_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.patch_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.patch_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.skew_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.spill_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.above_rectangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.absorbCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.absorb_edit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.absorb_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.adj_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.average_edit_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.below_rectangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bonus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.boundaryCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.boundary_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.boundary_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.charge_edit_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.choose_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.choose_pivot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.clock_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.coarse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.coarse_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.coinSlack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.common_vol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.cost_edit_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.cost_of_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.costly_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.costly_trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.curve_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.cut_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.decreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.disjoint_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.editSlope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.editSlope_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.edit_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.edit_speed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.empty_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.erase_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.erase_legal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_clear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_rectangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.excess_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.excess_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.extra_sites": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.factor_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.fault": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.fault_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.fault_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.finite_penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.force_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.free_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.global_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.global_edit_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.greedy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.harris": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.induced_agrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.induced_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.induced_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.inherit_bonus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.install": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.interval_bonus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.light_number": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.light_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_add_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_keep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_sub_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_vanish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.log_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.log_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.lossRate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.loss_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.loss_trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.losses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.losses_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.losses_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.menu": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.menu_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.mix_cov": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.ordinary_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.ordinary_stability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.paid_edit_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.paired_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pairs_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.part_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.patch_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.paths_holes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pending": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pending_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pending_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pivot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.point_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.point_rectangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.product_clip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.proper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rangeSize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rangeStrength": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.range_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.range_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rank_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.remove_links": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.repairRate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.reverse_repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rowBill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rowBill_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rowBill_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.row_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.sharp_stability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.simultaneous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.site_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.small_draws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.stability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.stepCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.step_large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.strength": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.strength_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.sum_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.trim_abs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.trim_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.union_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.union_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.union_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.upperRate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.upperRate_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.volume_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_vol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime": [
       "Classical.choice",
       "Quot.sound",
@@ -35245,6 +36595,56 @@
     "RelevantPremises",
     "Removal",
     "RemovingZeros",
+    "RepairAverage",
+    "RepairBernoulli",
+    "RepairBlock",
+    "RepairBoundary",
+    "RepairBridge",
+    "RepairChoose",
+    "RepairClock",
+    "RepairCoarse",
+    "RepairCuts",
+    "RepairDifference",
+    "RepairDrops",
+    "RepairErase",
+    "RepairError",
+    "RepairEstimate",
+    "RepairExposure",
+    "RepairFault",
+    "RepairForest",
+    "RepairGreedy",
+    "RepairHarris",
+    "RepairHoles",
+    "RepairInduced",
+    "RepairInterval",
+    "RepairKernel",
+    "RepairLedger",
+    "RepairLight",
+    "RepairLinks",
+    "RepairLocal",
+    "RepairLower",
+    "RepairMenu",
+    "RepairMinimum",
+    "RepairMissing",
+    "RepairNormal",
+    "RepairOrdinary",
+    "RepairPairs",
+    "RepairPatch",
+    "RepairPivot",
+    "RepairPlan",
+    "RepairPrice",
+    "RepairProject",
+    "RepairRectangle",
+    "RepairRows",
+    "RepairScalar",
+    "RepairSeparate",
+    "RepairSkew",
+    "RepairSlope",
+    "RepairSpill",
+    "RepairStability",
+    "RepairSymmetric",
+    "RepairTransfer",
+    "RepairUpper",
     "Rescue",
     "Reservoir",
     "ResidualRate",
@@ -36185,7 +37585,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "e1156049b539ea9287751a831f61fb0280ff4f3b1a8d0fdd764bc762db3be211",
+    "research/endpoints.txt": "6f1b30d64e9055914c848a40facf453082fed81338728c18f2aa14472595bae4",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -42887,6 +44287,185 @@
     ],
     "RemovingZeros": [
       "BlockPairsTwo"
+    ],
+    "RepairAverage": [
+      "RepairFault"
+    ],
+    "RepairBernoulli": [
+      "RepairClock",
+      "RepairCoarse"
+    ],
+    "RepairBlock": [
+      "RepairPatch"
+    ],
+    "RepairBoundary": [
+      "RepairLocal"
+    ],
+    "RepairBridge": [
+      "RepairEstimate",
+      "RepairSeparate",
+      "RepairSymmetric"
+    ],
+    "RepairChoose": [
+      "RepairRows"
+    ],
+    "RepairClock": [
+      "RepairStability"
+    ],
+    "RepairCoarse": [
+      "RepairUpper"
+    ],
+    "RepairCuts": [
+      "RepairLinks"
+    ],
+    "RepairDifference": [
+      "RepairHoles",
+      "RepairPairs"
+    ],
+    "RepairDrops": [
+      "RepairAverage",
+      "RepairLocal"
+    ],
+    "RepairErase": [
+      "RepairEstimate",
+      "RepairSeparate"
+    ],
+    "RepairError": [
+      "BendError",
+      "RepairDrops",
+      "RepairExposure"
+    ],
+    "RepairEstimate": [
+      "RepairPairs",
+      "RepairScalar"
+    ],
+    "RepairExposure": [
+      "BendExposure",
+      "RepairInduced"
+    ],
+    "RepairFault": [
+      "BendInteger",
+      "RepairHoles"
+    ],
+    "RepairForest": [
+      "RepairPlan"
+    ],
+    "RepairGreedy": [
+      "RepairBlock",
+      "RepairDrops",
+      "RepairLight"
+    ],
+    "RepairHarris": [
+      "RepairPlan"
+    ],
+    "RepairHoles": [
+      "RepairCuts"
+    ],
+    "RepairInduced": [
+      "RepairPlan"
+    ],
+    "RepairInterval": [
+      "RepairStability"
+    ],
+    "RepairKernel": [
+      "RepairSkew"
+    ],
+    "RepairLedger": [
+      "BendLedger",
+      "RepairError"
+    ],
+    "RepairLight": [
+      "RepairBoundary",
+      "RepairRows"
+    ],
+    "RepairLinks": [
+      "BendPaths"
+    ],
+    "RepairLocal": [
+      "RepairInduced",
+      "RepairPivot"
+    ],
+    "RepairLower": [
+      "BendUniform",
+      "RepairSlope"
+    ],
+    "RepairMenu": [
+      "RepairPlan"
+    ],
+    "RepairMinimum": [
+      "RepairMenu"
+    ],
+    "RepairMissing": [
+      "RepairPivot"
+    ],
+    "RepairNormal": [
+      "RepairForest",
+      "RepairMinimum",
+      "RepairStability"
+    ],
+    "RepairOrdinary": [
+      "RepairBernoulli"
+    ],
+    "RepairPairs": [
+      "RepairPrice",
+      "RepairRectangle"
+    ],
+    "RepairPatch": [
+      "RepairBoundary",
+      "RepairChoose",
+      "RepairMissing"
+    ],
+    "RepairPivot": [
+      "RepairFault",
+      "RepairSpill"
+    ],
+    "RepairPlan": [
+      "RepairSkew"
+    ],
+    "RepairPrice": [
+      "RepairHarris"
+    ],
+    "RepairProject": [
+      "RepairPlan"
+    ],
+    "RepairRectangle": [
+      "RepairKernel"
+    ],
+    "RepairRows": [
+      "RepairAverage"
+    ],
+    "RepairScalar": [
+      "RepairKernel"
+    ],
+    "RepairSeparate": [
+      "RepairDifference",
+      "RepairInduced"
+    ],
+    "RepairSkew": [
+      "RepairCuts"
+    ],
+    "RepairSlope": [
+      "RepairGreedy",
+      "RepairLedger"
+    ],
+    "RepairSpill": [
+      "RepairHoles",
+      "RepairProject"
+    ],
+    "RepairStability": [
+      "RepairLower",
+      "RepairUpper"
+    ],
+    "RepairSymmetric": [
+      "RepairDifference"
+    ],
+    "RepairTransfer": [
+      "RepairInterval",
+      "RepairNormal"
+    ],
+    "RepairUpper": [
+      "RepairBridge",
+      "RepairErase"
     ],
     "Rescue": [
       "Restore"
@@ -54242,6 +55821,206 @@
       "declarations": 6,
       "theorems": 5
     },
+    "RepairAverage": {
+      "declarations": 15,
+      "theorems": 13
+    },
+    "RepairBernoulli": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "RepairBlock": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "RepairBoundary": {
+      "declarations": 13,
+      "theorems": 10
+    },
+    "RepairBridge": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RepairChoose": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "RepairClock": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "RepairCoarse": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "RepairCuts": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "RepairDifference": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "RepairDrops": {
+      "declarations": 9,
+      "theorems": 7
+    },
+    "RepairErase": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RepairError": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "RepairEstimate": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "RepairExposure": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "RepairFault": {
+      "declarations": 14,
+      "theorems": 11
+    },
+    "RepairForest": {
+      "declarations": 18,
+      "theorems": 5
+    },
+    "RepairGreedy": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "RepairHarris": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "RepairHoles": {
+      "declarations": 13,
+      "theorems": 12
+    },
+    "RepairInduced": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "RepairInterval": {
+      "declarations": 6,
+      "theorems": 4
+    },
+    "RepairKernel": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "RepairLedger": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RepairLight": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RepairLinks": {
+      "declarations": 12,
+      "theorems": 10
+    },
+    "RepairLocal": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "RepairLower": {
+      "declarations": 10,
+      "theorems": 9
+    },
+    "RepairMenu": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "RepairMinimum": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "RepairMissing": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RepairNormal": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RepairOrdinary": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "RepairPairs": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "RepairPatch": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "RepairPivot": {
+      "declarations": 18,
+      "theorems": 12
+    },
+    "RepairPlan": {
+      "declarations": 30,
+      "theorems": 13
+    },
+    "RepairPrice": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "RepairProject": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "RepairRectangle": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "RepairRows": {
+      "declarations": 10,
+      "theorems": 8
+    },
+    "RepairScalar": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "RepairSeparate": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "RepairSkew": {
+      "declarations": 8,
+      "theorems": 6
+    },
+    "RepairSlope": {
+      "declarations": 11,
+      "theorems": 9
+    },
+    "RepairSpill": {
+      "declarations": 8,
+      "theorems": 7
+    },
+    "RepairStability": {
+      "declarations": 5,
+      "theorems": 4
+    },
+    "RepairSymmetric": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "RepairTransfer": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "RepairUpper": {
+      "declarations": 3,
+      "theorems": 3
+    },
     "Rescue": {
       "declarations": 27,
       "theorems": 27
@@ -60005,6 +61784,276 @@
     "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.neighbors": "EdgeComponent",
     "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.restrict": "EdgeBlocks",
     "Flagship.Containers.Routing.Precision.Dyad.Exact.ClosedPairs.separate": "EdgeComponent",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.free": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.links_eq": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.sub": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Agrees.symm": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap.bill": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap.captured": "RepairChoose",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Cheap.clear": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control": "RepairExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.bound": "RepairExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.cap": "RepairExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.forced": "RepairExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Control.relax": "RepairExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Estimate": "RepairEstimate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Estimate.edit": "RepairEstimate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Estimate.join": "RepairEstimate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Forest": "RepairForest",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Forest.bound": "RepairForest",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Forest.plan": "RepairForest",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Free": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Free.sub": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.all": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.bound": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.estimate": "RepairUpper",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.induced": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.nn": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.normalize": "RepairForest",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.project": "RepairProject",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.upper": "RepairUpper",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Layout.zero": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot": "RepairPivot",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.capture": "RepairPatch",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.drop_le": "RepairLocal",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.holes_le": "RepairPivot",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.nonneg": "RepairPivot",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.part_skew": "RepairMissing",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.patch_cost": "RepairPatch",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.patch_cut": "RepairPatch",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.patch_step": "RepairBlock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.prices": "RepairPivot",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.skew_le": "RepairPivot",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.Pivot.spill_le": "RepairLocal",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.above_rectangle": "RepairSymmetric",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.absorbCost": "RepairSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.absorb_edit": "RepairSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.absorb_pos": "RepairSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_ge": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_law": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_lower": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.actual_upper": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.adj_part": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.attained": "RepairMinimum",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.average_edit_mark": "RepairLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.avoid": "RepairLower",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.below_rectangle": "RepairSymmetric",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias_cap": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias_le": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bias_nn": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.bonus": "RepairExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.boundaryCost": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.boundary_change": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.boundary_pos": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.candidate": "RepairMenu",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.charge_edit_error": "RepairError",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.choose_block": "RepairBlock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.choose_pivot": "RepairChoose",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.clock_upper": "RepairBernoulli",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.coarse": "RepairCoarse",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.coarse_cover": "RepairCoarse",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.coinSlack": "RepairBernoulli",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.common_vol": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.cost_edit_mark": "RepairLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.cost_of_pair": "RepairPairs",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.costly_mono": "RepairPrice",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.costly_trim": "RepairPrice",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.curve_gain": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.cut_le": "RepairSpill",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_cap": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_eq": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_nn": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_rows": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.debt_sub": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.decreasing": "RepairHarris",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.disjoint_loss": "RepairPrice",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop_le": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop_nn": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.drop_row": "RepairDrops",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.editSlope": "RepairSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.editSlope_pos": "RepairSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.edit_small": "RepairSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.edit_speed": "RepairSlope",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.empty_law": "RepairPrice",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.erase_law": "RepairErase",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.erase_legal": "RepairErase",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_block": "RepairBridge",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_clear": "RepairEstimate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_erase": "RepairErase",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_rectangle": "RepairEstimate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.estimate_split": "RepairBridge",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.excess": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.excess_le": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.excess_nn": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.extra_sites": "RepairPrice",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.factor": "RepairTransfer",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.factor_pos": "RepairTransfer",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.fault": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.fault_ge": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.fault_nn": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.finite_penalty": "RepairOrdinary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.force_one": "RepairCoarse",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.free_sub": "RepairPairs",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.global_cost": "RepairGreedy",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.global_edit_error": "RepairError",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.greedy": "RepairGreedy",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.harris": "RepairHarris",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_le": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_mono": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_nn": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_sub": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.holes_symm": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.induced_agrees": "RepairSeparate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.induced_free": "RepairSeparate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.induced_rank": "RepairSeparate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.inherit_bonus": "RepairExposure",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.install": "RepairSpill",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.interval": "RepairInterval",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.interval_bonus": "RepairLower",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel": "RepairKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_cost": "RepairScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_floor": "RepairKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_step": "RepairKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_symm": "RepairKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.kernel_unit": "RepairKernel",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.light_number": "RepairLight",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.light_step": "RepairLight",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_add": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_add_right": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_cap": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_complement": "RepairDifference",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_empty": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_keep": "RepairDifference",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_lower": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_mono": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_nn": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_off": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_point": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_sub": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_sub_right": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_sum": "RepairDifference",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_symm": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_union": "RepairCuts",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.links_vanish": "RepairDifference",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.log_lower": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.log_upper": "RepairClock",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.lossRate": "RepairDrops",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.loss_le": "RepairPrice",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.loss_trim": "RepairPairs",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.losses": "RepairDrops",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.losses_cost": "RepairDrops",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.losses_nn": "RepairDrops",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.lower": "RepairLower",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.menu": "RepairMenu",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.menu_cases": "RepairMenu",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.minimum": "RepairNormal",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.mix_cov": "RepairHarris",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer": "RepairSkew",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer_eq": "RepairSymmetric",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer_mono": "RepairSkew",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.offer_nn": "RepairSkew",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.ordinary_lower": "RepairBernoulli",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.ordinary_stability": "RepairOrdinary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.paid_edit_slack": "RepairLedger",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.paired_mono": "RepairSkew",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pairs_cost": "RepairPairs",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.part_floor": "RepairChoose",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts": "RepairSeparate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_cross": "RepairSeparate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_free": "RepairSeparate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_price": "RepairBridge",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.parts_sub": "RepairSeparate",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.patch": "RepairPatch",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.patch_sub": "RepairPatch",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.paths_holes": "RepairHoles",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pending": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pending_change": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pending_le": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.pivot": "RepairPivot",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.point_free": "RepairLight",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.point_rectangle": "RepairRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.product_clip": "RepairScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.proper": "RepairMenu",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rangeSize": "RepairInterval",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rangeStrength": "RepairInterval",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.range_lower": "RepairInterval",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.range_pos": "RepairInterval",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rank_sub": "RepairPairs",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle": "RepairRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_cost": "RepairRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_free": "RepairRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_law": "RepairRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_left": "RepairDifference",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_mem": "RepairRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_rank": "RepairRectangle",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_right": "RepairDifference",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rectangle_symm": "RepairDifference",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.remove_links": "RepairLocal",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.repair": "RepairNormal",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.repairRate": "RepairGreedy",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.reverse_repair": "RepairNormal",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_erase": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_ge": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_join": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_nn": "RepairPlan",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_outside": "RepairInduced",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rho_restrict": "RepairProject",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rowBill": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rowBill_mono": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.rowBill_nn": "RepairRows",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.row_excess": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.sharp_stability": "RepairStability",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.simultaneous": "RepairTransfer",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.site_error": "RepairError",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew": "RepairSkew",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_cap": "RepairPivot",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_nn": "RepairSkew",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_small": "RepairScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.skew_symm": "RepairSkew",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.slack": "RepairStability",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.small_draws": "RepairOrdinary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill": "RepairSpill",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_cut": "RepairSpill",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_eq": "RepairSpill",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_nn": "RepairSpill",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.spill_part": "RepairSpill",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.stability": "RepairStability",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.stepCost": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.step_large": "RepairBoundary",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.strength": "RepairLower",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.strength_pos": "RepairLower",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.sum_excess": "RepairAverage",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.transfer": "RepairTransfer",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.trim_abs": "RepairMissing",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.trim_cost": "RepairMissing",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.union_base": "RepairHarris",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.union_law": "RepairHarris",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.union_loss": "RepairHarris",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.upper": "RepairUpper",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.upperRate": "RepairScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.upperRate_pos": "RepairScalar",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_add": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_mono": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_nn": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.vol_sub": "RepairLinks",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.volume_error": "RepairLocal",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_disjoint": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_part": "RepairChoose",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_sub": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.wing_vol": "RepairFault",
+    "Flagship.Containers.Routing.Precision.Dyad.Exact.Edit.zero_iff": "RepairStability",
     "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime": "BendTime",
     "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.discount": "BendTime",
     "Flagship.Containers.Routing.Precision.Dyad.Exact.Gap.Regime.floor": "BendTime",
@@ -66732,6 +68781,56 @@
     "RelevantPremises",
     "Removal",
     "RemovingZeros",
+    "RepairAverage",
+    "RepairBernoulli",
+    "RepairBlock",
+    "RepairBoundary",
+    "RepairBridge",
+    "RepairChoose",
+    "RepairClock",
+    "RepairCoarse",
+    "RepairCuts",
+    "RepairDifference",
+    "RepairDrops",
+    "RepairErase",
+    "RepairError",
+    "RepairEstimate",
+    "RepairExposure",
+    "RepairFault",
+    "RepairForest",
+    "RepairGreedy",
+    "RepairHarris",
+    "RepairHoles",
+    "RepairInduced",
+    "RepairInterval",
+    "RepairKernel",
+    "RepairLedger",
+    "RepairLight",
+    "RepairLinks",
+    "RepairLocal",
+    "RepairLower",
+    "RepairMenu",
+    "RepairMinimum",
+    "RepairMissing",
+    "RepairNormal",
+    "RepairOrdinary",
+    "RepairPairs",
+    "RepairPatch",
+    "RepairPivot",
+    "RepairPlan",
+    "RepairPrice",
+    "RepairProject",
+    "RepairRectangle",
+    "RepairRows",
+    "RepairScalar",
+    "RepairSeparate",
+    "RepairSkew",
+    "RepairSlope",
+    "RepairSpill",
+    "RepairStability",
+    "RepairSymmetric",
+    "RepairTransfer",
+    "RepairUpper",
     "Rescue",
     "Reservoir",
     "ResidualRate",
@@ -69529,6 +71628,56 @@
     "research/lean/ranktwo/PairTests.lean": "d2b92a984df2a9552f0034c58b8cddbd8b559d35dc6b8e12c591d118cded6097",
     "research/lean/ranktwo/PairUniform.lean": "16d3b1906fe316d7c6b84bc00918f6598d94c1f21de824a6ec75e58f9a69646a",
     "research/lean/ranktwo/PairWeighted.lean": "634df3ccd67517f823dca0cfe0eb9e5fd19e6f7beb83cda9755fc8a829371fd7",
+    "research/lean/ranktwo/RepairAverage.lean": "285cefc711a28e75728bd5ebbaaade6b85fa7bf4368418c5c625143c2d765920",
+    "research/lean/ranktwo/RepairBernoulli.lean": "b3e3443c70b1b76518ccff1a5313ed8c80669e4b7bafcb76e3587827609eeaf1",
+    "research/lean/ranktwo/RepairBlock.lean": "f7d873cab0237bffecd4b301e7ee811d858299db165e360828d7617861101b07",
+    "research/lean/ranktwo/RepairBoundary.lean": "21420f7f44ca52c13d0029f11c06b958d307a1a4e34efcc7e7afa44aa1e617ee",
+    "research/lean/ranktwo/RepairBridge.lean": "2ef0e7959c65cd9920cd8e9e17e32e3d1fa0e575d9b5788af722263bf3e5fae0",
+    "research/lean/ranktwo/RepairChoose.lean": "0a2d3981f4af9c8a254e79fd018c85322cc80dcd98188d2ce12966a3dd149b8f",
+    "research/lean/ranktwo/RepairClock.lean": "f5bc1c824e73cc996ad7e4ab3707bed600b2feed87db4585332dbb0556693656",
+    "research/lean/ranktwo/RepairCoarse.lean": "1154ff935e99f68c4d58d75c1161ba92f8b24e2066aa04d080d8045c561b8c8b",
+    "research/lean/ranktwo/RepairCuts.lean": "c3e3766feeb2784d06d383d8a918a9ae4da76adcc49cd6c71ac1ac202cb89aa1",
+    "research/lean/ranktwo/RepairDifference.lean": "7603369db45f705dc15eadd67ac66666581674e65fd7a576458011c14fe6fb04",
+    "research/lean/ranktwo/RepairDrops.lean": "5dd3d9947323a9fe4c84dba7e77aef61d3946580a6364849a11be14c73752e33",
+    "research/lean/ranktwo/RepairErase.lean": "757f7de1f56511d746622af634285c4604f9957beff10d1966796d5758c4794f",
+    "research/lean/ranktwo/RepairError.lean": "8e30eee9ecabda2bef820c9f248db1a5c35d468b345e2103c89a9a7982422986",
+    "research/lean/ranktwo/RepairEstimate.lean": "2c442c2cfabe1856b7a216987ea05b5274efe7693b2ffd82505aea20507519c5",
+    "research/lean/ranktwo/RepairExposure.lean": "f0bcdd7ef56e23d4cac21cf548ad218a6d131531759bf6b49d94081a5196d2ea",
+    "research/lean/ranktwo/RepairFault.lean": "5b8893fae5a874261d8c1687b0773acc04c56a5500d8667307a8af0b6fd23fda",
+    "research/lean/ranktwo/RepairForest.lean": "323f917d6ded042577a226b707674cd0b29d31594429999992654b6ca37da14d",
+    "research/lean/ranktwo/RepairGreedy.lean": "8795747091e89c6771542d34a1ba179ce20c4562490610f8404127d95d933551",
+    "research/lean/ranktwo/RepairHarris.lean": "74f9ca492fc17465ec5f24af0a1589b56c95d45a87d534d3b3b4673a26772c40",
+    "research/lean/ranktwo/RepairHoles.lean": "c92542c06206f8f73ce00483ed0a9d60a9c8fb86c631e4b2081d105228f31f9f",
+    "research/lean/ranktwo/RepairInduced.lean": "a7610dac536fe7d17c655604df82b835193cd83ba4b435376c7b86d52f8751be",
+    "research/lean/ranktwo/RepairInterval.lean": "76d12e55631ea801cffd1ec98c2c5cd98cbd98765f17058369dd31193c7c1802",
+    "research/lean/ranktwo/RepairKernel.lean": "19b6905ab32aef2d7cb7ca5e42c722d833a761c813dbf2c4d2d0261630f2879a",
+    "research/lean/ranktwo/RepairLedger.lean": "c8a4f76357461148c521a62997d4659ec6718a21a20a77667d67fd39dc6f0423",
+    "research/lean/ranktwo/RepairLight.lean": "601332ff77830511faced95b0a4a9bc3458c9d43c3cb8bc3ef6a4a21add79fa6",
+    "research/lean/ranktwo/RepairLinks.lean": "202f76974359fd4da9a0c7b60e04ae99152d46675bcb4e9846d1a0ae5f8f7bcd",
+    "research/lean/ranktwo/RepairLocal.lean": "8d83a0823ab1d747137f855900c9caf33850974212872aac64c16a8649bf32e8",
+    "research/lean/ranktwo/RepairLower.lean": "b3be698bddc991de7a0b3e74a976ed40156e4f2ac62da798e2c2bc49653f4868",
+    "research/lean/ranktwo/RepairMenu.lean": "a27e832fe2a737c8ce4cc9577349221ebb9f48a058211cdc926da206c2c68cef",
+    "research/lean/ranktwo/RepairMinimum.lean": "69c7de0f0f63846cda9ebcb78cc622cc511fbfe23c6d33531161611501ec3d61",
+    "research/lean/ranktwo/RepairMissing.lean": "163fc828e7cdce7ad6412ee563e937faf8dee0d168ec341b9ad1cbdb2416295b",
+    "research/lean/ranktwo/RepairNormal.lean": "1411b69f07ce3a8e6821200703c055190fa2d2a7ad9c71a48c62cfa94b95c701",
+    "research/lean/ranktwo/RepairOrdinary.lean": "fb348e3761c6bf6e8f29822bb3958a2ab19a94244341ed86bcc5ec48c72968cb",
+    "research/lean/ranktwo/RepairPairs.lean": "c40c50d13a449902257bde1f93fcab4c7e6ce7e59f65e731d7f577c4db58b9bd",
+    "research/lean/ranktwo/RepairPatch.lean": "f81f025a034f3d15ce4fd2edc9cfc72adecbf92c874870024b607ae99c1eb0fb",
+    "research/lean/ranktwo/RepairPivot.lean": "ae0542c87c7792bf0d14960243e74b3f9b5176ada3e32cc9a17e88e9b61a2828",
+    "research/lean/ranktwo/RepairPlan.lean": "f70572d7ed86daa3ac78f307713879c97f810fe3b149c8c8ff496dc3fb6270f7",
+    "research/lean/ranktwo/RepairPrice.lean": "47094bd80f5cd704afa7f9b77b187172aaac47448a596ab35e954e6b85e9e00a",
+    "research/lean/ranktwo/RepairProject.lean": "947aa5ae991b6c003c1aa3ac24b16504f98543aa0464fa1046524f389370aa9a",
+    "research/lean/ranktwo/RepairRectangle.lean": "ae31c1ce271067cb589924657c83aa6e8f3aec7d09dbd8b1d332dac00d6227ac",
+    "research/lean/ranktwo/RepairRows.lean": "2ec0bd47b6cf1d4da2f78f37feeedea3ae585a780fb2425befc8008e23011918",
+    "research/lean/ranktwo/RepairScalar.lean": "8d4e387405af5a065f5ac884129191e77140ac742f2c997d9ebf22fb27baae78",
+    "research/lean/ranktwo/RepairSeparate.lean": "11a45673cac3bdaf65efbb5eaedbee9db816f3517130c644b8bc9be252446e60",
+    "research/lean/ranktwo/RepairSkew.lean": "ae8ad0d46f367082454ba484dada6ac913d0157f6c3d8fbda40e42a49b145b68",
+    "research/lean/ranktwo/RepairSlope.lean": "37efadb59a600eb807f43f6afefdf2b060c3b8d58061bb5841ccddeb998be3b1",
+    "research/lean/ranktwo/RepairSpill.lean": "f007e21b1d063395c08ae73a04934feb5c401f081eaa53c7b2db59a37c82daba",
+    "research/lean/ranktwo/RepairStability.lean": "01dbdb3e41042b7c86e12f77dbedc5ef54acf04dffc6dfcd69d3105959670c97",
+    "research/lean/ranktwo/RepairSymmetric.lean": "e977b7852487b7e87215a93674679c51a4b8a91db344480a8d0036ea37b2c6e1",
+    "research/lean/ranktwo/RepairTransfer.lean": "315cfbc7677cc58d0a8a9f4d1814d7c317cf869e638ca5922097e8f5de8259b4",
+    "research/lean/ranktwo/RepairUpper.lean": "9ee265d60356c8ce169bdc628013fbe657c1171f44817d95fd4d9d668699a8d5",
     "research/lean/regular/CoreBinary.lean": "a54a54c928f5510e044d814ce94bc8f93d36db71a6335a730a194be4a9c8ecf9",
     "research/lean/regular/CoreBoundary.lean": "7b3abbfec779f12612381217a6d2f1e703b8f7765a69affdf8bc3730984fd87b",
     "research/lean/regular/CoreComparison.lean": "7e787dae06795024ef5e94ff5ce0e266549525122e311845950a96baf0edcddf",

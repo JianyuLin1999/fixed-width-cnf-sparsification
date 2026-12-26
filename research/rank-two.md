@@ -18,6 +18,20 @@ $$
 
 On a triangle with unit weights, packing edge masses under the vertex and pair capacities gives at most $3/2$, whereas the integral price is $2$. The latter gives the correct exponential rate for the probability $3e^{-2t}-2e^{-3t}$. The [degree bound of Sah, Sawhney, Stoner and Zhao](https://arxiv.org/pdf/1805.04021#page=3) has rate $3/2$ on this graph. On the four-cycle with unit weights their bound is exact and the price bound is strict.
 
+## Near equality
+
+How far is an individual graph from the equality cases? First erase any vertices, paying their total weight. Every forbidden singleton must be erased. On the remaining sites choose disjoint complete bipartite blocks and isolated vertices. For each pair whose adjacency changes pay twice the product of the endpoint weights. A block of side weights $a,b$ also costs $a\lvert1-b\rvert+b\lvert1-a\rvert$. Write $\rho$ for the [minimum total cost](lean/ranktwo/RepairNormal.lean).
+
+For $g(t)=-\ln(2e^{-t}-e^{-2t})$ and all $t\gt0$, [Theorem C](../manuscripts/probability/rank-two.pdf#page=24) gives
+
+$$
+c(t)\rho\le -\ln Z_H(t)-g(t)\tau_w(H)\le(t^2+4t)\rho.
+$$
+
+The [lower coefficient](lean/ranktwo/RepairInterval.lean) is bounded away from zero on compact subintervals of positive time. At a threshold $T\le\tau_w(H)$, add $g(t)(\tau_w(H)-T)$ to each term of the [comparison](lean/ranktwo/RepairStability.lean). Small logarithmic deficit at a single positive time implies [small deficit at every bounded positive time](lean/ranktwo/RepairTransfer.lean), with a factor depending on the original time and the chosen upper endpoint.
+
+For [ordinary sampling](lean/ranktwo/RepairOrdinary.lean) at $0\lt p=tq\le 1/2$, compare the probability of missing every edge to the same curve at $\tau_q(H)$. Its logarithmic deficit is comparable to $\rho+q\tau_q(H)$ at fixed $t$. This separates the cost of changing the graph from the extra loss caused by sampling with a positive common price.
+
 ## Ordinary sampling
 
 Take a common price $q\gt0$ and include each vertex with probability $p=tq\le1$. For fixed $t\gt0$, let $A_2(T,t)$ be the [supremum](lean/confidence/PeakSupremum.lean) over all finite rank-at-most-two systems and all such $q$ with $\tau_q(H)\ge T$. Both the integer and noninteger results also hold for the strict requirement $\tau_q(H)\gt T$.

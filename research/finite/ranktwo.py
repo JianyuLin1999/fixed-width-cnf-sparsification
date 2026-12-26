@@ -1,4 +1,4 @@
-"""Exact finite checks for the rank-two bound, equality and local comparison.
+"""Exact finite checks for the rank-two bound, equality, local comparison and stability.
 
 All probabilities are evaluated at t = d log(b) with vertex prices a_i/d.
 No logarithm or floating-point calculation is needed.
@@ -146,10 +146,98 @@ def systems(n, d, grid, singleton_masks):
     print(" | ".join(f"{k} {v}" for k, v in counts.items()))
 
 
+def target_costs(a, kept, pairs):
+    """Enumerate disjoint bipartite targets on four sites. All costs are scaled by 4."""
+    # Zero is isolated. Opposite signs of the same label form a block.
+    # A block with an empty side cannot improve on isolated vertices.
+    values = [(0, 1, -1, 2, -2) if kept >> i & 1 else (0,) for i in range(4)]
+    penalties = {}
+    for labels in product(*values):
+        target = sum(1 << k for k, (i, j) in enumerate(pairs)
+                     if labels[i] and labels[i] == -labels[j])
+        skew = 0
+        for label in (1, 2):
+            x = sum(w for w, h in zip(a, labels) if h == label)
+            y = sum(w for w, h in zip(a, labels) if h == -label)
+            skew += x * abs(2 - y) + y * abs(2 - x)
+        penalties[target] = min(penalties.get(target, skew), skew)
+    return tuple(penalties.items())
+
+
+def layout_costs(mass, edges, forced, cuts):
+    """Independently minimize over the four recursive moves on every subset."""
+    best = [0]
+    for s in range(1, 16):
+        value = 2 * mass[s]  # erase all
+        free = not (s & forced)
+        if free:
+            value = min(value, 2 * edges[s])  # clear
+        for u, v in cuts[s]:
+            x, y = mass[u], mass[v]
+            cross = edges[s] - edges[u] - edges[v]
+            value = min(value, 2 * x + best[v], best[u] + best[v] + 2 * cross)
+            if free:
+                block = 2 * (edges[s] + x*y - 2*cross) + x * abs(2-y) + y * abs(2-x)
+                value = min(value, block)
+        best.append(value)
+    return best
+
+
+def repairs():
+    """Every four-site system with weights in {1/2, 1, 3/2}, at t = 2 log(2)."""
+    pairs = tuple(combinations(range(4), 2))
+    subsets = range(16)
+    cuts = [[(u, s ^ u) for u in range(1, s) if u & s == u] for s in subsets]
+    induced = [sum(1 << k for k, (i, j) in enumerate(pairs)
+                   if s >> i & 1 and s >> j & 1) for s in subsets]
+    allowed = [[s for s in subsets if not (s & f)] for f in subsets]
+    total = positive = need_erase = need_block = 0
+    for a in product((1, 2, 3), repeat=4):
+        mass = mass_table(a)
+        loops = mass_table([x*x for x in a])
+        odds = legal_weights(a, 2)
+        changes = mass_table([a[i]*a[j] for i, j in pairs])
+        targets = [target_costs(a, s, pairs) for s in subsets]
+        for graph in range(64):
+            kept = [graph & h for h in induced]
+            edges = [changes[g] for g in kept]
+            # First erase every site outside s. Then pay for the symmetric
+            # difference with the target on s, in both directions, and skew.
+            normal = [
+                2*mass[15 ^ s] + min(2*changes[g ^ kept[s]] + fee for g, fee in targets[s])
+                for s in subsets
+            ]
+            for forced, valid in enumerate(allowed):
+                best = layout_costs(mass, edges, forced, cuts)
+                rho = best[15]
+                assert rho == min(normal[s] for s in valid)
+                # Project to s, counting a singleton once and a pair twice.
+                for s in subsets:
+                    assert best[s] + 2*edges[s] + loops[s & forced] <= (
+                        rho + 2*edges[15] + loops[forced])
+                    assert rho <= best[s] + 2*mass[15 ^ s]
+                cost = min(2*mass[15 ^ s] + edges[s] for s in valid)
+                survival = sum(odds[s] for s in valid if not edges[s])
+                # R = ((7/16)^tau / Z)^4. On this grid test the stronger
+                # bounds rho/16 <= log2(R) <= 8*rho, with rho scaled by 4.
+                num = 7**cost * 2**(4*sum(a))
+                den = 16**cost * survival**4
+                assert (rho == 0) == (num == den)
+                assert num**16 >= den**16 * 2**rho
+                assert num <= den * 2**(8*rho)
+                positive += rho > 0
+                need_erase += not forced and rho < normal[15]
+                need_block += rho < min(2*mass[15 ^ s] + 2*edges[s] for s in valid)
+                total += 1
+    print("repair systems", total, "positive charge", positive,
+          "erasure needed without singletons", need_erase, "block needed", need_block)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O")
     occupied()
     systems(4, 3, (1, 2, 3, 4), range(16))
     systems(5, 2, (1, 2, 3), (0,))
+    repairs()
     print("PASS")
