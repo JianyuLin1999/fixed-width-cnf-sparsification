@@ -30,24 +30,24 @@ The maximum defining $N_r(T)$ is [finite](lean/confidence/SpectrumIndex.lean) an
 | $0\le T\lt1$ | [One](lean/confidence/SpectrumCount.lean) at every rank |
 | $T=1$ | $r$ by the [unit-price theorem](lean/confidence/SpectrumProduct.lean) |
 | $r=2$, $0\le T\le4$ | $2^{\lfloor T\rfloor}$ by the [nine-cover bound](lean/confidence/NineIndex.lean) |
-| $r=2$, $T=m+s$, $m$ a nonnegative integer and $0\le s\le 2/5$ | $2^m$ by the [uniform interval theorem](lean/confidence/SplitGraph.lean) |
+| $r=2$, $T=m+s$, $m$ a nonnegative integer and $0\le s\le 4/9$ | $2^m$ by the [uniform interval theorem](lean/confidence/SplitFour.lean) |
 | $r\ge2$, $1\le T\lt r/(r-1)$ | $r$ by the [first plateau theorem](lean/confidence/JumpThreshold.lean) |
 | $r\ge3$, $T=r/(r-1)$ and a right neighborhood | $r+1$ by the [star theorem](lean/confidence/JumpValue.lean) |
 | $r=3$, $3/2\le T\le11/7$ | [Four](lean/confidence/SpectrumTernary.lean) |
 
 **Why the graph coefficient stays at eight for $3\le T\lt4$.** If nine optima coexist, associate to each vertex the labels of the optima omitting it. The [common weight bounds](lean/confidence/NineCommon.lean) and [neighbor charges](lean/confidence/NineRows.lean) force two disjoint four-sets of labels. Each side then contains an isolated label in the graph of triples through the ninth label. This contradicts the [two-block inequality](lean/confidence/NineSide.lean). Sections 23.1–23.5 of the [paper](../manuscripts/probability/confidence.pdf#page=27) give the eight integer certificates and the classification.
 
-**After every integer.** Write $T=m+s$ with $0\le s\lt1$. The [upper bound](lean/confidence/SplitGraph.lean) on the whole interval is
+**After every integer.** Write $T=m+s$ with $0\le s\lt1$. The [upper bound](lean/confidence/SplitFour.lean) on the whole interval is
 
 $$
-N_2(m+s)\le 2^m\min\left(1+\tfrac{2s}{3},\max\left(1,\tfrac52 2^{s-3/2}\right)\right).
+N_2(m+s)\le 2^m\min\left(G(s),\max\left(1,\tfrac52 2^{s-3/2}\right)\right),\qquad G(s)=\max\left(1+\tfrac{s}{2},\tfrac{15}{16}+\tfrac{5s}{8}\right).
 $$
 
-The exact value is $2^m$ for $s\le 2/5$. A disjoint union of $m$ unit edges with a compulsory vertex of weight $s$ when $s\gt0$ attains it. For $m\ge4$ and $2/5\lt s\lt1$ the general formula remains open.
+The exact value is $2^m$ for $s\le 4/9$. A disjoint union of $m$ unit edges with a compulsory vertex of weight $s$ when $s\gt0$ attains it. For $m\ge4$ and $4/9\lt s\lt1$ the general formula remains open.
 
-[Theorem E](../manuscripts/probability/confidence.pdf#page=32) uses only a [condition on sets](lean/confidence/SplitFamily.lean). Label the covers. For a vertex, let $P$ consist of the labels omitting it. If an outside label exists and $P$ is nonempty, that outside cover must omit weight at least one from the intersection of the covers labeled by $P$. Use two disjoint omission sets with [largest total size](lean/confidence/SplitMatch.lean). Either they partition the labels or an [outside label](lean/confidence/SplitLoss.lean) forces a loss on both sides. The [linear bound](lean/confidence/SplitLinear.lean) controls intersections even when their remaining price drops just below an integer. This is used in the [proof of the interval](lean/confidence/SplitPlateau.lean).
+[Theorem E](../manuscripts/probability/confidence.pdf#page=32) uses only a [condition on sets](lean/confidence/SplitFamily.lean). Label the covers. For a vertex, let $P$ consist of the labels omitting it. If an outside label exists and $P$ is nonempty, that outside cover must omit weight at least one from the intersection of the covers labeled by $P$. Use two disjoint omission sets with [largest total size](lean/confidence/SplitMatch.lean). Either they partition the labels or an [outside label](lean/confidence/SplitLoss.lean) forces a loss on both sides. A [piecewise linear bound](lean/confidence/SplitCurved.lean) controls the count just below an integer. For two low-cost rows, [following the outside label](lean/confidence/SplitThird.lean) can force a third charge. Three rows with cyclic differences force three [disjoint sets of witnesses](lean/confidence/SplitCyclic.lean), even if the third intersection does not shrink.
 
-**Equality on one graph.** At test price at least $m$, a positive weighted graph has $2^m$ vertex covers of weight $m$ if and only if its nontrivial components are $m$ complete bipartite graphs with weight one on each side. Thus attaining the leading count forces equality in the [probability bound](rank-two.md) at every positive time. See the [proof](../manuscripts/probability/confidence.pdf#page=37) and [equivalence in Lean](lean/confidence/SplitEquality.lean). The [finite-time stability theorem](rank-two.md#near-equality) measures proximity to these blocks from the probability deficit at a fixed positive time.
+**Equality on one graph.** At test price at least $m$, a positive weighted graph has $2^m$ vertex covers of weight $m$ if and only if its nontrivial components are $m$ complete bipartite graphs with weight one on each side. Thus attaining the leading count forces equality in the [probability bound](rank-two.md) at every positive time. See the [proof](../manuscripts/probability/confidence.pdf#page=38) and [equivalence in Lean](lean/confidence/SplitEquality.lean). The [finite-time stability theorem](rank-two.md#near-equality) measures proximity to these blocks from the probability deficit at a fixed positive time.
 
 The function is nondecreasing and [constant on a right neighborhood](lean/confidence/SpectrumRight.lean) of each price. There are only finitely many jumps on a bounded interval. The [first price](lean/confidence/JumpThreshold.lean) at which $r+1$ optima coexist is $\theta_r=r/(r-1)$ for every $r\ge2$. For graphs, the [sharp finite-time theorem](rank-two.md) gives the exact value at every integer threshold.
 

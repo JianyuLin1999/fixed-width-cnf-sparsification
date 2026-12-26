@@ -84,7 +84,7 @@ The coefficient is a right-continuous step function. A finite optimization also 
 \[
        \e^{tT} A_r(T,t)\longrightarrow r+\e^{-(r-1)\max(x,0)}.
 \]
-At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le2/5$. Section~23.6 also characterizes the graphs attaining the integer count.
+At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Section~23.6 also characterizes the graphs attaining the integer count.
 
 \footentry{\spfile{Limit}{exponential}, \spfile{Envelope}{all\_prices}, \prf{JumpCritical}{critical}, \spfile{UniformSecond}{uniform\_second} and \prf{ConfidenceProduct}{bernoulli}.}
 
@@ -741,7 +741,7 @@ If there were an additional optimum, replace one leaf by it. Two retained neighb
 \[
                       A_2(m,t)=(2\e^{-t}-\e^{-2t})^m .
 \]
-Sections~23.6--23.11 give a uniform interval after every integer and characterize all equality cases. In a graph a vertex $v$ included in one optimum $B$ but omitted by another cannot be a singleton edge. Its neighbors outside $B$ have weight at least one by the exclusive link bound.
+Sections~23.6--23.12 give a uniform interval after every integer and characterize all equality cases. In a graph a vertex $v$ included in one optimum $B$ but omitted by another cannot be a singleton edge. Its neighbors outside $B$ have weight at least one by the exclusive link bound.
 
 \parhead{Three covers.} If three distinct optima $B,D,F$ all contain $S$, then
 \[
@@ -893,12 +893,12 @@ Thus $T\ge4$ is necessary for nine optima. Three disjoint unit pairs and a compu
 \parhead{Theorem E.} Let $m\ge0$ be an integer and $0\le s<1$. Then
 \[
 \begin{aligned}
- N_2(m+s)&=2^m &&(0\le s\le 2/5),\\
- N_2(m+s)&\le 2^m\min\left(1+\tfrac23 s,\
+ N_2(m+s)&=2^m &&(0\le s\le 4/9),\\
+ N_2(m+s)&\le 2^m\min\left(G(s),\
              \max\left(1,\tfrac52\,2^{s-3/2}\right)\right).
 \end{aligned}
 \]
-A single positive weighted graph of price at least $m$ has $2^m$ distinct vertex covers of weight $m$ precisely when, up to isolated vertices, it consists of $m$ disjoint complete bipartite components with unit weight on each side. Thus equality in the leading count at an integer implies equality in the probability bound of \graphpaper\ at every positive time.
+Here $G(s)=\max(1+s/2,15/16+5s/8)$. A single positive weighted graph of price at least $m$ has $2^m$ distinct vertex covers of weight $m$ precisely when, up to isolated vertices, it consists of $m$ disjoint complete bipartite components with unit weight on each side. Thus equality in the leading count at an integer implies equality in the probability bound of \graphpaper\ at every positive time.
 
 \parhead{A condition on sets.} Take distinct sets $C_i\subseteq W$ with nonnegative weights on $W$ and $\mass{C_i}\le T$. For nonempty label sets $J$ put
 \[
@@ -911,7 +911,7 @@ Call a nonempty proper subset $P$ of $J$ a row on $J$ if $P=\{i\in J:v\notin C_i
 \]
 For graph optima this holds by Section~22. Every neighbor outside $C_i$ of a vertex defining $P$ must belong to all the covers labeled by $P$. For the upper estimates we need only this condition. It permits unequal set weights.
 
-\footentry{\prf{SplitGraph}{plateau, graph\_envelope, graph\_linear}, \prf{SplitEquality}{classify, exact\_time} and \prf{SplitFamily}{Family, of\_optima}.}
+\footentry{\prf{SplitFour}{graph\_four\_ninths, graph\_curve}, \prf{SplitEquality}{classify, exact\_time} and \prf{SplitFamily}{Family, of\_optima}.}
 
 \newpage
 \section{23.7. Two disjoint omission sets}
@@ -969,57 +969,77 @@ For $1\le x\le3/2$, use $(2-x)b\le B/2$ to get $xb\le(2x-3/2)B$ by $(x-1)(3-2x)\
 \footentry{\prf{SplitBinary}{Family.binary}, \prf{SplitChoice}{Family.has\_split}, \prf{SplitEnvelope}{Family.envelope} and \prf{SplitFactor}{Family.coefficient}.}
 
 \newpage
-\section{23.9. Propagating a linear bound}
+\section{23.9. An upper bound between successive integers}
 
-For $z\le m+s$ with $0\le s<1$ let $L(s)=1+2s/3$. We show $n\le2^m L(s)$ by induction on $n$, simultaneously for all $m,s$. The singleton and partition cases follow as before. Negative integral levels with remainder less than one allow no labels, so terms for them can always be replaced by zero.
-
-Suppose there is an outside label. For $x\ge 2+s$, Section~23.8 gives
+Set
 \[
-            n\le(1+x)2^{z-x}\le(3+s)2^{m-2}\le2^m .
+             G(s)=\max\{1+s/2,\ 15/16+5s/8\}.
 \]
-Otherwise use $n\le2B F(x)$ with
+If $z\le m+s$ for $0\le s<1$, then $n\le2^m G(s)$. Induct on $n$ for all $m,s$ at once. Singletons and partitions follow as in Section~23.8. Negative integral levels with remainder less than one allow no labels.
+
+Suppose there is an outside label. For $x\ge2+s$ we already have
+$n\le(1+x)2^{z-x}\le(3+s)2^{m-2}\le2^m$. Otherwise apply the last estimate of Section~23.8. Induction bounds the two rows by $B$ and their proper traces by $B/2$, where
 \[
  B=\begin{cases}
-     2^{m-1} L(s+1-x),& x\le 1+s,\\
-     2^{m-2} L(s+2-x),& 1+s<x<2+s.
+     2^{m-1} G(s+1-x),& x\le1+s,\\
+     2^{m-2} G(s+2-x),& 1+s<x<2+s.
  \end{cases}
 \]
-The induction hypothesis gives these bounds on the rows and half these bounds on their proper intersections from Section~23.7.
 
-In the first case $F(x)L(s+1-x)\le L(s)$. Indeed for $x\le5/4$ use $F(x)\le1$. For $5/4\le x\le3/2$ the difference is smallest at $s=1$, where it is $\tfrac23(3/2-x)(9/4-x)$. For $x\ge3/2$ the difference is $(x-1)(x-s-1/2)/3$.
+In the first case $F(x)G(s+1-x)\le G(s)$. For fixed $s$ the left side increases up to $x=3/2$ and decreases thereafter on the allowed interval. Indeed on the left the slope of $F$ is one and $F\le5/4$, while the slope of $G$ is at most $5/8$. On the right $s+1-x\le1/2$, and differentiation gives $(s+2-2x)/4\le0$. Substitution at $\min(1+s,3/2)$ proves the claim.
 
-In the second case consider $F(x)L(s+2-x)/2$. At $s=2/5$ its maximum for $1\le x\le3$ is one, attained at $x=3/2$, as is seen by checking the two quadratics. It is nondecreasing in $s$ with slope at most $2/3$ and hence at most $L(s)$ for all $s$. For $s\le2/5$ we have proved the stronger conclusion $n\le2^m$ in this case.
+In the second case put $u=s+2-x$. Checking the two quadratics gives $(7/2-u)G(u)\le4$ for $0\le u\le1$. Thus
+\[
+   n/2^m\le (3+s-u)G(u)/4\le1+\tfrac{25}{64}\max(s-1/2,0)\le G(s).
+\]
+In particular $n\le2^m$ here whenever $s\le1/2$.
 
-\footentry{\prf{SplitLine}{same\_interval, boundary, previous\_interval}, \prf{SplitBoundary}{Family.across} and \prf{SplitLinear}{Family.linear}.}
+\footentry{\prf{SplitCurve}{curve\_same, curve\_across}, \prf{SplitCurved}{Family.curved} and \prf{SplitFour}{graph\_curve}.}
 
 \newpage
-\section{23.10. Keeping the count fixed}
+\section{23.10. Two successive restrictions}
 
-\parhead{The interval of length two fifths.} Assume $z\le m+2/5$. We prove $n\le2^m$ by a second induction on $n$. Again it suffices to consider a pair with an outside label. By Section~23.9, if $x>7/5$ the assertion already follows by taking $s=2/5$.
+We prove $n\le2^m$ if $z\le m+h$, where $h=4/9$. Induct on $n$ at all levels $m$. Singletons and partitions are immediate. With an outside label $i$, Section~23.9 settles $x>1+h$. Write $B=2^{m-1}$. Each row has size at most $B$ by induction.
 
-Write $\alpha=a/2^m$, $\beta=b/2^m$. Suppose $1\le x\le7/5$. Applying the present induction to each row and to the intersections paid for in Section~23.7 gives
+\parhead{Tracing a set of labels.} Let $S\subseteq J\setminus P$ and $j\in J\setminus P$. Some row $R$ disjoint from $P$ through $j$ satisfies
 \[
- \alpha,\beta\le\tfrac12,\qquad
- (2-y)\alpha\le\tfrac14,\qquad
- (2-x)\beta\le\tfrac14.
+                     |S\cap R|\ge (2-x)|S|.
 \]
-If also $y\le7/5$ then $\alpha,\beta\le5/12$. This gives
+Indeed the rows through $j$ account for weight at least one in the pool of weight $x$. If their largest trace has size $M$, counting on $S$ gives $|S|\le M+(x-1)|S|$. This works for every row in place of $P$.
+
+\parhead{A third charge.} Suppose three rows $P,A,C$ admit labels
 \[
-                   n/2^m\le\alpha+x\beta\le(1+7/5)(5/12)=1 .
+         l\in P\setminus A,\qquad j\in A\setminus C,\qquad k\in C\setminus P.
 \]
-
-If $y>7/5$, then $z-y-1<m-2$. Section~23.9 at level $m-3$ gives an upper bound $(5/3)2^{m-3}$ on the intersections inside $Q$. When $m<3$ there can be no such nonempty intersection. Either way,
+Each of $D(A)\setminus C_l,\ D(C)\setminus C_j,\ D(P)\setminus C_k$ has weight at least one. They are pairwise disjoint. For instance the first set is contained in $C_j$ and the second avoids $C_j$. All three lie in the common set of $P\cap A\cap C$ outside $D(J)$ if that intersection is nonempty. It follows by induction that
 \[
-       (2-x)\beta\le5/24,\qquad
-       \beta\le25/72,\qquad n/2^m\le1/2+35/72<1.
+                       |P\cap A\cap C|\le B/4.
 \]
+A third restriction need not give a proper subfamily of the preceding intersection. The three disjoint charges still give the full drop in price.
 
-\parhead{Sharpness for graphs.} Start with $m$ disjoint unit pairs. For $s>0$ add a compulsory vertex of weight $s$. The price is $m+s$, and each of the $2^m$ choices of one endpoint per pair extends to an optimum. This proves the counting assertions of Theorem~E.
-
-\footentry{\prf{SplitEdges}{low\_pair, mixed\_pair, Family.thin}, \prf{SplitPlateau}{Family.plateau} and \prf{SplitGraph}{plateau}.}
+\footentry{\prf{SplitTrace}{Family.trace\_bound}, \prf{SplitCyclic}{Family.cyclic\_gain} and \prf{SplitThird}{Family.three\_rows}.}
 
 \newpage
-\section{23.11. Equality at an integer}
+\section{23.11. The interval of length four ninths}
+
+\parhead{One large cost.} Suppose $x\le13/9<y$. Put $u=\max(0,2+h-y)<1$. A proper nonempty trace in $Q$ has budget at most $m-3+u$. Sections~23.7 and 23.9 give
+\[
+    (2-x)b\le B G(u)/4,\qquad (2-y)a\le B/2 .
+\]
+Thus $n\le a+xb\le a+13 B G(u)/20$. If $y\le149/100$, use $a\le50B/51$ and $G(u)\le25/16$. Otherwise $u\le43/45$, so use $a\le B$ and $G(u)\le307/200$. Both give $n\le2B$.
+
+\parhead{Two small costs.} Suppose $x,y\le13/9$. Reorder to have $a\ge b$. Then $a\le9B/10$ by $(2-y)a\le B/2$. If every row $R$ through $i$ disjoint from $P$ has cost above $13/9$, the preceding trace estimate inside $R$ gives $|Q\cap R|\le25B/64$ since $i\notin Q$. By Section~23.10, $(2-x)b\le25B/64$, so $a+xb\le2B$.
+
+Otherwise fix such an $R$ of cost at most $13/9$. Take $k\in Q\setminus R$ by maximality. Trace $P$ from $Q$ through $i$ to obtain $A$ disjoint from $Q$ with $|P\cap A|\ge5a/9$. There is $l\in P\setminus A$ by maximality. Trace $P\cap A$ from $R$ through $k$ to obtain $C$ disjoint from $R$. Section~23.10 with $j=i$ gives
+\[
+ (5/9)^2 a\le |P\cap A\cap C|\le B/4.
+\]
+Hence $n\le(22/9)a\le 2B$. For sharpness take $m$ disjoint unit pairs and, if $s>0$, one compulsory vertex of weight $s$.
+
+\footentry{\prf{SplitOffset}{Family.offset}, \prf{SplitThird}{Family.alternatives}, \prf{SplitFork}{Family.fork} and \prf{SplitFour}{graph\_four\_ninths}.}
+
+\newpage
+\section{23.12. Equality at an integer}
 
 Assume strictly positive vertex weights, test price at least $m$ and $2^m$ distinct vertex covers of weight $m$. When $m=0$, the empty set is a cover and there are no edges. For $m>0$ use Section~23.8. Since
 \[
@@ -1837,7 +1857,7 @@ The Lean proofs use the namespace \lean{Flagship.Containers.Routing.Precision}. 
 
 \parhead{Independent finite checks.} A \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/spectrum.py}{rational calculation} tests minimum prices and simultaneous compression for all $3^5$ weight assignments in $\{1/2,1,3/2\}^5$ on representatives of the 53 rank-at-most-two and 179 rank-at-most-three antichain orbits on five vertices. For each rank from 3 to 6 it checks the construction of Section~31 at 67 choices of price and time. It sums the charges of Section~21.1 over all orders for 1,080 weight profiles. Sections~23.2--23.5 are also checked by direct integer enumeration.
 
-\parhead{Open questions.} Does $N_2(T)=2^{\lfloor T\rfloor}$ hold on the remaining intervals $(m+2/5,m+1)$ for $m\ge4$? Where is the next increase of $N_r$ after $r/(r-1)$ for $r\ge3$? Does any jump require a power strictly larger than one, or two distinct powers? The finite optimization in Theorem~B leaves the sharp uniform error open.
+\parhead{Open questions.} Does $N_2(T)=2^{\lfloor T\rfloor}$ hold on the remaining intervals $(m+4/9,m+1)$ for $m\ge4$? Where is the next increase of $N_r$ after $r/(r-1)$ for $r\ge3$? Does any jump require a power strictly larger than one, or two distinct powers? The finite optimization in Theorem~B leaves the sharp uniform error open.
 
 \newpage
 \section{Sources}

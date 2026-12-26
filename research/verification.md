@@ -69,10 +69,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,808 | 3,050 |
-| Declarations | 5,891 | 25,152 | 31,043 |
-| Theorems | 3,942 | 19,955 | 23,897 |
-| Selected names | 27 | 6,922 | 6,949 |
+| Modules | 242 | 2,828 | 3,070 |
+| Declarations | 5,891 | 25,254 | 31,145 |
+| Theorems | 3,942 | 20,039 | 23,981 |
+| Selected names | 27 | 6,995 | 7,022 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 

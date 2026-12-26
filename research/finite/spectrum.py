@@ -420,6 +420,7 @@ def row_families():
     # Try every support with four labels and a common weight 1/d on its rows.
     valid = unequal = pairs = gaps = 0
     full = 15
+    triples = traces = 0
     for mask in range(1, 1 << 14):
         rows = [i+1 for i in bits(mask)]
         columns = [sum(1 << j for j, p in enumerate(rows) if (p >> i & 1) == 0)
@@ -438,6 +439,22 @@ def row_families():
             valid += 1
             unequal += min(weights) != max(weights)
             z = max(weights)
+            # Count the extra common mass of a triple intersection directly.
+            for p, q, r in permutations(rows, 3):
+                common = p & q & r
+                if not (common and p & ~q and q & ~r and r & ~p):
+                    continue
+                assert sum((u & common) == 0 for u in rows) >= 3*d
+                triples += 1
+            for p in rows:
+                pool = [r for r in rows if not (p & r)]
+                outside = full ^ p
+                for i in bits(outside):
+                    through = [r for r in pool if r >> i & 1]
+                    for s in parts(outside):
+                        largest_trace = max((s & r).bit_count() for r in through)
+                        assert (2*d-len(pool))*s.bit_count() <= d*largest_trace
+                        traces += 1
             assert 4**d <= 2**z
             if largest < 4:
                 # Square and raise to d to remove all roots from the gap estimate.
@@ -455,7 +472,8 @@ def row_families():
                     lhs = max(0, (2*d-x)*b)
                     assert lhs**d * 2**(y+d) <= d**d * 2**z
                 pairs += 1
-    assert unequal and gaps
+    assert unequal and gaps and triples and traces
+    print('trace tests', traces, 'cyclic intersections', triples)
     print("row families", valid, "unequal costs", unequal,
           "largest ordered pairs", pairs, "no complementary pair", gaps)
 
@@ -464,8 +482,8 @@ def plateau_samples():
     # Use disjoint edges of two points, and a compulsory singleton when needed.
     cases = 0
     for m in range(9):
-        for d in (5, 7, 10):
-            for extra in range(2*d//5+1):
+        for d in (5, 7, 9, 10):
+            for extra in range(4*d//9+1):
                 h = tuple(3 << (2*i) for i in range(m))
                 optimum = {sum(1 << (2*i+j) for i, j in enumerate(word))
                            for word in product((0, 1), repeat=m)}
@@ -482,7 +500,7 @@ def plateau_samples():
                 assert all(all(c & e for e in h) and sum(w[i] for i in bits(c)) == m*d+extra
                            for c in optimum)
                 cases += 1
-    print("integer intervals", cases, "through price 42/5")
+    print("integer intervals", cases, "through price 76/9")
 
 
 if __name__ == "__main__":

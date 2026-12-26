@@ -23,6 +23,7 @@ nine opposite refinements 16
 nine one block 1024 triple families
 nine two blocks 4096 pairs of triple families
 integer graph cases 6147 full count 286 positive price 43
+trace tests 183144 cyclic intersections 40824
 row families 1984 unequal costs 1786 largest ordered pairs 11208 no complementary pair 43
-integer intervals 99 through price 42/5
+integer intervals 153 through price 76/9
 PASS

@@ -28,6 +28,8 @@ $$
 c(t)\rho\le -\ln Z_H(t)-g(t)\tau_w(H)\le(t^2+4t)\rho.
 $$
 
+The [best upper coefficient](lean/ranktwo/RateUpperOrder.lean) lies between $(t+t^2)/45$ and $t^2+4t$. A single compulsory vertex forces the linear term at small time. One pair with both weights $1/t$ forces the quadratic term at large time.
+
 The [lower coefficient](lean/ranktwo/RepairInterval.lean) is bounded away from zero on compact subintervals of positive time. At a threshold $T\le\tau_w(H)$, add $g(t)(\tau_w(H)-T)$ to each term of the [comparison](lean/ranktwo/RepairStability.lean). Small logarithmic deficit at a single positive time implies [small deficit at every bounded positive time](lean/ranktwo/RepairTransfer.lean), with a factor depending on the original time and the chosen upper endpoint.
 
 For [ordinary sampling](lean/ranktwo/RepairOrdinary.lean) at $0\lt p=tq\le 1/2$, compare the probability of missing every edge to the same curve at $\tau_q(H)$. Its logarithmic deficit is comparable to $\rho+q\tau_q(H)$ at fixed $t$. This separates the cost of changing the graph from the extra loss caused by sampling with a positive common price.
@@ -60,7 +62,7 @@ The [lower estimate on the deficit](lean/ranktwo/BendUniform.lean) holds already
 
 The exact value at noninteger thresholds remains undetermined here. The constants in the deficit estimate depend on $t$. For real $T,t\to\infty$, the [logarithmic correction per unit price](lean/ranktwo/DyadLimits.lean) tends to $\ln 2$.
 
-**Large time at a fixed price.** For every nonnegative integer $m$ and $0\le s\le2/5$, the limit of $e^{t(m+s)}A_2(m+s,t)$ is $2^m$ by the [uniform interval theorem](lean/confidence/SplitGraph.lean). For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. At integer price $m$, attaining the full count of $2^m$ in one weighted graph is [equivalent to equality at any fixed positive time](lean/confidence/SplitEquality.lean). The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
+**Large time at a fixed price.** For every nonnegative integer $m$ and $0\le s\le4/9$, the limit of $e^{t(m+s)}A_2(m+s,t)$ is $2^m$ by the [uniform interval theorem](lean/confidence/SplitFour.lean). For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. At integer price $m$, attaining the full count of $2^m$ in one weighted graph is [equivalent to equality at any fixed positive time](lean/confidence/SplitEquality.lean). The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
 
 ## Sharp avoidance multiplier
 

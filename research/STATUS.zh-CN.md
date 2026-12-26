@@ -283,9 +283,9 @@ $$
 **秩二的渐近系数。** 令 $T=m+s$，其中 $m$ 为非负整数，且 $0\le s\lt1$。以下两个范围内都精确得到 $N_2(T)=2^m$。
 
 - $0\le T\le4$。关键是[九个不同的最优点覆盖要求费用至少为四](lean/confidence/NineIndex.lean)，证明见[第 23.1 至 23.5 节](../manuscripts/probability/confidence.pdf#page=27)。
-- 任意 $m$，只要 $0\le s\le2/5$。[统一证明](../manuscripts/probability/confidence.pdf#page=32)选取两个互不相交、合计标签数最多的遗漏集合。若仍有标签落在两者之外，它会同时压低两侧的可用上界。见 [Lean 区间定理](lean/confidence/SplitGraph.lean)。例如 $T=100.4$ 时首项系数恰为 $2^{100}$。
+- 任意 $m$，只要 $0\le s\le4/9$。[统一证明](../manuscripts/probability/confidence.pdf#page=32)选取两个互不相交、合计标签数最多的遗漏集合。若仍有标签落在两者之外，沿两次限制追踪它，能找到三份两两不交的单位费用。[三重交集界](lean/confidence/SplitThird.lean)利用了这三份费用。见 [Lean 区间定理](lean/confidence/SplitFour.lean)。例如 $T=100.44$ 时首项系数恰为 $2^{100}$。
 
-在费用至少为 $m$ 的同一张正权图中，权重为 $m$ 的点覆盖[达到上界](lean/confidence/SplitEquality.lean) $2^m$ 个，当且仅当除孤立点外整张图由 $m$ 个互不相交的完全二部图组成，每侧总权重均为一。这也等价于在任意给定正时间达到避边概率上界。对 $m\ge4$ 且 $2/5\lt s\lt1$ 的一般首项系数，以及非整数费用下的有限时间精确概率，仍缺少完整公式。
+在费用至少为 $m$ 的同一张正权图中，权重为 $m$ 的点覆盖[达到上界](lean/confidence/SplitEquality.lean) $2^m$ 个，当且仅当除孤立点外整张图由 $m$ 个互不相交的完全二部图组成，每侧总权重均为一。这也等价于在任意给定正时间达到避边概率上界。对 $m\ge4$ 且 $4/9\lt s\lt1$ 的一般首项系数，以及非整数费用下的有限时间精确概率，仍缺少完整公式。
 
 **秩二的有限时间精确值。** 允许单点边和二元边，按 $p=tq$ 独立采样，对有限图与公共价格 $q$ 一起取上确界。固定任意 $t\gt0$，无论要求 $\tau_q\ge m$ 还是 $\tau_q\gt m$，每个非负整数门槛 $m$ 都满足
 
@@ -304,6 +304,8 @@ c(t)\rho\le -\ln Z_H(t)-g(t)\tau_w(H)\le(t^2+4t)\rho.
 $$
 
 其中 $c(t)$ 在任一正的闭有界时间区间上都有正下界。若某个正时间的对数差额很小，则[所有有界正时间](lean/ranktwo/RepairTransfer.lean)的对数差额也小。对普通采样，固定 $t$ 且 $0\lt p=tq\le1/2$ 时，[对数差额](lean/ranktwo/RepairOrdinary.lean)与 $\rho+q\tau_q(H)$ 同阶。即使图的结构已经达到等号条件，有限的采样价格仍会带来损失。
+
+[对数差额上界中的最优系数](lean/ranktwo/RateUpperOrder.lean)介于 $(t+t^2)/45$ 和 $t^2+4t$ 之间。当 $t$ 很小时，单个强制顶点就能说明一次项不可省。当 $t$ 很大时，取一条两端权重都是 $1/t$ 的边，便可说明二次项不可省。
 
 **秩二的避让乘数。** 在 Campos–Cheng 的密度条件 $\tau_q(H)\ge4\delta qN$ 下，记 $\kappa$ 为 $p\ge\kappa q$ 中的整个乘数。秩至多二时，避让估计对所有实例成立，当且仅当 $\kappa$ 不小于方程 $4g(\kappa)=\kappa$ 的唯一正根。该根[严格位于](lean/ranktwo/EdgeCritical.lean) $0.33105960$ 与 $0.33105961$ 之间。[只检验任意小价格](lean/ranktwo/EdgeCutoff.lean)也得到相同门槛。[一般秩的结果](erasure.md)给出对数阶，尚未确定所有秩的最优乘数。
 
