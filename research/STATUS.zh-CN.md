@@ -303,6 +303,20 @@ $$
 
 [证明](../manuscripts/probability/domination.pdf#page=17)先研究满足单位条件的一般集合族。若删去某个子族的公共部分能省下 $j$ 个单位的费用，且该子族保留了至少 $2^{-j}$ 比例的标签，就能把反例降到更低一层。对无法再降层的反例，比较不同遗漏频率的点所需的总权重，可证层数至多为 $137$。对图还要证明[删除公共部分保留最优性](lean/confidence/SplitWidthGraph.lean)。一般集合族的命题蕴含图的猜想，反向推论尚不清楚。
 
+**哪些图在所有实数费用下都满足整数谱上界。** 在一张正权图里，设单点和边可以混合买入，最低费用为 $T$。[定理 J](../manuscripts/probability/confidence.pdf#page=80) 证明，以下任一条件都保证费用恰为 $T$ 的点覆盖至多有 $2^{\lfloor T\rfloor}$ 个。
+
+- 图是[二分图](lean/confidence/OmitColor.lean)。
+- 每个非空诱导子图都有度数至多为二的顶点，即图是[二退化图](lean/confidence/OmitPeel.lean)。
+- 对每个顶点，只看它那些度数至少为四的邻点。这些邻点[至多有三个，或者总权重不超过二](lean/confidence/OmitSpectrum.lean)。这包括最大度至多为三的图，也包括最大加权度至多为二的图。
+
+若有单点边，先买下它们强制选取的顶点，再检查剩余图。若干互不相交的单位边加上一个承担正余数的必选点就能达到上界。
+
+**为什么要把几个最优覆盖放在一起检验。** 把四个符号的所有单元素集和二元素集作为十个顶点，不相交的集合之间连边，权重分别取 $3/5$ 和 $1/2$。最低费用的点覆盖有四个，每个费用都是 $33/10$。两两交换检验和附录 F3 第二条平均不等式的 3,460 次检验全部通过。把四个覆盖中[至少两次没被选中的点](lean/confidence/OmitVote.lean)留出来，买下其余四个点和余下三条边，总费用降至 $63/20$。对这六个二元素集顶点，[第一条平均不等式](finite/omit.py)两边恰好相差 $3/20$。在只保留可变点的图中，若候选点覆盖等重，检验所有子集上的第一条平均不等式与[确认混合最优性](lean/confidence/OmitEquivalence.lean)等价。这四个点覆盖都没有达到混合最优价。
+
+**反例还要满足什么条件。** 对无法再降层的假想反例，每轮在各组内任选一个点覆盖作参照，按参照覆盖以外各点的选取情况继续分组。[定理 K](../manuscripts/probability/confidence.pdf#page=88) 证明，[至多十二轮](lean/confidence/OmitStop.lean)就能把所有覆盖两两分开。若经过 $r$ 轮仍有某个点在组内时选时不选，它在最初可变点诱导的图中至少有 $2^{r+1}+r$ 个[邻点](lean/confidence/OmitGrowth.lean)。
+
+对第一轮的任一组，扣掉组内所有覆盖共同选取的点后，[剩余费用](lean/confidence/OmitBudget.lean)严格小于 $12$。因此[每组至多有 3,199 个覆盖](lean/confidence/OmitFiber.lean)。在首次出现反例的整数层上，[每组至多有 2,048 个](../manuscripts/probability/confidence.pdf#page=90)。这些界限制了单个组的大小，还需控制所有组的总数及其合计容量。
+
 **从最优点覆盖数推断图的结构。** 在同一张正权图中，设最小测试费用至少为 $T$，权重正好为 $T$ 的点覆盖有 $n$ 个。用 $\rho$ 表示把图改成若干完全二部图与孤立点所需的[最小编辑代价](rank-two.md#near-equality)，其中也计入两侧权重偏离一的代价。[定理 I](../manuscripts/probability/confidence.pdf#page=75) 给出
 
 $$

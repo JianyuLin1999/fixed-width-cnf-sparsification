@@ -80,6 +80,36 @@ The [finite-time consequence](lean/confidence/CountTransfer.lean) bounds the log
 
 The function is nondecreasing and [constant on a right neighborhood](lean/confidence/SpectrumRight.lean) of each price. There are only finitely many jumps on a bounded interval. The [first price](lean/confidence/JumpThreshold.lean) at which $r+1$ optima coexist is $\theta_r=r/(r-1)$ for every $r\ge2$. For graphs, the [sharp finite-time theorem](rank-two.md) gives the exact value at every integer threshold.
 
+## Mixed tests and optimal vertex covers
+
+For a graph with minimum test price $T$, how many vertex covers can attain that same price? The unrestricted bound $2^{\lfloor T\rfloor}$ remains open. [Theorem J](../manuscripts/probability/confidence.pdf#page=80) proves it at **every real price** under any of three hypotheses.
+
+- The graph is [bipartite](lean/confidence/OmitColor.lean).
+- The graph is [2-degenerate](lean/confidence/OmitPeel.lean), so every nonempty induced subgraph has a vertex of degree at most two.
+- At each vertex, [among its neighbors of ordinary degree at least four](lean/confidence/OmitSpectrum.lean), there are at most three or their total weight is at most two. This includes all graphs of maximum degree three and all graphs of maximum weighted degree two.
+
+Singleton edges can be paid for and removed with the vertices they force. Disjoint unit edges with a compulsory vertex for a positive remainder attain the bound in all three classes.
+
+**An exact test from one cover.** Fix a vertex cover $C$ in a graph without singleton edges. Write $I=W\setminus C$, let $d_A(v)$ be the weight of the neighbors of $v$ in $A$ and let $e(A)$ count the internal edges of $A$ once, with product weights. The cover is [optimal among all tests](lean/confidence/OmitAnchor.lean) exactly when every $A\subseteq C$ satisfies
+
+$$
+w(A)\le e(A)+\sum_{v\in I} w_v\min(1,d_A(v)).
+$$
+
+After buying $C\setminus A$, one can pay for each vertex of $I$ or its edges to $A$ independently. Once the criterion holds, the [exact count](lean/confidence/OmitMap.lean) is the number of independent $S\subseteq C$ with $w(S)=w(N(S)\cap I)$. Exchange $S$ for those neighbors to obtain the corresponding cover.
+
+**Why several covers matter.** On the singletons and pairs of a four-element set, join disjoint sets and use weights $3/5$ and $1/2$, respectively. The four minimum vertex covers cost $33/10$ each. All pairwise exchange cuts and all 3,460 instances of the [second averaged inequality in F3](lean/confidence/OmitCut.lean) pass. Leave unbought the vertices omitted by [at least two of the four covers](lean/confidence/OmitVote.lean). Buying four vertices and three edges costs only $63/20$. The [exact calculation](finite/omit.py) also detects the failure before averaging. On the six pairs, the first averaged inequality from [F3](../manuscripts/probability/confidence.pdf#page=82) fails by $3/20$. In a graph where every vertex varies among equal-weight candidate covers, requiring that first inequality on **all** subsets is [equivalent to optimality](lean/confidence/OmitEquivalence.lean). This graph has no vertex cover at the mixed optimum.
+
+**Structure of a possible failure.** [Focus](lean/confidence/SplitWidthMinimal.lean) the family by restricting to a subfamily whenever removing its common vertices saves $j\ge1$ whole units and retains at least a $2^{-j}$ proportion. Keep only varying vertices. Let $f_v$ be the fraction of remaining covers omitting $v$ and $d(v)$ its weighted degree there. [Averaging the mixed tests](lean/confidence/OmitBalance.lean) gives
+
+$$
+\sum_v w_v(1-2f_v)(2-d(v))\le0.
+$$
+
+Every $f_v$ is strictly below $1/2$ and [some exceed](lean/confidence/OmitQuarter.lean) $1/4$. Such a vertex has $d(v)\lt2$. A [cut argument](lean/confidence/OmitStar.lean) gives an actual edge with $d(u)\lt2\lt d(v)$ and $f_u+f_v\gt1/2$.
+
+**Successive traces.** In each part choose one of its covers and group all members, by their memberships outside it. [Theorem K](../manuscripts/probability/confidence.pdf#page=88) proves that in a focused failure [twelve rounds](lean/confidence/OmitStop.lean) always separate all labels. A vertex still varying after $r$ rounds has [weighted degree](lean/confidence/OmitPath.lean) at least $r+1$ and [ordinary degree](lean/confidence/OmitGrowth.lean) at least $2^{r+1}+r$ in the original varying graph. For any first part $P$, its [residual price](lean/confidence/OmitBudget.lean) after removing common vertices is at most $2z-w(L)\lt12$, where $z$ is the parent residual price and $L$ is the parent varying set. Each part has [fewer than 3,200 covers](lean/confidence/OmitFiber.lean), or at most 2,048 at the least failing integer level. The [proof](../manuscripts/probability/confidence.pdf#page=90) uses expansion of an independent set. Bounding the **number of parts** and their combined counts remains open.
+
 ## Prices that move with time
 
 **Near the first jump.** For all $0\lt T\le1$ simultaneously, as $t\to\infty$,

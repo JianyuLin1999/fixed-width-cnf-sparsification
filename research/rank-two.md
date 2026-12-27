@@ -81,6 +81,8 @@ The exact value at noninteger thresholds remains undetermined here. The constant
 
 **Large time at a fixed price.** For every nonnegative integer $m$ and $0\le s\le4/9$, the limit of $e^{t(m+s)}A_2(m+s,t)$ is $2^m$ by the [uniform interval theorem](lean/confidence/SplitFour.lean). For $0\le T\le4$ the [leading coefficient](lean/confidence/NineIndex.lean) is $2^{\lfloor T\rfloor}$. Thus $e^{tT}A_2(T,t)$ tends to two at $T=3/2$. At integer price $m$, attaining the full count of $2^m$ in one weighted graph is [equivalent to equality at any fixed positive time](lean/confidence/SplitEquality.lean). For every $T\ge137$ the [leading coefficient doubles](lean/confidence/SplitCapDouble.lean) on increasing $T$ by one. The [finite table formula](confidence.md) applies at every real threshold. These asymptotics leave the finite-time value between integers open.
 
+**Counting optimal covers at noninteger prices.** At every real minimum test price $T$, [Theorem J](../manuscripts/probability/confidence.pdf#page=80) bounds the number of vertex covers attaining $T$ by $2^{\lfloor T\rfloor}$ on bipartite graphs, 2-degenerate graphs and graphs satisfying a [local degree condition](lean/confidence/OmitSpectrum.lean). This includes graphs of maximum weighted degree two. The [general counting question](confidence.md#mixed-tests-and-optimal-vertex-covers) remains open.
+
 ## Sharp avoidance multiplier
 
 In the [fixed-rank formulation](avoidance.md#from-probabilities-to-local-covers) of [Campos and Cheng, Conjecture 1.3](https://arxiv.org/pdf/2612.07914v1#page=3), let $\kappa$ be the entire multiplier in $p\ge\kappa q$. For rank at most two the estimate holds **if and only if** $\kappa\ge\kappa_2$, where

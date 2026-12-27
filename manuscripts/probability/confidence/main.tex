@@ -85,7 +85,7 @@ The coefficient is a right-continuous step function. A finite optimization also 
 \[
        \e^{tT} A_r(T,t)\longrightarrow r+\e^{-(r-1)\max(x,0)}.
 \]
-At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Appendix~D treats few light vertices per edge. Theorem~I bounds the edit cost from the number of optimal covers.
+At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Theorem~I bounds edit cost. Theorem~J gives the integer spectrum for several graph classes.
 
 \footentry{\spfile{Limit}{exponential}, \spfile{Envelope}{all\_prices}, \prf{JumpCritical}{critical}, \spfile{UniformSecond}{uniform\_second} and \prf{ConfidenceProduct}{bernoulli}.}
 
@@ -2144,6 +2144,264 @@ Indeed, write $r=-2u/3+v/3$. If $r\ge0$, convexity between zero and one gives $2
 The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/ranktwo.py}{four-vertex check} uses integer powers to compare the bound with exact edit costs in $82\,944$ examples including singleton edges.
 
 \footentry{\prf{CountSlope}{edit\_chord, edit\_pair}, \prf{CountStable}{edit\_restricted} and \prf{CountLaw}{count\_edit}.}
+
+\newpage
+\section{F1. When the graph has the integer spectrum}
+
+\parhead{Theorem J.} Let $H$ be a finite graph with positive vertex weights. A vertex test costs its weight, and an edge test costs the product of the two weights. Suppose the minimum cost of covering all edges by tests is $T$. Write $M$ for the number of vertex covers of weight $T$. Then
+\[
+                          M\le 2^{\lfloor T\rfloor}
+\]
+under any one of the following hypotheses.
+
+\begin{enumerate}
+\item The graph is bipartite.
+\item Every nonempty induced subgraph has a vertex of degree at most two.
+\item Let $B$ consist of the vertices of ordinary degree at least four. For each vertex $v$, either $|N(v)\cap B|\le3$ or $\mass{N(v)\cap B}\le2$.
+\end{enumerate}
+
+In particular the third condition applies at maximum degree three, or when every vertex has total neighbor weight at most two. The bound is sharp at every real price. Use $\lfloor T\rfloor$ disjoint unit edges and, for a positive remainder, one compulsory vertex of that weight.
+
+A singleton edge makes its vertex compulsory. Pay for all such vertices and discard the edges they meet before testing the hypotheses. This leaves the count unchanged and can only reduce the price. The formal degree statements also apply directly, counting a singleton edge as one self-neighbor.
+
+The proof uses the whole set of mixed tests. Sections~F2--F4 explain their effect on several optima. Sections~F5--F7 prove Theorem~J. Sections~F8--F11 bound the depth of successive restrictions and the size of a part in any obstruction that remains.
+
+\footentry{\prf{OmitColor}{bipartite}, \prf{OmitPeel}{two\_degenerate} and \prf{OmitSpectrum}{boundary\_spectrum, subcubic, weighted\_two}.}
+
+\newpage
+\section{F2. An exact test at one vertex cover}
+
+Assume there are no singleton edges. For $A\subseteq W$ put
+\[
+ e(A)=\sum_{\{u,v\}\in H,\ u,v\in A}w_u w_v,\qquad
+ d_A(v)=\mass{N(v)\cap A}.
+\]
+The Lean quantity \lean{links} on $A,A$ equals $2e(A)$.
+
+Fix a vertex cover $C$ and put $I=W\setminus C$. The test price equals $\mass C$ if and only if every $A\subseteq C$ satisfies
+\[
+          \mass A\le e(A)+\sum_{v\in I}w_v\min(1,d_A(v)).
+\]
+Indeed, buy the vertices of $C\setminus A$ and no other vertex of $C$. All internal edges of $A$ must be bought. As $I$ is independent, at each $v\in I$ one can choose separately between its singleton and the edges to $A$. This gives the cheapest test cover for this choice of $A$. Every test cover makes one such choice.
+
+\parhead{Counting.} Suppose the criterion holds. Write $X(S)=N(S)\cap I$. The optimal vertex covers correspond bijectively to
+\[
+   S\subseteq C,\qquad S\text{ independent},\qquad
+                         \mass S=\mass{X(S)} .
+\]
+For another optimum $D$ take $S=C\setminus D$. Then $D$ contains $(C\setminus S)\cup X(S)$, itself a cover. Optimality and positivity force equality. Conversely the displayed conditions give this cover at the right price, and removing it from $C$ recovers $S$.
+
+For fixed weights on $C$, vertices of $I$ with the same neighborhood enter both formulas only through their total weight. This gives a system of linear inequalities in those totals and an equality for each proposed optimum.
+
+\footentry{\prf{OmitAnchorLinks}{anchor\_links\_iff}, \prf{OmitAnchor}{anchor\_iff}, \prf{OmitMapCore}{anchor\_restore} and \prf{OmitMap}{anchor\_card}.}
+
+\newpage
+\section{F3. Two tests on a set of varying vertices}
+
+Take a nonempty family of distinct optimal vertex covers $C_i$ indexed by $J$. Let $L=L(J)$ consist of the vertices whose membership varies. Write $I_i=L\setminus C_i$ and $f_v=|\{i:v\in I_i\}|/|J|$. All $I_i$ are independent of the same weight $\alpha$.
+
+For every $S\subseteq L$,
+\[
+                          \mass S-e(S)\le\alpha .
+\]
+Indeed, buy the common intersection of the covers, all of $L\setminus S$ and the edges in $S$. Every edge avoiding the common intersection has both ends in $L$. An endpoint outside every cover would force the other into every cover.
+
+\parhead{Boundary costs.} Fix $A\subseteq L$. Leave $R\subseteq A$ unbought inside $A$ and allow each $v\in I_i\setminus A$ to choose between its singleton and its edges to $R$. Buy the other exterior vertices. With $b_A(v)=\min(1,d_A(v))$, this gives
+\[
+ \mass R-\mass{I_i\cap A}\le e(R)+\sum_{v\in I_i\setminus A}w_v b_A(v).
+\]
+Here we used $b_R\le b_A$. Take $R=A$, then $R=A\cap C_i$, and average each inequality over $i$. The two results are
+\[
+\begin{aligned}
+  \sum_{u\in A} w_u(1-f_u)&\le e(A)+D_A,\\
+  \sum_{u\in A} w_u(1-2f_u)(2-d_A(u))&\le 2D_A,\qquad
+  D_A=\sum_{v\in L\setminus A}w_v f_v b_A(v).
+\end{aligned}
+\]
+For the second formula an edge survives with frequency $1-f_u-f_v$.
+
+\parhead{Converse.} On the varying graph alone, consider equal-weight candidate covers. The first average for all $A$ suffices for optimality. Indeed $D_A\le\sum_{v\in L\setminus A}w_v f_v$ and $\sum_{v\in L}w_v f_v=\alpha$, so $\mass A-e(A)\le\alpha$ for all $A$. Any test cover leaving $A$ unbought costs at least $\mass L-\mass A+e(A)$.
+
+\footentry{\prf{OmitBill}{mixed\_bill}, \prf{OmitExpand}{keep\_balance}, \prf{OmitCross}{cross\_bill}, \prf{OmitMean}{links\_mean}, \prf{OmitCut}{cut\_balance} and \prf{OmitEquivalence}{keep\_iff}.}
+
+\newpage
+\section{F4. Four covers detect a cheaper mixed test}
+
+Choose $2h$ labels, allowing repetitions. Leave a vertex of $L$ unbought if it lies in at least $h$ of the corresponding independent sets. Let $S$ be the resulting set. An edge in $S$ has two ends with disjoint sets of votes. Each must have exactly $h$ votes, with complementary patterns.
+
+For four labels write $a_j$ for the mass of the vertices with exactly $j$ votes. Since $4\alpha=\sum_j j a_j$, Section~F3 gives
+\[
+                          2a_2+a_3\le a_1+4e(S).
+\]
+Only the three ways to split four positions into pairs contribute edges.
+
+\parhead{Example.} Take the four singletons and six pairs of $[4]$ as vertices. Join disjoint sets. Give each singleton weight $3/5$ and each pair weight $1/2$. The four maximum weight independent sets are the stars of sets containing one symbol. Each weighs $21/10$. Indeed, an intersecting family without a singleton contains at most three pairs. The minimum vertex cover weighs $33/10$.
+
+The stars leave all six pairs tied. Buying the four singleton vertices and the three edges between complementary pairs costs
+\[
+                      4(3/5)+3(1/2)^2=63/20<33/10 .
+\]
+Thus none of the four vertex minima is optimal among all tests.
+
+Over the six pairs of stars with respective differences $U,V$, all 384 tests $\mass X+\mass Y\le\mass U+e(X\cup Y)$ for $X\subseteq U$, $Y\subseteq V$ pass. So do all 3,460 instances of the second average in Section~F3 over subfamilies and cuts. The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/omit.py}{enumeration} finds eight failures before averaging $R=A\cap C_i$ on the full family. The first average detects the failure for the six pairs, giving $3/2>27/20$. The integer spectrum is unaffected.
+
+\footentry{\prf{OmitVotePair}{vote\_pair}, \prf{OmitVoteBill}{vote\_bill} and \prf{OmitVote}{four\_vote\_gap}. The numerical enumeration is separate.}
+
+\newpage
+\section{F5. A frequent omission in a focused family}
+
+Suppose $M>2^{\lfloor T\rfloor}$. Use $D(J)$ and $z(J)$ from Section~23.6. Start with all optima at level $m=\lfloor T\rfloor$. As in Section~23.14, pass to a subfamily $J$ and decrease $m$ until $n=|J|>2^m$, $z(J)<m+1$ and
+\[
+ z(R)\le z(J)-j\ \Longrightarrow\ 2^j|R|<n
+ \qquad(\varnothing\ne R\subseteq J,\ j\in\mathbb N,\ j\ge1).
+\]
+We call this family focused. A restriction violating the implication preserves the first two inequalities at level $m-j$, so the procedure terminates.
+
+Write $P_v=\{i\in J:v\notin C_i\}$ for $v\in L$. Its cost $x(P_v)=z(J)-z(P_v)$ is the weight of the pool of varying vertices with rows disjoint from $P_v$. It includes the weight $d_L(v)$ and is at least one. Hence $f_v<1/2$, and $f_v<1/4$ if $x(P_v)\ge2$.
+
+\parhead{Some $f_v>1/4$.} Take a disjoint pair of rows of maximum combined size. Let $P$ be the cheaper row and write $x=x(P)$. By Sections~23.7--23.8,
+\[
+                 n\le(1+x)2^{z(J)-x}.
+\]
+Thus $x<3$ since $(1+x)2^{1-x}\le1$ for $x\ge3$. If every row in the pool of $P$ has size at most $n/4$, counting incidences gives $n-|P|\le xn/4$. This fails for $x\le2$ since $|P|<n/2$. It also fails for $2<x<3$ since then $|P|<n/4$. The frequent vertex therefore exists and has $d_L(v)<2$.
+
+\footentry{\prf{SplitWidthMinimal}{focus}, \prf{OmitDegree}{row\_degree\_le, quarter\_degree} and \prf{OmitQuarter}{above\_quarter}.}
+
+\newpage
+\section{F6. A high degree and a low degree on one edge}
+
+Write $g_u=w_u(1-2f_u)$. In the focused family $g_u>0$ on $L$. Setting $A=L$ in the second averaged inequality gives
+\[
+                 \sum_{u\in L}g_u(2-d_L(u))\le0 .
+\]
+There is a strictly positive term by Section~F5. Some weighted degree must therefore exceed two.
+
+\parhead{Locating the edge.} For any $A\subseteq L$ transfer the terms across its boundary in the same inequality to obtain
+\[
+ \sum_{u\in A}g_u(2-d_L(u))\le
+ \sum_{v\in L\setminus A} w_v
+ \left(2 f_v b_A(v)-\sum_{u\in A\cap N(v)}g_u\right).
+\]
+Take $A$ to be all vertices of weighted degree at most two in $L$. Its left side is positive. Some exterior $v$ has a positive bracket. Since $b_A(v)\le d_A(v)$, it has a neighbor $u\in A$ with $1-2f_u<2f_v$. Consequently
+\[
+     d_L(v)>2>d_L(u),\qquad
+     f_v<1/4<f_u,\qquad f_v+f_u>1/2 .
+\]
+
+\parhead{Expansion.} The first averaged inequality, using $f_v<1/2$ again, gives for every nonempty $A\subseteq L$
+\[
+                  \mass A<2e(A)+\sum_{v\in L\setminus A}w_v b_A(v).
+\]
+A nonempty independent set thus weighs less than its exterior neighborhood and in particular less than half of $L$. In a bipartition at least one side has half the weight or more. This proves the first case of Theorem~J.
+
+\footentry{\prf{OmitBalance}{full\_balance}, \prf{OmitTransfer}{cut\_transfer}, \prf{OmitWitness}{cut\_witness}, \prf{OmitStar}{crossing} and \prf{OmitStrict}{expand, half\_mass}.}
+
+\newpage
+\section{F7. Ordinary degrees around the high vertex}
+
+For $v\in L$ and $v\in C_i$, the neighbors of $v$ in $I_i$ weigh at least one. Otherwise replace the singleton test at $v$ by all its edges to those neighbors. Each neighbor outside $C_i$ belongs to $L$ since some cover omits $v$.
+
+In a focused family all vertices with the same row have total weight less than one. Otherwise restricting to the more than $n/2$ labels outside that row saves a unit. Moreover, two different rows meet in fewer than $n/4$ labels. For a nonempty intersection first restrict to one row, choosing the larger if they are nested. The intersection is a proper row there, so the two restrictions save at least two units.
+
+\parhead{Counting pairs.} Every label covering $v$ must omit neighbors with at least two different rows. Each pair of distinct rows accounts for fewer than $n/4$ labels. This rules out degree at most two anywhere in $L$, since more than $n/2$ labels cover $v$. The second case of Theorem~J follows.
+
+If $d_L(v)\ge2$, more than $3n/4$ labels cover $v$. Three neighbors would supply only three pairs. Thus $v$ has at least four neighbors. For each such neighbor $u$, more than $n/4$ labels cover both $u$ and $v$, since $f_u<1/2$ and $f_v<1/4$. They must omit neighbors of $u$ other than $v$. Two remaining neighbors would give at most one pair, which is insufficient. Hence $u$ also has at least four neighbors.
+
+Take $v$ of weighted degree strictly above two from Section~F6. Its neighbors in $L$ all belong to $B$ in Theorem~J. There are at least four and they weigh more than two, proving the third case.
+
+\footentry{\prf{OmitValenceLink}{bloc\_subunit, omitted\_neighbors\_unit}, \prf{OmitValence}{pair\_capacity, self\_high, near\_high}, \prf{OmitPeel}{min\_three} and \prf{OmitStar}{four\_star}.}
+
+\newpage
+\section{F8. Successive traces of optimal covers}
+
+Start at $J$ and choose any $i\in J$. Partition the labels $j$ by the trace $I_i\cap I_j$. Within any part $P$, membership agrees outside $C_i$. Thus $L(P)\subseteq C_i$. Repeat in each part, always choosing the reference label within the current part. A restriction may also keep a nonempty subset of a part.
+
+\parhead{One step.} Suppose $P\subseteq Q$, $i\in Q$ and $L(P)\subseteq C_i$. A vertex $v\in L(P)$ belongs to $C_i$ and has at least one unit of neighbors omitted by $C_i$ in $L(Q)$. None belongs to $L(P)$. Therefore
+\[
+                d_{L(Q)}(v)\ge1+d_{L(P)}(v).
+\]
+If two labels have the same trace, a vertex in either difference of their covers sees at least one unit in the opposite difference. Indeed, take its omitted neighbors for the cover containing it. The other cover must contain all of them. Thus the trace is injective whenever the vertices of weighted degree at least two in $L$ induce a graph of maximum weighted degree below one.
+
+\parhead{Several steps.} After $r$ steps to $P$, every $v\in L(P)$ satisfies
+\[
+                 d_L(v)\ge r+d_{L(P)}(v)\ge r+1 .
+\]
+No focusing is needed. If all these $d_L(v)$ are at most $r+2$, then
+\[
+                            |P|\le2^{\lfloor z(P)\rfloor}.
+\]
+If this count failed under the degree hypothesis, focus inside $P$ at that level. Its varying vertices form a subset of $L(P)$, so their induced weighted degrees are at most two. This contradicts Section~F6.
+
+\footentry{\prf{OmitTraceDegree}{trace\_degree}, \prf{OmitTrace}{trace\_injOn}, \prf{OmitPath}{TracePath, degree}, \prf{OmitStop}{step} and \prf{OmitDepth}{level\_count}.}
+
+\newpage
+\section{F9. The depth of the partition}
+
+\parhead{Theorem K.} Start with a focused family $J$. After twelve successive trace partitions every part has at most one label, regardless of the choices of reference covers.
+
+\parhead{Proof.} Follow a chain $J=P_0\supseteq P_1\supseteq\cdots\supseteq P_r$ with $L_r=L(P_r)$ nonempty. Put $L_j=L(P_j)$. At level $j$, every $v\in L_j$ has original weighted degree at least $j+1$ by Section~F8. Its original row therefore has
+\[
+                              f_v<2^{-j-1}
+\]
+by the focusing inequality at $J$. The frequencies here are never recomputed within the smaller parts.
+
+Each layer $L_j\setminus L_{j+1}$ weighs at least one, by applying the one-step estimate to a vertex of $L_r$. The last set $L_r$ weighs at least two. To see this, choose a varying vertex covered by some final label. Its omitted neighbors weigh at least one. One of these omitted vertices in turn has at least one unit of neighbors, all covered by that label.
+
+Consequently
+\[
+\begin{aligned}
+  2z(J)-\mass L &= \sum_{v\in L} w_v(1-2f_v)\\
+   &\ge\sum_{j=0}^{r-1}(1-2^{-j})+2(1-2^{-r})=r .
+\end{aligned}
+\]
+The equality uses the common cover weight on $L$. The joint weight estimate of \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/manuscripts/probability/domination.pdf\#page=16}{the companion paper, Section~16}, gives $\log_2 n\le z(J)-(2z(J)-\mass L)/12$. Since $\log_2 n>m>z(J)-1$, we have $r<12$. Distinct remaining labels would give a varying vertex, proving the theorem.
+
+\footentry{\prf{OmitPathPrice}{trace\_freq, live\_two}, \prf{SplitCapBalance}{below}, \prf{OmitDepth}{path\_loss, trace\_depth} and \prf{OmitStop}{trace\_stop}.}
+
+\newpage
+\section{F10. How many neighbors a long path needs}
+
+The same chain forces exponential growth in the number of neighbors. For $v\in L_r$ we have
+\[
+   |N(v)\cap L_r|\ge 2^r+1,\qquad
+   |N(v)\cap L|\ge 2^{r+1}+r .
+\]
+Indeed any set of varying vertices weighing at least one is omitted somewhere by more than half the original labels. If at least half the labels covered the whole set, restricting to them would save one unit and contradict focusing.
+
+In $L_j$ the union of at most $2^j$ original rows has size less than $n/2$. Thus every unit of weight there requires at least $2^j+1$ vertices. Apply this to the neighbors of $v$ in each successive layer and then in $L_r$. Adding the resulting disjoint counts gives
+\[
+                 \sum_{j=0}^r(2^j+1)=2^{r+1}+r.
+\]
+For instance, at maximum ordinary degree four a single trace separates all labels in a focused family. At maximum degree nine two steps suffice.
+
+\parhead{What the partition leaves open.} Suppose a parent $Q$ has parts $P$ for which Section~F8 gives $|P|\le2^{\lfloor z(P)\rfloor}$. To close the induction by these estimates it would suffice to choose a reference cover with
+\[
+             \sum_{P}2^{\lfloor z(P)\rfloor}\le2^{\lfloor z(Q)\rfloor}.
+\]
+Neither the depth bound nor the size estimate in Section~F11 controls this sum. In particular, an injective trace can still have many distinct values. The unrestricted integer spectrum in Section~23.14 remains open.
+
+\footentry{\prf{OmitUnit}{omit\_union, trace\_unit}, \prf{OmitGrowth}{trace\_neighbors, trace\_growth} and \prf{OmitStop}{trace\_stop}.}
+
+\newpage
+\section{F11. The price within one trace class}
+
+\parhead{Proposition.} In the first partition of a focused family $J$, every nonempty part $P$ satisfies
+\[
+           z(P)\le 2z(J)-\mass L<12,\qquad |P|<3200 .
+\]
+At the least failing integer level, every such part has at most $2048$ labels. These bounds hold for every choice of reference cover.
+
+\parhead{Proof.} Fix the reference $C_i$. Split $I_i=L\setminus C_i$ into $Y$, the vertices omitted throughout $P$, and $X=I_i\setminus Y$. The trace is constant, so all of $X$ is covered throughout $P$. Every neighbor in $L$ of a vertex of $Y$ also lies in every cover in $P$. The neighborhood $N_L(Y)$ lies in $C_i$, hence is disjoint from $X$.
+
+As $Y$ is independent, Section~F6 gives $\mass{N_L(Y)}\ge\mass Y$, strictly for nonempty $Y$. Thus
+\[
+ z(J)-z(P)\ge\mass X+\mass{N_L(Y)}\ge\mass{I_i}=\mass L-z(J).
+\]
+This gives the price bound by Section~F9. Use Section~23.9 with $m=11$ and $s=\max(0,z(P)-11)<1$. Then $|P|\le2^{11}G(s)<2^{11}(25/16)$.
+
+Choose a failure at the least possible integer level $m$. It can be focused there, since any further reduction would give a smaller failing level. If $m>11$, the estimate at level eleven gives $|P|\le2^{11}$ after removing the common vertices of $P$. If $m\le11$, then $\mass{I_i}\ge1$ by Section~F7 applied to a varying vertex in $C_i$. Such a vertex exists since $L$ contains an edge. Hence $z(P)<m$. The bound at level $m-1$ applies, with $m=0$ already impossible.
+
+\footentry{\prf{OmitReach}{reach, trace\_constant}, \prf{OmitBudget}{trace\_budget}, \prf{SplitCurved}{curved} and \prf{OmitFiber}{trace\_cap, trace\_minimal}.}
 
 \newpage
 \section{Verification and open questions}

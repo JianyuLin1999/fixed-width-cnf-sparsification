@@ -15,6 +15,7 @@ tests = (
     "implicants",
     "confidence",
     "spectrum",
+    "omit",
     "erasure",
     "delay",
     "correction",

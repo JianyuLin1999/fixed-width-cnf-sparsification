@@ -27,6 +27,16 @@ python3 research/lookup.py Split.Failure.cutoff
 python3 research/lookup.py Split.graph_double
 python3 research/lookup.py Split.graph_profile
 python3 research/lookup.py Split.single_check_iff
+python3 research/lookup.py Split.anchor_iff
+python3 research/lookup.py Split.anchor_card
+python3 research/lookup.py Split.keep_iff
+python3 research/lookup.py Split.four_vote_gap
+python3 research/lookup.py Split.boundary_spectrum
+python3 research/lookup.py Split.Failure.trace_depth
+python3 research/lookup.py Split.Failure.trace_growth
+python3 research/lookup.py Split.Failure.trace_stop
+python3 research/lookup.py Split.Failure.trace_budget
+python3 research/lookup.py Split.Failure.trace_minimal
 python3 research/lookup.py Split.optimum_count
 python3 research/lookup.py Split.deficit_of_count
 python3 research/lookup.py Heavy.light_sup
@@ -81,10 +91,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 2,969 | 3,211 |
-| Declarations | 5,891 | 26,142 | 32,033 |
-| Theorems | 3,942 | 20,811 | 24,753 |
-| Selected names | 27 | 7,516 | 7,543 |
+| Modules | 242 | 3,006 | 3,248 |
+| Declarations | 5,891 | 26,310 | 32,201 |
+| Theorems | 3,942 | 20,963 | 24,905 |
+| Selected names | 27 | 7,621 | 7,648 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 

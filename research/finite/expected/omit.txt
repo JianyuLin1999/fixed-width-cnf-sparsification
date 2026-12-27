@@ -1,0 +1,20 @@
+Four vertices, weights 1/2, 1, 3/2
+Systems 82944 pure optima histogram [(0, 3034), (1, 71693), (2, 7897), (3, 306), (4, 14)]
+Families 97736 of size > 1 with varying weighted degrees <= 2 9030
+Cuts 134965 strict 27596
+Four vertices, weights 3/7, 4/7, 1, 8/7
+Systems 262144 pure optima histogram [(0, 22927), (1, 224846), (2, 13983), (3, 374), (4, 14)]
+Families 269623 of size > 1 with varying weighted degrees <= 2 15366
+Cuts 328118 strict 42376
+KG(5,2) weight 1/2 vertex price 3 test price 11/4 pure 0 mixed 5
+Exchange cuts 640 four-star tests 5 five-star full cut gap 1/2 pure family cuts 0
+KG(5,2) weight 2/3 vertex price 4 test price 4 pure 5 mixed 5
+Exchange cuts 640 four-star tests 5 five-star full cut gap 0 pure family cuts 11909
+KG(5,2) weight 5/7 vertex price 30/7 test price 30/7 pure 5 mixed 0
+Exchange cuts 640 four-star tests 5 five-star full cut gap -10/49 pure family cuts 11909
+Four symbols, pair weight 1/2, singleton weight 3/5
+Exchange cuts 384 single-cover tests 256 family cuts 3460 strict 3439
+Single-label violations on the full four-star family 8 of 4096
+First averaged inequality gap at the six pairs 3/20
+Vertex price 33/10 unique optimal tie test 63/20
+PASS
