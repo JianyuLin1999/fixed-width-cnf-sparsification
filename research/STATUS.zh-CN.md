@@ -282,14 +282,22 @@ $$
 
 **秩二的渐近系数。** 令 $T=m+s$，其中 $m$ 为非负整数，且 $0\le s\lt1$。以下两个范围内都精确得到 $N_2(T)=2^m$。
 
-- $0\le T\le11/2$。[定理 O](../manuscripts/probability/confidence.pdf#page=112) 证明，任取十七个不同的最优点覆盖，扣除共同购买的顶点后，每个覆盖的剩余费用仍至少为五。五条互不相交的单位边达到这个界。因此 $4\le T\lt5$ 时恰有 $N_2(T)=16$，到 $T=5$ 直接跳至 $32$。见 [Lean 证明](lean/confidence/SeventeenSpectrum.lean)。[定理 P](../manuscripts/probability/confidence.pdf#page=129) 还证明，三十三个不同最优点覆盖的[剩余费用](lean/confidence/ThirtyThreeSpectrum.lean)严格大于 $11/2$。因此 $5\le T\le11/2$ 时恰有 $N_2(T)=32$。
+- $0\le T\le58/9$。[定理 T](../manuscripts/probability/confidence.pdf#page=161) 证明，三十三个不同最优点覆盖扣除公共部分后，剩余费用至少为六。六条互不相交的单位边给出六十四个最优覆盖，每个端点只出现在其中三十二个覆盖里。因此 $5\le T\lt6$ 时恰有 $N_2(T)=32$，到 $T=6$ 跳至 $64$，再由下述区间定理延伸到 $58/9$。
 - 任意 $m$，只要 $0\le s\le4/9$。[统一证明](../manuscripts/probability/confidence.pdf#page=32)选取两个互不相交、合计标签数最多的遗漏集合。若仍有标签落在两者之外，沿两次限制追踪它，能找到三份两两不交的单位费用。[三重交集界](lean/confidence/SplitThird.lean)利用了这三份费用。见 [Lean 区间定理](lean/confidence/SplitFour.lean)。例如 $T=100.44$ 时首项系数恰为 $2^{100}$。
+
+**形式化范围。** [定理 O](../manuscripts/probability/confidence.pdf#page=112) 给出[十七个覆盖的下界五](lean/confidence/SeventeenSpectrum.lean)，[定理 P](../manuscripts/probability/confidence.pdf#page=129) 给出[三十三个覆盖的严格下界](lean/confidence/ThirtyThreeSpectrum.lean) $11/2$。连续区间上的精确公式已在 Lean 中证明到 $11/2$。每个整数后 $4/9$ 的区间定理也有 Lean 证明。
 
 **十七个覆盖如何互相限制。** 给每个可变点记下遗漏它的覆盖编号。若剩余费用小于五，最大的编号集合只能有[六个](lean/confidence/SeventeenSix.lean)、[七个](lean/confidence/SeventeenSeven.lean)或[八个](lean/confidence/SeventeenEight.lean)元素。先把其他集合限制到这个最大集合，确定可能的交集形状。再逐个加入外部编号，同一批顶点必须同时满足多项[混合测试约束](lean/confidence/SeventeenCommon.lean)。三个分支都会超出费用上限。这个证明允许各组高度重叠，也允许每组都恰好用尽容量。
 
 **三十三个覆盖怎样用到八点结构。** 若剩余费用至多为 $11/2$，就能找到[两个不相交的遗漏集合](lean/confidence/ThirtyThreePair.lean)，分别至少含十四个和十二个编号。第二个集合之外，任意三个编号都必须[同时遗漏某个顶点](lean/confidence/ThirtyThreeTrace.lean)。这会让第一个集合内的八点立方体违反[角点处的混合测试约束](lean/confidence/ThirtyThreeCorner.lean)。
 
-在费用至少为 $m$ 的同一张正权图中，权重为 $m$ 的点覆盖[达到上界](lean/confidence/SplitEquality.lean) $2^m$ 个，当且仅当除孤立点外整张图由 $m$ 个互不相交的完全二部图组成，每侧总权重均为一。这也等价于在任意给定正时间达到避边概率上界。第一个未决区间是 $11/2\lt T\lt6$，问题是能否同时出现三十三个最优点覆盖。对 $m\ge6$ 且 $4/9\lt s\lt1$ 的一般首项系数，以及非整数费用下的有限时间精确概率，仍缺少完整公式。
+**如何把下界提高到六。** 假设剩余费用小于六。[定理 Q](../manuscripts/probability/confidence.pdf#page=132) 先证明十六个编号必须组成[四维立方体](lean/confidence/QuadRigidity.lean)，再用外部编号对角点的要求[排除十六行](lean/confidence/QuadSixteen.lean)。对两组测试同时计费，得到与任一行不相交的行[总权重至少为](lean/confidence/QuadPools.lean) $3/2$。Lean 将最大行限制在[十二至十五](lean/confidence/QuadReduction.lean)，并证明费用小于六时[至多有四十四个覆盖](lean/confidence/QuadEnvelope.lean)。
+
+[十五至十三行](../manuscripts/probability/confidence.pdf#page=143)分别对应四维立方体缺少一至三个角点。[十二行](../manuscripts/probability/confidence.pdf#page=161)要计算较短的行造成的总缺额，再交换两行的角色，对同一组六个编号反向计数。手稿 K–N 节给出了这四种情形的证明，部分局部步骤有[独立枚举](finite/fourcube.py)，完整证明尚未形式化。由此得到[第五层的跳点](../manuscripts/probability/confidence.pdf#page=171) $b_5=1$。
+
+**任意维立方体的行长界。** 若最大行 $P$ 中的某个真迹是完整的 $d$ 维立方体，各坐标侧都出现且真迹全是面，另有一条与 $P$ 不交的行 $Q$ 满足 $x_Q\le x_P$，则当 $z(J)\lt d+3$ 时，[角点估计](lean/confidence/QuadOutside.lean)给出[行长界](lean/confidence/QuadGrowth.lean) $|J|+2^d\le 2|P|+|Q|\le3|P|$。这里 $x_P$ 是与 $P$ 不交的所有行的总权重。见[手稿 N6–N7](../manuscripts/probability/confidence.pdf#page=166)。在六十五个覆盖上，若这些条件对四维立方体成立，就有 $|P|\ge27$。能否保证条件成立仍然未知。
+
+在费用至少为 $m$ 的同一张正权图中，权重为 $m$ 的点覆盖[达到上界](lean/confidence/SplitEquality.lean) $2^m$ 个，当且仅当除孤立点外整张图由 $m$ 个互不相交的完全二部图组成，每侧总权重均为一。这也等价于在任意给定正时间达到避边概率上界。第一个未决区间是 $58/9\lt T\lt7$，问题是能否同时出现六十五个最优点覆盖。对 $m\ge6$ 且 $4/9\lt s\lt1$ 的一般首项系数，以及非整数费用下的有限时间精确概率，仍缺少完整公式。
 
 **每个顶点的权重都在同一张网格上时。** 若存在正整数 $k\le5$，使每个顶点的权重都是 $1/k$ 的整数倍，则对所有 $m\ge0$ 和 $T\lt m+1$，权重为 $T$ 且达到测试费用下界的点覆盖至多有 $2^m$ 个。这个条件约束每个顶点。只知道总费用是 $4.8$，不能推出所有点权都在五分之一网格上。
 

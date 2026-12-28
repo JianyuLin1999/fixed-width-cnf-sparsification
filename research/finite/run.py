@@ -19,6 +19,7 @@ tests = (
     "jointrace",
     "traceslack",
     "seventeen",
+    "fourcube",
     "erasure",
     "delay",
     "correction",

@@ -12,7 +12,7 @@ python3 run.py --only delay
 python3 run.py
 ~~~
 
-The driver reruns 35 programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
+The driver reruns 36 programs and compares their output with the [reference transcripts](expected). The two intensity tests share [`queries.py`](queries.py), so their repeated route counts refer to the same examples.
 
 | Program | What the calculation checks |
 | --- | --- |
@@ -27,6 +27,7 @@ The driver reruns 35 programs and compares their output with the [reference tran
 | [jointrace](jointrace.py) | Trace capacities, joint counting across references, disjoint binary completions and the six-symbol example in Section G8 |
 | [traceslack](traceslack.py) | Overlap and spare capacity, omission multiplicities, claws and the seven-symbol example in Sections H5–H12 |
 | [seventeen](seventeen.py) | Local counts for the seventeen-cover bound, including the seven-label marks and the six-vertex graph classification |
+| [fourcube](fourcube.py) | Coordinate faces, markings with up to two missing words, the three-hole weights and local six- and seven-point tests |
 | [correction](correction.py) | Residual switching identities at unequal sampling probabilities and every discounted optimum for three singleton discounts |
 | [universality](universality.py) | Hosts on up to seven vertices, target types, exceptional vertices, and an exact recurrence over edge orders |
 | [restriction](restriction.py) | Exact price identities for small cloned systems |
@@ -79,6 +80,8 @@ The [second width-two test](expected/stars.txt) compares the Hall condition to d
 **Simultaneous optima.** The [spectrum transcript](expected/spectrum.txt) uses one representative per orbit of rank-at-most-two and rank-at-most-three antichains on five vertices. For each representative it tries all $3^5$ assignments of weights $1/2,1,3/2$. Whenever there is an optimal vertex cover, the script compresses all of them simultaneously and recomputes the minimum cost allowing every test. For each rank from 3 to 6 it checks 67 choices of price and time by summing all sample probabilities and by conditioning on the number of absent unit-weight vertices. The two exact rational values must agree. For the larger tables at ranks 5 and 6, a projected subfamily gives a matching lower certificate for the column costs. The script also sums the charge at the first shared point over all orders for 1,080 private and shared weight profiles.
 
 **Seventeen graph optima.** The [local counts](expected/seventeen.txt) check the seven-point table, the losses on eight points and the neighbor tests in [Sections I6–I9](../../manuscripts/probability/confidence.pdf#page=117). On six points the program checks the twelve endpoint tests and finds ten labelled triangle-free graphs with at least nine edges, all isomorphic to the complete bipartite graph with parts of size three. The [Lean proof](../lean/confidence/SeventeenSpectrum.lean) supplies the reduction from arbitrary positive real weights.
+
+**Thirty-three graph optima.** The [cube calculation](expected/fourcube.txt) checks the joint charge bounds in [Section J11](../../manuscripts/probability/confidence.pdf#page=142) with rational arithmetic. It tests 81 markings each on sixteen and fifteen labels. With two missing words it checks 945 cases at each of the four possible distances. For all 560 triples of missing words it verifies the side weights of [Section M7](../../manuscripts/probability/confidence.pdf#page=159) against every face. It also checks the seven-point charges and the bipartition of the 100 labelled six-point graphs satisfying the local degree and triangle conditions. The global weighted inequalities in Sections K–N require separate arguments.
 
 **Exchange neighborhoods.** The [finite calculations](expected/traceslack.txt) test the hypotheses of [Theorems M and N](../../manuscripts/probability/confidence.pdf#page=106) on weighted six-vertex graphs, two disjoint four-cliques and the nine-cell array. On a unit four-clique plus a disjoint unit edge, the [overlap calculation](../../manuscripts/probability/confidence.pdf#page=105) covers 1,024 choices of a subfamily, a reference and a nonsingleton class. The product bound is tight 64 times with both spare capacity and a partner. The calculations also enumerate all $2^{21}$ unbought sets on the pairs of seven symbols joined by disjointness. At weight $4/15$ the seven star complements attain the mixed price four. At $1/4$ the same exchange neighborhoods still meet the unit lower bound, but the mixed price $59/16$ beats the least vertex cover weight $15/4$. Neither case is a counterexample.
 

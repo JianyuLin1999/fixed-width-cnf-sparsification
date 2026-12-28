@@ -16213,6 +16213,21 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.BinarySides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.BinarySides.face": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.BinarySides.selector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.ClawAt": [
       "Classical.choice",
       "Quot.sound",
@@ -16258,6 +16273,31 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.heavy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.internal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.unmarked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.DominatingIndependent": [
       "Classical.choice",
       "Quot.sound",
@@ -16298,6 +16338,71 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.away_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.containers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.eight_forces_fourteen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.exact_face": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.exterior_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.exterior_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.force_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.large_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.neighbor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.single_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.small_corner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.spare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure": [
       "Classical.choice",
       "Quot.sound",
@@ -16328,6 +16433,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.average_demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.balanced": [
       "Classical.choice",
       "Quot.sound",
@@ -16344,6 +16454,16 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.boundary_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cheap_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cheap_transfer": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16398,6 +16518,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cross_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cross_tally": [
       "Classical.choice",
       "Quot.sound",
@@ -16418,6 +16543,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.dense_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.dense_through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.disjoint_full": [
       "Classical.choice",
       "Quot.sound",
@@ -16428,7 +16563,17 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.donor_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.eight_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.eight_saturates": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16444,6 +16589,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.exclude_six": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.exclude_sixteen": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16474,6 +16624,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.few_buyers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.fifteen_bound": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16553,6 +16708,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_mate": [
       "Classical.choice",
       "Quot.sound",
@@ -16564,6 +16724,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_payment": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16678,6 +16843,21 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.nine_opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.nine_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.nine_through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.no_biclique": [
       "Classical.choice",
       "Quot.sound",
@@ -16758,6 +16938,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.other_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.outside_two": [
       "Classical.choice",
       "Quot.sound",
@@ -16778,7 +16963,22 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_cyclic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_sizes": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16808,6 +17008,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pool_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pool_quarter": [
       "Classical.choice",
       "Quot.sound",
@@ -16824,6 +17029,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.projection_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.quad_dozen": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16894,6 +17104,16 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.six_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.sixteen_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.sixteen_short": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17108,6 +17328,21 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.witness_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.witness_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.witness_p": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family": [
       "Classical.choice",
       "Quot.sound",
@@ -17149,6 +17384,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.at_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.below_nine_halves": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17223,6 +17463,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.dense_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.directed": [
       "Classical.choice",
       "Quot.sound",
@@ -17289,6 +17534,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.fees_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.fifteen_trace": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17438,6 +17688,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.four_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.four_ninths": [
       "Classical.choice",
       "Quot.sound",
@@ -17529,6 +17784,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.large_trace_size": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17723,6 +17983,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.pool_demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.pool_skip": [
       "Classical.choice",
       "Quot.sound",
@@ -17759,6 +18024,41 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.project_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_axes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven_pure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven_special": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_small_donor": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17908,6 +18208,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.sixteen_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.slim": [
       "Classical.choice",
       "Quot.sound",
@@ -18003,6 +18308,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_partner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_proper": [
       "Classical.choice",
       "Quot.sound",
@@ -18053,12 +18368,42 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.unmixed_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.whole": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.window_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_demand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_k": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_misses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_normalize": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -18587,6 +18932,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.miss_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.neighbor": [
       "Classical.choice",
       "Quot.sound",
@@ -18798,6 +19148,166 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Prior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadCube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadCube.face": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadCube.sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.contained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.eighthalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.fifteen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.axis_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.cheap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.compl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.container": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.distinguish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.exists_eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.has_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.limit_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.local_axes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.oct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.opp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.pay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.raise_missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.tariff": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -19169,6 +19679,51 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Seven.zeroSide": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.central": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.containing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.internal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.no_opposites": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.one_extended": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.two": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -19591,12 +20146,47 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.active_left": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.adj_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.allDonors": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20111,6 +20701,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.family_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.feasible_bound": [
       "Classical.choice",
       "Quot.sound",
@@ -20152,6 +20747,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.focus_seventeen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.focus_thirty_three": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20481,6 +21081,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.large_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.left": [
       "Classical.choice",
       "Quot.sound",
@@ -20597,6 +21202,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_optimumCovers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_quadAll": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20772,6 +21382,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.outerDonors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.paidFee": [
       "Classical.choice",
       "Quot.sound",
@@ -20817,6 +21432,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.pool_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pool_sub": [
       "Classical.choice",
       "Quot.sound",
@@ -20838,6 +21458,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.purchase_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.quadAll": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -21013,6 +21638,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.rowPaid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.row_bounds": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -21587,6 +22217,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.unmixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid": [
       "Classical.choice",
       "Quot.sound",
@@ -21823,6 +22458,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.at_most_eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.at_most_forty_four": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -22314,6 +22954,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.graph_eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.graph_envelope": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -42716,6 +43361,59 @@
     "PruningCost",
     "PruningLaw",
     "PureThin",
+    "QuadAverage",
+    "QuadAxes",
+    "QuadAxesBudget",
+    "QuadAxesCount",
+    "QuadAxesFrame",
+    "QuadAxesLift",
+    "QuadAxesMiss",
+    "QuadAxesPacking",
+    "QuadBudget",
+    "QuadCorner",
+    "QuadCost",
+    "QuadCube",
+    "QuadDensity",
+    "QuadDistribution",
+    "QuadDozen",
+    "QuadDozenBill",
+    "QuadDozenCount",
+    "QuadDozenHit",
+    "QuadDozenUnion",
+    "QuadEnvelope",
+    "QuadExterior",
+    "QuadFaces",
+    "QuadGrowth",
+    "QuadInternal",
+    "QuadJoint",
+    "QuadLoad",
+    "QuadLoadHit",
+    "QuadOpposite",
+    "QuadOutside",
+    "QuadPair",
+    "QuadPairBill",
+    "QuadPairForce",
+    "QuadPairSizes",
+    "QuadPartner",
+    "QuadPools",
+    "QuadReduction",
+    "QuadRigidity",
+    "QuadSeven",
+    "QuadSevenAxes",
+    "QuadSevenCorner",
+    "QuadSevenExtension",
+    "QuadSevenModel",
+    "QuadSevenPure",
+    "QuadSixteen",
+    "QuadSizes",
+    "QuadSmall",
+    "QuadSmallDonor",
+    "QuadThrough",
+    "QuadUnmixed",
+    "QuadWitness",
+    "QuadWitnessBill",
+    "QuadWitnessNormalize",
+    "QuadWitnessRates",
     "QuadraticSample",
     "QueryPrices",
     "QuerySparsity",
@@ -44039,7 +44737,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "4faaddd0c93d61b6481724f9d596276462e32ff77e96ddd8d7ba31159f632254",
+    "research/endpoints.txt": "afa34f75219f48cf16a878c2dca3976a2075c71cfca4aa52ff0e9101063695c6",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -50798,6 +51496,183 @@
     "PureThin": [
       "Assembled",
       "BandCount"
+    ],
+    "QuadAverage": [
+      "QuadDistribution"
+    ],
+    "QuadAxes": [
+      "QuadAxesMiss"
+    ],
+    "QuadAxesBudget": [
+      "QuadAxesPacking"
+    ],
+    "QuadAxesCount": [
+      "QuadAxesLift"
+    ],
+    "QuadAxesFrame": [
+      "ThirtyThreeSpectrum"
+    ],
+    "QuadAxesLift": [
+      "QuadAxesFrame",
+      "QuadCube"
+    ],
+    "QuadAxesMiss": [
+      "QuadAxesBudget"
+    ],
+    "QuadAxesPacking": [
+      "QuadAxesCount"
+    ],
+    "QuadBudget": [
+      "QuadFaces"
+    ],
+    "QuadCorner": [
+      "QuadInternal"
+    ],
+    "QuadCost": [
+      "QuadDozen",
+      "QuadOpposite"
+    ],
+    "QuadCube": [
+      "ThirtyThreeSpectrum"
+    ],
+    "QuadDensity": [
+      "QuadDozenUnion"
+    ],
+    "QuadDistribution": [
+      "QuadSixteen"
+    ],
+    "QuadDozen": [
+      "QuadDozenCount",
+      "QuadDozenUnion"
+    ],
+    "QuadDozenBill": [
+      "ThirtyThreeSpectrum"
+    ],
+    "QuadDozenCount": [
+      "ThirtyThreeSpectrum"
+    ],
+    "QuadDozenHit": [
+      "QuadDozenBill",
+      "QuadSevenModel"
+    ],
+    "QuadDozenUnion": [
+      "QuadDozenHit"
+    ],
+    "QuadEnvelope": [
+      "QuadReduction"
+    ],
+    "QuadExterior": [
+      "QuadDensity"
+    ],
+    "QuadFaces": [
+      "QuadCube"
+    ],
+    "QuadGrowth": [
+      "QuadOutside",
+      "QuadPairForce"
+    ],
+    "QuadInternal": [
+      "QuadBudget"
+    ],
+    "QuadJoint": [
+      "QuadLoad",
+      "QuadUnmixed"
+    ],
+    "QuadLoad": [
+      "QuadLoadHit"
+    ],
+    "QuadLoadHit": [
+      "QuadDistribution",
+      "QuadPairForce"
+    ],
+    "QuadOpposite": [
+      "QuadSeven",
+      "QuadSmall",
+      "QuadThrough"
+    ],
+    "QuadOutside": [
+      "QuadBudget"
+    ],
+    "QuadPair": [
+      "QuadPairSizes",
+      "QuadSixteen"
+    ],
+    "QuadPairBill": [
+      "QuadPairForce"
+    ],
+    "QuadPairForce": [
+      "QuadSixteen"
+    ],
+    "QuadPairSizes": [
+      "QuadPairBill"
+    ],
+    "QuadPartner": [
+      "QuadDensity"
+    ],
+    "QuadPools": [
+      "QuadJoint",
+      "QuadPair",
+      "QuadWitness"
+    ],
+    "QuadReduction": [
+      "QuadPools"
+    ],
+    "QuadRigidity": [
+      "QuadAxes",
+      "QuadCorner",
+      "QuadSizes"
+    ],
+    "QuadSeven": [
+      "QuadSevenAxes"
+    ],
+    "QuadSevenAxes": [
+      "QuadSevenCorner"
+    ],
+    "QuadSevenCorner": [
+      "QuadSevenExtension"
+    ],
+    "QuadSevenExtension": [
+      "QuadSevenPure"
+    ],
+    "QuadSevenModel": [
+      "ThirtyThreeSpectrum"
+    ],
+    "QuadSevenPure": [
+      "QuadSevenModel"
+    ],
+    "QuadSixteen": [
+      "QuadCost",
+      "QuadExterior",
+      "QuadRigidity"
+    ],
+    "QuadSizes": [
+      "QuadPartner"
+    ],
+    "QuadSmall": [
+      "QuadSmallDonor"
+    ],
+    "QuadSmallDonor": [
+      "QuadDozenUnion"
+    ],
+    "QuadThrough": [
+      "QuadDensity"
+    ],
+    "QuadUnmixed": [
+      "QuadAverage"
+    ],
+    "QuadWitness": [
+      "QuadWitnessNormalize",
+      "QuadWitnessRates"
+    ],
+    "QuadWitnessBill": [
+      "QuadDistribution"
+    ],
+    "QuadWitnessNormalize": [
+      "QuadWitnessBill"
+    ],
+    "QuadWitnessRates": [
+      "QuadPairForce",
+      "QuadWitnessBill"
     ],
     "QuadraticSample": [
       "SplitShadows"
@@ -63433,6 +64308,218 @@
       "declarations": 10,
       "theorems": 10
     },
+    "QuadAverage": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "QuadAxes": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "QuadAxesBudget": {
+      "declarations": 14,
+      "theorems": 14
+    },
+    "QuadAxesCount": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "QuadAxesFrame": {
+      "declarations": 19,
+      "theorems": 13
+    },
+    "QuadAxesLift": {
+      "declarations": 9,
+      "theorems": 8
+    },
+    "QuadAxesMiss": {
+      "declarations": 13,
+      "theorems": 13
+    },
+    "QuadAxesPacking": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "QuadBudget": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "QuadCorner": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "QuadCost": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "QuadCube": {
+      "declarations": 28,
+      "theorems": 16
+    },
+    "QuadDensity": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "QuadDistribution": {
+      "declarations": 25,
+      "theorems": 10
+    },
+    "QuadDozen": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "QuadDozenBill": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "QuadDozenCount": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "QuadDozenHit": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "QuadDozenUnion": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "QuadEnvelope": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "QuadExterior": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "QuadFaces": {
+      "declarations": 17,
+      "theorems": 11
+    },
+    "QuadGrowth": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "QuadInternal": {
+      "declarations": 15,
+      "theorems": 9
+    },
+    "QuadJoint": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "QuadLoad": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "QuadLoadHit": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "QuadOpposite": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "QuadOutside": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "QuadPair": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "QuadPairBill": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "QuadPairForce": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "QuadPairSizes": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "QuadPartner": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "QuadPools": {
+      "declarations": 8,
+      "theorems": 8
+    },
+    "QuadReduction": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "QuadRigidity": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "QuadSeven": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "QuadSevenAxes": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "QuadSevenCorner": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "QuadSevenExtension": {
+      "declarations": 15,
+      "theorems": 9
+    },
+    "QuadSevenModel": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "QuadSevenPure": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "QuadSixteen": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "QuadSizes": {
+      "declarations": 10,
+      "theorems": 10
+    },
+    "QuadSmall": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "QuadSmallDonor": {
+      "declarations": 7,
+      "theorems": 7
+    },
+    "QuadThrough": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "QuadUnmixed": {
+      "declarations": 2,
+      "theorems": 1
+    },
+    "QuadWitness": {
+      "declarations": 1,
+      "theorems": 1
+    },
+    "QuadWitnessBill": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "QuadWitnessNormalize": {
+      "declarations": 2,
+      "theorems": 2
+    },
+    "QuadWitnessRates": {
+      "declarations": 8,
+      "theorems": 8
+    },
     "QuadraticSample": {
       "declarations": 23,
       "theorems": 21
@@ -71976,6 +73063,9 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Row": "SpectrumTable",
     "Flagship.Containers.Routing.Precision.Spectrum.Seed": "SpectrumPrefix",
     "Flagship.Containers.Routing.Precision.Spectrum.Separated": "SpectrumCores",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.BinarySides": "QuadCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.BinarySides.face": "QuadCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.BinarySides.selector": "QuadCube",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.ClawAt": "TraceClawEdge",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.ClawFree": "TraceClaw",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.ClawFree.spectrum": "TraceClaw",
@@ -71985,6 +73075,11 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeSix.avoid": "SeventeenCubeCount",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeSix.face": "SeventeenCubeFace",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeSix.three": "SeventeenCubeFace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest": "QuadInternal",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.heavy": "QuadInternal",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.internal": "QuadInternal",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.missing": "QuadCorner",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.CubeTest.unmarked": "QuadCorner",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.DominatingIndependent": "SplitGridIndependent",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.DominatingIndependent.family": "SplitGridIndependent",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.DominatingIndependent.five": "SplitFifthBound",
@@ -71993,16 +73088,32 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.DominatingIndependent.order": "SplitDominating",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.DominatingIndependent.three": "SplitGridIndependent",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.DominatingIndependent.two": "SplitGridIndependent",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows": "QuadFaces",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.away_size": "QuadFaces",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.containers": "QuadFaces",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.eight_forces_fourteen": "QuadGrowth",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.exact_face": "QuadFaces",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.exterior_bound": "QuadOutside",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.exterior_size": "QuadGrowth",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.force_extension": "QuadOutside",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.large_side": "QuadGrowth",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.neighbor": "QuadFaces",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.single_hit": "QuadFaces",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.small_corner": "QuadBudget",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.FaceRows.spare": "QuadBudget",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure": "SplitWidthFailure",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.above_quarter": "OmitQuarter",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.above_third": "TraceThird",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.active_price": "SplitCapMass",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.aggregate": "SplitCapUpper",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.all_exchanges": "TraceUnpaid",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.average_demand": "QuadAverage",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.balanced": "SplitCapBalance",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.below": "SplitCapBalance",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.bloc_subunit": "OmitValenceLink",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.boundary_max": "TraceBoundary",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cheap_pair": "QuadPair",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cheap_transfer": "QuadPairBill",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.choose_six": "SeventeenChoice",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.claw_edge": "TraceClawEdge",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.claw_neighbor": "TraceClawMeet",
@@ -72013,22 +73124,29 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cost_with_eight": "SeventeenRows",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cross_bundles": "TraceBiclique",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cross_capacity": "TraceJoint",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cross_load": "QuadLoad",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cross_tally": "TraceJoint",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.crossing": "OmitStar",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cut_witness": "OmitWitness",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.cutoff": "SplitCapBound",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.dense_exclusion": "QuadOpposite",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.dense_through": "QuadThrough",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.disjoint_full": "TraceSlack",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.disjoint_price": "TraceClasses",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.donor_low": "QuadDensity",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.eight_row": "SeventeenRows",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.eight_saturates": "QuadPairForce",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.exclude_eight": "SeventeenEight",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.exclude_seven": "SeventeenSeven",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.exclude_six": "SeventeenSix",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.exclude_sixteen": "QuadSixteen",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.expand": "OmitStrict",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.extension_limit": "SeventeenExtensionCount",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.facing_claws": "TraceClaw",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.feed_nn": "SplitCapWitness",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.feed_sum": "SplitSpreadCount",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.few_buyers": "TraceBiclique",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.fifteen_bound": "QuadSixteen",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.four_inter": "SeventeenRows",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.four_le": "TraceSixteen",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.four_star": "OmitStar",
@@ -72044,9 +73162,11 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_common": "JointFirst",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_deficit": "JointDeficit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_drop": "JointInduct",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_impossible": "QuadJoint",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_mate": "JointEdge",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_minimal": "JointInduct",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_obstruction": "JointDeficit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_payment": "QuadJoint",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_product": "JointPool",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_refs": "JointPool",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally": "JointTally",
@@ -72069,6 +73189,9 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.minor_price": "SplitSpreadMinor",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.minor_side": "SplitCapWitness",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.near_high": "OmitValence",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.nine_opposite": "QuadExterior",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.nine_pool": "QuadExterior",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.nine_through": "QuadExterior",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.no_biclique": "TraceBiclique",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.no_color": "OmitColor",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.no_slots": "TraceEmpty",
@@ -72085,20 +73208,26 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.opposite_price": "TraceOpposite",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.opposite_unique": "SplitWidthOverlap",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.oriented_cost": "OmitQuarter",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.other_label": "QuadDensity",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.outside_two": "SplitWidthOverlap",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.overlap_limit": "TraceBudget",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.overlap_price": "TraceBudget",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.paid_iff": "TraceEmpty",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_bill": "QuadPairBill",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_capacity": "OmitValence",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_cyclic": "QuadPairForce",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pair_sizes": "QuadPairSizes",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.partner_limit": "TracePartners",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.partner_sum": "TracePartners",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.path_loss": "OmitDepth",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.path_words": "TraceFilter",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.piece_count": "TraceSlack",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pool_lower": "QuadPools",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.pool_quarter": "OmitQuarter",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.projected_bound": "TraceDistance",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.projection_price": "TraceVolume",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.projection_two": "TraceDistance",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.quad_dozen": "QuadDozen",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.quarter_degree": "OmitDegree",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.quarter_of_two": "OmitQuarter",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.reach": "OmitReach",
@@ -72113,6 +73242,8 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.seventeen": "TraceSixteen",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.short_union": "SeventeenCommon",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.six_strict": "SeventeenStrict",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.sixteen_cost": "QuadCost",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.sixteen_short": "QuadCost",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.slack_meets": "TraceJoint",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.small_witness": "SplitCapOutside",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.spare_full": "TraceSpare",
@@ -72155,6 +73286,9 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.unpaid_sum": "TraceUnpaid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.unpaid_total": "TraceUnpaid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.weighted_out": "SplitCapMass",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.witness_low": "QuadWitnessRates",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.witness_mass": "QuadWitness",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.witness_p": "QuadWitnessRates",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family": "SplitFamily",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.above_double": "SplitCapDouble",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.absent": "SplitHalves",
@@ -72164,6 +73298,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.alternative": "SplitChoice",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.alternatives": "SplitThird",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.at_half": "SplitTight",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.below_nine_halves": "QuadPartner",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.binary": "SplitBinary",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.blocked": "SeventeenCommon",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.charge": "SplitRows",
@@ -72178,6 +73313,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.cut_base": "SplitGridCut",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.cut_far": "SplitGridCut",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.cyclic_gain": "SplitCyclic",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.dense_trace": "QuadDensity",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.directed": "SplitGridUnit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.directed_left": "SplitGridUnit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.discount": "SplitFiniteBound",
@@ -72192,6 +73328,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.extract_failure": "SplitWidthMinimal",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.far": "SplitPrior",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.fees_le": "SeventeenFees",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.fifteen_trace": "QuadSizes",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.fifth": "SplitFifthBound",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.fifth_far": "SplitFifthLevels",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.fifth_four": "SplitFifthBase",
@@ -72221,6 +73358,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.four_below_three": "SplitFiveStar",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.four_charge": "SplitQuarterFour",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.four_count": "TraceWindow",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.four_cube": "QuadRigidity",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.four_ninths": "SplitRange",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.full": "SplitTight",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.gain": "SplitRows",
@@ -72240,6 +73378,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_first": "JointFirst",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_mass": "JointMass",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_price": "JointMass",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.large_trace_size": "QuadSizes",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.level_far": "SplitQuarterInteger",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.level_high": "SplitQuarterInteger",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.level_row": "SplitQuarterLower",
@@ -72278,6 +73417,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.pair_price": "SplitFiveCharge",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.parts": "SplitUnit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.plateau": "SplitPlateau",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.pool_demand": "QuadAverage",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.pool_skip": "SplitFiniteCore",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.positive_mass": "SplitFiniteTrim",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.price": "SplitFamily",
@@ -72286,6 +73426,13 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.product": "SplitBinary",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.project_both": "SplitFiniteProject",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.project_bound": "SplitFiniteProject",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_axes": "QuadAxes",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven": "QuadSeven",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven_model": "QuadSevenModel",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven_pure": "QuadSevenPure",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_seven_special": "QuadSevenModel",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_small": "QuadSmall",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quad_small_donor": "QuadSmallDonor",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quarter": "SplitQuarterBound",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quarter_far": "SplitQuarterLevels",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.quarter_five": "SplitQuarterFive",
@@ -72315,6 +73462,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.shared_charge": "SplitFiveCharge",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.sides": "SplitCross",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.six_separated": "SeventeenStrict",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.sixteen_trace": "QuadSizes",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.slim": "SplitThin",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.some_pair": "SplitQuarterBase",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.spread": "SplitSpreadBound",
@@ -72334,6 +73482,8 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.three_strict": "SeventeenStrict",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.tight": "SplitTight",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_bound": "SplitTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_partition": "QuadPartner",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_partner": "QuadPartner",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_proper": "JointInduct",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.translate": "SplitPrior",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.tri_price": "SeventeenTri",
@@ -72344,8 +73494,14 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.twelve_separated": "ThirtyThreePairStrict",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.two_at_two": "SplitFiveDistance",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.unit_split": "SplitGridUnit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.unmixed_lt": "QuadUnmixed",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.whole": "SplitBoundary",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.window_full": "TraceWindow",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_cap": "QuadWitnessBill",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_demand": "QuadWitnessBill",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_k": "QuadWitnessBill",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_misses": "QuadWitnessRates",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_normalize": "QuadWitnessNormalize",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.witness_survives": "SplitFiniteProject",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.FifthLine": "SplitFifthLevels",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.FifthPrior": "SplitFifthLevels",
@@ -72451,6 +73607,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.four": "SeventeenEightSeparate",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.hit": "SeventeenEightBudget",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.loss_small": "SeventeenEightSquare",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.miss_power": "QuadAxesMiss",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.neighbor": "SeventeenEightNear",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.no_corner": "SeventeenEightCorner",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OctAxes.reserve_count": "SeventeenEightSquare",
@@ -72494,6 +73651,38 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free.light": "JointChain",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free.spectrum": "JointSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Prior": "SplitPrior",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadCube": "QuadCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadCube.face": "QuadCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadCube.sides": "QuadCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.bill": "QuadDozenBill",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.contained": "QuadDozenUnion",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.covers": "QuadDozenUnion",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.eighthalf": "QuadDozenUnion",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.fifteen": "QuadDozenCount",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.hit": "QuadDozenHit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadDozen.through": "QuadDozenBill",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow": "QuadAxesFrame",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.axis_count": "QuadAxesBudget",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.balance": "QuadAxesCount",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.cheap": "QuadAxesFrame",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.common": "QuadAxesPacking",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.compl": "QuadAxesLift",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.container": "QuadAxesMiss",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.cube": "QuadAxesBudget",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.distinguish": "QuadAxesCount",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.exists_eight": "QuadAxesFrame",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.has_side": "QuadAxesCount",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.lift": "QuadAxesLift",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.limit_three": "QuadAxesPacking",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.local_axes": "QuadAxesLift",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.lower": "QuadAxesCount",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.oct": "QuadAxesFrame",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.opp": "QuadAxesFrame",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.pay": "QuadAxesBudget",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.raise_missing": "QuadAxesMiss",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.shape": "QuadAxes",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.strict": "QuadAxesLift",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.QuadLow.tariff": "QuadAxesBudget",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.QuarterPrior": "SplitQuarterLevels",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.RealAssertion": "SplitUniversal",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.ReducedFailure": "SplitFiniteReduce",
@@ -72571,6 +73760,15 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Seven.two_sides": "SeventeenSevenCorner",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Seven.units": "SeventeenSevenBill",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Seven.zeroSide": "SeventeenSevenCoordinates",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal": "QuadSevenExtension",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.central": "QuadSevenCorner",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.containing": "QuadSevenCorner",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.four": "QuadSevenAxes",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.internal": "QuadSevenExtension",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.no_opposites": "QuadSevenExtension",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.one_extended": "QuadSevenExtension",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.three": "QuadSevenAxes",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenLocal.two": "QuadSevenAxes",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenModel": "SeventeenSevenLocal",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenModel.cost_side": "SeventeenSevenSmall",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.SevenModel.direct": "SeventeenSevenTip",
@@ -72655,8 +73853,15 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.part": "JointTrace",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.step": "OmitStop",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.sub": "OmitPath",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness": "QuadDistribution",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.avoid": "QuadDistribution",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_average": "QuadLoadHit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_bound": "QuadLoadHit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_point": "QuadLoadHit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Witness.miss_self": "QuadLoadHit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.active_left": "JointMass",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.adj_up": "OmitStar",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.allDonors": "QuadWitnessBill",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.all_levels": "SplitCapTail",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.anchorNbr": "OmitMapCore",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.anchorNbr_sub": "OmitMapCore",
@@ -72759,6 +73964,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.factor_high": "SplitFactor",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.factor_low": "SplitFactor",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.factor_pos": "SplitFactor",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.family_envelope": "QuadEnvelope",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.feasible_bound": "SplitGraph",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.feed": "SplitSpreadFreq",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.fees": "SeventeenCharges",
@@ -72768,6 +73974,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.first_excess_five": "ThirtyThreeSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.first_excess_four": "SeventeenSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.focus_seventeen": "SeventeenSpectrum",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.focus_thirty_three": "QuadReduction",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.fourSites": "OmitStar",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.four_vote_bill": "OmitVote",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.four_vote_gap": "OmitVote",
@@ -72833,6 +74040,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.keep_iff": "OmitEquivalence",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.large": "SplitWidthFailure",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.largeOpp": "SplitWidthFailure",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.large_row": "QuadEnvelope",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.left": "SplitPool",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.left_drop": "SplitPool",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.level_checks_iff": "SplitCapReal",
@@ -72857,6 +74065,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_copies": "SplitFiniteClone",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_jointRefs": "JointRefs",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_optimumCovers": "CountLaw",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_quadAll": "QuadAxesLift",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_toggled": "TracePacking",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.minor": "SplitSpreadFreq",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.minor_receivers": "SplitSpreadCount",
@@ -72892,6 +74101,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests": "JointOrder",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests.pivot": "JointOrder",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests.restrict": "JointOrder",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.outerDonors": "QuadWitnessBill",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.paidFee": "SeventeenFees",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.paidTrace": "JointPaid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pair_fifth": "SplitQuarterBase",
@@ -72901,11 +74111,13 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pool": "SplitPool",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pool_charge": "SplitPool",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pool_delete": "CountPotential",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.pool_row": "QuadAverage",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pool_sub": "CountPotential",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pools_apart": "CountPotential",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.previous_interval": "SplitLine",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.purchase": "TraceClasses",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.purchase_eq": "TraceClasses",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.quadAll": "QuadAxesLift",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.quotient_level": "SplitGridIndependent",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.radix": "SplitRadix",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.radix_log": "SplitRadix",
@@ -72941,6 +74153,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.rounded_grid": "SplitAllGrid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.rounded_lo": "SplitAllGrid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.rowPaid": "JointPaid",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.row_bounds": "QuadReduction",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.row_degree_le": "OmitDegree",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.same_interval": "SplitLine",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.scaled": "SplitScalar",
@@ -73055,6 +74268,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.two_degenerate": "OmitPeel",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.two_degenerate_count": "OmitPeel",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.two_sides": "SplitDouble",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.unmixed": "QuadUnmixed",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid": "JointDeficit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid_exchange": "JointDeficit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid_out": "TraceClasses",
@@ -73103,6 +74317,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.approximate": "SpectrumModel",
     "Flagship.Containers.Routing.Precision.Spectrum.as_pack": "SpectrumCores",
     "Flagship.Containers.Routing.Precision.Spectrum.at_most_eight": "NineIndex",
+    "Flagship.Containers.Routing.Precision.Spectrum.at_most_forty_four": "QuadEnvelope",
     "Flagship.Containers.Routing.Precision.Spectrum.at_most_four": "SpectrumFive",
     "Flagship.Containers.Routing.Precision.Spectrum.at_most_sixteen": "SeventeenSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.at_most_thirty_two": "ThirtyThreeSpectrum",
@@ -73202,6 +74417,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.gap_sum": "SpectrumTable",
     "Flagship.Containers.Routing.Precision.Spectrum.graph_bound": "SpectrumGraph",
     "Flagship.Containers.Routing.Precision.Spectrum.graph_eight": "NineIndex",
+    "Flagship.Containers.Routing.Precision.Spectrum.graph_envelope": "QuadEnvelope",
     "Flagship.Containers.Routing.Precision.Spectrum.graph_floor": "NineIndex",
     "Flagship.Containers.Routing.Precision.Spectrum.graph_floor_eleven_halves": "ThirtyThreeSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.graph_floor_five": "SeventeenSpectrum",
@@ -78957,6 +80173,59 @@
     "PruningCost",
     "PruningLaw",
     "PureThin",
+    "QuadAverage",
+    "QuadAxes",
+    "QuadAxesBudget",
+    "QuadAxesCount",
+    "QuadAxesFrame",
+    "QuadAxesLift",
+    "QuadAxesMiss",
+    "QuadAxesPacking",
+    "QuadBudget",
+    "QuadCorner",
+    "QuadCost",
+    "QuadCube",
+    "QuadDensity",
+    "QuadDistribution",
+    "QuadDozen",
+    "QuadDozenBill",
+    "QuadDozenCount",
+    "QuadDozenHit",
+    "QuadDozenUnion",
+    "QuadEnvelope",
+    "QuadExterior",
+    "QuadFaces",
+    "QuadGrowth",
+    "QuadInternal",
+    "QuadJoint",
+    "QuadLoad",
+    "QuadLoadHit",
+    "QuadOpposite",
+    "QuadOutside",
+    "QuadPair",
+    "QuadPairBill",
+    "QuadPairForce",
+    "QuadPairSizes",
+    "QuadPartner",
+    "QuadPools",
+    "QuadReduction",
+    "QuadRigidity",
+    "QuadSeven",
+    "QuadSevenAxes",
+    "QuadSevenCorner",
+    "QuadSevenExtension",
+    "QuadSevenModel",
+    "QuadSevenPure",
+    "QuadSixteen",
+    "QuadSizes",
+    "QuadSmall",
+    "QuadSmallDonor",
+    "QuadThrough",
+    "QuadUnmixed",
+    "QuadWitness",
+    "QuadWitnessBill",
+    "QuadWitnessNormalize",
+    "QuadWitnessRates",
     "QuadraticSample",
     "QueryPrices",
     "QuerySparsity",
@@ -80843,6 +82112,59 @@
     "research/lean/confidence/PeakTilt.lean": "3e1677cf50e5396738eca9e9d7387e18533e797bf35b0a156cc2f46066301787",
     "research/lean/confidence/PeakUniform.lean": "9edc8c731740e69ce77cd00c83fd568ffdf8db01fa1c28357b37ba3a910d1356",
     "research/lean/confidence/PeakWindow.lean": "65e0b17e090159240cb1217d982e012c639d018cc669550ed0c87e0e1f5c7c87",
+    "research/lean/confidence/QuadAverage.lean": "52e2c55f932fbe3d08f077df289c3e47039fb61aa8c518a0ff521a142d00eaaf",
+    "research/lean/confidence/QuadAxes.lean": "83bb4428c03edc7957ffad395a9a4bbc4e040323302eca6d01f3dea31c79722a",
+    "research/lean/confidence/QuadAxesBudget.lean": "92374e301cd5891f1082e1fa7d370d27aa0114656bbf0c3a07bba6f95d54517c",
+    "research/lean/confidence/QuadAxesCount.lean": "406abd77122988e784d5f568726cb30f5fa4607ed8215b0646cc88f862e8694d",
+    "research/lean/confidence/QuadAxesFrame.lean": "42aa1784f97a53dfc019dbabaf0ada8d6a4890524e1e0248ecf015685e0c0b54",
+    "research/lean/confidence/QuadAxesLift.lean": "8c181a559e3dee0dbab59f4ede5450bb382786e5b7bae2e5cecb79b6f5e7dc69",
+    "research/lean/confidence/QuadAxesMiss.lean": "5c9700246ea151167b3a5796c8782524ee348c03ea14aa5f183c1388b2e30217",
+    "research/lean/confidence/QuadAxesPacking.lean": "722656f32ab6a76a00d8eafbc1f8e27e96059a22e68f69347bdd85eb79ad5348",
+    "research/lean/confidence/QuadBudget.lean": "85ca730ac14ec14472b6f62f491bf50043677c5c3c2c6fac7c0e5e327a1bd854",
+    "research/lean/confidence/QuadCorner.lean": "1e2af5cbb358fc8b7ae45c900fce3629763fe8800f4635f2103c05eade11ec29",
+    "research/lean/confidence/QuadCost.lean": "770f7e61ba784e56fe5e02b6c67157abe261083d5417aa36558bee5804cbd4e3",
+    "research/lean/confidence/QuadCube.lean": "b2b59c8785ae4df7f6d330f83d5713d5402df4b74592b239aea0a2a99dd5ced8",
+    "research/lean/confidence/QuadDensity.lean": "3c14ce41a5f2778fcb09053e9a380e999dd6881085f895009f6a751ae344e14a",
+    "research/lean/confidence/QuadDistribution.lean": "637d1784324f08391b4e50eb289291799d1ab97fde620935a32c1ea71ea48e4e",
+    "research/lean/confidence/QuadDozen.lean": "526db3a3d1805fed84eb784d9ec7eb458bbe90ee3781fb19e0e9158a37a3d93d",
+    "research/lean/confidence/QuadDozenBill.lean": "7e01afe38a51f090861b7e3cad31a6a3d2d1df59c789869d5e94b14f1e96418f",
+    "research/lean/confidence/QuadDozenCount.lean": "a283e3554e3120b25d90dfccc76c113821b1eb7d5b3fe261abf6a08c1640bd58",
+    "research/lean/confidence/QuadDozenHit.lean": "bf1ae9a7e936162b2c22d3b96f77e39c5392fdc853cb0325b24ca07d2b96a9f0",
+    "research/lean/confidence/QuadDozenUnion.lean": "95dcb03069cb97a0fd2cfbc8d82c03937f119bd9b1946da4993af2dd28665579",
+    "research/lean/confidence/QuadEnvelope.lean": "2920358615110466d352c61cc793811c63185d5bc11f2007ae1d274d9526f433",
+    "research/lean/confidence/QuadExterior.lean": "cba7f0c1b78ca204f65a15944f32787ab5443ba2bbdda2a38f231c3418ceeba9",
+    "research/lean/confidence/QuadFaces.lean": "d2e0999e063a67b8582083e29fedaa942a2117f757f6534a1a5a85ba47ecc203",
+    "research/lean/confidence/QuadGrowth.lean": "cb1e3d323949c8f0c14457ac2edacdd44da0c3d0d9ca67af6c551147238a5157",
+    "research/lean/confidence/QuadInternal.lean": "5a43b8ed0584972e48e416d52e8580afa0ecbc31511fc4214a075e98a03c4f2f",
+    "research/lean/confidence/QuadJoint.lean": "43618574098fb109922f13236db13b8e411438222d76cffbef7032cee33a746d",
+    "research/lean/confidence/QuadLoad.lean": "31c17b6e903a4fadad11b4e674b895c16790a80f85e3b768d9081f78b9ebaf90",
+    "research/lean/confidence/QuadLoadHit.lean": "b96520326da3f96c28d00442046d03d83647a426f0111a21cedf7a58649c00d2",
+    "research/lean/confidence/QuadOpposite.lean": "aa02452acac50105dfdf174e3c7e33a0157df23597d2e8a1bd414cc5d814cdf2",
+    "research/lean/confidence/QuadOutside.lean": "62a7bc4b7b67915f0ca3afd1d62d8e0c223ef02ece58fd0fc6fc19c103559172",
+    "research/lean/confidence/QuadPair.lean": "17f76a39b8f318b9f51f22ae65f36834994f4585a78eb772e6d7905b20f1f372",
+    "research/lean/confidence/QuadPairBill.lean": "3939ace969a90b1ebb9a284606a18bf4a20adb614f4cfe6b74888784de677d5f",
+    "research/lean/confidence/QuadPairForce.lean": "f2def6f1ab2d279c8a1b91ac1b217a068bda6e93cee4911a6235f006e645d683",
+    "research/lean/confidence/QuadPairSizes.lean": "c2e8d9ac8cb3196ef1847cd2afab954fa91b535d4d1380526adf145bc531e653",
+    "research/lean/confidence/QuadPartner.lean": "359825b0c6bf62a88f70a056669f413180f9b1d58fb3761f0b6235b883755181",
+    "research/lean/confidence/QuadPools.lean": "eaaae93b3ac5203cc715b5baa6469dd0f3607d856cc359061966d5beb968fa77",
+    "research/lean/confidence/QuadReduction.lean": "5d81ffa071cc995590ae235206e48c4e255f0eaea2cd78b6fdc41d33aaa71b70",
+    "research/lean/confidence/QuadRigidity.lean": "7cf1d1f818e205f5febc0772d09c9a6bf0f59b8eaafc3cbb55a59cfbb20b5b8e",
+    "research/lean/confidence/QuadSeven.lean": "09ca2d3575a1cbda1e6125ea3bf6fae295cc327867570086b28a06bda46e793e",
+    "research/lean/confidence/QuadSevenAxes.lean": "ca7e91fd59efa18fc9b7aa6aefcd9db28ceb0f949600675fa6f08f1225e2c214",
+    "research/lean/confidence/QuadSevenCorner.lean": "a04f6d1d863f82814baf15c880cb56a3462e5b3172b7a106eafaf58e23a8fa9b",
+    "research/lean/confidence/QuadSevenExtension.lean": "9afa9c54236ee8f9239b89a3c9bd23df9331331bee324732998ed24027d68637",
+    "research/lean/confidence/QuadSevenModel.lean": "a040c071b87a73f74678bba1415ff56c1de70f2c37d05b68a3d4c2b0adcde2af",
+    "research/lean/confidence/QuadSevenPure.lean": "13eb489345d7a890dc1e37b42a2d6d4a4288d2ab4c10e8ba7c8173a91a46c7f2",
+    "research/lean/confidence/QuadSixteen.lean": "aa042948169e9c53692e9c7cf787a96cb7bcbc563dac1e55d8b6931c241e990e",
+    "research/lean/confidence/QuadSizes.lean": "8bc9818f99c015d97d17c561c46c8a686da17605dc88369e40a7c2511bce4bfd",
+    "research/lean/confidence/QuadSmall.lean": "815ac2eba734b5780e06824cc53fc1883acd317ea754e68cd4e6f91c854ff889",
+    "research/lean/confidence/QuadSmallDonor.lean": "822e7dfc97311e5c8161fdfd9073c6438c19d4e7a996f707f9cc91649d64f83f",
+    "research/lean/confidence/QuadThrough.lean": "0861ceed2a98cf8c63b2adb006e4c35db6574d8d0ab50467613b9438832cba87",
+    "research/lean/confidence/QuadUnmixed.lean": "f2fd939727552657ea994c0229e998482d84e06b6e9e74254fb50d7cf64915de",
+    "research/lean/confidence/QuadWitness.lean": "4ba4d136b06e622223d4ee632ac1aa144cddfb36e7e65585c07188f0feb77fc9",
+    "research/lean/confidence/QuadWitnessBill.lean": "21350062daed01bf3ecda7a3046b7c9fc85a73605d7fe8368ac4a6e1f28a192f",
+    "research/lean/confidence/QuadWitnessNormalize.lean": "f1dede1138a2e6cb01698c5eb293f1ea0ab6ea4309c0402435892e1901b82197",
+    "research/lean/confidence/QuadWitnessRates.lean": "6cc4a7afd288ccbc4b5589871ea476a30d8d8caf3b2b6ff0e2d43a3778162d6b",
     "research/lean/confidence/SeventeenAvoid.lean": "439efbd967dd25271b436f292c7f3df9d4d501cb65e48bb6a0eb9a501c0bc612",
     "research/lean/confidence/SeventeenAxes.lean": "47b3ff033c83afc567dba3777f5b1838588211e4536db0a90ec6bb0dcf6e6e1e",
     "research/lean/confidence/SeventeenBits.lean": "702c28aec3584665a32c40143f86b2700f4547e19134dcb9fd2dba486dba0d38",

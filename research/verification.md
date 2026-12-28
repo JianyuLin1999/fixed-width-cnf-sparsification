@@ -62,6 +62,13 @@ python3 research/lookup.py Split.seventeen_residual
 python3 research/lookup.py Spectrum.threshold_five
 python3 research/lookup.py Split.thirty_three_residual
 python3 research/lookup.py Spectrum.graph_floor_eleven_halves
+python3 research/lookup.py Split.Family.four_cube
+python3 research/lookup.py Split.Failure.exclude_sixteen
+python3 research/lookup.py Split.Failure.pool_lower
+python3 research/lookup.py Split.row_bounds
+python3 research/lookup.py Spectrum.at_most_forty_four
+python3 research/lookup.py FaceRows.exterior_bound
+python3 research/lookup.py FaceRows.large_side
 python3 research/lookup.py Split.first_excess_five
 python3 research/lookup.py Split.rareRows.eleven
 python3 research/lookup.py Split.rareRows.two
@@ -120,10 +127,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 3,143 | 3,385 |
-| Declarations | 5,891 | 27,350 | 33,241 |
-| Theorems | 3,942 | 21,874 | 25,816 |
-| Selected names | 27 | 8,152 | 8,179 |
+| Modules | 242 | 3,196 | 3,438 |
+| Declarations | 5,891 | 27,737 | 33,628 |
+| Theorems | 3,942 | 22,206 | 26,148 |
+| Selected names | 27 | 8,281 | 8,308 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -134,13 +141,15 @@ The [record](checks/verification.json) includes compiler-generated declarations.
 
 An explicit hypothesis can remain in the type of a checked theorem. In particular, the [process theorem](lean/universality/OrdersGraph.lean) takes [FactorInput](lean/universality/OrdersFactor.lean) as an argument. See the [mathematical source of this input](universality.md#external-input-and-what-remains-to-prove). A reader must also check the correspondence between the mathematical definitions in a paper and their formal versions.
 
+For the graph spectrum, Lean proves the [exact formula](lean/confidence/ThirtyThreeSpectrum.lean) through $11/2$, the [reduction below six](lean/confidence/QuadReduction.lean) and the [cube size bound](lean/confidence/QuadGrowth.lean) in Section N7. The [price-six theorem](../manuscripts/probability/confidence.pdf#page=161) also uses arguments in Sections K–N that are outside Lean.
+
 ## Independent finite checks
 
 ~~~sh
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 35 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 36 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

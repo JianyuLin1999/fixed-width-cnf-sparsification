@@ -85,7 +85,7 @@ The coefficient is a right-continuous step function. A finite optimization also 
 \[
        \e^{tT} A_r(T,t)\longrightarrow r+\e^{-(r-1)\max(x,0)}.
 \]
-At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Theorems~O and~P give $N_2(T)=2^{\lfloor T\rfloor}$ for $0\le T\le11/2$.
+At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Theorem~T gives $N_2(T)=2^{\lfloor T\rfloor}$ through $6+4/9$. The proof through $11/2$ and the reduction in Theorem~Q are formalized. The full proof of Theorem~T is outside Lean.
 
 \footentry{\spfile{Limit}{exponential}, \spfile{Envelope}{all\_prices}, \prf{JumpCritical}{critical}, \spfile{UniformSecond}{uniform\_second} and \prf{ConfidenceProduct}{bernoulli}.}
 
@@ -3147,7 +3147,7 @@ The common global omitted weight is $\beta+q$. Hence at $k$ the weight omitted f
 
 If $T<5$ then $z(J)\le T<5$, so Theorem~O gives at most sixteen optima. Four disjoint unit edges give sixteen at price four. A compulsory singleton of weight $T-4$ supplies the difference for $4<T<5$. At price five the integer formula gives thirty-two. Thus for every integer $17\le n\le32$ the least price permitting at least $n$ distinct optima is exactly five.
 
-The next question is whether thirty-three optima are possible below price six. To improve on the uniform interval in Theorem~E we shall use the eight-point argument a second time. Theorem~P in Section~I18 rules out thirty-three optima through price $11/2$.
+The next question is whether thirty-three optima are possible below price six. To improve on the uniform interval in Theorem~E we shall use the eight-point argument a second time. Theorem~P in Section~I18 rules out thirty-three optima through price $11/2$. Theorem~T covers all prices below six.
 
 \parhead{A consequence at every price.} Any focused failure now has level at least five and at least thirty-three labels. Hence by Section~H10 some vertex is omitted by at least twelve labels. In particular the first assertion of Theorem~N holds with eleven in place of five. The bound is in terms of $z(J)$ and remains valid if all the optima share purchases of arbitrarily high cost.
 
@@ -3209,14 +3209,669 @@ Every trace on $P$ of size at least five retains price at least three. Its pool 
 
 \parhead{Contradiction.} Use Sections~I3 and I9 within $P$. The first part of Section~I3 needs only $z(P)<5$ and the unit demands. The only internal weight bound used in Section~I9 concerns copies of sides with no outside labels, all counted by $u$. Thus opposite sides cannot both be active at $\ell$. A corner avoiding the active sides has all three neighbors present, contradicting the final assertion of Section~I19.
 
-This proves Theorem~P. Attainment of the first jump gives $b_5>1/2$. The first unresolved interval is $11/2<T<6$.
+This proves Theorem~P. Attainment of the first jump gives $b_5>1/2$. Sections~J--N address the remaining prices below six.
 
 \footentry{\prf{ThirtyThreePure}{thirty\_pure}, \prf{ThirtyThreeCorner}{thirty\_corner}, \prf{ThirtyThreeSpectrum}{impossible\_thirty\_three, first\_excess\_five}.}
 
 \newpage
+\section{J1. What a failure below six would require}
+
+\parhead{Theorem Q.} In the setting of Theorem~O let $|J|\ge33$ and $z=z(J)<6$. Every omission row $P$ satisfies
+\[
+ |P|\le15,\qquad x_P=z-z(P)\ge3/2,\qquad z(P)<9/2.
+\]
+Some row has at least twelve labels and retains price strictly above four. Consequently
+\[
+ |J|<15(z-3),\qquad N_2(T)\le44\quad(0\le T<6).
+\]
+Sections~J2--J11 give the proof. Sections~K--N exclude sizes fifteen through twelve using additional arguments outside Lean.
+
+\parhead{Reduction.} First take exactly thirty-three labels. As in Section~I18, focusing at level five preserves all of them, even with the weaker hypothesis $z<6$. Indeed, a drop of level would give a failure below level five, excluded by Theorem~O and the smaller levels. We have strict exchange and the unit demands of Section~I1. Distinct rows meet in at most eight labels. A common intersection of three rows $A,B,C$ has size at most four whenever
+\[
+ A\setminus B,\quad B\setminus C,\quad C\setminus A
+ \quad\text{are all nonempty}.
+\]
+Test $B,C,A$ respectively at one point of each difference. The three donor sets are pairwise disjoint and all avoid the intersection. Its price, if nonempty, is below three.
+
+Rows inside any fixed sixteen labels weigh less than one in total, as the remaining seventeen retain price at least five. We always count copies with their vertex weights. On a restriction $L$, write $x_L(S)=z(L)-z(S)$ for the pool weight of a proper trace $S$. The notation $x_S$ refers to $J$.
+
+\footentry{\prf{QuadReduction}{focus\_thirty\_three, row\_bounds}, \prf{QuadPairForce}{pair\_cyclic}, \prf{QuadEnvelope}{large\_row, family\_envelope, at\_most\_forty\_four}.}
+
+\newpage
+\section{J2. When two traces must be complementary}
+
+Throughout this section let $L$ have strict exchange and $z(L)<9/2$. Each proper nonempty trace has size at most eight, since nine labels cost at least four. Two different traces meet in at most four points by two successive drops. Any trace of size at least five costs less than $3/2$ in its pool, since it retains at least three.
+
+\parhead{A test on seven or eight labels.} If $A$ is a trace of size seven or eight, $z(A)<7/2$. There is a probability measure on $A$ giving each proper trace at most half. For eight labels use the uniform measure. For seven, count the three points of Section~I6 twice and the others once, then divide by ten. The derivation in Sections~I4--I6 needs only the price bound on $A$, strict exchange and the unit demands.
+
+\parhead{Partition rule.} Suppose another trace $S$ of size at least five avoids $A$. Then $L=S\cup A$. Otherwise take $i$ outside both. In the pool of $S$ test the measure on $A$ and charge $i$ with coefficient $1/2$. A donor carrying $i$ cannot contain $A$ by the intersection bound, so its total contribution per unit is at most one. This requires $x_L(S)\ge3/2$.
+
+For any $S$ of size at least five, nine exterior labels would require a disjoint trace of size at least seven. The partition rule then leaves at most eight exterior labels, a contradiction. Also, whenever $|S|\ge7$ and at least six labels remain, a disjoint trace of size at least five must occur. By the same rule it is the entire complement. These two conclusions apply without a prescribed size for $L$.
+
+\footentry{\prf{QuadSevenModel}{quad\_seven\_special}, \prf{QuadPartner}{trace\_partition, trace\_partner}, \prf{QuadSizes}{large\_trace\_size, fifteen\_trace, sixteen\_trace}.}
+
+\newpage
+\section{J3. Four axes on sixteen labels}
+
+\parhead{Rigidity.} If $|L|=16$ in Section~J2, the labels are the sixteen binary words of length four. All coordinate sides occur as traces, and every nonempty proper trace is a full face.
+
+\parhead{Proof.} The only possible trace sizes above four are eights, in complementary pairs called axes. An eight must occur. Otherwise a trace of size three or four retains more than two and costs at least $12/4$ in its pool. With all traces of size at most two the count is even stronger. Each eight-class has weight $u>1/2$, by charging the eight points against its complement, with pool weight $x<3/2$ and $8\le4x+4u$.
+
+Fix an eight-side $H$. By Sections~I7--I8 it is a three-cube. Each of its axes comes from an axis on $L$. Indeed, if neither half extended outside $H$, both half classes, of weight above $1/2$ each, and the full class $H$ would all be in the pool of the opposite side. This exceeds $3/2$. An extension has size above four and hence eight. There are at least four axes. Different axes bisect one another by the intersection bound.
+
+If five axes existed, charge each side against its opposite at all eight points. A trace of size $s$ contributes $s$ times the number of chosen sides containing it. This is at most $16-s$. For $s=8$ this follows from equality of sizes. Four points lie in at most three sides since the remainders are disjoint. Three points cannot lie in five sides since their union would have size at least $3+5\cdot5-\binom52=18$. Sizes one and two are immediate. Summing gives $80\le16z(L)<72$.
+
+\footentry{\prf{QuadAxesFrame}{exists\_eight}, \prf{QuadAxesLift}{lift}, \prf{QuadAxesBudget}{axis\_count}, \prf{QuadRigidity}{four\_cube}.}
+
+\newpage
+\section{J4. Faces and the corner test}
+
+On either side of an axis the other three give all three local axes. Thus every word occurs exactly once. A small trace $S$ lies on some side. Otherwise no side can supply a demand outside it. Every axis separates $S$, so any point of $S$ buys four side classes active on $S$, giving $z(S)>2$. But $x_L(S)\ge12/4$. Within a side every proper trace is a face by Section~I8, and the local axes lift. This proves the rigidity assertion.
+
+\parhead{A corner in dimension $d$.} Suppose a row $L$ is a full $d$-cube, $d\ge1$, with all sides present and only faces as traces. Assume
+\[
+ z(L)=d+\delta<d+1/2,\qquad z(J)<d+2,
+ \qquad z(A)\ge d-1\quad\text{for each side }A,
+\]
+and that globally varying vertices with rows strictly inside $L$ weigh less than one. For any $k\in J\setminus L$ some point $p\in L$ belongs to no proper trace carried through $k$.
+
+To see this, set $t=2-x_L>\delta$. Here $x_L$ is the outer pool weight. At a corner $p$ test the $d$ neighbors, each against the corresponding side through $p$. All payments are bought by $p$ and no face missing $p$ can carry two neighbors. Small traces (faces of codimension at least two) through $w$ miss its antipode and every neighbor of that antipode. Applying the tests at the antipode bounds their weight by $\delta$.
+
+Each side therefore has weight at least $1-\delta$, by testing its opposite at a point in the side. Every side has at most one extension as a distinct row, by Section~I3 with $x_L(A)\le1+\delta$ and $t>\delta$. At most one side has no extension.
+
+\footentry{\prf{QuadCube}{BinarySides.face}, \prf{QuadFaces}{exact\_face}, \prf{QuadBudget}{spare, small\_corner}, \prf{QuadInternal}{CubeTest, heavy}.}
+
+\newpage
+\section{J5. The missing corner and the exterior test}
+
+Mark the sides extending through $k$. Opposite sides cannot both be marked. Test each extension at a point of the other side. The paying rows cannot carry $k$, so on each side the copies without extension must weigh at least $1-\delta>1/2$. This violates the bound on rows strictly inside $L$.
+
+Choose a corner $p$ outside all marks. Suppose a trace $S$ through $p$ is carried through $k$. It is small, hence contained in at least two sides through $p$. Some such side $A$ extends, and its extension misses $k$. Testing this extension at $k$ supplies at least $t$ active mass carrying $k$ and avoiding $A$, as in Section~I3.
+
+For each neighbor of $p$ outside $S$, use the witness of $S$ through $k$ instead of the coordinate side to demand one unit. Keep the ordinary test for neighbors in $S$. The $d$ payments are still disjoint. The extra mass avoids targets in $S$ and cannot serve any replaced test because it carries $k$. All these payments are bought by $p$, giving $d+t\le z(L)$, impossible.
+
+\parhead{In the family of thirty-three.} Every row $L$ of size at least nine has $x_L<2$. There is a disjoint row $R$ of size at least nine since $17>8x_L$. Take any $k$ outside both. For each $p\in L$ the two demands at $p,k$ in the pool of $R$ overlap in weight at least $2-x_R>0$. The witnessing rows through $k$ cannot contain $L$ by the intersection bound.
+
+Consequently a sixteen-row with $x_L\ge3/2$ is impossible. It satisfies Section~J3 and the corner test with $d=4$, since eight labels retain at least three. We next rule out $x_L<3/2$.
+
+\footentry{\prf{QuadCorner}{unmarked, missing}, \prf{QuadExterior}{nine\_opposite, nine\_through}, \prf{QuadSixteen}{exclude\_sixteen}.}
+
+\newpage
+\section{J6. Transferring a small pool to a disjoint row}
+
+\parhead{Claim.} Let $x_R<3/2$. If a row $P$ avoids $R$ and $|P|\ge13$, then $z(P)\ge9/2$ and hence $x_P<3/2$.
+
+Suppose $z(P)<9/2$. Fix $k$ outside both. In the pool of $R$ any three exterior labels occur together since each is missed by weight at most $x_R-1<x_R/3$. Also some donor through $k$ meets $P$ in more than half its points, by Section~I19. Thus $P$ has a trace of size seven or eight, with eight forced for $|P|\ge14$.
+
+If there is an eight-trace $H$, each $b\in P\setminus H$ occurs with every point of $H$ on a proper trace there. Use the common donor with $k$, whose trace on $P$ cannot have size nine. Section~I20 gives a contradiction when $|P|\ge14$.
+
+For $|P|=13$ put $B=P\setminus H$. Suppose the weight $u$ of active vertices on $P$ with traces strictly inside $H$ is at least one. Then $z(B)\le z(P)-u<7/2$. If $B$ itself occurs, the test in Section~I20 gives $8+4u<12$, impossible. Otherwise $x_P(H)<3/2$ requires a four-trace $F\subset B$ to supply five demands. Any donor in that pool carrying the fifth point meets $F$ in at most two. Indeed two drops within $B$ leave price below two. Charge the four points once and the fifth twice. This gives $6\le4x_P(H)<6$. Thus $u<1$ and the corner test inside $P$ applies also here.
+
+\footentry{\prf{QuadDensity}{dense\_trace}, \prf{QuadSmallDonor}{quad\_small\_donor}, \prf{QuadSmall}{quad\_small}, \prf{QuadThrough}{dense\_through}.}
+
+\newpage
+\section{J7. Seven points inside thirteen}
+
+The remaining case in Section~J6 has $|P|=13$, a seven-trace $H$ and no eight-trace. Again every $b\in P\setminus H$ occurs with every point of $H$ on a proper trace there. We give the internal weight argument for this size.
+
+The pool of $H$ inside $P$ weighs less than $3/2$ and supplies six demands. It has a donor of size at least five with trace $S$ disjoint from $H$. Conversely, in the pool of $S$ charge the seven points of $H$ and repeat the three of Section~I6. Vertices active on $P$ with traces strictly inside $H$ have total weight $u$ and supply at most five per unit. Others can supply at most ten. Thus
+\[
+                 10+5u\le10x_P(S)<15 .
+\]
+
+This gives the internal weight hypothesis of Sections~I9--I10 within $P$. In detail, $z(P)<5$ gives uniqueness of extension in $P$ for the sides of the seven-point cube. The bound $u<1$ excludes opposite marks and ensures that at most one side lacks an extension, exactly as in Section~I9. For each of the six labels $b$, at least two four-sides have to be marked. Otherwise the corner avoiding all the marks with at most one bit equal to one has all its neighbors, contradicting the unit tests there.
+
+There are three four-sides. Each can carry at most three of the six outside labels in its unique extension, since no trace on $P$ has size above seven. This gives $12\le9$. The claim of Section~J6 follows.
+
+\footentry{\prf{QuadSevenPure}{quad\_seven\_pure}, \prf{QuadSevenAxes}{SevenLocal.two, SevenLocal.four}, \prf{QuadSeven}{quad\_seven}, \prf{QuadOpposite}{dense\_exclusion}.}
+
+\newpage
+\section{J8. Excluding a sixteen-row}
+
+Let $L$ be a sixteen-row and suppose $x_L<3/2$. Every disjoint row $P$ has $x_P\ge3/2$. Otherwise the argument of Section~I19 gives a donor through a third label meeting $L$ in more than eight places. Thus $z(P)<9/2$. By Section~J6 all donors in the pool of $L$ have size at most twelve.
+
+Write $N=J\setminus L$. Every point of $N$ lies in a twelve-row in this pool. If a point did not, charge all seventeen and repeat that point. This gives $18\le12x_L$, impossible. In particular there are two distinct twelve-rows $P,R$.
+
+\parhead{Union rule.} In the pool of $L$, every twelve-row and every distinct donor of size at least eleven cover $N$ together. Otherwise, calling the two rows $A,B$, their intersection $S$ has seven or eight points and $z(S)<7/2$ since it is a proper trace on $A$. Test the probability measure of Section~J2 on $S$ and charge a missed point $i$ with coefficient $1/2$. Since $x_L<3/2$, a donor $U$ through $i$ must contain $S$. But $U\setminus A,A\setminus B,B\setminus U$ are nonempty by the size and intersection bounds. Section~J1 gives $|S|\le4$.
+
+Now $P\cap R$ has seven points. A third donor of size at least eleven contains all ten points outside this intersection, so there is at most one. Delete two points of the intersection, including any it contains. The remaining fifteen demands earn at most ten per unit, impossible. Hence $x_L\ge3/2$, and Section~J5 excludes $L$.
+
+\footentry{\prf{QuadDozenBill}{bill, through}, \prf{QuadDozenUnion}{covers}, \prf{QuadDozenCount}{fifteen}, \prf{QuadCost}{sixteen\_cost}, \prf{QuadSixteen}{fifteen\_bound}.}
+
+\newpage
+\section{J9. A unique large donor}
+
+Call a row cheap if its pool weighs less than $3/2$. Suppose one exists, and choose a largest cheap row $P$, of size $p$. We have $p\ge14$. Otherwise at least twenty demands require a donor of size at least fourteen, cheap by Section~J6. Since at least eighteen demands remain, $P$ has a disjoint row $Q$ of size $q\ge13$, again cheap. Write $K=J\setminus(P\cup Q)$.
+
+\parhead{Eight points determine the extension.} In the pool of $Q$ some row through an exterior point meets $P$ in eight points $H$, by Section~I19. Every $k\in K$ occurs with all of $H$ in one donor. Indeed $z(H)<4$ by two drops, so each proper trace on $H$ has at most four points. Test the uniform measure and charge $k$ with coefficient $1/2$ as in Section~J8.
+
+Any such donor meets $P$ exactly in $H$ by the eight-point bound. Two distinct extensions $U,V$ of $H$ from $P$ are impossible. Orient them with $U\setminus V$ nonempty and use $P\setminus U,U\setminus V,V\setminus P$ in Section~J1. Thus the extension is exactly $H\cup K$. The same reasoning works for any eight-trace on $P$ and needs only $p\ge13$ once the trace exists.
+
+Consequently $Q$ is the only donor of size at least thirteen in the pool of $P$. Each other candidate would be cheap and determined by the same extension. The class weight of $Q$ is below $1/2$ by a unit demand at $k\in K$. Hence
+\[
+                33-p<18+(q-12)/2 .
+\]
+Since $q\le p$ by maximality, $p=14$ would give $19<19$. Thus $p=15$. If $q=13$, the extension $H\cup K$ itself has size thirteen, is cheap by Section~J6, and has an eight-trace from $P$. Applying the same inequality to it and $Q$ is impossible.
+
+\footentry{\prf{QuadPairForce}{eight\_saturates}, \prf{QuadPairBill}{pair\_bill}, \prf{QuadPair}{cheap\_pair}.}
+
+\newpage
+\section{J10. Two distributions of witnesses}
+
+Now the sizes are $15,15$ or $15,14$. For either orientation write $p=|P|$, $q=|Q|$. In the pool of $Q$ retain donors meeting $K$, of total weight $m\ge1$. Those carrying all of $K$ have weight $v$. Every point of $P$ occurs among the retained donors with weight above $m-1/2$. A retained donor missing part of $K$ meets $P$ in at most seven points by Section~J9. Therefore
+\[
+               p(m-1/2)<7m+v,\qquad v\ge c-(c-1)m .
+\]
+The second inequality counts the demands on $K$ with $c=|K|$. If $|K|=4$ and $z(K)<3$, use $c=2$ instead. A proper trace on $K$ has at most two points by strict exchange and one drop.
+
+Among donors carrying all of $K$ sample in proportion to weight, discarding those missing $P$ entirely. For each point of $P$ the probability of covering it is at least $1-1/(2v)$ before discarding and cannot decrease. The two inequalities give the following bounds.
+\[
+\begin{array}{c|c|c|c}
+p&c&v\text{ at least}&\text{probability at least}\\\hline
+15&3&9/10&4/9\\
+15&2&17/18&8/17\\
+14&2&7/8&3/7\\
+15&4&19/22&8/19\\
+14&4&7/10&2/7
+\end{array}
+\]
+Sample this way on each side. Against each sampled row demand one unit at every point outside it. Since it carries at most eight points besides $K$, each distribution requires at least $p+q-8\ge21$ units on average. Both draw on the same pool of rows avoiding $K$.
+
+\footentry{\prf{QuadWitnessRates}{witness\_p, witness\_misses, witness\_low}, \prf{QuadWitness}{witness\_mass}, \prf{QuadAverage}{average\_demand}.}
+
+\newpage
+\section{J11. Summing both sets of tests}
+
+Orient the pair with $p=15$. Write $a\ge d$ for the two probability lower bounds in the table, in order. A donor $R$ avoiding $K$ earns its size times the sum of its probabilities of missing the two sampled rows.
+
+Donors lying wholly in one side weigh $b<1$ altogether. Those in $P$ lie in the pool of $Q$ and miss any chosen $k\in K$, so weigh less than $1/2$, and conversely. Each earns at most fifteen per unit. A full side can pay only against the other distribution. A proper subrow has size at most eight and earns at most $8(2-2/7)$.
+
+Otherwise write $r=|R\cap P|$, $s=|R\cap Q|$, $u=r+s$. A sample $X$ on $P$ meets $R$ in at most four points by Section~J1 applied to $P,X,R$, as $|P|>|P\cap X|$, $K\subseteq X\setminus R$ and $R\cap Q\ne\varnothing$. Thus its probability of meeting $R$ is at least $a\max(1,r/4)$, by testing one point and then all $r$. Similarly on $Q$. The total earned per unit is at most
+\[
+ u\bigl(2-a\max(1,r/4)-d\max(1,s/4)\bigr)
+ \le u(2-a+d-du/4)\le(2-a+d)^2/d .
+\]
+For $c=3,2$ this is at most nine. With $x_K=z(J)-z(K)$ and $z(K)>2$, total supply is at most $9x_K+6b<42$. For $c=4$ the bound is thirteen and $z(K)\ge3$, giving $13x_K+2b<41$. Both contradict Section~J10.
+
+This proves the pool bound. For larger $J$, a row has size at most sixteen by a drop and Theorem~O. Retain the row in a restriction to thirty-three labels. Its pool can only shrink. Section~H10 on such a restriction gives a row of size at least twelve, which lifts to one retaining more than four by Section~I18. Counting its exterior demands yields $|J|<15+15(z-4)$, proving Theorem~Q.
+
+\footentry{\prf{QuadLoad}{cross\_load}, \prf{QuadJoint}{joint\_impossible}, \prf{QuadPools}{pool\_lower}, \prf{QuadEnvelope}{graph\_envelope}.}
+
+\newpage
+\section{K1. A cube with one missing vertex}
+
+\parhead{Theorem R.} Under the hypotheses of Theorem~Q, every row has size at most fourteen. In particular
+\[
+       |J|<14(z-3),\qquad N_2(T)\le41\quad(0\le T<6).
+\]
+
+\parhead{Scope.} The argument in Sections~K1--K4 is a mathematical proof. Lean verifies Theorem~Q and the complementary trace rule used below. The classification on fifteen points and its exterior argument are outside that formal verification.
+
+It suffices to exclude a fifteen-row $P$ on thirty-three labels. Write $z(P)=4+\delta$, with $0<\delta<1/2$. By Section~J2 every trace of size above four belongs to a complementary pair of sizes eight and seven. At least one pair exists. Otherwise a trace of size three or four retains more than two and costs at least $11/4$ in its pool. Smaller maximum sizes are impossible by the same count.
+
+Call these pairs axes, with zero side of size eight and one side of size seven. Both classes weigh more than $1/2$. Test the opposite side with the probability measure of Section~J2 on the given side. Its own class of weight $u$ earns one per unit, others at most half, giving $1\le(x+u)/2$ with pool weight $x<3/2$.
+
+Two different zero sides meet in four points, since each meets both parts of the other axis in at most four. Thus one sides on different axes meet in three. Fix any zero side $H$. It is a three-cube by Sections~I7--I8. As in Section~J3 all its local axes lift. The two halves of a missing axis and the whole class $H$ would cost more than $3/2$ in the pool of the opposite side. We have at least four axes.
+
+\newpage
+\section{K2. Identifying the missing word}
+
+Suppose there are five axes. Charge each zero side against its opposite at $7/8$ per point, and each one side at one per point, requiring seventy units. A trace of size $s$ earns $s$ times the sum of coefficients on sides containing it. We claim this is at most $15-s$.
+
+This is immediate on whole sides. Add the same dummy point to each one side. Distinct enlarged sides intersect in at most four points. For $s=4$ at most three sides contain the trace by disjointness of the four-point remainders. At most one can be a one side, so the cost is at most $4(1+2\cdot7/8)=11$. For $s=3$ five such sides would cover at least eighteen points as in Section~J3. For $s\le2$ at most five contribute. Thus $70\le15z(P)<67.5$, a contradiction.
+
+There are exactly four axes. On any zero side $H$ the other three give its three local axes. On the opposite seven-set their zero sides give three distinct four-traces. If two coincided there, the two zero sides would be disjoint within $H$, impossible for distinct local axes. By Sections~I4--I6 these are precisely the zero sides of the three-cube missing $111$. Hence the global words are exactly the four-bit strings other than $1111$.
+
+Every other trace $S$ lies in some side. Otherwise every axis splits $S$ and any point of $S$ buys four whole side classes varying on $S$, so $z(S)>2$. Only small traces could then pay the $15-|S|\ge11$ exterior demands, giving $x_P(S)\ge11/4$. Within a side, Sections~I6 and I8 show that $S$ is a point, an edge or a two-face with any missing word removed. In particular it lies in at least two sides.
+
+\newpage
+\section{K3. Replacing the absent neighbor}
+
+Take a disjoint row $R$ of size at least nine and $k$ outside both rows as in Section~J5. Let $Y$ be the donors in the pool of $R$ carrying $k$. They cover $P$ by proper traces. Mark a side whenever its extension carries $k$, even if that extension meets $R$. Write $H_i,G_i$ for the zero and one sides in direction $i$.
+
+At any word of weight two the small traces through it weigh at most $\delta$, since its antipode and all four neighbors of the antipode are present. Every side contains such a word. The arguments of Sections~J4--J5 therefore apply to the sides. Each class weighs at least $1-\delta$, each has at most one extension, at most one lacks an extension and no opposite sides are both marked. An extended but unmarked side supplies at least $t=2-x_P>\delta$ active weight through $k$ avoiding it.
+
+At least three zero sides are marked. Otherwise choose the word with ones exactly on the marked zero coordinates. It misses all marks and has all four neighbors. The replacement test of Section~J5 contradicts coverage by $Y$.
+
+\parhead{The missing direction.} Let $p_i$ have its sole zero at $i$. A trace $S$ through $p_i$ carried by a donor in $Y$ cannot lie inside an extended unmarked side $G_j$ with $j\ne i$. Use the replacement tests of Section~J5 for its three present neighbors, all in $H_i$. Demand a fourth unit at any point of $G_j\setminus H_i$ against $H_i$. These donors avoid $H_i$, so cannot serve any of the first three targets. All four payments are bought by $p_i$. The extra $t$ avoiding $G_j$ cannot serve the fourth target either, giving $4+t\le z(P)$, impossible.
+
+\newpage
+\section{K4. Excluding the fifteen-row}
+
+If precisely three zero sides are marked, choose $i$ with $H_i$ unmarked. If all four are marked, choose $i$ for which $H_i$ is not realized in $Y$. Such an $i$ exists. Otherwise the four whole classes of zero sides would be in the pool of $R$ by uniqueness of each extension and disjointness of $P,R$. They would weigh at least $4(1-\delta)>2>x_R$.
+
+In either case every $H_j$ with $j\ne i$ is marked and every corresponding $G_j$ unmarked. Choose a witness in $Y$ whose trace $S$ contains $p_i$. No whole side through $p_i$ is available in $Y$, so $S$ is small. Besides $H_i$ the only possible containing sides are $G_j$ for $j\ne i$. By Section~K3 any such containing side has no extension. Since there is at most one such side and $S$ lies on at least two sides, its two fixed coordinates give exactly
+\[
+                         S=H_i\cap G_j .
+\]
+This face has all four points.
+
+Test the witness through $k$ at the word with zeros exactly at $i,j$. The only side containing this word and avoiding $S$ is $H_j$. Its extension carries $k$ and cannot pay. Small traces at the word weigh at most $\delta$. Hence copies of $H_j$ without extension weigh at least $1-\delta$. The entire class $G_j$ also lies strictly inside $P$ and weighs at least $1-\delta$. This contradicts the internal bound of Section~J1.
+
+The same restriction and count as in Section~J11 now give Theorem~R. A failure below six must therefore have maximum row size twelve, thirteen or fourteen.
+
+\parhead{Finite checks.} The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/fourcube.py}{enumeration} checks the bounds of Sections~J10--J11, faces and markings on sixteen to fourteen labels, the weights of Section~M7 and the local tests of Sections~N2 and N4--N5. It assumes the coordinate models.
+
+\newpage
+\section{L1. The disjointness graph on six-traces}
+
+\parhead{Fourteen labels.} We continue the mathematical argument of Section~K outside Lean. We will exclude a fourteen-row $P$ in the same family of thirty-three. Write $z(P)=4+\delta<9/2$. By Section~J2 there is no five-trace. Every seven- or eight-trace has its opposite.
+
+Suppose a six-trace has no opposite. Every donor in its pool has size at most six by the partition rule. Every disjoint six-trace likewise lacks an opposite, which would strictly contain the first six-trace. Take a connected component in the disjointness graph of these unpaired six-traces.
+
+For a vertex $S$ let $C_S$ be the total class weight of its neighbors. Then
+\[
+                 8\le4x_P(S)+2C_S,\qquad C_S>1.
+\]
+Each neighbor weighs less than $1/2$ since it misses a demand. The pairs they miss on the eight exterior points are disjoint by the intersection bound of four. There must be three or four neighbors. With just three, charging the six points of their missed pairs gives $6\le4x_P(S)$, impossible.
+
+Thus the component is four-regular. If its $n$ classes weigh $W$ in total, we have $n<4W$ by summing $C_S>1$. The price count gives $8W\le14z(P)<63$, so $n<31.5$.
+
+Fix $S$, put $X=P\setminus S$ and write the four neighbors as $B_i=X\setminus U_i$ with the pairs $U_i$ partitioning $X$. The three other neighbors of each $B_i$ have the form $C_{ij}=U_i\cup(S\setminus V_{ij})$, where for fixed $i$ the three pairs $V_{ij}$ partition $S$. These twelve vertices are distinct.
+
+\newpage
+\section{L2. Four coordinates on fourteen points}
+
+Each $C_{ij}$ has three neighbors besides $B_i$, necessarily of the form $V_{ij}\cup(B_i\setminus F)$ for a pair $F$ in $B_i$. These vertices meet $S$ in exactly two points, a new size. Any one occurs at most twice among the thirty-six choices. Its four points in $X$ avoid at most two of the four $U_i$, and for each possible $i$ the intersection with $S$ identifies $j$. Thus $n\ge1+4+12+18=35$, a contradiction.
+
+All traces of size above four now belong to complementary pairs, called axes. At least one axis occurs. Otherwise a largest trace of size three or four retains more than two and costs at least $10/4$ in its pool. Sizes one and two are excluded by counting exterior demands.
+
+Call a side of size seven or eight a large side. Its traces give a three-cube with at most one missing vertex. Its full class weighs above $1/2$ by the probability test of Section~J2 against the opposite side. Each local side class within it also weighs above $1/2$. Indeed it contains a word of weight two in the coordinates of Section~I5 or I8. The antipode has three neighbors, so the small traces there through the chosen word weigh at most the excess of the local price over three, as in Section~J4.
+
+Each other axis cuts a large side in a local axis by the size bounds. No two can induce the same local axis. The local four-side would have two extensions, impossible by Section~I3 with ambient price $z(P)<5$ and four-side price above two. Thus at most four axes occur.
+
+If an eight-side exists, all its local axes lift as in Section~J3. Otherwise every pair splits seven and seven. A missing local axis on a seven-side has its four-class wholly inside. Its opposite triple can extend by at most one point, with unique extension by Section~I3. Thus at least six points on the other side buy the whole seven-class and both local classes. They retain at least three, contradicting $z(P)<9/2$.
+
+\newpage
+\section{L3. The two missing words}
+
+There are exactly four axes. A seven-seven split immediately separates all labels, since each half sees its three local axes. If all splits were eight-six, each point would be on an eight-side. Indeed for an eight-side $H$, two other eight-sides meet in four points, two within $H$ by the local cube. Their four-point parts outside $H$ therefore cover the other six points. Each eight-side separates its own labels by the remaining coordinates.
+
+Thus we have fourteen different four-bit words. The two missing words differ in at least one coordinate, giving a seven-seven split. On every large side the restrictions are the local cube faces with any missing word removed. A small trace (size at most four) crossing the boundary of a large side meets it in at most two points, adjacent if two. Otherwise its restriction would be a local side with another extension supplied by a coordinate axis. Uniqueness follows from Section~I3.
+
+\parhead{Six-side weights.} Split a six-side by a seven-seven coordinate. The two parts are squares missing one corner each. Select the two opposite corners still present in each square. No small trace contained in the six-side contains three selected points. Indeed it would meet one of the seven-sides in two nonadjacent points and cross its boundary. Test its opposite. Giving weight $1/4$ to each selected point shows that the whole six-class has weight above $1/2$.
+
+Every small trace lies inside some coordinate side. Otherwise each axis splits it, so it retains more than two by the four class weights. Its pool has at least ten demands and only small donors, costing at least $10/4$.
+
+A trace through two present neighbors of a word $p$ present in $P$ contains $p$. This holds on any common large side. If both common coordinates instead give six-sides, their intersection fixes two bits and contains the two holes. It cannot also contain the two neighbors and $p$.
+
+\newpage
+\section{L4. Which neighbors must a witness contain?}
+
+A small trace through $p$ contains at most two present neighbors. This holds inside any large side. If it lies inside a six-side and contains all three neighbors in the free directions, one free direction gives a seven-seven split. Its side through $p$ contains $p$ and two of those neighbors while missing the third, contrary to Section~L3.
+
+Take $R,k,Y$ as in Section~K3 and put $t=2-x_P>\delta$. Each side has at most one extension. Mark a side when this extension contains $k$. Opposite marks are impossible. Indeed test each at the other with the probability measures of Sections~J2 and L3. In either direction the extension of the paying side is unavailable. The available pool inside $P$ costs below $3/2$, and all smaller traces in it earn at most half. Thus each side needs weight above $1/2$ in unextended copies. This contradicts Section~J1.
+
+Call a side available if it occurs in $Y$. Its whole class then avoids $R$ by uniqueness. The same holds for any side with no extension. At most one side lacks an extension. Any two classes of these two kinds in the pool of $R$ must be opposite, since otherwise a point of $P$ outside their union requires a further unit and $x_R<2$. Thus at most one side is available.
+
+Call a side blocked if marked or without extension. Let $S$ be a small trace through $p$ witnessed in $Y$. If the neighbor in direction $j$ is present and the side $A$ through $p$ on that axis is unblocked, then $S$ contains this neighbor.
+
+Indeed, otherwise apply Section~J5 to the present neighbors. The extra $t$ avoiding $A$ misses all unreplaced targets, as the $j$-test is replaced. For a missing neighbor in direction $i$, demand a unit against the side through $p$ in direction $i$, at a present target obtained by flipping $i$ and one present direction other than $j$.
+
+\newpage
+\section{L5. A square forced by the marks}
+
+With one absent neighbor at least two choices of second flip exist and at most one fails. With two absent neighbors the second flip is forced and works. Each added target lies in $A$ and in every other absent direction's witnessing side. The new donors miss all original targets. Thus $z(P)\ge4+t$, proving Section~L4's claim. In particular any point with three present unblocked directions lies on an available side.
+
+If a word $o$ avoided all blocked sides, a present $o$ with at least three neighbors would contradict this rule. If it has two neighbors, each has full degree with at most one blocked direction. At most one is on an available side. If $o$ is missing, at least two of its neighbors are present and adjacent to no other hole. Each has three present unblocked directions and again at most one is on an available side.
+
+Thus some axis $j$ has a side $G$ without extension whose opposite is marked. Choose $o$ avoiding all marks, necessarily in $G$. No point of $G$ lies on an available side. We find $p\in G$ and an axis $i\ne j$ as follows.
+
+If $o$ is present with at least three neighbors, it must lack a neighbor in some direction $i\ne j$ by the rule. Take $p=o$. If $o$ has two neighbors, choose a present direction $i\ne j$ and take $p=o+e_i$. If $o$ is missing, choose $i\ne j$ with $p=o+e_i$ present and adjacent to no other hole. Addition here is modulo two.
+
+The side $H$ at $p$ in direction $i$ is large. In the two remaining directions $a,b$ both neighbors are present and unblocked. A trace $S$ from $Y$ through $p$ therefore contains both. It is small and cannot cross $H$ by Section~L3. Inside $H$ it is exactly $H\cap G$ with any hole removed. At least one hole lies in $G$, so its opposite is large.
+
+\newpage
+\section{L6. Four disjoint tests at the forced square}
+
+Choose a word $u\in H^c\cap G$ such that $u,u+e_i,u+e_j$ and the antipode $q$ of $u$ are present. Of the four choices of bits $a,b$ each hole spoils at most one, since the four expressions have distinct ordered pairs of bits $i,j$. Complements denote opposite sides.
+
+\parhead{Claim.} The small traces containing $q$ and avoiding $S$ weigh at most $\delta$. They are all bought by $u$ since a small trace lies on a side. Test the four sides through $u$, each at a target opposite in its own coordinate. Use
+\[
+ u+e_i,\quad u+e_j,\quad u+e_i+e_a,\quad u+e_i+e_b .
+\]
+If the target for $l=a,b$ is missing, use $u+e_l$. This substitution is needed only when the square $S$ is punctured. In that case the two holes are $p+e_i$ and $p+e_a+e_b$ by the choice in Section~L5. Their distance is three, so the substitute is present and direction $l$ splits seven and seven.
+
+These four payments are disjoint. For any two demands one target lies in the other's witnessing side. The $i$ target and the original targets for $a,b$ lie in $S$. The $j$ target shares with $q$ only its bit on the large side $G^c$. A substitute shares with $q$ only its bit on a seven-side. No small trace contains such a pair by Section~L3. Thus the four units and the claimed mass are purchased separately by $u$, proving the claim.
+
+Finally test the witness of $S$ through $k$ at $q$. Only the side $G^c$ contains $q$ and misses $S$. Its extension carries $k$. Hence unextended copies of $G^c$ weigh at least $1-\delta>1/2$. Together with $G$ this contradicts Section~J1. No fourteen-row occurs.
+
+\newpage
+\section{M1. Counting four-point squares}
+
+\parhead{Theorem S.} In the setting of Theorem~O, if $|J|\ge33$ and $z(J)<6$, every row has size at most twelve. Consequently
+\[
+ |J|<12(z(J)-3),\qquad
+ N_2(T)=2^{\lfloor T\rfloor}\quad(0\le T\le23/4).
+\]
+This assertion uses the mathematical arguments outside Lean in Sections~K--M.
+
+Work on thirty-three labels. Let $P$ be a largest row, of size $p=13$ or $12$. Write $y=z(P)$. Counting $33-p$ demands at $p$ per unit gives $y<58/13$ or $y<17/4$, respectively. First we show that some proper trace on $P$ has size at least five.
+
+Suppose otherwise. A four-trace must occur by testing a largest trace, since one of size $s\le3$ costs at least $(p-s)/s$ and retains more than two for $s=3$. On any four-trace $A$ we have
+\[
+ z(A)=2+e_A,\qquad 0<e_A\le y-(p-4)/4-2<1/4 .
+\]
+Only pairs and singletons can occur as proper traces there by strict exchange. Each pair has its opposite, of weight above $1-e_A$. Indeed two outside demands have a pool of weight below $1+e_A$. Three complementary pairs would cost every point more than $3(1-e_A)>2+e_A$. With just one axis or none, strict exchange between points unseparated by pairs would require singleton weight above one at each point.
+
+Thus two axes form a square. Each singleton weighs less than $e_A$, since a demand at the other point on either incident side against the opposite side requires a unit excluding that singleton.
+
+\newpage
+\section{M2. How many squares fit?}
+
+Let $\beta$ be the common weight omitted on vertices varying on $P$, and let $D$ be the sum of $4-|S|$ over their traces, weighted by vertex weights. Then
+\[
+ (p-4)\beta=4y-D,\qquad
+ M_4\ge y+\beta-D ,
+\]
+where $M_4$ is total four-class weight. On $A$ the omitted weight is $\beta-w_A$, with $w_A$ its full class weight on $P$. Counting incidences, singleton mass on $A$ is $2(z(A)-\beta+w_A)<4e_A$. Thus $w_A<\beta-2+e_A$.
+
+At a point lying on $d$ squares let $h$ count distinct neighbors in them. A diagonal pair cannot appear in a second square. Otherwise their intersection would be a forbidden pair or triple in the first. Hence $d+h\le p-1$. The two neighbors at the point are themselves a diagonal, so $d\le\binom h2$.
+
+For $p=13$ we obtain $d\le7$ and at most twenty-two squares. The inequalities give
+\[
+ 13y/9-10D/9\le M_4<22(13y/9-25/4-D/9),
+\]
+impossible for $y<58/13$. For $p=12$ we have $d\le6$, at most eighteen squares and
+\[
+ 3y/2-9D/8\le M_4,\qquad w_A<\beta-7/4<3/8-D/8 .
+\]
+Seventeen squares would imply $119/4<7y-D$, impossible. Thus all points have $d=6,h\le5$.
+
+Two squares intersecting at one point both weigh below $1/4$ by the singleton bound. Each square has an even number of such intersections since its total intersection size with other squares is twenty. One such intersection would give at least three classes below $1/4$.
+
+\newpage
+\section{M3. A six-point test}
+
+The resulting upper bound $M_4<15(\beta-7/4)+3/4$ requires $51/2<6y-3D/4$, impossible. Thus any two squares through a point share a neighbor there. Six distinct pairs on at most five neighbors would intersect pairwise. This fails since an intersecting family of pairs is a star or lies in a triangle. This proves Section~M1's trace assertion for both sizes.
+
+Now suppose $p=13$. Call traces of size at least five large, and say they are paired if their complements are traces. We show that all are paired. Disjoint large traces leaving a point outside both are unpaired by the intersection bound. Neither can have size above six by Section~J2.
+
+Let $S$ be a six-trace of price $3+e_S<7/2$. Proper traces on $S$ have size at most four. Different four-traces meet in at most two and cannot contain a triple trace, by two drops and strict exchange. Every triple has its opposite since its pool costs less than $3/2$. Thus every triple meets the missing pair of each four-trace exactly once.
+
+Unless there are three four-traces, a probability measure on $S$ gives every proper trace at most half. With no four-trace take uniform weights. With one, give its points $1/8$ each and the others $1/4$ each. With two, distribute weight equally on the four points of their disjoint missing pairs.
+
+With three, the missing pairs $C_i$ partition $S$. The class of $S\setminus C_i$ weighs less than $e_S$. Indeed both members of $C_i$ buy that class and for each $j\ne i$ a unit supported within $C_j$ by testing its complement. These three purchases are disjoint. A directed difference with the other member costs strictly more than one in addition.
+
+\newpage
+\section{M4. Pairing the five- and six-traces}
+
+Suppose two six-traces $S,T$ are disjoint. They leave a point $k$ outside. Neither can have a measure as in Section~M3, since testing it with weight $1/2$ at $k$ against the other costs at least $3/2$. Thus both have three local four-traces.
+
+Write $x=x_P(T)$. Donors in this pool missing $k$ weigh at most $x-1$. The others meet $S$ properly, since no larger trace can contain $S$. They hit at most three of its points except for the three local four-classes of combined weight below $3e_S$. Therefore
+\[
+          6<3x+3(x-1)+3e_S .
+\]
+Since $x<3/2-e_T$, we get $e_T<e_S/2$, impossible by symmetry.
+
+An unpaired six-trace $S$ must consequently supply seven exterior demands from donors of size at most five. This requires $x_P(S)\ge7/5$, so $e_S<1/10$, and some disjoint unpaired five-trace must occur.
+
+Conversely an unpaired five-trace $T$ needs a six-trace donor to cover eight demands. Each such donor is unpaired. It has three local four-traces, since the probability measure of Section~M3 would again contradict $x_P(T)<3/2$ using a point outside both. The six-trace donors miss pairwise disjoint pairs among the eight exterior points. At most four occur.
+
+A single such class weighs below $1/2$ by a demand at a point it misses. If there are two or more, each meets another in four points and therefore weighs less than $1/10$ by Section~M3 on that other six-trace. Thus their combined weight is below $1/2$ in either case. The eight demands give $8<5x_P(T)+1/2<8$. This rules out both unpaired sizes.
+
+\newpage
+\section{M5. Pairing an eight-trace}
+
+Every seven-trace is paired by Section~J2. Suppose an eight-trace $H$ is unpaired, and write $B=P\setminus H$. Every triple of $B$ lies in a donor in the pool of $H$ since the pool weighs less than $3/2$.
+
+All these donors have size at most four. At least two distinct fours occur. With none, five demands cost at least $5/3$. With just one, charge the remaining point twice and the four once, giving $6\le4x_P(H)$. Two different fours meet in three points. Inside $B$ two drops therefore give $z(B)>4$, so all active vertices on $P$ with traces inside $H$ have combined weight below $1/2$.
+
+Suppose a complementary pair of large traces occurs, with larger side $A$ of size seven or eight. Both sides meet $H$ in four points. Within $A$ the four-set $A\cap H$ is a coordinate side. Pick opposite corners still present in its opposite $C=A\setminus H$. The only proper trace on $A$ containing both is $C$ by the local cube classification. For each $b\in B\setminus A$ the triple property gives a donor in $B$ containing both and $b$. This extends $C$. Uniqueness by Section~I3 forces these donors to be the same trace on $P$, giving the whole of $B$, impossible.
+
+Hence there is no complementary pair of large traces. All six local four-sides on $H$ must extend, since each weighs more than $1/2$ and the total weight confined to $H$ is smaller. Each extension is an unpaired eight. Extensions of sides on different local axes intersect in two points of $H$ and at least three of $B$. This contradicts the four-point intersection bound.
+
+\newpage
+\section{M6. Thirteen distinct words}
+
+Write the complementary large traces as axes, with zero sides $H_i$ of size seven or eight and one sides $B_i$ of size six or five. As in Section~L2, on each $H_i$ the other axes induce distinct local axes. Each local axis lifts. Otherwise on an eight-side both local halves are wholly inside. On a seven-side the four stays inside and the triple can extend by only one point, uniquely. In either case at least five outside points buy both local classes as well as the full class $H_i$, each of weight above $1/2$ by Section~L2. These points retain at least three, a contradiction.
+
+Thus there are four axes. Inside any $H_i$ the three remaining coordinates separate the labels. A repeated word could only be $1111$. If it repeats, at least four of the fifteen other words are missing. Each $H_i$ lacks at most one of its possible words, so at most four zero incidences are missing. Hence precisely the four words having a single zero are missing.
+
+Number the coordinates modulo four. Test each $B_i$ at the word with ones exactly in positions $i+1,i+2$. These targets are present. For any two tests one target lies on the other witnessing side. Both copies of $1111$ therefore buy four disjoint units, and a directed difference costs more than one in addition. This contradiction proves distinctness.
+
+\parhead{Two opposite words.} Some antipodal pair lies together in no proper trace on $P$. Indeed pick a largest zero side $H$. If it has eight points, the internal weight estimate of Section~J6 and the corner test give a point outside $H$ and a point inside sharing no proper trace on $P$. If all have seven, Section~J7 gives such a pair. Their words differ on every axis. The probability measure giving each mass $1/2$ therefore assigns at most half to every proper trace.
+
+\newpage
+\section{M7. Eight units of active weight}
+
+Let $W_P$ be the total weight varying on a thirteen-row $P$. We prove $W_P\ge8$. On each side distribute a unit of demands against its opposite. A trace can pay for a marked point only if it contains that point and is contained in that side. To bound the total paid per unit weight we may enlarge the trace to its smallest containing face in the full cube. The containing sides are unchanged.
+
+If the three missing words have the same parity, mark the four words of the other parity on each side at weight $1/4$ each. A face of dimension $d=1,2,3$ pays at most $(4-d)2^{d-1}/4\le1$. A point pays at most one.
+
+Otherwise the sorted distances are $(1,1,2),(1,2,3),(1,3,4)$ or $(2,3,3)$. Indeed their sum is even and at most eight, with two odd entries. The distances determine the triple up to cube isometry, by moving one word to zero and counting the two remaining supports and their intersection. In binary notation we may therefore take the missing words to be respectively
+\[
+ \{0,1,2\},\quad \{0,1,6\},\quad \{0,1,14\},\quad \{0,6,13\}.
+\]
+Use the induced cycle $4,5,7,3,11,10,8,12,4$. At each vertex mark its two incident directions at weight $1/2$ each, on the corresponding sides containing the vertex. Each side has two marks opposite within it. A square earns at most one mark on each of two containing sides. An edge with both endpoints marked is a cycle edge, so one mark at each endpoint is on the changing coordinate and cannot count. Points and other edges earn at most two marks. Thus the total per unit is again at most one, proving the bound.
+
+\newpage
+\section{M8. Summing over all thirteen-rows}
+
+Write $\alpha$ for the common weight omitted on the varying ground of $J$, so total varying weight is $W=z+\alpha$. Counting gives $33\alpha\le13W$ and $\alpha<39/10$. For a thirteen-row $P$ with class weight $u_P$,
+\[
+              W=W_P+x_P+u_P,\qquad u_P<19/10-x_P.
+\]
+If $P,Q$ are disjoint thirteen-rows, test $Q$ on $P$ with the measure of Section~M6. Only copies of $P$ can pay more than half, so $2\le x_Q+u_P$. Interchanging $P,Q$ and adding contradicts the displayed bounds.
+
+Suppose some thirteen-row exists. Write $M$ for total weight of such rows, $u$ for the maximum class weight and $L=W-M$. Every opposite pool now has only rows of size at most twelve, so $x_P\ge20/12$. We have
+\[
+ W\ge29/3+u,\qquad L\le13z-20\alpha=33z-20W<14/3-20u,
+ \qquad M>5+21u .
+\]
+The middle inequality counts deficits from size thirteen.
+
+Multiply the twenty exterior demands of each thirteen-row by its class weight. A paying row $R$ of size $r\le12$ contributes at most $r x_R$ per unit after interchanging the sums. This is at most 24 by the price bounds on nine and five labels, splitting at $r=9,5$. Thus $20M\le24L$, giving $u<1/75$. There are more than $5/u+21>396$ distinct thirteen-rows. By Section~J1 each five-set lies in at most two of them, giving at most $2\binom{33}5/\binom{13}5<369$.
+
+Thus every row has size at most twelve. Restricting and counting as in Section~J11 proves Theorem~S. The interval follows since $33<12(z-3)$ requires $z>23/4$.
+
+\newpage
+\section{N1. Thirty-three covers cost at least six}
+
+\parhead{Theorem T.} Let $J$ index at least thirty-three distinct vertex covers of weight $T$ in a positively weighted graph where every mixed test cover costs at least $T$. Then
+\[
+                         z(J)\ge6.
+\]
+In particular $N_2(T)=32$ for $5\le T<6$ and $N_2(6)=64$. Together with Theorem~E this gives the integer spectrum through $6+4/9$.
+
+\parhead{Proof and scope.} The formal reduction in Theorem~Q and the mathematical arguments of Sections~K--M leave one possibility for $z(J)<6$. Restrict to thirty-three labels. A largest row has size exactly twelve. We exclude it in Sections~N1--N11. The cube bounds in Sections~N6--N7 have Lean proofs. The remaining argument in Sections~K--N is outside Lean.
+
+As in Section~M8 let $\alpha$ be the common omitted weight on the varying ground. Write $\mathcal D(P)$ for the pool of a row $P$ and $u_P$ for its class weight. Counting the total shortfall from size twelve gives
+\[
+ \Delta=\sum_P(12-|P|)u_P=12z-21\alpha,\qquad
+ \alpha<24/7-\Delta/21.
+\]
+The pool consists of the vertices common to the covers indexed by $P$, with the common core of $J$ removed.
+
+Fix any twelve-row $P$. Put $\beta_P=\alpha-u_P$ and $W_P=z(P)+\beta_P$. These are the common omitted weight and total active weight on $P$ since no other row contains it. With $t_P=2-x_P$ and $\delta_P=z(P)-4$, we have
+\[
+ 21\le12x_P,\qquad 0<\delta_P<t_P\le1/4,
+ \qquad W_P<17/4+24/7<31/4.
+\]
+The first inequality charges all exterior labels. The strict lower bound on $\delta_P$ is Section~I18.
+
+\newpage
+\section{N2. Possible traces on twelve labels}
+
+Fix $P$ and write $\delta=\delta_P$. Some trace has size at least five by Sections~M1--M3. Each such trace has its exact complement. Its pool weighs less than $5/4$, so any five or fewer exterior points have a common donor. With six exterior points we need a donor of size at least five and with seven at least six, since $5(5/4)<7$.
+
+If the two disjoint traces so obtained left an exterior point $k$, the larger would have size $s\ge6$. Charge its $s$ points against the other and $k$ with coefficient $s-4$. A donor through $k$ meets the larger trace in at most four, so $2s-4<5s/4$, impossible. Each trace of size at least five has at most one distinct extension to $J$, by Section~J1 applied to $P$ and the two putative extensions as in Section~J9.
+
+\parhead{Seven cannot occur.} Let $H$ be a trace of size seven or eight and $B=P\setminus H$. The local cube on $H$ has active weight $W_H\ge6$. Test the six sides against their opposites. On eight labels distribute one unit uniformly on each side. On seven, use equal halves on the two weight-one words of each zero side and on the two weight-two words of each one side. A side, edge or point can pay at most one in total per unit weight.
+
+Let $h$ be the class weight of $H$ on $P$. Since $W_P=W_H+h+x_P(H)$, we get $h<3/4$. The half measure of Section~J2 gives $2\le x_P(B)+h$, so $z(B)<3$. This rules out $|H|=7$, since five labels cost at least three. We are left with six-six splits and possible eight-traces.
+
+\newpage
+\section{N3. Omitted weight on a six-six split}
+
+Suppose $P=H\cup B$ is a complementary pair of six-traces. Write $z(H)=3+e_H$, $z(B)=3+e_B$ where $0<e_H,e_B\le\delta$. Let $h,b$ be the two class weights on $P$. Testing $B$ on the six points of $H$ gives
+\[
+ 6\le4(1+\delta-e_B)+2h,\qquad h\ge1-2(\delta-e_B)>1/2 .
+\]
+Let $a$ be the largest four-class weight on $H$, zero if absent. There are at most three such classes. In the pool of $B$, only these and the full trace $H$ can hit four points. Hence
+\[
+            6\le3(1+\delta-e_B)+3h+3a.
+\]
+
+If $H$ has a trace of size at least three we claim $\beta_H\ge2-e_H+a$, using $\beta$ for the common active omission weight on any restriction. For a four-trace $F$ attaining $a$ we have $z(F)=2+g$ with $0<g\le e_H$. By the square argument of Sections~M1--M2 the singleton weight on $F$ is $2(z(F)-\beta_F)<4g$, so $\beta_H=\beta_F+a>2-e_H+a$.
+
+Otherwise take a triple $C$ and its opposite $E$ on $H$. Write $z(C)=2+r$, $z(E)=2+s$, $\beta_C=1+d$ and let $c$ be the class weight of $C$ on $H$. Counting gives total pair weight $2d-r$ on $C$. In the pool of $E$ count one per donor, an extra one for pairs and two extra for $C$. Thus
+\[
+ 3\le1+e_H-s+2d-r+2c,\qquad
+ \beta_H=1+d+c\ge2-(e_H-r-s)/2.
+\]
+This proves the claim.
+
+\newpage
+\section{N4. Six points with only singleton and pair traces}
+
+By Section~N3, if $H$ has a trace of size at least three,
+\[
+      \beta_P=\beta_H+h\ge3-\delta+e_B-e_H .
+\]
+Then $B$ also has such a trace. Otherwise $6\beta_B\le2(z(B)+\beta_B)$, hence $\beta_P=\beta_B+b\le5/2+e_B/2+\delta-e_H$, contradicting $2\delta<1/2$. Orienting with $e_H\le e_B$ therefore gives $\beta_P\ge3-\delta$.
+
+\parhead{The exceptional case.} Suppose both sides have only singleton and pair traces. We prove the following obstruction on one such side $H$. Write $e=e_H$. No exterior label $k$ can occur with every point of $H$ in active traces on $H$ of weight strictly exceeding $e$ at each point.
+
+Write $\beta_H=1+\lambda$, let $s_i$ be the singleton weights and $u_{ij}$ the pair weights. By strict exchange $0\le u_{ij}<\lambda$. Testing any realized pair $ij$ at $\ell$ outside it gives $u_{\ell i}+u_{\ell j}\le\lambda$. Counting gives $\sigma=\sum s_i=2+2e-4\lambda$, so $\lambda\le(1+e)/2$.
+
+The graph of positive pairs has no triangle. The sum of the three weighted degrees on a triangle is at most $3\lambda+9\lambda/2$ by the pair tests inside it and from each outside point. But it is at least $3\beta_H-\sigma=1+7\lambda-2e$, a contradiction.
+
+At most two points have degree at most two, since each needs singleton weight at least $1-\lambda$ and $3(1-\lambda)>\sigma$. A vertex of degree at least four would give four independent neighbors of degree at most two. Thus there is a vertex of degree three.
+
+\newpage
+\section{N5. An exterior obstruction to the sparse split}
+
+Its neighbors form an independent three-set $A$. The remaining three points $C$ are independent too, since an edge among them would force each point of $A$ to have degree at most two. The two parts have equal total weighted degree, so each has singleton weight $\sigma/2$.
+
+Suppose now that $y_i>e$ is the weight through $k$ at $i$ in active traces on $H$. Let $y_{ij}$ be the portion on the pair $ij$. For each $j\in C$ choose a witness through $k$ at $j$. Each hits at most one point of $A$, so at least two points $i\in A$ are each missed by at least two chosen witnesses. A witness at $j$ missing $i$ gives a unit test at $i$ excluding both the pair $ij$ and every donor through $k$. Thus
+\[
+ y_i-y_{ij}\le\lambda-u_{ij}.
+\]
+Adding for two such $j$, using $\sum_j y_{ij}\le y_i$ and the nonnegative third difference $\lambda-u_{ij}$, gives $y_i\le2\lambda-1+s_i$. Summing over the two points yields $2e<4\lambda-2+\sigma/2=2\lambda-1+e\le2e$, impossible.
+
+\parhead{Applying the obstruction.} Orient the sparse split so $e_H\le e_B$. If $B$ extends to a row $X$ outside $P$, then $z(X)\ge1+z(B)$ by restricting to $B=X\cap P$. Choose $k$ outside $P,X$ and the possible extension of $H$. Each extension adds at most six of twenty-one labels. For every $i\in H$ the two unit demands at $i,k$ in $\mathcal D(X)$ overlap in weight at least $2-x_X>e_B$. These donors meet $H$ properly by the choice of $k$ and the intersection bound on $P$. This contradicts the obstruction.
+
+\newpage
+\section{N6. An exterior estimate on a cube}
+
+Thus all $b$ copies of $B$ in the exceptional split would be confined to $P$. Choose a disjoint row $Q$ of size at least nine, possible by Section~J5. Take $k$ outside $P,Q$ and the possible extension of $H$. In $\mathcal D(Q)$ let $c$ be the weight carrying all of $H$. This includes copies of $P$ and any donors of trace $H$. They all miss $k$, as do the $b$ copies, so $c+b\le x_Q-1<1$. The six demands on $H$ give $6\le6c+2(x_Q-c-b)<8-6b$, impossible since $b>1/2$. Thus every six-six split gives $\beta_P\ge3-\delta_P$.
+
+\parhead{An exterior estimate in any dimension.} Let $H$ be a full $d$-cube, $d\ge1$, with all sides present and only faces as proper traces. Fix $k$ outside $H$. Write $y_i$ for the weight of rows through $i,k$ active on $H$. Then
+\[
+                   \min_{i\in H} y_i\le z(H)-d .
+\]
+Mark every side realized by a row through $k$. Choose $i$ avoiding the mark on each axis having just one. Put $p$ opposite $i$. Test each neighbor of $p$ against the corresponding side through $p$. If the opposite side is marked, so is this witnessing side by the choice of $i$. Use a witness through $k$ in that case.
+
+The $d$ payments are disjoint as in Section~J4. None can use the weight counted by $y_i$. The only proper face containing $i$ and that target is the opposite side, which would then be marked. All this weight is bought by $p$, giving $d+y_i\le z(H)$.
+
+\footentry{\prf{QuadOutside}{exterior\_bound} for the cube estimate.}
+\newpage
+\section{N7. A full cube forces a large row}
+
+\parhead{Cube size bound.} In any weighted family of sets of cost at most $T$ satisfying the unit condition of Section~23.6, let $P$ be a largest row and $Q$ a disjoint row with $x_Q\le x_P$. Suppose a proper trace $H$ on $P$ is a full $d$-cube as in Section~N6. Then
+\[
+ z(J)<d+3 \quad\Longrightarrow\quad |J|+2^d\le2|P|+|Q|\le3|P|.
+\]
+
+Indeed $z(H)\ge d$ by the exterior estimate and $z(H)\le z(P)-1$ by a drop. Hence
+\[
+             z(H)+x_Q\le z(J)-1<d+2.
+\]
+For any $k\in J\setminus(P\cup Q)$ some row in $\mathcal D(Q)$ contains $H$ and $k$. Otherwise the two demands at $i,k$ in this pool give $y_i\ge2-x_Q$ for every $i\in H$, contradicting Section~N6.
+
+All these rows coincide. If two differ, orient them as $U,V$ with $U\setminus V$ nonempty. Also $V\setminus P$ is nonempty and $P\setminus U$ is nonempty by maximality. The three disjoint tests of Section~J1 give $z(J)\ge z(H)+3$, impossible. Thus $H$ and all the exterior labels fit in a single row. With no exterior labels use $P$ itself. This proves the bound.
+
+\parhead{Application.} For disjoint twelve-rows with $t_P\le t_Q$, an eight-trace on $P$ would be a three-cube by Sections~I7--I8. The bound would give $41\le36$. In fact a largest row with such a cube and $x_Q\le x_P$ needs at least fourteen labels on thirty-three.
+
+More generally take $|J|=2^m+1$, $z(J)<m+1$ and $d=m-2$ for $m\ge3$. Under the same cube and pool hypotheses, $3|P|\ge5\cdot 2^{m-2}+1$. For sixty-five labels this requires at least twenty-seven labels in $P$. Existence of the cube is a separate question.
+
+\footentry{\prf{QuadOutside}{force\_extension}, \prf{QuadGrowth}{exterior\_size, large\_side, eight\_forces\_fourteen}.}
+\newpage
+\section{N8. The twelve-rows are pairwise intersecting}
+
+If a disjoint pair exists, maximize $t_Q$ over twelve-rows with a disjoint twelve-row. For every twelve-row $P$ in $\mathcal D(Q)$, Sections~N6--N7 give only sixes above four on $P$, and $\beta_P\ge3-\delta_P$. Testing $Q$ uniformly on $P$ gives $u_P\ge2-x_Q=t_Q$.
+
+If any six on $P$ extends within $\mathcal D(Q)$, its entire class lies there by uniqueness. A point outside $P,Q$ and this extension demands a unit in addition. Thus $x_Q\ge1+u_P+1-2\delta_P>2-t_Q$ by Section~N3. Consequently every donor in $\mathcal D(Q)$ crossing from $P$ to the exterior has at most four points in $P$.
+
+Let $v$ be the weight of six-rows inside $P$. Then
+\[
+ 12\le4x_Q+8u_P+2v,\qquad
+ v\le\Delta/6,\qquad v+u_P\le x_Q-1.
+\]
+The last inequality tests a point outside both rows. Thus $u_P\ge1/3+t_Q$ and $u_P\ge1/2+t_Q/2-\Delta/24$. Combining with $\alpha\ge3-\delta_P+u_P$ and Section~N1 gives $t_Q>1/7$.
+
+Two distinct twelve-rows $P,R$ in this pool would meet in three or four points. With four, a missed point gives $x_Q\ge1+u_P+u_R>2-t_Q$. With three, they cover the exterior. Every other donor has size at most eight by the crossing bound. Thus
+\[
+ 21\le8x_Q+4(u_P+u_R)\le16+8(\alpha-3)<21 .
+\]
+So $P$ is unique, and $21\le11x_Q+u_P\le22-10t_Q+\alpha-3$ forces $t_Q<1/7$, a contradiction.
+
+\newpage
+\section{N9. A correction for eight-traces}
+
+Fix a twelve-row $P$. By Section~N8 its pool has only donors of size at most eleven. Hence
+\[
+ x_P\ge21/11,\qquad \delta=\delta_P<1/11.
+\]
+Let $A$ be the combined weight of all eight-traces on $P$. We claim
+\[
+                      \beta_P\ge3-\delta+A/2 .
+\]
+If there are none, use Section~N6. For each eight-trace $H_i$ of class weight $h_i$ write $z(H_i)=3+e_i$. The cube bound of Section~N2 gives $\beta_P\ge3-e_i+h_i$ with $e_i\le\delta$, which suffices if there are at most two.
+
+The four-point complements $B_i$ are disjoint by the intersection bound, so at most three occur. If there are three, each $B_i$ is a four-side on either other cube $H_j$, being its intersection with the third cube. Thus $z(B_i)\le2+e_j$. On $B_i$ the square bound of Section~N3 gives $\beta_{B_i}\ge2-e_j$. Each proper trace there has size at most two. Testing $H_i$ on $B_i$ gives its opposite class weight $b_i$ the bound
+\[
+        4\le2(1+\delta-e_i)+2b_i,\qquad b_i\ge1-\delta+e_i .
+\]
+Both other eight-traces contain $B_i$. Therefore
+\[
+       \beta_P\ge2-e_j+b_i+\sum_{\ell\ne i}h_\ell .
+\]
+Sum cyclically with $j=i+1$ modulo three. This gives $\beta_P\ge3-\delta+2A/3$, proving the claim.
+
+\newpage
+\section{N10. The last two extensions}
+
+Choose a row $Q$ of size at least nine disjoint from $P$. Put $K=J\setminus(P\cup Q)$, so $|K|\ge10$. Call a six-trace available if it extends inside $\mathcal D(Q)$. Its whole class is then in this pool.
+
+Suppose none is available. Let $v$ be the weight of six-rows inside $P$. Their contribution to $\Delta$ is separate from that of $\mathcal D(P)$. Thus $\Delta\ge21/11+6v$. Testing $Q$ on $P$ gives
+\[
+ 12\le4x_Q+8u_P+2v+4A,\qquad u_P>1/2-v/4-A/2 .
+\]
+By Sections~N9 and N1 this entails
+\[
+ 7/2-1/11-v/4<\alpha<24/7-1/11-2v/7 ,
+\]
+impossible.
+
+Let $H$ be available, with extension $X$. Its class weight $h$ exceeds $9/11$ by Section~N3. Its opposite $B$ must also be available. Otherwise take $k\in K\setminus X$. The weight $c$ carrying all of $B$ in $\mathcal D(Q)$ misses $k$, since it consists of copies of $P$ and unextended copies of $B$. Hence $c+h<1$ and $6\le6c+4(x_Q-c-h)<10-6h$, impossible.
+
+Let $Y$ extend $B$ in this pool. Then $K\subseteq X\cup Y$ by a demand at any missed point. Say $|X|\ge11$. We have $z(X)<4+1/6$ by counting exterior demands as in Section~N1 for eleven labels or using Section~N9 for twelve. The six-trace $H$ on $X$ has its opposite since its pool weighs below $7/6$ and covers at most six labels outside $H$ with unit demands. Its class thus weighs above $2/3$ by the count of Section~N3.
+
+\newpage
+\section{N11. The jump from thirty-two to sixty-four}
+
+To spell out the last count, put $m=x_X(H)<7/6$. The donors missing at least one of the at most six demands weigh at most $6(m-1)<m$, so the entire complement is a trace. It has size at least five and hence price at least three. If $h'$ is the class weight of $H$ on $X$, testing this complement gives
+\[
+             6\le4\bigl(z(X)-z(X\setminus H)\bigr)+2h'
+                <14/3+2h' .
+\]
+
+By uniqueness of extension, the class counted by $h'$ consists exactly of copies of $P$ and any copies of $H$ itself. Indeed $P$ extends $H$ from $X$, and two distinct extensions are excluded by Section~J1 applied to $X$ and those extensions. Both types belong to $\mathcal D(Q)$ and miss every point of $K$.
+
+Choose a point of $K\setminus Y$, possible since $Y$ adds at most six points to $B$. Its demand in $\mathcal D(Q)$ is disjoint from the class just counted and from the entire class of $B$ on $P$. These two classes are disjoint from each other. Thus
+\[
+                     x_Q>1+2/3+9/11>2 ,
+\]
+contradicting the nine-label bound. This proves Theorem~T.
+
+\parhead{Consequences.} Six disjoint unit edges give sixty-four optimal vertex covers. At most thirty-two can use any fixed endpoint, so any thirty-three of them have no common purchase. The bound on $z(J)$ is sharp. The least price permitting at least $n$ distinct optima is exactly six for every $33\le n\le64$. Thus $b_5=1$. The next unresolved interval is $6+4/9<T<7$. Whether $b_*=1$ in the notation of Theorem~H remains open.
+
+\newpage
 \section{Verification and open questions}
 
-The Lean proofs use the namespace \lean{Flagship.Containers.Routing.Precision}. The table and transition results use its subnamespace \lean{Spectrum}. The Boolean argument of \lean{worst} selects the strict price convention when true.
+Lean covers Theorem~Q and the cube estimates in Sections~N6--N7. The proof of Theorem~T also uses arguments outside Lean. The Lean proofs use the namespace \lean{Flagship.Containers.Routing.Precision}. The table and transition results use its subnamespace \lean{Spectrum}. The Boolean argument of \lean{worst} selects the strict price convention when true.
 
 \parhead{Main statements.} Theorem~A has a fixed-price error estimate in \spfile{Limit}{Spectrum.exponential}. Theorem~B combines the lower inequality in \spfile{PanelLower}{envelope\_lower} with the uniform bound in \spfile{Envelope}{all\_prices}. For Theorem~C see \spfile{UniformSecond}{uniform\_second} at rank $i+1$, \prf{JumpTransition}{Onset.transition} at every rank $r\ge3$ and \spfile{Transition}{transition} at rank three. Theorem~D uses \prf{ConfidenceProduct}{bernoulli} and \prf{ConfidenceSharp}{sharp}.
 
