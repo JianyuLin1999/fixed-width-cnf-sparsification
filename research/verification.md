@@ -37,6 +37,13 @@ python3 research/lookup.py Split.Failure.trace_growth
 python3 research/lookup.py Split.Failure.trace_stop
 python3 research/lookup.py Split.Failure.trace_budget
 python3 research/lookup.py Split.Failure.trace_minimal
+python3 research/lookup.py Split.joint_moment
+python3 research/lookup.py Split.Failure.joint_tally_minimal
+python3 research/lookup.py Split.joint_paid_sub
+python3 research/lookup.py Split.joint_sorted
+python3 research/lookup.py Split.LightPathFree.spectrum
+python3 research/lookup.py Split.Failure.joint_deficit
+python3 research/lookup.py Split.joint_edge
 python3 research/lookup.py Split.optimum_count
 python3 research/lookup.py Split.deficit_of_count
 python3 research/lookup.py Heavy.light_sup
@@ -91,10 +98,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 3,006 | 3,248 |
-| Declarations | 5,891 | 26,310 | 32,201 |
-| Theorems | 3,942 | 20,963 | 24,905 |
-| Selected names | 27 | 7,621 | 7,648 |
+| Modules | 242 | 3,028 | 3,270 |
+| Declarations | 5,891 | 26,421 | 32,312 |
+| Theorems | 3,942 | 21,060 | 25,002 |
+| Selected names | 27 | 7,706 | 7,733 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -111,7 +118,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 30 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 33 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

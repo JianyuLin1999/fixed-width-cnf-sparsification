@@ -16368,6 +16368,66 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_mate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_refs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally_minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally_supported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.labels": [
       "Classical.choice",
       "Quot.sound",
@@ -16619,6 +16679,11 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.two_sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.unpaid_count": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -16999,6 +17064,26 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.has_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_price": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17398,6 +17483,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_proper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.translate": [
       "Classical.choice",
       "Quot.sound",
@@ -17583,6 +17673,41 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.spectrum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.tally": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Many": [
       "Classical.choice",
       "Quot.sound",
@@ -17693,6 +17818,21 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OnGrid.uniformize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free.light": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free.spectrum": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17821,12 +17961,22 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.step": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.active_left": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -18236,6 +18386,26 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchangeFree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchangeFree.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchangeFree.private_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchange_spectrum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.extra": [
       "Classical.choice",
       "Quot.sound",
@@ -18317,6 +18487,21 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.full_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.funded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.funded.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.funded.next": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -18427,6 +18612,111 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.independent_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.jointRefs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_atom_disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_atom_sep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_atom_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_binary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_cube_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_cube_kraft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_edge_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_induct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_omitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_paid_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_sorted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_transfer": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -18581,6 +18871,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_jointRefs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_optimumCovers": [
       "Classical.choice",
       "Quot.sound",
@@ -18668,6 +18963,26 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.optimum_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests.pivot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.paidTrace": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -18777,6 +19092,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.rowPaid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.row_degree_le": [
       "Classical.choice",
       "Quot.sound",
@@ -18822,12 +19142,57 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.slots_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors.spectrum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors.tally": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sorted_implication": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.sparseBoundary": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.split_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.splitsAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.splitsAt.up": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -18967,6 +19332,56 @@
       "Quot.sound",
       "propext"
     ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceKey": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_cover_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_info": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_living": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_sum_fiberwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_sum_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.trace_constant": [
       "Classical.choice",
       "Quot.sound",
@@ -19003,6 +19418,16 @@
       "propext"
     ],
     "Flagship.Containers.Routing.Precision.Spectrum.Split.two_sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid_exchange": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -39095,9 +39520,31 @@
     "IntegerMargin",
     "JoinWires",
     "JoinedRecords",
+    "JointAtom",
+    "JointBinary",
     "JointBook",
+    "JointChain",
     "JointCharge",
+    "JointCover",
+    "JointCube",
+    "JointDeficit",
+    "JointEdge",
+    "JointExchange",
+    "JointFirst",
+    "JointInduct",
+    "JointMass",
+    "JointMoment",
+    "JointOrder",
+    "JointPaid",
+    "JointPool",
+    "JointRefs",
+    "JointReserve",
     "JointSharp",
+    "JointSlots",
+    "JointSorted",
+    "JointSpectrum",
+    "JointTally",
+    "JointTrace",
     "JointTrials",
     "JointTwoIndex",
     "JointTwoTree",
@@ -41262,7 +41709,7 @@
     "lake-manifest.json": "2930745c268f38009ccf0bd8e32b3fe57234434b8699a39929adcfd5586cfbbd",
     "lakefile.toml": "e9d64af37bfa439e9c82b6e4a694567e00af595b434fc7180d2f39cea32b701b",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "research/endpoints.txt": "20f630e6e95b8784f3c74f71bae5bea1b33814f9adbaa0fc029bc5d92d168f1a",
+    "research/endpoints.txt": "9f7e0c6a5410402b220319c71d6eccd64a7096a0a5f14d3aa91a9b6592dfa200",
     "research/verify.py": "bb8eea1b9c7346d86b35b3ed507734b741802ff000e864818085032e141968d8",
     "verify.py": "507905557d5fe432be0351ba6a305857fb2c0712e83ef2da59d80b739bfc0ebf"
   },
@@ -44811,14 +45258,90 @@
     "JoinedRecords": [
       "ShortIndex"
     ],
+    "JointAtom": [
+      "JointMass"
+    ],
+    "JointBinary": [
+      "JointReserve"
+    ],
     "JointBook": [
       "DescriptionBill"
+    ],
+    "JointChain": [
+      "JointAtom"
     ],
     "JointCharge": [
       "AdaptiveFamily"
     ],
+    "JointCover": [
+      "JointExchange"
+    ],
+    "JointCube": [
+      "JointTrace"
+    ],
+    "JointDeficit": [
+      "JointCover",
+      "JointInduct",
+      "JointSorted"
+    ],
+    "JointEdge": [
+      "JointFirst"
+    ],
+    "JointExchange": [
+      "JointChain",
+      "JointPaid"
+    ],
+    "JointFirst": [
+      "JointSpectrum",
+      "JointTally"
+    ],
+    "JointInduct": [
+      "JointMass"
+    ],
+    "JointMass": [
+      "JointTrace",
+      "OmitFiber"
+    ],
+    "JointMoment": [
+      "JointRefs"
+    ],
+    "JointOrder": [
+      "JointMass"
+    ],
+    "JointPaid": [
+      "JointSlots"
+    ],
+    "JointPool": [
+      "JointMass",
+      "JointRefs"
+    ],
+    "JointRefs": [
+      "JointTrace"
+    ],
+    "JointReserve": [
+      "JointOrder"
+    ],
     "JointSharp": [
       "JointTwoIndex"
+    ],
+    "JointSlots": [
+      "JointAtom",
+      "JointCube"
+    ],
+    "JointSorted": [
+      "JointAtom",
+      "JointBinary"
+    ],
+    "JointSpectrum": [
+      "JointDeficit",
+      "OmitSpectrum"
+    ],
+    "JointTally": [
+      "JointMoment",
+      "JointPool"
+    ],
+    "JointTrace": [
+      "OmitStop"
     ],
     "JointTrials": [
       "Chernoff",
@@ -56274,17 +56797,105 @@
       "declarations": 4,
       "theorems": 4
     },
+    "JointAtom": {
+      "declarations": 6,
+      "theorems": 6
+    },
+    "JointBinary": {
+      "declarations": 4,
+      "theorems": 4
+    },
     "JointBook": {
       "declarations": 9,
       "theorems": 9
+    },
+    "JointChain": {
+      "declarations": 5,
+      "theorems": 3
     },
     "JointCharge": {
       "declarations": 12,
       "theorems": 10
     },
+    "JointCover": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "JointCube": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "JointDeficit": {
+      "declarations": 7,
+      "theorems": 6
+    },
+    "JointEdge": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "JointExchange": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "JointFirst": {
+      "declarations": 3,
+      "theorems": 3
+    },
+    "JointInduct": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "JointMass": {
+      "declarations": 4,
+      "theorems": 4
+    },
+    "JointMoment": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "JointOrder": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "JointPaid": {
+      "declarations": 5,
+      "theorems": 3
+    },
+    "JointPool": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "JointRefs": {
+      "declarations": 2,
+      "theorems": 1
+    },
+    "JointReserve": {
+      "declarations": 6,
+      "theorems": 5
+    },
     "JointSharp": {
       "declarations": 1,
       "theorems": 1
+    },
+    "JointSlots": {
+      "declarations": 4,
+      "theorems": 3
+    },
+    "JointSorted": {
+      "declarations": 6,
+      "theorems": 5
+    },
+    "JointSpectrum": {
+      "declarations": 5,
+      "theorems": 5
+    },
+    "JointTally": {
+      "declarations": 9,
+      "theorems": 9
+    },
+    "JointTrace": {
+      "declarations": 9,
+      "theorems": 7
     },
     "JointTrials": {
       "declarations": 54,
@@ -68224,6 +68835,18 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.graph_sub": "SplitWidthGraph",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.half_mass": "OmitStrict",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.high_degree": "OmitHigh",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_common": "JointFirst",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_deficit": "JointDeficit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_drop": "JointInduct",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_mate": "JointEdge",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_minimal": "JointInduct",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_obstruction": "JointDeficit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_product": "JointPool",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_refs": "JointPool",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally": "JointTally",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally_minimal": "JointTally",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally_supported": "JointTally",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.joint_tally_two": "JointTally",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.labels": "SplitWidthFailure",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.largeOpp_bloc": "SplitWidthStructure",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.largeOpp_cost": "SplitWidthStructure",
@@ -68275,6 +68898,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.trace_unit": "OmitUnit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.two_patterns": "OmitValenceLink",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.two_sides": "SplitCapWitness",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.unpaid_count": "JointDeficit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Failure.weighted_out": "SplitCapMass",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family": "SplitFamily",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.above_double": "SplitCapDouble",
@@ -68351,6 +68975,10 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.ground_bound": "SplitDominating",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.half": "SplitGridCosts",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.has_split": "SplitChoice",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_drop": "JointPool",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_first": "JointFirst",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_mass": "JointMass",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.joint_price": "JointMass",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.level_far": "SplitQuarterInteger",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.level_high": "SplitQuarterInteger",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.level_row": "SplitQuarterLower",
@@ -68430,6 +69058,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.three_rows": "SplitThird",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.tight": "SplitTight",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_bound": "SplitTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trace_proper": "JointInduct",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.translate": "SplitPrior",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trim": "SplitFiniteTrim",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Family.trim_cost": "SplitFiniteTrim",
@@ -68467,6 +69096,13 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.IntegerPrior": "SplitGridCut",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Level": "SplitQuarterLevels",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.LevelChecks": "SplitCapReal",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree": "JointChain",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.chain": "JointChain",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.exchange": "JointExchange",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.same": "JointEdge",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.spectrum": "JointSpectrum",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.tally": "JointCover",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.LightPathFree.witness": "JointChain",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Many": "SplitRestrict",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Many.blocks": "SplitRigid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Many.zero": "SplitRigid",
@@ -68490,6 +69126,9 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OnGrid.third": "SplitGridCosts",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OnGrid.total": "SplitGridCosts",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.OnGrid.uniformize": "SplitFiniteClone",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free": "JointChain",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free.light": "JointChain",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.P5Free.spectrum": "JointSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.Prior": "SplitPrior",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.QuarterPrior": "SplitQuarterLevels",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.RealAssertion": "SplitUniversal",
@@ -68515,8 +69154,10 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath": "OmitPath",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.degree": "OmitPath",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.level_count": "OmitDepth",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.part": "JointTrace",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.step": "OmitStop",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.TracePath.sub": "OmitPath",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.active_left": "JointMass",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.adj_up": "OmitStar",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.all_levels": "SplitCapTail",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.anchorNbr": "OmitMapCore",
@@ -68598,6 +69239,10 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.edit_single": "CountBasis",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.edit_whole": "CountBasis",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.exact_time": "SplitEquality",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchangeFree": "JointExchange",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchangeFree.paid": "JointCover",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchangeFree.private_row": "JointExchange",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.exchange_spectrum": "JointSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.extra": "SplitRows",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.extra_add": "SplitRows",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.factor": "SplitFactor",
@@ -68615,6 +69260,9 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.four_vote_mass": "OmitVote",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.freq": "SplitSpreadFreq",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.full_balance": "OmitBalance",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.funded": "JointReserve",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.funded.cost": "JointReserve",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.funded.next": "JointReserve",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.graph_checks_iff": "SplitCapGraph",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.graph_curve": "SplitFour",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.graph_cutoff": "SplitCapGraph",
@@ -68637,6 +69285,27 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.imbalance_swap": "SplitTallFlow",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.incidences": "SplitCount",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.independent_family": "SplitGridIndependent",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.jointRefs": "JointRefs",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_atom_disjoint": "JointAtom",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_atom_sep": "JointAtom",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_atom_unit": "JointAtom",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_binary": "JointBinary",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_count": "JointSpectrum",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_cube": "JointCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_cube_budget": "JointCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_cube_kraft": "JointCube",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_edge": "JointEdge",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_edge_count": "JointEdge",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_exchange": "JointCover",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_induct": "JointInduct",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_moment": "JointMoment",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_omitted": "JointMass",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_paid": "JointPaid",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_paid_sub": "JointPaid",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_pool": "JointPool",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_slots": "JointSlots",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_sorted": "JointSorted",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.joint_transfer": "JointPaid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.jump_at": "SplitCapJump",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.jump_decreases": "SplitCapJump",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.jump_interval": "SplitCapStable",
@@ -68667,6 +69336,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.low_spectrum": "OmitHigh",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_ballot": "OmitVotePair",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_copies": "SplitFiniteClone",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_jointRefs": "JointRefs",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.mem_optimumCovers": "CountLaw",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.minor": "SplitSpreadFreq",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.minor_receivers": "SplitSpreadCount",
@@ -68686,6 +69356,10 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.oppositeSide": "SplitGridSharp",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.optimumCovers": "CountLaw",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.optimum_count": "CountLaw",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests": "JointOrder",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests.pivot": "JointOrder",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.orderedTests.restrict": "JointOrder",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.paidTrace": "JointPaid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pair_fifth": "SplitQuarterBase",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.pair_fresh": "SplitQuarterBase",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.plateau": "SplitGraph",
@@ -68707,6 +69381,7 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.rounded": "SplitAllGrid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.rounded_grid": "SplitAllGrid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.rounded_lo": "SplitAllGrid",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.rowPaid": "JointPaid",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.row_degree_le": "OmitDegree",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.same_interval": "SplitLine",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.scaled": "SplitScalar",
@@ -68716,8 +69391,17 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.single_check_iff": "SplitCapStable",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.skewMass": "SplitCapMass",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.slackWeight": "SplitCapBalance",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.slots": "JointSlots",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.slots_price": "JointSlots",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors": "JointSorted",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors.ordered": "JointSorted",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors.spectrum": "JointSpectrum",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sortedNeighbors.tally": "JointSorted",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.sorted_implication": "JointSorted",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.sparseBoundary": "OmitSpectrum",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.split_mass": "SplitCapBalance",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.splitsAt": "JointOrder",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.splitsAt.up": "JointOrder",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.spreadPrice": "SplitSpreadStep",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.spread_charge": "SplitSpreadSlope",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.spread_chord": "SplitSpreadSlope",
@@ -68745,6 +69429,16 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.tilted": "SplitFiniteBound",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.tilted_drop": "SplitFiniteBound",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.tilted_level": "SplitFiniteCutoff",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceKey": "JointTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts": "JointTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_choose": "JointMoment",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_cover_iff": "JointMoment",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_info": "JointTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_living": "JointTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_sum": "JointTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_sum_fiberwise": "JointTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_sum_le": "JointTrace",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.traceParts_unique": "JointMoment",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.trace_constant": "OmitReach",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.trace_degree": "OmitTraceDegree",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.trace_injOn": "OmitTrace",
@@ -68753,6 +69447,8 @@
     "Flagship.Containers.Routing.Precision.Spectrum.Split.two_degenerate": "OmitPeel",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.two_degenerate_count": "OmitPeel",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.two_sides": "SplitDouble",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid": "JointDeficit",
+    "Flagship.Containers.Routing.Precision.Spectrum.Split.unpaid_exchange": "JointDeficit",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.voteClass": "OmitVotePair",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.voteLayer": "OmitVotePair",
     "Flagship.Containers.Routing.Precision.Spectrum.Split.voteSet": "OmitVotePair",
@@ -73662,9 +74358,31 @@
     "IntegerMargin",
     "JoinWires",
     "JoinedRecords",
+    "JointAtom",
+    "JointBinary",
     "JointBook",
+    "JointChain",
     "JointCharge",
+    "JointCover",
+    "JointCube",
+    "JointDeficit",
+    "JointEdge",
+    "JointExchange",
+    "JointFirst",
+    "JointInduct",
+    "JointMass",
+    "JointMoment",
+    "JointOrder",
+    "JointPaid",
+    "JointPool",
+    "JointRefs",
+    "JointReserve",
     "JointSharp",
+    "JointSlots",
+    "JointSorted",
+    "JointSpectrum",
+    "JointTally",
+    "JointTrace",
     "JointTrials",
     "JointTwoIndex",
     "JointTwoTree",
@@ -76213,6 +76931,28 @@
     "research/lean/confidence/HeavySharp.lean": "0476519122f3b3e282e9848ed48226c3dd363eaaf73d1fa7f805f9b87f0e872c",
     "research/lean/confidence/HeavySmall.lean": "35365a223e5b2bda1e578e1b1cc925537f36df9301b843bab0a7cd2d3e151164",
     "research/lean/confidence/HeavyWindow.lean": "a1b5b65555bbf0ac09e1033c4e5838469c128242cb2f213932843d1a9ac2436b",
+    "research/lean/confidence/JointAtom.lean": "ee0cc8fd768f0d300b7c46e4e2e55d78ba3343ef468adadfcee75128612c7a4a",
+    "research/lean/confidence/JointBinary.lean": "edc18bf78c6ab78f01663252c27c1a139db014f1d870dcf606fe9615d371bf65",
+    "research/lean/confidence/JointChain.lean": "1951afcb0bcb770113f5cda5e05dfe393996c263c8588b7b268351be5755295a",
+    "research/lean/confidence/JointCover.lean": "0f88e7d6a369a340f0e199fcc4be849419493f8551248c0427765dfec297a4c4",
+    "research/lean/confidence/JointCube.lean": "7585925e77875ed9214001cf8bb20f845b2ed647c10b349348757ef5534b3c95",
+    "research/lean/confidence/JointDeficit.lean": "6fc73cc4ba80eeb4730b31c0a06a9986f0619435937be25b369f4e99f82a1f42",
+    "research/lean/confidence/JointEdge.lean": "b8c9e766ad157935e1f211920564b74560a008528fa9a255c948d40c56bf03f2",
+    "research/lean/confidence/JointExchange.lean": "17de3985917b64817715a9c7e742b18440f4fdd24942fe9d11777aec9eff068a",
+    "research/lean/confidence/JointFirst.lean": "1b4d54e7c3139cb06da2cb4085e427774859a6fca1dd35ae2b79a63ed4e4dff9",
+    "research/lean/confidence/JointInduct.lean": "077f49eb8fb0c17fbf6a29572b3cc7a4878b44f6b0ba2028d5b1ded599b1933a",
+    "research/lean/confidence/JointMass.lean": "8191ed673aa4beb993e493684f8cc9fc739ff92f8fa4de334c66138a41ab2089",
+    "research/lean/confidence/JointMoment.lean": "0d04393a27a38b22b2c96d712bc203de9562fea0f57181163847fd4ea78591ec",
+    "research/lean/confidence/JointOrder.lean": "fda60cee2a0c639fde0d32b70fbcfb4beab298680a59376d117e957c37c9a040",
+    "research/lean/confidence/JointPaid.lean": "44e3b7e6a1a996bde87922e442d4f9fde614820478038772665174458182c7e7",
+    "research/lean/confidence/JointPool.lean": "d43386bc4ac42130632fcad1e2abde541bca256fac170ff131d38eba47a2c199",
+    "research/lean/confidence/JointRefs.lean": "544b7d62f7473936747bb50d2d1a3d038978433efe73f9c44e5bd7a7d57ec634",
+    "research/lean/confidence/JointReserve.lean": "b2846e9a585c2f3032d4c33bbca5715e526e24510097f0883508a94d3935242f",
+    "research/lean/confidence/JointSlots.lean": "e0d4eea8f60ab7942d49875cdc4f0c8bda71aeb8981280bacf47daec4dfb3442",
+    "research/lean/confidence/JointSorted.lean": "53ad34101877a9a09832245ccc5e3955eecd05baa56dc851a82f467e6a6b2898",
+    "research/lean/confidence/JointSpectrum.lean": "af7431e052f0952f0e53bbc7b253fffe943d6c22be7f4cc1f2afb726fef5d5ba",
+    "research/lean/confidence/JointTally.lean": "c219ce7dcb6d2d21767c6bb33cf939425c64e676c74b10aaafca46ae8f920437",
+    "research/lean/confidence/JointTrace.lean": "8ca658b580b5516fd14d9b20bcabed5cfc7343a2c1f6fa3083ddb57bb3d18388",
     "research/lean/confidence/JumpAccount.lean": "8b39b5ae2d15684f9c6e104ecf06bbfc2c2b1c8bc280fb640c985a581e1e5780",
     "research/lean/confidence/JumpAverage.lean": "d77e418bf128bf604c45826a31993f74708efb5b921b049c985c237b5c0aa1d8",
     "research/lean/confidence/JumpBalance.lean": "117eea08f2d1a688af5a1ce3064001c36a2cbec39738ca6fc89d171ecf5b3750",

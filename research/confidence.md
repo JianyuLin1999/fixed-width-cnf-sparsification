@@ -82,11 +82,14 @@ The function is nondecreasing and [constant on a right neighborhood](lean/confid
 
 ## Mixed tests and optimal vertex covers
 
-For a graph with minimum test price $T$, how many vertex covers can attain that same price? The unrestricted bound $2^{\lfloor T\rfloor}$ remains open. [Theorem J](../manuscripts/probability/confidence.pdf#page=80) proves it at **every real price** under any of three hypotheses.
+For a graph with minimum test price $T$, how many vertex covers can attain that same price? The unrestricted bound $2^{\lfloor T\rfloor}$ remains open. [Theorem J](../manuscripts/probability/confidence.pdf#page=80) and [Theorem L](../manuscripts/probability/confidence.pdf#page=91) prove it at **every real price** under any one of the following hypotheses.
 
 - The graph is [bipartite](lean/confidence/OmitColor.lean).
 - The graph is [2-degenerate](lean/confidence/OmitPeel.lean), so every nonempty induced subgraph has a vertex of degree at most two.
 - At each vertex, [among its neighbors of ordinary degree at least four](lean/confidence/OmitSpectrum.lean), there are at most three or their total weight is at most two. This includes all graphs of maximum degree three and all graphs of maximum weighted degree two.
+- No symmetric difference of two optimal covers induces a graph containing a five-vertex induced path with both its middle vertex and some endpoint lighter than one. This includes [all graphs with no induced five-vertex path](lean/confidence/JointSpectrum.lean).
+- All paths described in the preceding condition [share an edge](lean/confidence/JointEdge.lean).
+- For nonadjacent vertices with a common neighbor, at least one of the two [neighborhood differences](lean/confidence/JointSorted.lean) weighs less than one.
 
 Singleton edges can be paid for and removed with the vertices they force. Disjoint unit edges with a compulsory vertex for a positive remainder attain the bound in all three classes.
 
@@ -108,7 +111,22 @@ $$
 
 Every $f_v$ is strictly below $1/2$ and [some exceed](lean/confidence/OmitQuarter.lean) $1/4$. Such a vertex has $d(v)\lt2$. A [cut argument](lean/confidence/OmitStar.lean) gives an actual edge with $d(u)\lt2\lt d(v)$ and $f_u+f_v\gt1/2$.
 
-**Successive traces.** In each part choose one of its covers and group all members, by their memberships outside it. [Theorem K](../manuscripts/probability/confidence.pdf#page=88) proves that in a focused failure [twelve rounds](lean/confidence/OmitStop.lean) always separate all labels. A vertex still varying after $r$ rounds has [weighted degree](lean/confidence/OmitPath.lean) at least $r+1$ and [ordinary degree](lean/confidence/OmitGrowth.lean) at least $2^{r+1}+r$ in the original varying graph. For any first part $P$, its [residual price](lean/confidence/OmitBudget.lean) after removing common vertices is at most $2z-w(L)\lt12$, where $z$ is the parent residual price and $L$ is the parent varying set. Each part has [fewer than 3,200 covers](lean/confidence/OmitFiber.lean), or at most 2,048 at the least failing integer level. The [proof](../manuscripts/probability/confidence.pdf#page=90) uses expansion of an independent set. Bounding the **number of parts** and their combined counts remains open.
+**Successive traces.** In each part choose one of its covers and group all members, by their memberships outside it. [Theorem K](../manuscripts/probability/confidence.pdf#page=88) proves that in a focused failure [twelve rounds](lean/confidence/OmitStop.lean) always separate all labels. A vertex still varying after $r$ rounds has [weighted degree](lean/confidence/OmitPath.lean) at least $r+1$ and [ordinary degree](lean/confidence/OmitGrowth.lean) at least $2^{r+1}+r$ in the original varying graph. For any first part $P$, its [residual price](lean/confidence/OmitBudget.lean) after removing common vertices is at most $2z-w(L)\lt12$, where $z$ is the parent residual price and $L$ is the parent varying set. Each part has [fewer than 3,200 covers](lean/confidence/OmitFiber.lean), or at most 2,048 at the least failing integer level. The [proof](../manuscripts/probability/confidence.pdf#page=90) uses expansion of an independent set.
+
+## Summing the trace classes
+
+In a family $J$ remove the common vertices of its covers and let $z(J)$ be the remaining price. Fix a reference $i\in J$. Group the labels according to which vertices outside that cover they select. For the resulting partition $\mathcal P_i(J)$ the [sum in Section G1](../manuscripts/probability/confidence.pdf#page=91) is
+
+$$
+\sum_{P\in\mathcal P_i(J)}2^{\lfloor z(P)\rfloor}
+\le 2^{\lfloor z(J)\rfloor}.
+$$
+
+One such reference in each nonempty subfamily [suffices by induction](lean/confidence/JointInduct.lean). A class can have fewer covers than its capacity, so failure of this stronger inequality alone would leave the spectrum open.
+
+[Section G2](../manuscripts/probability/confidence.pdf#page=92) counts how often the same labels stay together as the reference varies. For a fixed reference, [partial binary words](lean/confidence/JointPaid.lean) give the sum over all classes that can fix separating bits within their budget. One representative per class suffices. The [path condition](lean/confidence/JointCover.lean) guarantees this. A separate [binary decision tree](lean/confidence/JointBinary.lean) proves the sum when tests with intersecting neighborhoods have nested positive sets.
+
+At the least failing level, **every** reference would violate the sum. The classes with no paying representative would contain [at least the excess number of labels](lean/confidence/JointDeficit.lean), and every exchange with those classes would contain the specified path. Whether a suitable reference always exists is open. In the [six-symbol example](../manuscripts/probability/confidence.pdf#page=98), every reference fails both local criteria, yet the sum is $6$ against a budget of $8$. The [nine-cell graph](../manuscripts/probability/confidence.pdf#page=99) separates the path condition from Theorem J. With the price and the number of optimal covers held fixed, changing the weights can change which classes admit the binary encoding.
 
 ## Prices that move with time
 

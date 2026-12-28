@@ -85,7 +85,7 @@ The coefficient is a right-continuous step function. A finite optimization also 
 \[
        \e^{tT} A_r(T,t)\longrightarrow r+\e^{-(r-1)\max(x,0)}.
 \]
-At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Theorem~I bounds edit cost. Theorem~J gives the integer spectrum for several graph classes.
+At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Theorem~I bounds edit cost. Theorems~J and~L give the integer spectrum for several graph classes.
 
 \footentry{\spfile{Limit}{exponential}, \spfile{Envelope}{all\_prices}, \prf{JumpCritical}{critical}, \spfile{UniformSecond}{uniform\_second} and \prf{ConfidenceProduct}{bernoulli}.}
 
@@ -2402,6 +2402,202 @@ This gives the price bound by Section~F9. Use Section~23.9 with $m=11$ and $s=\m
 Choose a failure at the least possible integer level $m$. It can be focused there, since any further reduction would give a smaller failing level. If $m>11$, the estimate at level eleven gives $|P|\le2^{11}$ after removing the common vertices of $P$. If $m\le11$, then $\mass{I_i}\ge1$ by Section~F7 applied to a varying vertex in $C_i$. Such a vertex exists since $L$ contains an edge. Hence $z(P)<m$. The bound at level $m-1$ applies, with $m=0$ already impossible.
 
 \footentry{\prf{OmitReach}{reach, trace\_constant}, \prf{OmitBudget}{trace\_budget}, \prf{SplitCurved}{curved} and \prf{OmitFiber}{trace\_cap, trace\_minimal}.}
+
+\newpage
+\section{G1. Summing the capacities of trace classes}
+
+\parhead{Theorem L.} In the setting of Theorem~J, call a vertex light if its weight is less than one. Mark an induced path on five vertices if its middle vertex and at least one endpoint are light. Then $M\le 2^{\lfloor T\rfloor}$ under any of the following hypotheses.
+\begin{enumerate}\tightlist
+\item For every pair of optimal vertex covers, the graph induced by their symmetric difference contains no marked path. In particular this holds for $P_5$-free graphs.
+\item Some edge belongs to every marked path.
+\item For distinct nonadjacent $u,v$ with a common neighbor, at least one of $N(u)\setminus N(v)$ and $N(v)\setminus N(u)$ has weight below one.
+\end{enumerate}
+Only edges between distinct vertices enter the path condition.
+
+\parhead{The sum.} For a nonempty family $J$ of distinct optimal covers, put $I_i=L(J)\setminus C_i$. Let $\mathcal P_i(J)$ partition $j\in J$ by $I_i\cap I_j$. Write $b(P)=\lfloor z(P)\rfloor$. Consider the inequality
+\[
+             \sum_{P\in\mathcal P_i(J)}2^{b(P)}\le 2^{b(J)}. \qquad (\ast)
+\]
+It suffices to find one such $i$ in each nonempty subfamily. Indeed, for $|J|>1$ the trace at $i$ separates $i$ from every other label by equality of cover weights and positivity. Induction and addition give $|J|\le 2^{b(J)}\le 2^{\lfloor T\rfloor}$.
+
+Cases 1 and 3 give $(\ast)$ at every reference. Case 2 uses a reference chosen in a focused family. The general sum remains open. Failure of $(\ast)$ alone would not disprove the integer spectrum, since a class can have fewer labels than its capacity.
+
+\footentry{\prf{JointTrace}{traceParts, traceParts\_sum}, \prf{JointInduct}{trace\_proper, joint\_induct}, \prf{JointSpectrum}{exchange\_spectrum, P5Free.spectrum, sortedNeighbors.spectrum} and \prf{JointEdge}{joint\_edge}.}
+
+\newpage
+\section{G2. Which references keep the same labels together?}
+
+Write $n=|J|$. For $\varnothing\ne R\subseteq J$ let $B(R)$ consist of references $i\in J$ for which $R$ lies in one trace class. This is equivalent to $L(R)\subseteq C_i$, since the covers in $R$ must agree on $I_i$. Counting pairs $(i,R)$ for $t\ge1$ gives
+\[
+ \sum_{i\in J}\ \sum_{P\in\mathcal P_i(J)}\binom{|P|}{t}
+               =\sum_{\substack{R\subseteq J\\ |R|=t}}|B(R)|.
+\]
+All vertices in $L(R)$ are common to the covers in $B(R)$ and none is common to $J$. If $B(R)$ is nonempty then $z(B(R))\le z(J)-\mass{L(R)}$.
+
+For $|R|\ge2$ we have $\mass{L(R)}\ge z(R)+1$. Indeed, a cover meets $L(R)$ in weight $z(R)$. Take a varying vertex it covers. Replacing its singleton by its edges to omitted neighbors shows that those neighbors weigh at least one. They vary because another cover omits the vertex.
+
+\parhead{At a first failure.} Focus at the least failing level $m$ as in Section~F11. By Section~F5,
+\[
+                  2^{1+b(R)} |B(R)|< n \qquad (|R|\ge2).
+\]
+If $B(R)\ne\varnothing$, then $z(R)+1\le z(J)<m+1$. Thus $t=|R|\le 2^{b(R)}$ by minimality. For every $t\ge2$ it follows that
+\[
+  2^{1+\lceil\log_2 t\rceil}
+   \sum_{i\in J}\ \sum_{P\in\mathcal P_i(J)}\binom{|P|}{t}
+             \le \binom nt(n-1).
+\]
+This controls collisions across references. The capacities in $(\ast)$ depend on the prices inside the classes as well.
+
+\footentry{\prf{JointMoment}{traceParts\_cover\_iff, joint\_moment}, \prf{JointMass}{joint\_mass}, \prf{JointPool}{joint\_product} and \prf{JointTally}{joint\_tally\_minimal}.}
+
+\newpage
+\section{G3. What a class spends}
+
+Fix $i\in J$. Split $L=L(J)$ into $U=I_i$ and $E=L\cap C_i$. For a class $P\in\mathcal P_i(J)$ choose a representative $j\in P$ and put
+\[
+   X_P=U\cap C_j,\qquad A_j=E\setminus C_j,\qquad R_j=L(P)\cap C_j .
+\]
+The set $X_P$ determines the class. Each of $U,A_j$ is independent. They are disjoint, and $X_P\cup A_j$ is the symmetric difference of $C_i,C_j$. All neighbors in $U$ of a vertex of $A_j$ lie in $X_P$.
+
+Section~F8 gives $R_j\subseteq E$. The weights of $E$ and $R_j$ are $z(J)$ and $z(P)$ respectively. In particular
+\[
+               \mass{E\setminus R_j}= z(J)-z(P).
+\]
+For $v\in U$ write $D_v=N(v)\cap E$. Ask whether $v$ belongs to $X_P$.
+\begin{itemize}
+\item If yes, then $\mass{D_v\setminus C_j}\ge1$. The omitted neighbors from Section~G2 are in $E$ because $U$ is independent.
+\item If no, then every cover in $P$ contains $D_v$. In particular $D_v$ is disjoint from $R_j$.
+\end{itemize}
+
+\parhead{Rows.} For $x\in E$ its row is $B_x=N(x)\cap U$. Give each distinct row $B$ one binary coordinate. For $P$ fix that bit precisely when
+\[
+                 \mass{\{x\in E\setminus R_j:B_x=B\}}\ge1.
+\]
+The bit is one if $B\subseteq X_P$ and zero otherwise. The sets on the left are disjoint over $B$. Hence the number $d_P$ of fixed bits satisfies $d_P\le z(J)-z(P)$ and $d_P+b(P)\le b(J)$.
+
+\footentry{\prf{JointMass}{active\_left}, \prf{JointAtom}{joint\_atom\_unit, joint\_atom\_disjoint, joint\_atom\_sep} and \prf{JointSlots}{slots, slots\_price}.}
+
+\newpage
+\section{G4. Separating classes by partial binary words}
+
+Say a representative $j$ pays for $P$ if every $v\in X_P$ belongs to some row $B\subseteq X_P$ whose bit is fixed for $P$. Write $\mathcal G_i$ for the classes admitting such a representative.
+
+\parhead{Packing lemma.} For every reference $i$ we have
+\[
+                     \sum_{P\in\mathcal G_i}2^{b(P)}\le 2^{b(J)} .
+\]
+Choose a paying representative in each of these classes. Take two different classes $P,Q$ and, interchanging them if necessary, take $v\in X_P\setminus X_Q$. Choose a fixed row $B$ covering $v$ for $P$. Every vertex with row $B$ belongs to $D_v$, which is covered throughout $Q$. Thus the entire row class lies outside the reserved set for $Q$. Its weight is at least one, so its bit is fixed for $Q$ as well. This bit is one for $P$ and zero for $Q$.
+
+Complete a partial word by filling the free coordinates arbitrarily. The sets of completions are pairwise disjoint. Under the uniform measure on all binary words, their measures are $2^{-d_P}$. Thus
+\[
+     2^{-b(J)}\sum_{P\in\mathcal G_i}2^{b(P)}
+          \le \sum_{P\in\mathcal G_i}2^{-d_P}\le1.
+\]
+
+\parhead{Why an entire row matters.} The unit in $D_v\setminus C_j$ may be spread among many distinct rows. Selecting one bit per vertex could charge a unit for a vertex of arbitrarily small weight. Section~G5 instead finds a single row class containing a whole unit, possibly by looking at a different vertex of $X_P$.
+
+\footentry{\prf{JointCube}{joint\_cube\_kraft, joint\_cube\_budget}, \prf{JointSlots}{joint\_slots} and \prf{JointPaid}{paidTrace, joint\_transfer, joint\_paid\_sub}.}
+
+\newpage
+\section{G5. A path forced by a missing bit}
+
+Suppose the exchange graph on $X_P\cup A_j$ contains no marked path. We show that $j$ pays for $P$. Fix $v\in X_P$ and put $K(u)=N(u)\cap A_j$ for $u\in X_P$. Each $K(u)$ weighs at least one by Section~G3. If $K(v)$ contains a vertex of weight at least one, its row suffices, since $A_j\subseteq E\setminus R_j$.
+
+Otherwise all vertices in $K(v)$ are light. Among the $p\in X_P$ with $K(p)\subseteq K(v)$ choose one minimizing $|K(p)|$. We claim
+\[
+            K(q)\cap K(p)\ne\varnothing\quad\Longrightarrow\quad
+                         K(p)\subseteq K(q)\qquad(q\in X_P).
+\]
+Indeed, incomparable intersecting sets would give
+\[
+  a\in K(p)\setminus K(q),\quad c\in K(p)\cap K(q),\quad
+  e\in K(q)\setminus K(p).
+\]
+Then $a,p,c,q,e$ is an induced path, since each shore is independent. Both $a$ and $c$ are light. This contradicts the hypothesis. Strict containment in the other direction contradicts the choice of $p$.
+
+Consequently all vertices of $K(p)$ have the same neighbors in $X_P$. They have none in $U\setminus X_P$, and all see $v$. Their common row is contained in $X_P$ and has a fixed bit because $\mass{K(p)}\ge1$. This proves the claim about $j$.
+
+Thus $(\ast)$ holds if each class has even one representative whose exchange graph has no marked path. Case 1 of Theorem~L follows by induction.
+
+\footentry{\prf{JointChain}{LightPathFree.chain, LightPathFree.witness}, \prf{JointExchange}{exchangeFree.private\_row} and \prf{JointCover}{exchangeFree.paid, joint\_exchange}.}
+
+\newpage
+\section{G6. Ordered tests}
+
+Here is a second proof of $(\ast)$ under a different condition. For $v\in U$ let $Y_v$ be the set of classes with $v\in X_P$. Assume that whenever $D_u,D_v$ intersect, either $Y_u\subseteq Y_v$ or $Y_v\subseteq Y_u$.
+
+Choose any representative $j$ for each class $P$. At a node of a binary decision tree let $S$ be the classes still present, $F\subseteq E$ the remaining vertices, and $m$ an integer. Maintain
+\[
+  b(P)+\mass{F\setminus R_j}<m+1 \quad(P\in S),
+  \qquad \mass{(F\cap D_v)\setminus C_j}\ge1
+\]
+where the second inequality applies to each test varying on $S$ and each positive class $P$ there. Initially $F=E$ and $m=b(J)$ work by Section~G3.
+
+If $|S|>1$, choose a varying test $v$ minimizing $|S\cap Y_v|$. Split by its answer, remove $D_v$ from $F$ and decrease $m$ by one. Each class loses at least one unit outside $R_j$. For a negative class this follows since $D_v$ misses $R_j$ and some positive class supplies a unit in $F\cap D_v$.
+
+On the negative branch the removed vertices all belong to $C_j$, so no other test loses omitted neighbors. On the positive branch a test $u$ still varying must have $D_u$ disjoint from $D_v$. Otherwise $S\cap Y_u$ would be a nonempty proper subset of $S\cap Y_v$. The two inequalities persist.
+
+At a leaf $b(P)\le m$, so adding up the two branches at each split proves $(\ast)$. Case 3 ensures the ordering. A positive answer at $v$ and a negative one at $u$ require a unit in $D_v\setminus D_u$. Opposite answers in both directions would violate that case.
+
+\footentry{\prf{JointOrder}{orderedTests.pivot}, \prf{JointReserve}{funded.next, funded.cost}, \prf{JointBinary}{joint\_binary} and \prf{JointSorted}{joint\_sorted, sortedNeighbors.ordered}.}
+
+\newpage
+\section{G7. How many classes must fail to pay?}
+
+Suppose the integer bound fails. Choose a focused family $J$ at the least failing level $m$. For each reference $i$, Section~F11 and $\mass{L(J)}\ge z(J)+1$ give
+\[
+                    z(P)\le z(J)-1<m \qquad(P\in\mathcal P_i(J)).
+\]
+Minimality gives $|P|\le 2^{b(P)}$ for every class. Hence $n>2^{b(J)}$ forces $(\ast)$ to fail for every $i$. In particular the ordering in Section~G6 fails at each reference.
+
+Write $\mathcal B_i=\mathcal P_i(J)\setminus\mathcal G_i$. By the packing lemma and Section~F11,
+\[
+      0<n-2^{b(J)}
+          \le\sum_{P\in\mathcal B_i}|P|\le 2048\,|\mathcal B_i|.
+\]
+For every $P\in\mathcal B_i$ and every $j\in P$, the symmetric difference of $C_i$ and $C_j$ contains a marked path. This follows by contraposition from Section~G5.
+
+\parhead{A common edge.} Suppose every marked path contains the edge $uv$. Take any $i$ and one of the exchanges just found. Both $u$ and $v$ vary in $J$. By Section~F5 fewer than half the labels omit $u$, and fewer than half omit $v$. Choose $k\in J$ covering both. Every cover meets $uv$, so no symmetric difference with $C_k$ contains both endpoints. This contradicts the conclusion at reference $k$ and proves Case 2 of Theorem~L.
+
+The choice of reference matters here. The hypothesis on the common edge need only hold in the graph on the varying vertices of a putative first failure.
+
+\footentry{\prf{JointFirst}{joint\_first, joint\_common}, \prf{JointInduct}{joint\_minimal}, \prf{JointDeficit}{joint\_deficit, unpaid\_count, joint\_obstruction} and \prf{JointEdge}{joint\_mate, joint\_edge\_count}.}
+
+\newpage
+\section{G8. Why the two criteria leave a gap}
+
+Take the fifteen pairs of six symbols. Join disjoint pairs and give each vertex weight $1/3$. The price is $10/3$, with six optimal covers, the complements of the six stars. Here is a direct calculation.
+
+View the unbought vertices as the edges of a graph on the symbols. If it has $k$ edges and $d$ unordered pairs of disjoint edges, the saving over buying every vertex is $(3k-d)/9$. Let $M(r,s)$ maximize $sk-d$ on $r$ symbols. At fixed $k$, minimizing $d$ maximizes the sum of squared degrees. A maximizer has an isolated or a universal vertex. Indeed, if a maximum-degree vertex $v$ misses $u$ and $u$ has a neighbor $z$, replacing $uz$ by $uv$ strictly increases that sum. Thus
+\[
+ M(r,s)=\max\{M(r-1,s),(r-1)s+M(r-1,s-r+3)\}.
+\]
+Each old edge misses $r-3$ edges of an added star. From $M(1,s)=0$ we get $M(6,3)=15$. Five pairwise intersecting pairs must form a star, giving the claimed optima.
+
+Fix the star at symbol $1$ as $U$. Every other star meets it in a different singleton. Thus all classes are singletons and $(\ast)$ reads $6\le8$. The ten rows in $E$ are distinct, each missing the two spokes named by its pair. No bit can be fixed by Section~G3. Any two spokes have common neighbors and incomparable positive sets, so Section~G6 also fails.
+
+Even arbitrary partial words cannot work if one allows at most $\mass{X_P}$ ones and at most three fixed bits. The reference has only zeros. Every other class has $\mass{X_P}=4/3$ and needs its unique one opposite one of these zeros. Two of the five classes must use the same position and would admit a common completion.
+
+\vfill{\footnotesize\color{shade}The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/jointrace.py}{independent finite check} also enumerates all $2^{15}$ unbought sets. This example is outside the Lean proofs of Theorem~L.\par}
+
+\newpage
+\section{G9. Two weightings of the same graph}
+
+Take the nine cells of a $3\times3$ array. Join cells differing in both coordinates. Fix $11/2<T<6$ and give the diagonal cells weight $d=T/2-2$ and all others weight one. Alternatively give every cell weight $c=T/6$. In either case each line (row or column) weighs $T/2$.
+
+\parhead{Price.} Any $k\ge3$ cells induce at least $2(k-3)$ edges. For four cells a full line sees two edges to the fourth. Without a full line every cell has a neighbor. Five cells induce two more edges than the complementary four by regularity. For $k\ge6$, deleting $9-k$ cells removes at most $4(9-k)$ of the eighteen edges.
+
+For uniform weights the saving is at most $ck-2c^2(k-3)\le3c$ for $k\ge3$. For diagonal weights and a set meeting the diagonal it is at most
+\[
+                      k-1+d-2d^2(k-3)\le2+d.
+\]
+Off the diagonal any three cells span an edge, and for $k\ge4$ the edge bound gives saving at most two. Smaller sets are immediate. Thus both prices equal $T$ and the six pure optima are the complements of the lines.
+
+\parhead{Paths and classes.} The graph is 4-regular with a triangle and all weighted degrees above two, outside Theorem~J. It contains the induced path $11,23,12,21,13$, writing $ij$ for cell $(i,j)$. The endpoints and middle of any such path form an independent triple, hence a line. With diagonal weights at most one of the three is light. Theorem~L applies.
+
+With uniform weights take $U$ to be the first row. The other two rows form one class. For either representative the other row is reserved. Each available neighborhood on $U$ occurs once and weighs only $c$, so this class cannot pay. Two cells in $U$ share a neighbor but the corresponding columns give opposite answers. This holds at every reference. The four singleton classes and the two-row class give $4+2^{\lfloor 3c\rfloor}=8\le32$.
+
+\vfill{\footnotesize\color{shade}The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/jointrace.py}{finite check} uses $T=40/7$. The interval argument above is on paper.\par}
 
 \newpage
 \section{Verification and open questions}

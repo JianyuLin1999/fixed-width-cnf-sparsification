@@ -1,0 +1,17 @@
+5 vertices, 34 graph classes, doubled weights (1, 2, 3)
+Systems 8262 no pure optimum 516 multiple pure optima 2132 sorted neighborhoods 7330
+No light path 8217 light paths sharing an edge 45 including multiple paths 0 no common edge 0
+Families 4470 references 10298 tight sums 5790 ordered 10234 all parts paid 10290 neither 0
+Parts 23461 nonsingletons 1676 unpaid 8 representatives 25296 obstructed exchanges 16 partial paid words 497
+Moment identities 10298 positive above order one 621
+6 vertices, 156 graph classes, doubled weights (1, 2)
+Systems 9984 no pure optimum 1655 multiple pure optima 3046 sorted neighborhoods 7477
+No light path 9382 light paths sharing an edge 584 including multiple paths 196 no common edge 18
+Families 11894 references 32768 tight sums 11080 ordered 31794 all parts paid 32604 neither 0
+Parts 88447 nonsingletons 12462 unpaid 164 representatives 103280 obstructed exchanges 354 partial paid words 5290
+Moment identities 32768 positive above order one 4171
+Three arms, light paths 2 sharing edge 0-1, price 3 pure optima 5 family/reference pairs failing both tests 2
+KG(6,2) unbought sets 32768 maximum gain in ninths 15 stars 6 references failing both criteria 6
+Array diagonal price 40/7 optima 6 marked paths 0 full-family references failing both criteria 0
+Array uniform price 40/7 optima 6 marked paths 36 full-family references failing both criteria 6
+PASS

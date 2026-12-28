@@ -16,6 +16,7 @@ tests = (
     "confidence",
     "spectrum",
     "omit",
+    "jointrace",
     "erasure",
     "delay",
     "correction",

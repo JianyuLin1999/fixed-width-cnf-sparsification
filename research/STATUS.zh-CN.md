@@ -303,11 +303,14 @@ $$
 
 [证明](../manuscripts/probability/domination.pdf#page=17)先研究满足单位条件的一般集合族。若删去某个子族的公共部分能省下 $j$ 个单位的费用，且该子族保留了至少 $2^{-j}$ 比例的标签，就能把反例降到更低一层。对无法再降层的反例，比较不同遗漏频率的点所需的总权重，可证层数至多为 $137$。对图还要证明[删除公共部分保留最优性](lean/confidence/SplitWidthGraph.lean)。一般集合族的命题蕴含图的猜想，反向推论尚不清楚。
 
-**哪些图在所有实数费用下都满足整数谱上界。** 在一张正权图里，设单点和边可以混合买入，最低费用为 $T$。[定理 J](../manuscripts/probability/confidence.pdf#page=80) 证明，以下任一条件都保证费用恰为 $T$ 的点覆盖至多有 $2^{\lfloor T\rfloor}$ 个。
+**哪些图在所有实数费用下都满足整数谱上界。** 在一张正权图里，设单点和边可以混合买入，最低费用为 $T$。[定理 J](../manuscripts/probability/confidence.pdf#page=80) 和[定理 L](../manuscripts/probability/confidence.pdf#page=91) 证明，以下任一条件都保证费用恰为 $T$ 的点覆盖至多有 $2^{\lfloor T\rfloor}$ 个。
 
 - 图是[二分图](lean/confidence/OmitColor.lean)。
 - 每个非空诱导子图都有度数至多为二的顶点，即图是[二退化图](lean/confidence/OmitPeel.lean)。
 - 对每个顶点，只看它那些度数至少为四的邻点。这些邻点[至多有三个，或者总权重不超过二](lean/confidence/OmitSpectrum.lean)。这包括最大度至多为三的图，也包括最大加权度至多为二的图。
+- 任意两个最优点覆盖的对称差中，都找不到中点和至少一个端点的权重同时小于一的五点诱导路径。特别地，[不含五点诱导路径的图](lean/confidence/JointSpectrum.lean) 都满足上界。
+- 全图中上述带权路径都[经过同一条边](lean/confidence/JointEdge.lean)。
+- 两个不相邻的点若有公共邻点，则至少有一方的[独有邻点](lean/confidence/JointSorted.lean)总权重小于一。
 
 若有单点边，先买下它们强制选取的顶点，再检查剩余图。若干互不相交的单位边加上一个承担正余数的必选点就能达到上界。
 
@@ -315,7 +318,21 @@ $$
 
 **反例还要满足什么条件。** 对无法再降层的假想反例，每轮在各组内任选一个点覆盖作参照，按参照覆盖以外各点的选取情况继续分组。[定理 K](../manuscripts/probability/confidence.pdf#page=88) 证明，[至多十二轮](lean/confidence/OmitStop.lean)就能把所有覆盖两两分开。若经过 $r$ 轮仍有某个点在组内时选时不选，它在最初可变点诱导的图中至少有 $2^{r+1}+r$ 个[邻点](lean/confidence/OmitGrowth.lean)。
 
-对第一轮的任一组，扣掉组内所有覆盖共同选取的点后，[剩余费用](lean/confidence/OmitBudget.lean)严格小于 $12$。因此[每组至多有 3,199 个覆盖](lean/confidence/OmitFiber.lean)。在首次出现反例的整数层上，[每组至多有 2,048 个](../manuscripts/probability/confidence.pdf#page=90)。这些界限制了单个组的大小，还需控制所有组的总数及其合计容量。
+对第一轮的任一组，扣掉组内所有覆盖共同选取的点后，[剩余费用](lean/confidence/OmitBudget.lean)严格小于 $12$。因此[每组至多有 3,199 个覆盖](lean/confidence/OmitFiber.lean)。在首次出现反例的整数层上，[每组至多有 2,048 个](../manuscripts/probability/confidence.pdf#page=90)。
+
+**各组的容量能否直接相加。** 记 $z(J)$ 为扣掉公共部分后族 $J$ 的剩余费用，用 $\mathcal{P}_{i}(J)$ 表示以 $i$ 作参照的分组。若每个非空子族都能选到一个参照，使得
+
+$$
+\sum_{P\in\mathcal P_i(J)}2^{\lfloor z(P)\rfloor}\le 2^{\lfloor z(J)\rfloor},
+$$
+
+那么[按覆盖个数归纳](lean/confidence/JointInduct.lean)就能证明完整整数谱。某组可能用不完容量，即使某个参照的求和超标，也不能据此推翻整数谱。
+
+[附录 G2](../manuscripts/probability/confidence.pdf#page=92) 对全部参照一起计数，给出任意 $t$ 个覆盖落在同一组的次数之和。固定参照后，可以把每组写成[只指定部分位的二进制串](lean/confidence/JointPaid.lean)。不同组只要有一位取值相反，补全后的集合就互不相交。每组只需一个代表满足[带权路径条件](lean/confidence/JointCover.lean)，就能用这个方法证明求和界。当共用邻点的测试所对应的肯定回答集合彼此包含时，还可以用[二叉树](lean/confidence/JointBinary.lean)逐次划分。
+
+一般情形仍未解决。若存在最小层反例，每个参照都必须违反求和界。[无法按上述规则编码的组](lean/confidence/JointDeficit.lean)合计至少包含 $|J|-2^{\lfloor z(J)\rfloor}$ 个覆盖，且组内每个覆盖与参照的对称差中都有上述带权路径。[附录 G8](../manuscripts/probability/confidence.pdf#page=98) 给出一个六符号例子，六个参照都无法通过这两种局部判据，但容量总和仍为 $6$，小于上界 $8$。
+
+[附录 G9](../manuscripts/probability/confidence.pdf#page=99) 把九个点排成方阵，行和列都不同的两个点之间连边。费用同为 $40/7$，最优点覆盖同为六个。若对角线上的点权重为 $6/7$，其余点权重为一，定理 J 的三个条件都不满足，定理 L 可以证明上界。若所有点权重都取 $20/21$，每个参照都恰有一组无法按上述方法编码。
 
 **从最优点覆盖数推断图的结构。** 在同一张正权图中，设最小测试费用至少为 $T$，权重正好为 $T$ 的点覆盖有 $n$ 个。用 $\rho$ 表示把图改成若干完全二部图与孤立点所需的[最小编辑代价](rank-two.md#near-equality)，其中也计入两侧权重偏离一的代价。[定理 I](../manuscripts/probability/confidence.pdf#page=75) 给出
 
