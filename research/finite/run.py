@@ -18,6 +18,7 @@ tests = (
     "omit",
     "jointrace",
     "traceslack",
+    "seventeen",
     "erasure",
     "delay",
     "correction",

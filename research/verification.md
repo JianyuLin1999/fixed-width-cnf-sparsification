@@ -58,7 +58,12 @@ python3 research/lookup.py Split.trace_six_tally
 python3 research/lookup.py Split.trace_delete
 python3 research/lookup.py Split.trace_small_cover
 python3 research/lookup.py Split.ClawFree.spectrum
-python3 research/lookup.py Split.rareRows.five
+python3 research/lookup.py Split.seventeen_residual
+python3 research/lookup.py Spectrum.threshold_five
+python3 research/lookup.py Split.thirty_three_residual
+python3 research/lookup.py Spectrum.graph_floor_eleven_halves
+python3 research/lookup.py Split.first_excess_five
+python3 research/lookup.py Split.rareRows.eleven
 python3 research/lookup.py Split.rareRows.two
 python3 research/lookup.py Split.rareRows.tally
 python3 research/lookup.py Split.optimum_count
@@ -115,10 +120,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 3,061 | 3,303 |
-| Declarations | 5,891 | 26,647 | 32,538 |
-| Theorems | 3,942 | 21,267 | 25,209 |
-| Selected names | 27 | 7,849 | 7,876 |
+| Modules | 242 | 3,143 | 3,385 |
+| Declarations | 5,891 | 27,350 | 33,241 |
+| Theorems | 3,942 | 21,874 | 25,816 |
+| Selected names | 27 | 8,152 | 8,179 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -135,7 +140,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 34 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 35 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

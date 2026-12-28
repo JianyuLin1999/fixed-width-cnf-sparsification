@@ -1,0 +1,73 @@
+import SeventeenSpectrum
+
+/-!
+# The total weight of proper subtraces of an eight-trace
+-/
+namespace Flagship.Containers.Routing.Precision.Spectrum.Split
+open Finset Function Fragments Profile Pivotal Real
+open scoped Classical
+noncomputable section
+universe u v
+variable {V : Type u} [DecidableEq V] {I : Type v}
+variable {H : Graph V} {W U X Y : Finset V} {w : V → ℝ} {T : ℝ}
+variable {f : I → Finset V} {J Q P A B : Finset I} {i j k : I}
+
+/-- A donor of size at least five opposite Q has a pool of weight below
+three halves. Every trace strictly inside Q belongs to that pool, but
+can supply at most four of its eight demands. -/
+theorem Family.thirty_pure (a : Family W w f T)
+    (hw : ∀ v, 0 < w v) (hr : ranked H W 2) (hc : Costly H w T)
+    (ho : ∀ i, Pure H W w T (f i))
+    (hp : 14 ≤ P.card) (hz : left W w f T P < 9/2)
+    (hq : RowAt f P Q) (he : Q.card = 8)
+    (hv : ∀ R, RowAt f Q R → R.card ≤ 4) :
+    mass w ((living W f P).filter fun v => omissions f P v ⊂ Q) < 1 := by
+  have low (R) (hR : RowAt f P R) (h₁ : 5 ≤ R.card) : extra W w f P R < 3/2 := by
+    have h₂ : 3 ≤ left W w f T R := by
+      by_contra! hl
+      have := (a.count_restriction hw hr hc ho R).trans (at_most_four (a.remaining hR.ne) hl)
+      omega
+    linarith only [h₂,hz,left_drop (W:=W) (w:=w) (T:=T) hR (le_refl _)]
+  obtain ⟨S,hs,hd,hc'⟩ : ∃ S, RowAt f P S ∧ Disjoint Q S ∧ 5 ≤ S.card := by
+    by_contra! hn
+    have h₁ := a.cover hq (b:=4) (by
+      intro S hs hd
+      exact_mod_cast (show S.card ≤ 4 from Nat.le_of_lt_succ (hn S hs hd)))
+    have h₂ : (14:ℝ) ≤ P.card := by exact_mod_cast hp
+    rw [he] at h₁
+    push_cast at h₁
+    linarith only [h₁,h₂,low Q hq (by omega)]
+  let D := pool W f P S
+  have hsub : (living W f P).filter (fun v => omissions f P v ⊂ Q) ⊆
+      D.filter (fun v => omissions f P v ⊂ Q) := by
+    intro v hv
+    obtain ⟨hv,ht⟩ := mem_filter.mp hv
+    obtain ⟨hw,hr⟩ := mem_filter.mp hv
+    have h := hs.in_pool (W:=W) hr (hd.symm.mono_right ht.1)
+    exact mem_filter.mpr ⟨h (mem_filter.mpr ⟨hw,rfl⟩),ht⟩
+  have hh : (Q.card:ℝ) + 4 * mass w (D.filter fun v => omissions f P v ⊂ Q) ≤
+      8 * mass w D := by
+    refine (add_le_add (a.count hs hq.sub.1 hd.symm) (le_refl _)).trans ?_
+    rw [mass,mass,sum_filter,mul_sum,mul_sum,←sum_add_distrib]
+    refine sum_le_sum fun v h => ?_
+    have hw := a.pos v
+    split
+    next ht =>
+      have hr := (hs.neighbor h).1
+      have hq' : RowAt f Q (omissions f P v) := by
+        refine ⟨ht,hr.ne,v,?_⟩
+        rw [omissions_inside hq.sub.1,inter_eq_right.mpr ht.1]
+      have hc : ((omissions f P v).card:ℝ) ≤ 4 := by exact_mod_cast hv _ hq'
+      rw [inter_eq_right.mpr ht.1]
+      linarith only [mul_le_mul_of_nonneg_left hc hw]
+    next =>
+      have hc : ((Q ∩ omissions f P v).card:ℝ) ≤ 8 := by
+        exact_mod_cast (card_le_card (show Q ∩ omissions f P v ⊆ Q from inter_subset_left)).trans_eq he
+      linarith only [mul_le_mul_of_nonneg_left hc hw]
+  rw [he] at hh
+  push_cast at hh
+  have hl : mass w D < 3/2 := low S hs hc'
+  linarith only [hh,hl,a.mono hsub]
+
+end
+end Flagship.Containers.Routing.Precision.Spectrum.Split

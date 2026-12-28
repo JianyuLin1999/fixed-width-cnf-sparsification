@@ -29,7 +29,7 @@ The maximum defining $N_r(T)$ is [finite](lean/confidence/SpectrumIndex.lean) an
 | --- | --- |
 | $0\le T\lt1$ | [One](lean/confidence/SpectrumCount.lean) at every rank |
 | $T=1$ | $r$ by the [unit-price theorem](lean/confidence/SpectrumProduct.lean) |
-| $r=2$, $0\le T\le4$ | $2^{\lfloor T\rfloor}$ by the [nine-cover bound](lean/confidence/NineIndex.lean) |
+| $r=2$, $0\le T\le11/2$ | $2^{\lfloor T\rfloor}$ by the [thirty-three-cover bound](lean/confidence/ThirtyThreeSpectrum.lean) |
 | $r=2$, $T=m+s$, $m$ a nonnegative integer and $0\le s\le 4/9$ | $2^m$ by the [uniform interval theorem](lean/confidence/SplitFour.lean) |
 | $r\ge2$, $1\le T\lt r/(r-1)$ | $r$ by the [first plateau theorem](lean/confidence/JumpThreshold.lean) |
 | $r\ge3$, $T=r/(r-1)$ and a right neighborhood | $r+1$ by the [star theorem](lean/confidence/JumpValue.lean) |
@@ -43,7 +43,13 @@ $$
 N_2(m+s)\le 2^m\min\left(G(s),\max\left(1,\tfrac52 2^{s-3/2}\right)\right),\qquad G(s)=\max\left(1+\tfrac{s}{2},\tfrac{15}{16}+\tfrac{5s}{8}\right).
 $$
 
-The exact value is $2^m$ for $s\le 4/9$. A disjoint union of $m$ unit edges with a compulsory vertex of weight $s$ when $s\gt0$ attains it. For $m\ge4$ and $4/9\lt s\lt1$ the general formula remains open.
+The exact value is $2^m$ for $s\le 4/9$. A disjoint union of $m$ unit edges with a compulsory vertex of weight $s$ when $s\gt0$ attains it. The formula remains open in general for $m=5$ and $1/2\lt s\lt1$, and for $m\ge6$ and $4/9\lt s\lt1$.
+
+**The jump from sixteen to thirty-two.** In a positively weighted graph where every mixed test cover costs at least $T$, take any seventeen distinct vertex covers of weight $T$. Remove the vertices common to all seventeen. [Theorem O](../manuscripts/probability/confidence.pdf#page=112) proves that each remaining cover still costs at least five. Five disjoint unit edges attain the bound. Thus $N_2(T)=16$ for $4\le T\lt5$ and $N_2(5)=32$. The [least price](lean/confidence/SeventeenSpectrum.lean) permitting $n$ optima is five for every $17\le n\le32$.
+
+To see why the covers must be tested together, label each vertex by the covers omitting it. Below price five, the largest such label set on a varying vertex would have size [six](lean/confidence/SeventeenSix.lean), [seven](lean/confidence/SeventeenSeven.lean) or [eight](lean/confidence/SeventeenEight.lean). Restrict the labels to this set. The possible intersections are tightly constrained. The [outside labels](lean/confidence/SeventeenCommon.lean) impose simultaneous demands on the same vertices, excluding all three cases regardless of the spare capacity of the trace classes.
+
+**Thirty-three covers.** [Theorem P](../manuscripts/probability/confidence.pdf#page=129) gives the strict lower bound $z(J)\gt11/2$ for the residual price of thirty-three optima. If the bound failed, two disjoint omission sets would have [at least fourteen and twelve labels](lean/confidence/ThirtyThreePair.lean). In the pool of the second set, [any three outside labels](lean/confidence/ThirtyThreeTrace.lean) must occur together on a donor. This forces the same [impossible corner](lean/confidence/ThirtyThreeCorner.lean) in an eight-label restriction of the first set. The first open interval is $11/2\lt T\lt6$, where the question is whether thirty-three optima can coexist.
 
 [Theorem E](../manuscripts/probability/confidence.pdf#page=32) uses only a [condition on sets](lean/confidence/SplitFamily.lean). Label the covers. For a vertex, let $P$ consist of the labels omitting it. If an outside label exists and $P$ is nonempty, that outside cover must omit weight at least one from the intersection of the covers labeled by $P$. Use two disjoint omission sets with [largest total size](lean/confidence/SplitMatch.lean). Either they partition the labels or an [outside label](lean/confidence/SplitLoss.lean) forces a loss on both sides. A [piecewise linear bound](lean/confidence/SplitCurved.lean) controls the count just below an integer. For two low-cost rows, [following the outside label](lean/confidence/SplitThird.lean) can force a third charge. Three rows with cyclic differences force three [disjoint sets of witnesses](lean/confidence/SplitCyclic.lean), even if the third intersection does not shrink.
 
@@ -56,7 +62,7 @@ $$
 
 Thus an [extremizer](lean/confidence/SplitCapTail.lean) at $137+s$ with $m-137$ additional disjoint unit edges suffices. For the upper bound, assume the count more than doubles. If a subfamily of covers saves $j$ units after deletion of its common intersection, add $j-1$ unit edges to the residual graph. Comparing with the count one level below shows that such a subfamily contains strictly less than a $2^{-j}$ fraction of all the covers. The [cutoff](domination.md#one-cutoff-for-real-weights) rules this out above level $137$. See the [graph proof](lean/confidence/SplitCapDouble.lean).
 
-Let $b_m$ be the distance from $m$ to the first price with more than $2^m$ optimal vertex covers. One disjoint edge gives $b_{m+1}\le b_m$. The distances [stabilize](lean/confidence/SplitCapStable.lean) at $b_{137}\in(4/9,1]$. Consequently the formula $N_2(T)=2^{\lfloor T\rfloor}$ for every real $T\ge0$ is equivalent to the single equality
+Let $b_m$ be the distance from $m$ to the first price with more than $2^m$ optimal vertex covers. We have $b_4=1$ and $b_5\gt1/2$ by the [two residual bounds](lean/confidence/ThirtyThreeSpectrum.lean). One disjoint edge gives $b_{m+1}\le b_m$. The distances [stabilize](lean/confidence/SplitCapStable.lean) at $b_{137}\in(4/9,1]$. Consequently the formula $N_2(T)=2^{\lfloor T\rfloor}$ for every real $T\ge0$ is equivalent to the single equality
 
 $$
 \min\lbrace T:N_2(T)\ge 2^{137}+1\rbrace=138.
@@ -129,7 +135,7 @@ One such reference in each nonempty subfamily [suffices by induction](lean/confi
 
 [Section G2](../manuscripts/probability/confidence.pdf#page=92) counts how often the same labels stay together as the reference varies. For a fixed reference, [partial binary words](lean/confidence/JointPaid.lean) give the sum over all classes that can fix separating bits within their budget. One representative per class suffices. The [path condition](lean/confidence/JointCover.lean) guarantees this. A separate [binary decision tree](lean/confidence/JointBinary.lean) proves the sum when tests with intersecting neighborhoods have nested positive sets.
 
-**When the sum holds.** Suppose each varying vertex is omitted by at most $r$ covers in $J$, with $n=|J|$. [Theorem N](../manuscripts/probability/confidence.pdf#page=109) proves the count $n\le2^{\lfloor z(J)\rfloor}$ for $r\le5$. It proves the capacity sum at every reference for [multiplicity at most two](lean/confidence/TraceRareTwo.lean), or when [an integer](lean/confidence/TraceRare.lean) $q\ge3$ satisfies $qr\le n\le2^q+3$ with $r\gt0$. The multiplicity-two case covers all subfamilies in the [six-symbol](../manuscripts/probability/confidence.pdf#page=98) and [nine-cell](../manuscripts/probability/confidence.pdf#page=99) examples.
+**When the sum holds.** Suppose each varying vertex is omitted by at most $r$ covers in $J$, with $n=|J|$. [Section I17](../manuscripts/probability/confidence.pdf#page=128) proves the count $n\le2^{\lfloor z(J)\rfloor}$ for $r\le11$. [Theorem N](../manuscripts/probability/confidence.pdf#page=109) proves the capacity sum at every reference for [multiplicity at most two](lean/confidence/TraceRareTwo.lean), or when [an integer](lean/confidence/TraceRare.lean) $q\ge3$ satisfies $qr\le n\le2^q+3$ with $r\gt0$. The multiplicity-two case covers all subfamilies in the [six-symbol](../manuscripts/probability/confidence.pdf#page=98) and [nine-cell](../manuscripts/probability/confidence.pdf#page=99) examples.
 
 ## Purchase overlap and spare capacity
 

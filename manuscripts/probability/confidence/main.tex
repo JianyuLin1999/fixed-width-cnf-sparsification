@@ -85,7 +85,7 @@ The coefficient is a right-continuous step function. A finite optimization also 
 \[
        \e^{tT} A_r(T,t)\longrightarrow r+\e^{-(r-1)\max(x,0)}.
 \]
-At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Theorem~I bounds edit cost. Theorems~J and~L give the integer spectrum for several graph classes.
+At rank two, $N_2(m+s)=2^m$ for every integer $m\ge0$ and $0\le s\le4/9$. Theorem~H gives $N_2(T+1)=2N_2(T)$ for all $T\ge137$. Theorems~O and~P give $N_2(T)=2^{\lfloor T\rfloor}$ for $0\le T\le11/2$.
 
 \footentry{\spfile{Limit}{exponential}, \spfile{Envelope}{all\_prices}, \prf{JumpCritical}{critical}, \spfile{UniformSecond}{uniform\_second} and \prf{ConfidenceProduct}{bernoulli}.}
 
@@ -2854,6 +2854,364 @@ This gives $k-(4/15)d\le6$, and increasing $c$ preserves it. Six pairwise inters
 At $c=1/4$, the recurrence gives $M(7,4)=25$. The mixed price is $21/4-25/16=59/16$, below the least vertex cover weight $15/4$. The same meeting property and the same unit lower bounds across the exchanges still hold for the stars. Neither example is a violation of the integer spectrum.
 
 \vfill{\footnotesize\color{shade}The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/traceslack.py}{finite check} enumerates all $2^{21}$ unbought sets. The example and the recurrence calculation are outside Lean.\par}
+
+\newpage
+\section{I1. Seventeen optimal vertex covers}
+
+\parhead{Theorem O.} Let $J$ index at least seventeen distinct vertex covers of weight $T$ in a positively weighted graph in which every mixed test cover costs at least $T$. With the notation of Section~23.6,
+\[
+ z(J)=T-\mass{D(J)}\ge 5 .
+\]
+Thus $N_2(T)=16$ for $4\le T<5$, and $N_2(5)=32$. Five disjoint unit edges attain the bound on $z(J)$. In the notation of Theorem~H we have $b_4=1$. Section~I17 gives the remaining consequences.
+
+\parhead{Proof.} Since $z$ increases under inclusion, restrict to seventeen labels. Assume $z=z(J)<5$. Start at level four in Section~F5. The level cannot drop below four, by the integer bound through price four in Section~22. Thus all seventeen labels remain and $J$ is focused.
+
+Each varying vertex $v$ defines a row $P_v=\{i\in J:v\notin C_i\}$. For a row $P$ write $x_P=z-z(P)$. The pool of $P$ consists of the varying vertices whose rows avoid $P$. It has weight $x_P$. By Section~23.6 each label outside $P$ occurs in rows of pool vertices of total weight at least one. Call this a unit demand. We may weight these demands arbitrarily and add them. This rule holds on every restriction, where a row becomes its trace on the new label set if that trace is nonempty and proper.
+
+Every row has size at most eight. Two distinct rows meet in at most four labels, by two successive unit drops on restricting first to the larger row and then to the intersection, if nonempty. Some row has size at least six by Section~H10. We need no assumption on spare capacity in Section~H6.
+
+\footentry{\prf{SeventeenSpectrum}{focus\_seventeen, seventeen\_residual}, \prf{SeventeenRows}{four\_inter, row\_test}.}
+
+\newpage
+\section{I2. Strict inequalities on restrictions}
+
+The two sides of every exchange have equal weight strictly above one. Each vertex sees at least one unit across the exchange. At equality the sides form a complete bipartite graph, excluded in Section~H1. We deduce
+\[
+ |R|\ge3\ \Longrightarrow\ z(R)>2,\qquad
+ |R|\ge6\ \Longrightarrow\ z(R)>3.
+\]
+Indeed, with singleton traces only, the omitted sets on the varying ground are disjoint with equal weight $\alpha>1$, so $z(R)=(|R|-1)\alpha$. Otherwise a trace of size at least two costs one drop and retains price above one. This proves the first assertion. For the second, a trace of size at least three now suffices. If the largest trace has size two, its pool must cover at least four other labels and therefore costs at least two.
+
+For any row $Q$ of size at least six put
+\[
+ x_Q=z-z(Q),\quad \delta_Q=z(Q)-3,\quad t_Q=2-x_Q .
+\]
+Thus $0<\delta_Q<t_Q$. A vertex is active on $Q$ when its trace $S$ is nonempty and proper. Its row may also contain labels outside $Q$. We call a row with trace $S$ and at least one such label an extension of $S$. By Section~I1 all active traces have size at most four. The pool inside $Q$ of a trace $S$ consists of active vertices with traces disjoint from $S$. For $|S|\ge3$ its weight is
+\[
+                      z(Q)-z(S)<1+\delta_Q .
+\]
+All vertices with rows contained in any fixed set of at most eight labels weigh less than one in total, counting only vertices varying on $J$. Indeed at least nine other labels buy all of them, so the claim follows by focusing.
+
+If $z(Q)<7/2$, two distinct four-traces meet in at most two points. A larger intersection would retain price above two after two drops. Likewise a three-trace cannot lie in a four-trace.
+
+\footentry{\prf{SeventeenStrict}{three\_strict, six\_separated}, \prf{SeventeenCommon}{short\_union}.}
+
+\newpage
+\section{I3. What a row can add outside its trace}
+
+For $k\notin Q$ let $Y_k$ consist of the vertices active on $Q$ whose rows contain $k$. Call a trace active at $k$ if it occurs in $Y_k$.
+
+\parhead{One extension.} Suppose a row with proper trace $S$ carries a label $\ell$ outside $Q$ and misses $k\notin Q$. Test it at $k$. Donors with rows disjoint from $Q$ have weight at most $x_Q-1$, since their rows also omit $\ell$ and the pool of $Q$ has a unit demand at $\ell$. Hence at least $t_Q$ comes from $Y_k$ with traces disjoint from $S$.
+
+If $S$ were also active at $k$, test this second witness at a point of $Q\setminus S$. This requires one unit avoiding $k$ in the same inner pool (use the global row as witness). For $|S|\ge3$ the total would exceed $1+\delta_Q$. Thus every such trace has at most one extension. Indeed two different sets of additional labels differ in some $k$.
+
+\parhead{When does $Y_k$ cover $Q$?} Let $P$ be a disjoint row of size at least five. We have $z(P)\ge3$ by the five-cover bound, so $x_P<2$. For every $k\notin P\cup Q$, each $i\in Q$ is in traces of $Y_k$ of weight at least $2-x_P$. To see this, the unit demands at $k,i$ in the pool of $P$ overlap by at least this much. No row through $k$ contains $Q$ by the intersection bound.
+
+We shall also use this argument inside $Q$. Given any pair $p,j\in Q$ of distinct labels, a witness whose row contains $p,k$ and misses $j$ allows a unit demand at $j$ using only vertices bought by $p$ outside $Y_k$.
+
+\footentry{\prf{SeventeenCommon}{extend\_charge, unique\_extension, through\_mass}.}
+
+\newpage
+\section{I4. The large traces on seven labels}
+
+For Sections~I4--I6 let $Q$ be any seven-row with $z(Q)<7/2$. Call a trace large if it has size three or four. Each four-trace has its opposite triple. Otherwise the three outside demands would require $3/2$ in its inner pool. Two four-traces meet in exactly two points. They cannot cover $Q$, since then the triple opposite one would lie in the other.
+
+Each three-trace also has its opposite. Otherwise the inner pool of such a trace has weight below $3/2$, and any three of its four demands must share a donor. Indeed the three sets of donors have complements of weight less than one third of the pool. Thus every disjoint triple occurs. None has a complementary four-trace since this would strictly contain the starting triple, contrary to two price drops. This propagates to all triples, since triples differing in one point have a common disjoint triple.
+
+There could then be no four-trace. Charging four demands against each of the 35 triples would require 140 units. A trace of size $s=1,2,3$ contributes at most $s\binom{7-s}{3}\le4(7-s)$. Summing gives $140\le28z(Q)$, impossible.
+
+At least one complementary pair occurs. With only small traces a two-trace would cost at least $5/2$ in its pool and retain more than one. Singleton traces alone cost more than six.
+
+\parhead{At most three pairs.} Suppose four complementary pairs occur. For each pair $(A,B)$ with $|A|=4$, charge the four demands outside $B$ once and the three outside $A$ twice. The total is forty. A vertex of trace $S$ can contribute only on sides containing $S$. For $|S|=4,3,2,1$ the contributions per unit are at most $4,6,8,8$, respectively. Indeed a two-set lies in at most two of the fours, since three disjoint remainders of size two cannot fit on five points. It lies in at most one of the triples, since these meet pairwise in one point. Each bound is at most $\tfrac85(7-|S|)$. Consequently
+\[
+                      40\le \tfrac85\,7z(Q)<196/5 .
+\]
+Thus at most three four-traces occur on $Q$.
+
+\footentry{\prf{SeventeenSevenTriple}{three\_four}, \prf{SeventeenSevenFour}{at\_most\_three}.}
+
+\newpage
+\section{I5. Three pairs of sides on seven labels}
+
+For the seven-row of Section~I4 write the complementary pairs as $A_i,B_i$ of sizes four and three. The triples meet pairwise in one point. Count on proper nonempty traces $S$ with budget $7z(Q)$, giving cost $7-|S|$ per unit.
+
+\parhead{One pair.} Charge the four points of $A$ against $B$ with multiplier $3/4$ and the three of $B$ against $A$ with multiplier $4/3$. Charge all twelve directed differences within $A$ with multiplier $7/8$ and all six within $B$ with multiplier $7/6$. This requires at least $49/2$. Large traces supply exactly their cost. For two-traces of types $AA,BB,AB$ the respective coefficients are
+\[
+  3/2+4(7/8),\qquad 8/3+2(7/6),\qquad 3(7/8)+2(7/6),
+\]
+all at most five. Singletons contribute less than six. This contradicts $z(Q)<7/2$.
+
+\parhead{Two pairs, or three concurrent triples.} Write $B_1=\{o\}\cup X$, $B_2=\{o\}\cup Y$, leaving $Z$, where $X,Y,Z$ have size two. If there is a third triple it is $\{o\}\cup Z$. Every large trace is constant on each of these pairs. For each point in $X$ charge half a unit against $A_1$ and half from its directed difference with the other point of $X$. Do the same on $Y$ using $A_2$.
+
+Use the average price at the two points of $Z$. Of the large traces only $B_1,B_2$ contribute, each at cost one. A small trace contained in $Z$ contributes nothing. One meeting $Z$ once contributes at most half. Any other small trace contributes at most one, including $X$ or $Y$ itself. Hence $z(Q)\ge4$.
+
+There are therefore three pairs with no common point of the triples. The three pairwise intersections give the three words of weight two. Each $B_i$ has one private point. The remaining point is $000$, so only $111$ is absent. Here $A_i$ is the zero side and $B_i$ the one side of coordinate $i$.
+
+\footentry{\prf{SeventeenSevenOne}{second}, \prf{SeventeenSevenTwo}{third}, \prf{SeventeenSevenLocal}{model}.}
+
+\newpage
+\section{I6. Testing the small traces on seven labels}
+
+Call the singleton and pair traces small. Number the labels $0,\ldots,6$ by their binary values with the first coordinate least significant. For every label $w$ we show that the weight of small traces containing $w$ is at most $2\delta_Q$. Take two prices at $p$ and $7-p$. In each side in the table demand one unit at the listed point against the opposite side. The three cases suffice by permuting coordinates.
+\[
+\begin{array}{cc|ccc|ccc}
+ w&p&A_1&A_2&A_3&B_1&B_2&B_3\\\hline
+ 0&1&2&4&3&5&3&4\\
+ 1&2&4&4&0&3&2&6\\
+ 3&1&0&4&0&5&2&4
+\end{array}
+\]
+A large trace contributes exactly one, its cost. For a singleton or pair $S$, write $m_D$ for the entry under side $D$. Direct substitution in each row gives
+\[
+ |S\cap\{p,7-p\}|+\ok_{\{w\in S\}}+
+ \sum_D \ok_{\{m_D\in S\subseteq D\}}\le2 .
+\]
+Thus $2z(Q)$ pays six units and the desired extra weight.
+
+If a two-trace joins nonadjacent words, choose a third word $w$ agreeing with their common bits. At least one is available even after deleting $111$. Any side containing $w$ meets the pair. Hence its unit demand at $w$ uses only small traces, whose available mass is at most $2\delta_Q<1$.
+
+\parhead{Three test labels.} Let $E=\{3,5,6\}$ be the three words of Hamming weight two. For every proper trace $S$ we have $|S|+|S\cap E|\le5$. Indeed each $A_i$ meets $E$ once, and each $B_i$ meets it twice. This will allow us to count seven points with three repeated demands.
+
+\footentry{\prf{SeventeenSevenTable}{small\_score}, \prf{SeventeenSevenSmall}{small\_price}, \prf{SeventeenSevenStar}{no\_pair}, \prf{SeventeenSevenLocal}{seven\_special}.}
+
+\newpage
+\section{I7. The pool of an eight-row}
+
+We claim that every eight-row $Q$ has $x_Q\ge3/2$. First note that for every row $P$ disjoint from $Q$,
+\[
+                           8+4\le8x_P .
+\]
+In the pool of $P$ charge all points of $Q$ and four copies of any point $k$ outside $P\cup Q$. Such a point exists by Section~I1. A row through $k$ meets $Q$ in at most four points.
+
+Suppose $x_Q<3/2$. Then there is no disjoint eight-row. Some disjoint row $P$ must have size seven, since otherwise the nine outside points give $9\le6x_Q$. By the preceding inequality $z(P)<7/2$. Take the three labels $E\subset P$ of Section~I6.
+
+Charge $P$ once, $E$ once more and $k$ five times in the pool of $Q$. A row missing $k$ contributes at most ten per unit. For any row through $k$ its trace $S$ on $P$ is proper and $|S|+|S\cap E|\le5$. Thus
+\[
+                          7+3+5\le10x_Q ,
+\]
+a contradiction. This proves the claim, so $z(Q)<7/2$.
+
+\parhead{No three-trace.} Any trace of size at least three has pool weight below $3/2$. A three-trace would require a disjoint four-trace to supply five demands. Count the four points of that four-trace and the remaining point twice. A trace containing the latter meets the four in at most two. Hence six demands cost at least $6/4$, impossible.
+
+\footentry{\prf{SeventeenRows}{cost\_with\_eight}, \prf{SeventeenEight}{oct\_weight}, \prf{SeventeenEightFrame}{no\_three}.}
+
+\newpage
+\section{I8. The cube on eight labels}
+
+Some four-trace occurs. Otherwise a singleton would require $7/2$ in its pool and a pair would require three while retaining price above one. Each four-trace has its opposite since four demands cost too much at two per unit. Each class weighs more than $1/2$. In the pool of its opposite, $4\le2x+2p$ for pool weight $x<3/2$ and class weight $p$.
+
+Choose $i$ minimizing the weight $r$ it omits on traces of size at most two. Together they weigh at least $4r$ by counting omissions. Label $i$ buys at least $3r$ and a four-trace class, so $r<1$. By strict exchange, for every other point some four-trace through $i$ misses it.
+
+Choose two such distinct sides through $i$ and a third missing the second point of their intersection. Every pair of sides from different axes meets in two. Flipping any one side therefore preserves the singleton intersection. All eight words occur.
+
+For the 24 side demands each trace of size $s$ supplies at most $8-s$ per unit. An extra four-trace outside these sides supplies nothing, as does its opposite. Together they would force $8z(Q)>24+4$. Hence these are all the sides.
+
+\parhead{Unused capacity.} Subtract the number of possible contributions per unit from $8-s$. The remainder is four for a singleton and $2d$ for a pair at Hamming distance $d$, since the pair avoids $3-d$ sides. If a pair at distance at least two occurs, take two other opposite points of the smallest face containing it. Neither can use a side avoiding the pair, since every such side misses the face. Each therefore needs a unit from small traces. Each small trace has remainder at least twice the number of these two points it meets. Thus $8z(Q)\ge24+4$, impossible.
+
+\footentry{\prf{SeventeenEightMass}{four\_mass}, \prf{SeventeenEightPairs}{pairs}, \prf{SeventeenEightSeparate}{cube}, \prf{SeventeenEightSquare}{two\_missing}.}
+
+\newpage
+\section{I9. Tests at a cube vertex}
+
+For this step $Q$ is a three-dimensional binary cube, possibly with the word $111$ deleted. Each active trace is a singleton, a cube edge or a coordinate side restricted to $Q$. All six sides occur, each has size at least three, and $\delta_Q<1/2$.
+
+Each side contains two nonadjacent labels. Test those two against its opposite. Only the side itself can supply both demands in the inner pool of its opposite. Thus $2<1+\delta_Q+p$ for each side of class weight $p$. At most one side has no extension, by Section~I2. For the same reason two opposite sides cannot both be active at $k$. In this case use witnesses through $k$ for both tests. On each side more than $1-\delta_Q$ would be required in its class outside $Y_k$. By uniqueness of each extension these rows lie entirely in $Q$.
+
+Suppose $Y_k$ covers $Q$. A point $p$ outside all sides active at $k$ cannot have all three neighbors in $Q$. Otherwise choose a trace $S$ in $Y_k$ through $p$, necessarily of size at most two. Test each neighbor outside $S$ against this witness. For any neighbor in $S$ use the side containing $p$ and missing that neighbor. All three demands are paid by $p$, and no vertex pays twice. A trace containing two neighbors must be a side containing $p$.
+
+At least two sides contain $S$, so one has an extension. The extension misses $k$, so Section~I3 gives at least $t_Q$ in $Y_k$ avoiding that side. These vertices are bought by $p$ and pay none of the demands, since they miss $S$ and their rows contain $k$. Hence $z(Q)\ge3+t_Q$, impossible.
+
+\footentry{\prf{SeventeenEightCorner}{no\_corner}, \prf{SeventeenSevenExtension}{no\_opposites}, \prf{SeventeenSevenCentral}{central}.}
+
+\newpage
+\section{I10. The largest row has at most seven labels}
+
+\parhead{Eight.} For any eight-row $Q$, Sections~I7--I8 give the full cube of Section~I9. A disjoint row of size at least five exists since otherwise $9\le4x_Q$. Take any $k$ outside the two rows. Then $Y_k$ covers $Q$. As no opposite sides are both active at $k$, we can choose $p$ avoiding all active sides. Its three neighbors are present, contradicting Section~I9.
+
+\parhead{Seven.} Suppose the maximum size is seven. Let $Q$ be any seven-row. On the remaining ten labels the seven-rows have pairwise disjoint three-point complements, by the intersection bound. Since three does not divide ten, some label is in every such row. Omit this label in the count. The other nine demands give $9\le6x_Q$, so $z(Q)<7/2$.
+
+Sections~I4--I6 identify the traces with coordinate sides of the cube missing $111$, cube edges and singletons, allowing some small traces to be absent. The four-sides $A_i$ are the zero sides.
+
+\parhead{Which sides are active?} For any $k$ such that $Y_k$ covers $Q$, at least two of the four-sides $A_i$ are active at $k$. Otherwise take $p$ with a one exactly where an $A_i$ is active. No active side contains $p$, since opposite sides cannot both be active. This word has weight at most one, so all three neighbors are present, contradicting Section~I9.
+
+\footentry{\prf{SeventeenEight}{exclude\_eight}, \prf{SeventeenTen}{cost\_seven}, \prf{SeventeenSevenAxes}{two\_axes}.}
+
+\newpage
+\section{I11. The only large row opposite a seven-row}
+
+Call a row large here if it has at least five labels. Some large row $P$ avoids $Q$, since otherwise $10\le4x_Q$. Each point outside $P\cup Q$ activates at least two four-sides by Sections~I3 and I10. There are three four-sides, each with at most one extension carrying at most three outside points. Thus at most four labels can be outside $P\cup Q$ as $P$ varies.
+
+Every large row disjoint from $Q$ must therefore contain the same six or more labels. By the intersection bound it is unique. Charge the ten points outside $Q$ and repeat a point outside both rows twice. If $|P|\le6$, we get $12\le6x_Q$, impossible. Thus $|P|=7$. Three repeats give $13\le7x_Q$, whence $\delta_Q<1/7$. By symmetry the same holds for $P$, whose unique large opposite is $Q$.
+
+Fix any $k$ outside both rows. Choose two distinct four-sides of $Q$ active at $k$. Each extension meets $P$, since otherwise it would be a second large row disjoint from $P$. It meets $P$ in at most two points, as it already contains four points of $Q$ and $k$.
+
+By Section~I6 each extension class therefore weighs at most $2\delta_P<2/7$. Each entire side class weighs more than $1-\delta_Q>6/7$ by Section~I9. By uniqueness of extensions, on each of the two sides more than $4/7$ must lie entirely in $Q$. This contradicts the bound of one in Section~I2.
+
+\footentry{\prf{SeventeenSevenAxes}{opposite\_row, price\_bound}, \prf{SeventeenSevenProjection}{pure\_lb}, \prf{SeventeenSeven}{exclude\_seven}.}
+
+\newpage
+\section{I12. A single choice of six labels}
+
+The maximum size must now be six. Write $\alpha$ for the common weight omitted on the varying ground of $J$. Counting occurrences of labels in rows gives $17\alpha\le6(\alpha+z)$, so $\alpha<30/11$. On any restriction the common omitted weight among its active vertices is at most $\alpha$.
+
+Choose a six-row $Q$ maximizing $x_Q$ among six-rows. The eleven outside labels give $11\le6x_Q$. Set $\delta=\delta_Q$, $t=t_Q$, so
+\[
+                       0<\delta<t\le1/6 .
+\]
+For every outside label $k$ there is a six-row $P$ disjoint from $Q$ and missing $k$. Otherwise count only the ten outside labels other than $k$. Each row then contributes at most five, giving $10\le5x_Q$. By the choice of $Q$, Section~I3 now gives
+\[
+       \sum_{v\in Y_k,\ i\in S_v} w_v\ge2-x_P\ge t
+               \qquad(i\in Q,\ k\notin Q).
+\]
+
+\parhead{Suppose a four-trace $A$ occurs on $Q$.} Choose $k$ outside $Q$ and its possible extension from Section~I3. No row through $k$ contains $A$ by the intersection bound. Hence the same lower bound $t$ holds at each point in $A$ on restricting $Y_k$ to vertices active on $A$.
+
+Write $z(A)=2+e$ with $0<e\le\delta$. Proper traces on $A$ have size at most two. Every pair has pool weight below $1+e$, so it has an opposite pair of weight above $1-e$, by summing the two demands. Three complementary pairs would cost each label more than $3(1-e)>2+e$. With at most one complementary pair each label agrees with another on every pair, requiring singleton weight above one at each label. Thus we have exactly two pairs of opposite edges of a square.
+
+\footentry{\prf{SeventeenChoice}{choose\_six, through\_all}, \prf{SeventeenEightFour}{pair\_opp}, \prf{SeventeenEightDiagonal}{diagonals}.}
+
+\newpage
+\section{I13. Tests on the square and on two triples}
+
+Let $Y$ be the vertices active on $A$ through $k$. At $p\in A$ charge each of its two neighbors against the edge containing $p$ and missing the neighbor. Replace the witness by one through $p,k$ missing the neighbor whenever possible. No trace missing $p$ contains both neighbors. If both replacements are possible then $p$ buys two units outside $Y$ and at least $t$ on $Y$ at its antipode, impossible.
+
+Thus at each $p$ all traces from $Y$ containing $p$ also contain one fixed neighbor. These traces form disjoint edges partitioning the square, each of weight at least $t$ in $Y$. Test one such edge through $k$ at an opposite point. Its pool must contain one unit outside $Y$ in addition to the opposite edge in $Y$, contradicting $1+e$. This excludes four-traces.
+
+\parhead{Triple partitions.} Any three-trace has pool weight below $1+\delta$. The three demands force the complementary triple, of weight above $1-2\delta>2/3$, since other traces supply at most two per unit. We call each such complementary pair a partition.
+
+Suppose exactly one partition $A,B$ occurs. Choose $k$ outside $Q$ and both possible extensions. This is possible since they add at most six labels in total. On $A$ every point receives at least $t$ through $k$ in proper traces. One such trace misses a point, which demands a unit avoiding $k$ in addition to its $t$ through $k$. Thus the common weight $\beta_A$ omitted on vertices active on $A$ is at least $1+t$. The same holds for $B$.
+
+Write $P_A$ for the total weight of pair traces on $A$ and $p_A$ for the largest individual pair weight, using zero if absent. Since there are no other partitions or fours, each such pair is also a trace on $Q$ disjoint from $B$. For any such pair the point of $A$ it misses requires a unit in the pool of $B$ in addition to the pair. Hence $z(B)\le2+\delta-p_A$.
+
+\footentry{\prf{SeventeenEightSquareSix}{no\_four}, \prf{SeventeenTriple}{block\_mass}, \prf{SeventeenSingleOmitted}{triple\_omitted}.}
+
+\newpage
+\section{I14. Counting partitions into triples}
+
+On $A$ there are only singleton and pair traces. Counting omissions gives $z(A)=2\beta_A-P_A$. At least one of the three possible pairs has weight at most $z(A)-2$. This is clear if any pair is absent. Otherwise each singleton has weight at least one by the unit test against its opposite pair. Thus a label buys two such singletons in addition to the opposite pair.
+
+Each of the other two pairs has weight at most $2+\delta-z(B)$ by Section~I13. Hence
+\[
+  2+2t\le z(A)+P_A\le 2z(A)+2+2\delta-2z(B) .
+\]
+Since $t>\delta$ this gives $z(A)>z(B)$, impossible by symmetry.
+
+\parhead{Exactly two partitions.} Their four cells have sizes $1,2,2,1$ after orienting. Average the prices at the two singleton cells. Each of these labels buys two triple classes, at cost above $4/3$. Consider the four directed differences inside the two doubleton cells. Each weighs more than one and comes from small traces. A small trace meeting both doubletons costs one in the average and supplies at most two differences. One meeting only one doubleton costs at least one half and supplies at most one difference. Thus $z(Q)>4/3+2$, impossible.
+
+\parhead{At least three partitions.} Choose three. Equal signatures for two labels give three common omitted classes of weight above $2/3$ each and a directed difference above one, contradicting $\alpha<30/11$. Hence all six signatures are distinct. The two missing words are opposite by balance. Flip coordinates so they are $000,111$.
+
+\footentry{\prf{SeventeenSingle}{single\_split}, \prf{SeventeenDouble}{double\_split}, \prf{SeventeenFees}{no\_twins}, \prf{SeventeenAxes}{two\_axes}.}
+
+\newpage
+\section{I15. Six cube words or a graph on six points}
+
+On every zero side charge its two words of weight one against the opposite side. On every one side charge its two words of weight two. A selected triple supplies two units of demand per unit of weight and any other triple supplies none. A singleton supplies two. Two words of the same weight share just one side and supply at most two. Two words of different weights either are opposite or share a zero side and a one side, with just one charged point on each. Thus the twelve demands require active weight at least six, giving omitted weight at least $6-z(Q)>17/6$. This exceeds $\alpha$.
+
+\parhead{No triple partition.} Only singletons and pairs remain. Let $\beta=1+\lambda$ be the common weight omitted on the active set. Write $s_i$ for the singleton weight at $i$, $u_{ij}$ for the weight on pair $ij$, and $e=\sum_{i<j}u_{ij}$ for any ordering. Separation gives $0\le u_{ij}<\lambda$. For each realized pair $ij$ and third label $h$ the unit test gives $u_{hi}+u_{hj}\le\lambda$. Counting gives
+\[
+       z(Q)=5\beta-e,\qquad e\le3\beta,\qquad
+       \lambda<7/12,\qquad e>11/6+5\lambda>8\lambda .
+\]
+
+A triangle of positive pairs weighs at most $3\lambda/2$, by adding its three unit inequalities. Each outside point sends weight at most $3\lambda/2$ into the triangle by the same tests. The remaining triple weighs at most $2\lambda$ whether or not it forms a triangle. This would give $e\le8\lambda$.
+
+Thus the support is triangle-free with at least nine edges. Degree five leaves just a star. A degree-four vertex has independent neighbors and allows at most eight edges. Hence every degree is three. The neighborhood of one vertex and the other three points form a complete bipartite graph.
+
+\footentry{\prf{SeventeenBits}{endpoint\_load}, \prf{SeventeenCharges}{six\_positions}, \prf{SeventeenGridPairs}{split}, \prf{SeventeenGridBudget}{link\_budget}.}
+
+\newpage
+\section{I16. The final count over eleven outside labels}
+
+Write $A,B$ for the parts. Each part has total singleton weight
+\[
+                    u=3\beta-e=z(Q)-2\beta<7/6-2\lambda .
+\]
+The mass $q$ of the global row $Q$ exceeds $1/2$. Indeed, take a disjoint six-row $P$ as in Section~I12. In its pool each row other than $Q$ meets $Q$ in at most two labels. Thus $6\le6q+2(x_P-q)$, with $x_P<2$.
+
+Fix $k$ outside $Q$. Write $y_i$ for the weight in $Y_k$ through $i$, and $y_{ij}$ for that through both $i,j$. For each $j\in B$ choose a witness in $Y_k$ through $j$. It hits at most one point of $A$. At least two points $i$ of $A$ are each missed by two or more of these witnesses.
+
+For each such miss the demand at $i$ must avoid both $k$ and $j$. Hence $y_i-y_{ij}\le\lambda-u_{ij}$. Adding two of these bounds and using disjointness of the two pair classes gives
+\[
+       y_i\le\sum_{j\in B}(\lambda-u_{ij})=2\lambda-1+s_i .
+\]
+At the remaining point $i$ take a witness through $k$ and a different point of $A$. It misses $i$, so $y_i\le\lambda$. Only singletons in $B$ remain uncounted. Thus
+\[
+       \mass{Y_k}\le\lambda+2(2\lambda-1)+2u<\lambda+1/3 .
+\]
+The common global omitted weight is $\beta+q$. Hence at $k$ the weight omitted from the pool of $Q$ exceeds $7/6$. Summing over eleven labels gives $77/6<6x_Q<12$, a contradiction. This proves Theorem~O.
+
+\footentry{\prf{SeventeenGridInside}{through}, \prf{SeventeenGrid}{grid\_six}, \prf{SeventeenSix}{exclude\_six}, \prf{SeventeenSpectrum}{impossible\_seventeen}.}
+
+\newpage
+\section{I17. The jump at five}
+
+If $T<5$ then $z(J)\le T<5$, so Theorem~O gives at most sixteen optima. Four disjoint unit edges give sixteen at price four. A compulsory singleton of weight $T-4$ supplies the difference for $4<T<5$. At price five the integer formula gives thirty-two. Thus for every integer $17\le n\le32$ the least price permitting at least $n$ distinct optima is exactly five.
+
+The next question is whether thirty-three optima are possible below price six. To improve on the uniform interval in Theorem~E we shall use the eight-point argument a second time. Theorem~P in Section~I18 rules out thirty-three optima through price $11/2$.
+
+\parhead{A consequence at every price.} Any focused failure now has level at least five and at least thirty-three labels. Hence by Section~H10 some vertex is omitted by at least twelve labels. In particular the first assertion of Theorem~N holds with eleven in place of five. The bound is in terms of $z(J)$ and remains valid if all the optima share purchases of arbitrarily high cost.
+
+\parhead{Finite checks.} The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/seventeen.py}{enumeration script} tests the marks of Section~I6, the losses and neighbor tests of Sections~I8--I9 and the finite counts on six points in Section~I15. The real weight inequalities and the reduction to these finite cases are proved in Lean.
+
+\footentry{\prf{SeventeenSpectrum}{threshold\_five, graph\_floor\_five, first\_excess\_four, thirty\_three, rareRows.eleven}.}
+
+\newpage
+\section{I18. Thirty-three covers}
+
+\parhead{Theorem P.} In the setting of Theorem~O, every family $J$ of at least thirty-three distinct optimal vertex covers satisfies
+\[
+                      z(J)>11/2 .
+\]
+In particular $b_5>1/2$. At rank two the leading coefficient satisfies
+\[
+              N_2(T)=2^{\lfloor T\rfloor}
+                        \qquad(0\le T\le11/2).
+\]
+
+\parhead{Proof.} Suppose $z(J)\le11/2$ and restrict to thirty-three labels. Focus at level five as in Section~F5. The level cannot drop, by Section~I17, so we keep all thirty-three. Write $z=z(J)$ and $x_S=z-z(S)$. A row has size at most sixteen. Distinct rows meet in at most eight points by two unit drops. All exchanges have weight strictly above one on each side by Section~I2.
+
+\parhead{Twelve labels cost more than four.} Take any restriction to at least twelve labels with residual price at most four. Every proper trace has size at most five by Section~I2. A five-trace retains at least three by the five-cover bound. Its pool cannot supply seven demands at five per unit.
+
+The maximum size is therefore at most four. A three- or four-trace retains more than two. Its pool cannot supply eight demands at four per unit. With maximum size two, a two-trace retains more than one and needs five units in its pool. Singleton traces alone would cost more than eleven. This proves the strict bound.
+
+\footentry{\prf{ThirtyThreePairStrict}{twelve\_separated}, \prf{ThirtyThreeSpectrum}{thirty\_three\_residual, graph\_floor\_eleven\_halves}.}
+
+\newpage
+\section{I19. A disjoint pair and a third label}
+
+Any row $P$ of size at least twelve has $x_P<3/2$ by Section~I18. Take a largest row $P$. By Section~H10 its size $r$ is at least twelve. Counting the outside demands gives
+\[
+         33\le r+rx_P<5r/2,\qquad 14\le r\le16.
+\]
+Also $x_P\ge17/16$, so $z(P)<9/2$. There is a disjoint row $R$ of size at least twelve. Otherwise $17\le11x_P$, impossible. Thus $x_R<3/2$.
+
+Fix $k$ outside both rows. In the pool of $R$, let $M\ge1$ be the weight of the donors carrying $k$. For every $i\in P$ the donors among these carrying $i$ weigh at least
+\[
+                      1-(x_R-M)> M-1/2\ge M/2 .
+\]
+Thus some row through $k$ meets $P$ in more than $r/2$ points. Its intersection $Q$ with $P$ has exactly eight points by Section~I18. We have $z(Q)\le z(P)-1<7/2$. Each proper trace on $Q$ has size at most four, since another drop leaves price below three.
+
+Fix $\ell\in P\setminus Q$. For each $p\in Q$, at least one of the donors carrying $k$ carries both $\ell$ and $p$, since each group has weight greater than $M/2$. Its row cannot contain all of $Q$. Otherwise it meets $P$ in at least nine points and differs from $P$ at $k$. Thus $\ell$ occurs with every point of $Q$ on a proper trace of $Q$.
+
+\footentry{\prf{ThirtyThreePair}{thirty\_pair}, \prf{ThirtyThreeTrace}{thirty\_trace, triple\_donor, thirty\_through}.}
+
+\newpage
+\section{I20. Applying the corner test inside a row}
+
+Now take $P$ as the ambient label set. The eight-trace $Q$ is a full cube by Sections~I7--I8. Only the argument starting with the exclusion of three-traces is needed. All of its hypotheses hold by Section~I19 and strict exchange.
+
+\parhead{The internal weight bound.} Let $u$ be the total weight of vertices active on $P$ whose traces on $P$ are strictly contained in $Q$. To apply Section~I9 we need $u<1$. The focusing assumption on the thirty-three labels does not directly give this bound inside $P$.
+
+Every trace on $P$ of size at least five retains price at least three. Its pool within $P$ therefore weighs less than $3/2$. The pool of $Q$ has at least six demands. It must contain a donor with trace $S$ of size at least five. Consider in turn the pool of $S$. This includes all vertices counted by $u$ and must serve eight demands in $Q$. Each of these vertices serves at most four, so
+\[
+              8+4u\le 8\bigl(z(P)-z(S)\bigr)<12 .
+\]
+
+\parhead{Contradiction.} Use Sections~I3 and I9 within $P$. The first part of Section~I3 needs only $z(P)<5$ and the unit demands. The only internal weight bound used in Section~I9 concerns copies of sides with no outside labels, all counted by $u$. Thus opposite sides cannot both be active at $\ell$. A corner avoiding the active sides has all three neighbors present, contradicting the final assertion of Section~I19.
+
+This proves Theorem~P. Attainment of the first jump gives $b_5>1/2$. The first unresolved interval is $11/2<T<6$.
+
+\footentry{\prf{ThirtyThreePure}{thirty\_pure}, \prf{ThirtyThreeCorner}{thirty\_corner}, \prf{ThirtyThreeSpectrum}{impossible\_thirty\_three, first\_excess\_five}.}
 
 \newpage
 \section{Verification and open questions}

@@ -1,0 +1,7 @@
+Six labels, endpoint tests 12 traces 64 max load 2
+Six labels, graphs with at least nine edges 9949 triangle-free K3,3 10
+Seven labels, mark rows 3 singletons 7 pairs 21 sides 6 nonedges 12
+Eight labels, nonedges 16 target pairs 24 loss checks 516
+7 labels, anchors 4 donor checks 88 replacement families 60 side patterns 20
+8 labels, anchors 8 donor checks 208 replacement families 120 side patterns 27
+PASS
