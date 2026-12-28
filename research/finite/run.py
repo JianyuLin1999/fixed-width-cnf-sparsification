@@ -17,6 +17,7 @@ tests = (
     "spectrum",
     "omit",
     "jointrace",
+    "traceslack",
     "erasure",
     "delay",
     "correction",

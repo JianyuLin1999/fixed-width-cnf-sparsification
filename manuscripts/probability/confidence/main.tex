@@ -2600,6 +2600,262 @@ With uniform weights take $U$ to be the first row. The other two rows form one c
 \vfill{\footnotesize\color{shade}The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/jointrace.py}{finite check} uses $T=40/7$. The interval argument above is on paper.\par}
 
 \newpage
+\section{H1. Which classes can pay in a focused family?}
+
+Suppose $J$ is focused as in Section~F5, with $n=|J|>2^m$ and $z(J)<m+1$. By the integer bound through price four applied after restriction, $m\ge4$ and $n\ge17$. Fix any reference $i$ and use $L,U,E,X_P$ from Section~G3. Put
+\[
+  c(P)=2^{b(P)},\qquad
+  \mathcal B_i=\mathcal P_i(J)\setminus\mathcal G_i ,
+\]
+where $\mathcal G_i$ consists of classes with a paying representative.
+
+\parhead{Two sets of weight at least one.} Fewer than half the labels cover any such set in $L$, by focusing. For any two such sets there is therefore a single $I_k$ meeting both. In particular there is no complete bipartite graph in $L$ with both sides of weight at least one.
+
+Every row $B_x=N(x)\cap U$ for $x\in E$ weighs at least one by the test at $x$. The vertices having this row weigh less than one in total, by the bipartite exclusion. This holds even before setting aside any reserved vertices. Thus no bit in Section~G3 is fixed. The class of $i$ is $\{i\}$, and it alone has empty purchase. Consequently
+\[
+ \mathcal B_i=\mathcal P_i(J)\setminus\{\{i\}\},\qquad
+ \sum_{i\in J}\sum_{P\in\mathcal B_i}|P|=n(n-1).
+\]
+The one paying class admits every binary completion. In particular the unused fraction of the cube in Section~G4 is zero. Its size tells us nothing about the difference $c(P)-|P|$ for the other classes.
+
+By Section~G5 the symmetric difference of \emph{every} two distinct covers in $J$ contains a marked path.
+
+\footentry{\prf{TraceSixteen}{four\_le, seventeen}, \prf{TraceBiclique}{few\_buyers, cross\_bundles, no\_biclique}, \prf{TraceEmpty}{no\_slots, paid\_iff} and \prf{TraceUnpaid}{unpaid\_exact, unpaid\_total, all\_exchanges}.}
+
+\newpage
+\section{H2. Three incomparable traces}
+
+Let $A,B\subseteq L$ each weigh at least one. Suppose every vertex on either side sees weight at least one on the other. For instance take
+\[
+                    A=C_j\setminus C_i,\qquad B=C_i\setminus C_j
+\]
+for distinct labels. The omitted neighbors supplied by the test at a vertex of $A$ in $C_j$ must all belong to $B$, since $C_i$ omits that vertex. The argument from $B$ is symmetric.
+
+\parhead{Claim.} Among labels $k$ with $I_k$ meeting both $A$ and $B$, three have pairwise incomparable traces $I_k\cap A$ under inclusion.
+
+Section~H1 gives at least one eligible label. Choose $k$ with trace $D$ of largest cardinality and take $y\in I_k\cap B$. Put $F=N(y)\cap A$. Then $F$ misses $D$ and weighs at least one. A label meeting both $F$ and $B$ exists by Section~H1. Its trace on $A$ is incomparable with $D$, since it contains a point outside $D$ and cannot strictly contain $D$.
+
+Among labels meeting $F$ and $B$ choose one with smallest trace $D'$ on $A$. Take any $x\in D'$. A label meeting both $F$ and $N(x)\cap B$ again exists by Section~H1. Its trace $D''$ on $A$ misses $x$, since its omission set is independent. Thus $D'$ is not contained in $D''$. The choice by smallest cardinality rules out the opposite containment. Both $D'$ and $D''$ are incomparable with $D$.
+
+The proof needs the meeting property for two sets at a time. It does not assume that a single omission set can meet three prescribed sets.
+
+\footentry{\prf{TraceShore}{trace\_shore}, \prf{TraceOpposite}{trace\_one\_side} and \prf{TraceTriangle}{triangle}.}
+
+\newpage
+\section{H3. A lower bound on the neighborhood of one side}
+
+Write $D=N_L(A)$ for the union of the neighborhoods in $L$ of the vertices of $A$. In the setting of Section~H2,
+\[
+                  \mass D\ge\max\{3,6-2\mass B\}.
+\]
+Indeed, cyclically order the three labels from Section~H2. For each consecutive pair $k,l$ take a vertex in the trace of $l$ absent from that of $k$. It is covered by $k$ and omitted by $l$. Its neighbors omitted by $k$ therefore lie in
+\[
+                         D\cap (I_k\setminus I_l)
+\]
+and weigh at least one. The three displayed sets are disjoint, proving the first bound.
+
+Each $I_k$ contains a vertex of $A$ with neighbors of weight at least one in $B$. Hence $\mass{I_k\cap B}\le\mass B-1$. Each directed difference above has weight at least $2-\mass B$ outside $B$. Adding them gives $\mass{D\setminus B}\ge3(2-\mass B)$. As $B\subseteq D$, this gives the second bound.
+
+\parhead{Disjoint purchases.} Fix $P\in\mathcal B_i$, $j\in P$, and take the exchange $A=X_P$, $B=C_i\setminus C_j$. Let
+\[
+                O=\{k\in J:X_P\cap(C_k\setminus C_i)=\varnothing\}.
+\]
+Every label in $O$ omits all of $A$, hence covers $D$. This saves at least three units on restriction to $O$. In particular $8|O|<n$ by focusing. If $m$ is the least failing level then $|O|\le2^{m-3}$ by the bound at level $m-3$. This counts $i$ itself.
+
+\footentry{\prf{TraceCircuit}{trace\_step, trace\_circuit}, \prf{TraceBoundary}{trace\_boundary, boundary\_max} and \prf{TraceOpposite}{opposite\_drop, opposite\_eighth}.}
+
+\newpage
+\section{H4. Counting disjoint purchases over all references}
+
+Take the least failing level $m$. For $P\in\mathcal B_i$ let
+\[
+       \mathcal D_i(P)=\{Q\in\mathcal B_i:X_Q\cap X_P=\varnothing\}.
+\]
+The set $O$ in Section~H3 consists of $i$ and the whole classes in $\mathcal D_i(P)$. Consequently
+\[
+ \sum_{Q\in\mathcal D_i(P)} |Q|\le 2^{m-3}-1 .
+\]
+Multiply this inequality by $|P|$ and use Section~H1. The resulting count of ordered pairs is
+\[
+ \sum_{i\in J}\sum_{P\in\mathcal B_i}\sum_{Q\in\mathcal D_i(P)}
+               |P||Q|\le n(n-1)(2^{m-3}-1).
+\]
+
+\parhead{When can we count capacities?} For $Q\in\mathcal D_i(P)$, restriction from $O$ to $Q$ saves at least one further unit. Indeed, $X_Q$ is covered throughout $Q$, missed by $i\in O$, and weighs at least one. Thus
+\[
+                       z(Q)+4\le z(J).
+\]
+For $m\le5$ this gives $b(Q)\le1$. A singleton has price zero. A larger class already contains at least two labels and has $|Q|\le c(Q)$ by minimality. Hence $|Q|=c(Q)$ in both cases. Interchanging $P$ and $Q$ proves the same equality for $P$.
+
+Thus at levels four and five the joint bound holds with $c(P)c(Q)$ in place of $|P||Q|$. At level four each class with a disjoint partner is a singleton and has just one such partner.
+
+\footentry{\prf{TraceClasses}{purchase\_eq, disjoint\_price}, \prf{TraceSlack}{piece\_count, disjoint\_full, opposite\_limit}, \prf{TracePartners}{partner\_sum, partner\_limit} and \prf{TraceJoint}{cross\_tally, cross\_capacity}.}
+
+\newpage
+\section{H5. Purchases sharing less than one unit}
+
+Return to an arbitrary nonempty family $J$ of distinct optimum covers in Theorem~J. Fix $i\in J$. For a trace class $P$ with $|P|\ge2$, let $\mathcal S_i(P)$ consist of all classes $Q\ne\{i\}$ with $\mass{X_P\cap X_Q}<1$. Put
+\[
+             R=\{i\}\cup\bigcup_{Q\in\mathcal S_i(P)}Q .
+\]
+Then $z(R)+z(P)+1\le z(J)$. Indeed every $v\in L(P)$ is covered by $i$ and omitted by some $j\in P$. Its neighbors in $U$ weigh at least one. All belong to $X_P$ because $j$ must cover them. If a label in $Q$ also omits $v$, these neighbors all belong to $X_Q$, a contradiction. Thus $R$ covers $L(P)$ throughout and Section~G2 applies.
+
+Restricting from $R$ to $Q\in\mathcal S_i(P)$ saves the further weight of $X_Q$, at least one, since $i\in R$. Hence $z(P)+z(Q)+2\le z(J)$. In a focused family this gives $b(P)+b(Q)+2\le m$. At the least failing level, applying the bound at level $m-b(P)-1$ to $R$ gives $2c(P)|R|\le2^m$.
+
+\parhead{An unconditional product.} If $z(R)<3$, then
+\[
+           2c(P)\left(1+\sum_{Q\in\mathcal S_i(P)}c(Q)\right)\le c(J).
+\]
+Each $Q$ has $z(Q)<2$, so $|Q|=c(Q)$ by the bound through price four and the singleton case. Thus the parenthesis is $|R|\le c(R)$. Taking floors in the first estimate proves the product. It applies whenever $z(J)-z(P)<4$. The same argument gives $\sum_Q c(Q)=|J|\le c(J)$ over the full partition whenever $z(J)<3$.
+
+\footentry{\prf{TraceOverlap}{smallOverlap\_pool, overlap\_drop}, \prf{TraceBudget}{overlap\_price, overlap\_limit}, \prf{TraceWindow}{lowParts\_count, window\_full} and \prf{TraceProduct}{trace\_below\_three, trace\_local\_product, trace\_product}.}
+
+\newpage
+\section{H6. Spare capacity below price six}
+
+Suppose $z(J)<6$. Write $s(P)=\max(0,c(P)-|P|)$. If $s(P)>0$ then $P$ is not a singleton and $b(P)\ge2$. Hence $z(J)-z(P)<4$ and Section~H5 applies. Every class in $\mathcal S_i(P)$ is full. Thus any two classes with positive slack at the same reference share purchase weight at least one.
+
+When $b(J)=4$, the total number of labels in the classes of $\mathcal S_i(P)$ is at most one. When $b(J)=5$ it is at most three, and at most one if $c(P)\ge8$. These counts exclude the reference.
+
+Let $\sum_{i,P}$ run over all references and their classes. Multiplying the product bound by the unused capacity gives
+\[
+ \sum_{i,P} 2s(P)c(P)
+    \left(1+\sum_{Q\in\mathcal S_i(P)}c(Q)\right)
+              \le c(J)\sum_{i,P}s(P).
+\]
+Use the same weight test also for singleton $P$, which contribute zero.
+
+\parhead{Equality in the product.} Take a unit $K_4$ and a disjoint unit edge. The price is four and the eight optima omit one vertex per component. Changing only the omitted clique vertex gives $|P|=3$, $c(P)=4$. Only the single change on the edge has disjoint purchase among the other nonreference classes. The product is $2\cdot4\cdot(1+1)=16$, while the capacity sum is $1+4+1+4=10$.
+
+\parhead{Limitation.} The aggregate bound follows term by term. It leaves large overlaps uncontrolled and vanishes for full classes. At a first failure every class satisfies $|P|\le c(P)$ and
+\[
+     \sum_{P\in\mathcal P_i(J)}c(P)-2^m
+                 = n-2^m+\sum_{P\in\mathcal P_i(J)}s(P).
+\]
+Bounding the last sum alone cannot rule out $n>2^m$.
+
+\footentry{\prf{TraceSpare}{trace\_spare}, \prf{TraceProduct}{trace\_six} and \prf{TraceSix}{trace\_six\_full, trace\_six\_meet, trace\_six\_tally}.}
+
+\newpage
+\section{H7. Graph conditions for the integer spectrum}
+
+\parhead{Theorem M.} In the setting of Theorem~J, each of the following conditions suffices for $M\le2^{\lfloor T\rfloor}$.
+\begin{enumerate}\tightlist
+\item Some set $S$ meets every marked path and induces at most sixteen independent sets, counting the empty set. In particular it suffices that deleting at most four vertices destroys all marked paths.
+\item There is a vertex cover of size at most seven.
+\item Each vertex cover $C$ of weight $T$ satisfies
+\[
+                     \sum_{v\in C}\max\{1-w_v,0\}\le3 .
+\]
+\item No edge $vx$ belongs to two induced claws of leaf weight sum below two, one centered at $v$ and one at $x$. In particular the graph may be claw-free.
+\end{enumerate}
+
+\parhead{Deletion.} If the conclusion fails, choose a focused family. By Section~H1 any two of its covers have a marked path in their symmetric difference. Hence their omissions on $S$ differ. There are at most sixteen independent patterns on $S$ but at least seventeen labels. This proves Case 1.
+
+\parhead{The two sides of an exchange.} Every vertex in $L$ weighs less than one. Otherwise it and its neighbors violate the bipartite exclusion of Section~H1. In the exchange $A,B$ of Section~H2, every vertex therefore has at least two neighbors across. If $|A|\le2$, all of $B$ sees all of $A$, again impossible. Thus both sides have at least three vertices.
+
+\footentry{\prf{TraceFilter}{restrictionWords, path\_words}, \prf{TraceDeletion}{trace\_delete, trace\_delete\_four} and \prf{TraceShore}{trace\_light, trace\_two, trace\_three}.}
+
+\newpage
+\section{H8. Packing the projections of optimal covers}
+
+Continue with the focused family in Section~H7. Let $S$ be any vertex cover of the induced graph on $L$, with $d=|S|$. Then
+\[
+                     n(d+1)\le 2^d,\qquad d\ge m+4 .
+\]
+
+\parhead{Proof.} Write down the binary words $C_i\cap S$ on $S$. For two labels their distance is $|(A\cup B)\cap S|$ in the notation of Section~H2. If $S$ contains either side of the exchange, the distance is at least three. Otherwise take a vertex outside $S$ on each side. Each has at least two neighbors on the opposite side, all in $S$, so the distance is at least four.
+
+The words at distance at most one from each of the $n$ centers form disjoint sets of size $d+1$. This is the binary sphere packing bound. Since $n\ge17$, it implies $d\ge8$. If $d\le m+3$, we would have
+\[
+                2^{m+3}<8n\le(d+1)n\le2^d\le2^{m+3}.
+\]
+This proves the two inequalities and Case 2 of Theorem~M.
+
+\parhead{Shortfall in the weights.} Apply the bound with $S=C_i\cap L$. Since $\mass S=z(J)<m+1$ we have
+\[
+    \sum_{v\in C_i}\max\{1-w_v,0\}
+       \ \ge\ |S|-\mass S\ >\ 3 .
+\]
+This contradicts Case 3. The estimate uses the size of the projection of an optimum cover. There is no restriction on the total number of vertices of weight below one.
+
+\footentry{\prf{TracePacking}{trace\_packing, trace\_hamming}, \prf{TraceDistance}{trace\_distance, projected\_bound} and \prf{TraceVolume}{projection\_price, trace\_shortfall, trace\_small\_cover, trace\_light\_budget}.}
+
+\newpage
+\section{H9. Two claws on a common edge}
+
+Take a vertex $v\in L$ with $d_L(v)<2$ as in Section~F5. Let $D=N_L(v)$. For every label $j$ covering $v$, the set $D\cap I_j$ weighs at least one. Thus these sets intersect pairwise. Each has at least two elements by Section~H7. For each $x\in D$ one of the sets contains $x$, since $x$ varies. Another avoids $x$, as fewer than half the labels omit $v$ and fewer than half omit $x$.
+
+\parhead{Extending an edge.} Fix $x\in D$. Choose one of the sets containing $x$ and another point $y$. If some set avoids both, intersect it with the chosen set and take $z$ in the intersection. Otherwise intersect a set avoiding $x$ with one avoiding $y$. The first must contain $y$ and the second $x$. A point $z$ in their intersection is different from both. In each case $x,y,z$ are pairwise nonadjacent because each pair occurs together in some omission set. They are leaves of an induced claw centered at $v$ and weigh less than two together.
+
+\parhead{Reversing the edge.} Counting the weight omitted in $D$ over all labels gives
+\[
+                        \sum_{x\in D}w_x f_x\ge1-f_v>1/2 .
+\]
+Since $\mass D<2$, some $x\in D$ has $f_x>1/4$. Section~F5 gives $d_L(x)<2$, so the same argument starting from $x$ extends the edge $xv$ to a claw centered at $x$. This proves Case 4 of Theorem~M. Only the two indicated claws are required. Edges between the other leaves of different claws may be present.
+
+\footentry{\prf{TraceClawMeet}{claw\_meet, claw\_outside, claw\_neighbor}, \prf{TraceClawEdge}{claw\_third, claw\_edge} and \prf{TraceClaw}{facing\_claws, NoFacingLightClaws.spectrum, ClawFree.spectrum}.}
+
+\newpage
+\section{H10. Bounded omission multiplicity}
+
+\parhead{Theorem N.} In the graph setting of Theorem~J let $J$ be a nonempty family of distinct optimum vertex covers. Each varying vertex is omitted by at most $r$ labels, where $r$ is a nonnegative integer. Write $n=|J|$.
+\begin{enumerate}\tightlist
+\item For $r\le5$ we have $n\le 2^{b(J)}$.
+\item The capacity inequality $(\ast)$ of Section~G1 holds at every reference if $r\le2$, or if $r>0$ and there is an integer $q\ge3$ with
+\[
+                      qr\le n\le2^q+3 .
+\]
+\end{enumerate}
+This includes $(\ast)$ on every subfamily in Sections~G8 and G9. Each vertex there belongs to just two omission sets in the full family.
+
+\parhead{A row above one third.} For every omission row $P$ the pool count of Section~F5 gives
+\[
+         n\le |P|+r x(P),\qquad x(P)=z(J)-z(P).
+\]
+Indeed each label outside $P$ omits at least one unit in the pool and each vertex contributes to at most $r$ labels. If $J$ is focused, it has some row $P$ larger than $n/4$, so $x(P)<2$. Thus $n<3r$. Taking $r$ to be the largest row size proves the assertion about one third. A focused family has at least seventeen labels, so $r\le5$ is impossible. Every restriction preserves the multiplicity bound since its varying vertices varied before restriction. Focusing any violation proves the first assertion.
+
+\parhead{Pair prices.} If $3r\le n$ and $n>1$, the common omitted weight $\alpha$ on $L$ satisfies $n\alpha\le r(\alpha+z(J))$, by summing over vertices. Hence $2\alpha\le z(J)$. The price of any two labels after removing their common cover is the weight of one side of their exchange, at most $\alpha$.
+
+\footentry{\prf{TraceRarePrice}{rareRows, pool, pair}, \prf{TraceRareParts}{four} and \prf{TraceThird}{above\_third, five}.}
+
+\newpage
+\section{H11. Summing the capacities at every reference}
+
+Fix $i$ and put $b=b(J)$. For $|P|\ge2$, Section~G2 gives $z(P)+1\le z(J)$ since $i$ covers $L(P)$. If the trace is nonempty, any vertex in it gives an omission row $D$ containing $P$ and $i$, with $i\notin P$. The same argument gives $z(P)+1\le z(D)$.
+
+\parhead{Multiplicity two.} Assume $n>1$. If a row has size two, then $z(D)\ge1$ for such a row and the pool count gives $n\le2z(J)$. If all rows are singletons then $n\le1+z(J)\le2z(J)$. Only the empty-trace class can have size $h\ge2$. If there is none, use Section~H10. Otherwise the capacity sum is at most
+\[
+                    n-h+2^{b-1},\qquad n\le\min(2^b,2b+1).
+\]
+For $b\ge4$ use $4b\le2^b$. For $b\le3$ the only possible excess is $b=3,n=7,h=2$. There the pair bound gives capacity at most two for that class.
+
+\parhead{Larger multiplicity.} Assume the condition on $q$, with some row of size at least three. Every row costs $x(D)\ge q-1$. Three labels have price at least two by the preceding pool argument if all their rows are singletons, or by restricting to a pair in a row. Thus $b\ge q+1$. In units of $2^{b-q-1}$ each nonempty-trace class costs at most its size, since nonsingletons have $z(P)\le z(J)-q$.
+
+The empty-trace class of size $h\ge3$ costs at most $2^q$ units, leaving $n-h\le2^q$ other labels. For $h=2$ the pair bound reduces its cost to $2^{q-1}$ units, leaving at most $2^q+1$ others. With no such class of size at least two, $n\le2^{q+1}$ suffices.
+
+\footentry{\prf{TraceRareParts}{two\_price, nonempty\_drop}, \prf{TraceRareTwo}{empty\_budget, two}, \prf{TraceRareLevel}{level, per\_label, exception} and \prf{TraceRare}{tally}.}
+
+\newpage
+\section{H12. A seven-symbol example}
+
+Use the disjointness graph on the $21$ pairs of seven symbols with common vertex weight $c>0$. The complement of a star has weight $15c$. It is optimal among all mixed tests precisely for
+\[
+                                 c\ge4/15.
+\]
+Indeed a choice leaving $k$ vertices unbought with $d$ edges among them saves $ck-c^2d$. Thus we need $k-cd\le6$ for all choices. The ten pairs on five symbols have $d=15$, giving necessity. For sufficiency use the recurrence in Section~G8. The values of $4M(r,15/4)$ for $1\le r\le7$ are
+\[
+                        0,\ 15,\ 45,\ 78,\ 90,\ 90,\ 90.
+\]
+This gives $k-(4/15)d\le6$, and increasing $c$ preserves it. Six pairwise intersecting pairs form a star. At the threshold the price is four and the seven star complements are exactly the pure optima.
+
+\parhead{What the local tests see.} At either $c=4/15$ or $c=1/4$, any unit of weight uses at least four pairs and hence at least four symbols. Two such sets share a symbol, so a common star meets both. Each exchange side between distinct stars consists of five pairs and each vertex has four neighbors across. These local conditions suffice for the proof in Sections~H2--H3 without focusing. At the threshold it gives $10/3$ for the neighborhood, stronger than three. Its actual weight is four.
+
+At $c=1/4$, the recurrence gives $M(7,4)=25$. The mixed price is $21/4-25/16=59/16$, below the least vertex cover weight $15/4$. The same meeting property and the same unit lower bounds across the exchanges still hold for the stars. Neither example is a violation of the integer spectrum.
+
+\vfill{\footnotesize\color{shade}The \href{https://github.com/JianyuLin1999/fixed-width-cnf-sparsification/blob/main/research/finite/traceslack.py}{finite check} enumerates all $2^{21}$ unbought sets. The example and the recurrence calculation are outside Lean.\par}
+
+\newpage
 \section{Verification and open questions}
 
 The Lean proofs use the namespace \lean{Flagship.Containers.Routing.Precision}. The table and transition results use its subnamespace \lean{Spectrum}. The Boolean argument of \lean{worst} selects the strict price convention when true.

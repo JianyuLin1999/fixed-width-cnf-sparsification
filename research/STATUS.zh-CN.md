@@ -303,7 +303,7 @@ $$
 
 [证明](../manuscripts/probability/domination.pdf#page=17)先研究满足单位条件的一般集合族。若删去某个子族的公共部分能省下 $j$ 个单位的费用，且该子族保留了至少 $2^{-j}$ 比例的标签，就能把反例降到更低一层。对无法再降层的反例，比较不同遗漏频率的点所需的总权重，可证层数至多为 $137$。对图还要证明[删除公共部分保留最优性](lean/confidence/SplitWidthGraph.lean)。一般集合族的命题蕴含图的猜想，反向推论尚不清楚。
 
-**哪些图在所有实数费用下都满足整数谱上界。** 在一张正权图里，设单点和边可以混合买入，最低费用为 $T$。[定理 J](../manuscripts/probability/confidence.pdf#page=80) 和[定理 L](../manuscripts/probability/confidence.pdf#page=91) 证明，以下任一条件都保证费用恰为 $T$ 的点覆盖至多有 $2^{\lfloor T\rfloor}$ 个。
+**哪些图在所有实数费用下都满足整数谱上界。** 在一张正权图里，设单点和边可以混合买入，最低费用为 $T$。[定理 J](../manuscripts/probability/confidence.pdf#page=80)、[定理 L](../manuscripts/probability/confidence.pdf#page=91) 和[定理 M](../manuscripts/probability/confidence.pdf#page=106) 证明，以下任一条件都保证费用恰为 $T$ 的点覆盖至多有 $2^{\lfloor T\rfloor}$ 个。
 
 - 图是[二分图](lean/confidence/OmitColor.lean)。
 - 每个非空诱导子图都有度数至多为二的顶点，即图是[二退化图](lean/confidence/OmitPeel.lean)。
@@ -311,6 +311,9 @@ $$
 - 任意两个最优点覆盖的对称差中，都找不到中点和至少一个端点的权重同时小于一的五点诱导路径。特别地，[不含五点诱导路径的图](lean/confidence/JointSpectrum.lean) 都满足上界。
 - 全图中上述带权路径都[经过同一条边](lean/confidence/JointEdge.lean)。
 - 两个不相邻的点若有公共邻点，则至少有一方的[独有邻点](lean/confidence/JointSorted.lean)总权重小于一。
+- [删去至多四个点](lean/confidence/TraceDeletion.lean)可以消去上述全部带权路径。更一般地，允许删去的点集诱导的子图有至多十六个独立集，空集计入其中。
+- 图有一个[大小至多为七的点覆盖](lean/confidence/TraceVolume.lean)，或者每个费用为 $T$ 的点覆盖 $C$ 都满足 $\sum_{v\in C}\max(1-w_v,0)\le3$。
+- 没有一条边同时属于两个诱导爪，分别以它的两个端点为中心，且各自三个叶子的权重之和都小于二。这包括[所有无爪图](lean/confidence/TraceClaw.lean)。
 
 若有单点边，先买下它们强制选取的顶点，再检查剩余图。若干互不相交的单位边加上一个承担正余数的必选点就能达到上界。
 
@@ -330,9 +333,25 @@ $$
 
 [附录 G2](../manuscripts/probability/confidence.pdf#page=92) 对全部参照一起计数，给出任意 $t$ 个覆盖落在同一组的次数之和。固定参照后，可以把每组写成[只指定部分位的二进制串](lean/confidence/JointPaid.lean)。不同组只要有一位取值相反，补全后的集合就互不相交。每组只需一个代表满足[带权路径条件](lean/confidence/JointCover.lean)，就能用这个方法证明求和界。当共用邻点的测试所对应的肯定回答集合彼此包含时，还可以用[二叉树](lean/confidence/JointBinary.lean)逐次划分。
 
-一般情形仍未解决。若存在最小层反例，每个参照都必须违反求和界。[无法按上述规则编码的组](lean/confidence/JointDeficit.lean)合计至少包含 $|J|-2^{\lfloor z(J)\rfloor}$ 个覆盖，且组内每个覆盖与参照的对称差中都有上述带权路径。[附录 G8](../manuscripts/probability/confidence.pdf#page=98) 给出一个六符号例子，六个参照都无法通过这两种局部判据，但容量总和仍为 $6$，小于上界 $8$。
+**遗漏次数少的情形。** 若每个可变点在 $J$ 中至多被 $r$ 个点覆盖遗漏，记 $n=|J|$。[定理 N](../manuscripts/probability/confidence.pdf#page=109) 在 $r\le5$ 时证明了 $n\le2^{\lfloor z(J)\rfloor}$。在[遗漏次数至多为二](lean/confidence/TraceRareTwo.lean)时，或 $r\gt0$ 且存在[整数](lean/confidence/TraceRare.lean) $q\ge3$ 满足 $qr\le n\le2^q+3$ 时，每个参照都满足求和界。[六符号例子](../manuscripts/probability/confidence.pdf#page=98)及下面的九格例子中，每个点恰被两个最优覆盖遗漏。两个例子的任意非空子族都适用。
 
 [附录 G9](../manuscripts/probability/confidence.pdf#page=99) 把九个点排成方阵，行和列都不同的两个点之间连边。费用同为 $40/7$，最优点覆盖同为六个。若对角线上的点权重为 $6/7$，其余点权重为一，定理 J 的三个条件都不满足，定理 L 可以证明上界。若所有点权重都取 $20/21$，每个参照都恰有一组无法按上述方法编码。
+
+**剩余容量会出现在哪里。** 记 $c(P)=2^{\lfloor z(P)\rfloor}$ 为组容量，用 $X_P$ 表示组 $P$ 相对参照新增的点集。把满足 $w(X_P\cap X_Q)\lt1$ 的所有非参照组 $Q$ 记为 $\mathcal S_i(P)$。只要 $|P|\ge2$ 且 $z(J)-z(P)\lt4$，就有[联合容量界](lean/confidence/TraceProduct.lean)
+
+$$
+2c(P)\left(1+\sum_{Q\in\mathcal S_i(P)}c(Q)\right)\le 2^{\lfloor z(J)\rfloor}.
+$$
+
+若一个点在组 $P$ 内有时被选、有时不被选，那么上述各组 $Q$ 中的每个覆盖都[必须选它](lean/confidence/TraceOverlap.lean)。把这些组和参照放在一起，扣掉公共部分，剩余费用小于三，每组都恰好满额。
+
+若 $z(J)\lt6$，凡是 $|P|\lt c(P)$ 的组都适用。因此同一参照下，任意两个未满组的新增点集至少有一个单位的共同权重。按[剩余容量加权求和](lean/confidence/TraceSix.lean)可以合计全部参照。[四点完全图加一条独立边](../manuscripts/probability/confidence.pdf#page=105)给出了乘积界取等的例子。
+
+**假如存在最小层反例。** 选取无法继续降层的反例族，设其所在的最小整数层是 $m$。每个参照下，[只有参照自身的单元素组能按上述规则编码](lean/confidence/TraceUnpaid.lean)。它没有固定位，允许所有二进制补全。其他组仍可能有 $c(P)-|P|$ 的剩余容量。
+
+固定一个非参照组 $P$，与它新增点集不相交的其他非参照组，合计至多含 $2^{m-3}-1$ 个覆盖。证明利用[三个互不包含的迹](lean/confidence/TraceTriangle.lean)，在 $X_P$ 的邻域中找到[三个互不相交的集合](lean/confidence/TraceBoundary.lean)，各重至少一。对所有参照和第一个覆盖一起求和，[有序对总数](lean/confidence/TraceJoint.lean)至多为 $n(n-1)(2^{m-3}-1)$。
+
+[附录 H6](../manuscripts/probability/confidence.pdf#page=105) 说明了乘积界的限制。它没有控制高重叠组的数量。若所有组恰好满额，按剩余容量加权的计数也无法排除反例。一般求和界和完整整数谱都仍未解决。
 
 **从最优点覆盖数推断图的结构。** 在同一张正权图中，设最小测试费用至少为 $T$，权重正好为 $T$ 的点覆盖有 $n$ 个。用 $\rho$ 表示把图改成若干完全二部图与孤立点所需的[最小编辑代价](rank-two.md#near-equality)，其中也计入两侧权重偏离一的代价。[定理 I](../manuscripts/probability/confidence.pdf#page=75) 给出
 

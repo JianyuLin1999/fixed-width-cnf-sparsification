@@ -1,0 +1,18 @@
+Grid, diagonal/off-diagonal 6/7 1 price 40/7 rare anchors 186 trace sum above family size 48
+Grid, diagonal/off-diagonal 20/21 20/21 price 40/7 rare anchors 186 trace sum above family size 48
+Two cliques, rare anchors 37856 higher multiplicity 79520 at n = 2^q + 3 4752 repeated nonempty traces 96512
+Unit K4 plus edge, anchored nonsingleton classes 1024 tight products with slack and a partner 64 of which full family 8
+Six vertices, weighted cases 113724 facing claws 600 adjacent centers without facing 3861 pure ties without facing 16674
+KG(5,2) star threshold 2/3
+Weight 1/2 price 11/4 pure optima 0 double meeting True
+Oriented shores 20 incomparable triples 20 tight 20 strong branch 0 Hamming packings 76
+Weight 2/3 price 4 pure optima 5 double meeting True
+Oriented shores 20 incomparable triples 20 tight 0 strong branch 0 Hamming packings 76
+KG(6,2) star threshold 1/3
+Weight 1/3 price 10/3 pure optima 6 double meeting False
+KG(7,2) star threshold 4/15
+Weight 1/4 price 59/16 pure optima 0 double meeting True
+Oriented shores 42 incomparable triples 420 tight 0 strong branch 42 Hamming packings 456
+Weight 4/15 price 4 pure optima 7 double meeting True
+Oriented shores 42 incomparable triples 420 tight 0 strong branch 42 Hamming packings 456
+PASS

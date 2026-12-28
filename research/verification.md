@@ -44,6 +44,23 @@ python3 research/lookup.py Split.joint_sorted
 python3 research/lookup.py Split.LightPathFree.spectrum
 python3 research/lookup.py Split.Failure.joint_deficit
 python3 research/lookup.py Split.joint_edge
+python3 research/lookup.py Split.Failure.unpaid_total
+python3 research/lookup.py Split.Failure.boundary_max
+python3 research/lookup.py Split.Failure.cross_capacity
+python3 research/lookup.py Split.Failure.overlap_limit
+python3 research/lookup.py Split.trace_below_three
+python3 research/lookup.py Split.trace_local_product
+python3 research/lookup.py Split.trace_product
+python3 research/lookup.py Split.trace_six
+python3 research/lookup.py Split.trace_six_full
+python3 research/lookup.py Split.trace_six_meet
+python3 research/lookup.py Split.trace_six_tally
+python3 research/lookup.py Split.trace_delete
+python3 research/lookup.py Split.trace_small_cover
+python3 research/lookup.py Split.ClawFree.spectrum
+python3 research/lookup.py Split.rareRows.five
+python3 research/lookup.py Split.rareRows.two
+python3 research/lookup.py Split.rareRows.tally
 python3 research/lookup.py Split.optimum_count
 python3 research/lookup.py Split.deficit_of_count
 python3 research/lookup.py Heavy.light_sup
@@ -98,10 +115,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 3,028 | 3,270 |
-| Declarations | 5,891 | 26,421 | 32,312 |
-| Theorems | 3,942 | 21,060 | 25,002 |
-| Selected names | 27 | 7,706 | 7,733 |
+| Modules | 242 | 3,061 | 3,303 |
+| Declarations | 5,891 | 26,647 | 32,538 |
+| Theorems | 3,942 | 21,267 | 25,209 |
+| Selected names | 27 | 7,849 | 7,876 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -118,7 +135,7 @@ An explicit hypothesis can remain in the type of a checked theorem. In particula
 python3 research/finite/run.py
 ~~~
 
-The [finite suite](finite/README.md) recomputes 33 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
+The [finite suite](finite/README.md) recomputes 34 sets of examples and compares the outputs with saved reference values. These tests exercise selected definitions on finite inputs.
 
 ## Fixed-width library and DIMACS generator
 

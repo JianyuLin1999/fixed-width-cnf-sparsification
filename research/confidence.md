@@ -82,7 +82,7 @@ The function is nondecreasing and [constant on a right neighborhood](lean/confid
 
 ## Mixed tests and optimal vertex covers
 
-For a graph with minimum test price $T$, how many vertex covers can attain that same price? The unrestricted bound $2^{\lfloor T\rfloor}$ remains open. [Theorem J](../manuscripts/probability/confidence.pdf#page=80) and [Theorem L](../manuscripts/probability/confidence.pdf#page=91) prove it at **every real price** under any one of the following hypotheses.
+For a graph with minimum test price $T$, how many vertex covers can attain that same price? The unrestricted bound $2^{\lfloor T\rfloor}$ remains open. [Theorem J](../manuscripts/probability/confidence.pdf#page=80), [Theorem L](../manuscripts/probability/confidence.pdf#page=91) and [Theorem M](../manuscripts/probability/confidence.pdf#page=106) prove it at **every real price** under any one of the following hypotheses.
 
 - The graph is [bipartite](lean/confidence/OmitColor.lean).
 - The graph is [2-degenerate](lean/confidence/OmitPeel.lean), so every nonempty induced subgraph has a vertex of degree at most two.
@@ -90,8 +90,11 @@ For a graph with minimum test price $T$, how many vertex covers can attain that 
 - No symmetric difference of two optimal covers induces a graph containing a five-vertex induced path with both its middle vertex and some endpoint lighter than one. This includes [all graphs with no induced five-vertex path](lean/confidence/JointSpectrum.lean).
 - All paths described in the preceding condition [share an edge](lean/confidence/JointEdge.lean).
 - For nonadjacent vertices with a common neighbor, at least one of the two [neighborhood differences](lean/confidence/JointSorted.lean) weighs less than one.
+- [Deleting at most four vertices](lean/confidence/TraceDeletion.lean) destroys all the indicated paths. More generally, the deleted set may induce at most sixteen independent sets, including the empty set.
+- The graph has a [vertex cover of size at most seven](lean/confidence/TraceVolume.lean), or every optimum vertex cover $C$ satisfies $\sum_{v\in C}\max(1-w_v,0)\le3$.
+- No edge belongs to two induced claws, one centered at each end, each with its three leaf weights summing to less than two. This includes [all claw-free graphs](lean/confidence/TraceClaw.lean).
 
-Singleton edges can be paid for and removed with the vertices they force. Disjoint unit edges with a compulsory vertex for a positive remainder attain the bound in all three classes.
+Singleton edges can be paid for and removed with the vertices they force. Disjoint unit edges with a compulsory vertex for a positive remainder attain the bound for arbitrary prices.
 
 **An exact test from one cover.** Fix a vertex cover $C$ in a graph without singleton edges. Write $I=W\setminus C$, let $d_A(v)$ be the weight of the neighbors of $v$ in $A$ and let $e(A)$ count the internal edges of $A$ once, with product weights. The cover is [optimal among all tests](lean/confidence/OmitAnchor.lean) exactly when every $A\subseteq C$ satisfies
 
@@ -109,7 +112,7 @@ $$
 \sum_v w_v(1-2f_v)(2-d(v))\le0.
 $$
 
-Every $f_v$ is strictly below $1/2$ and [some exceed](lean/confidence/OmitQuarter.lean) $1/4$. Such a vertex has $d(v)\lt2$. A [cut argument](lean/confidence/OmitStar.lean) gives an actual edge with $d(u)\lt2\lt d(v)$ and $f_u+f_v\gt1/2$.
+Every $f_v$ is strictly below $1/2$ and [some exceed](lean/confidence/TraceThird.lean) $1/3$. Such a vertex has $d(v)\lt2$. A [cut argument](lean/confidence/OmitStar.lean) gives an actual edge with $d(u)\lt2\lt d(v)$ and $f_u+f_v\gt1/2$.
 
 **Successive traces.** In each part choose one of its covers and group all members, by their memberships outside it. [Theorem K](../manuscripts/probability/confidence.pdf#page=88) proves that in a focused failure [twelve rounds](lean/confidence/OmitStop.lean) always separate all labels. A vertex still varying after $r$ rounds has [weighted degree](lean/confidence/OmitPath.lean) at least $r+1$ and [ordinary degree](lean/confidence/OmitGrowth.lean) at least $2^{r+1}+r$ in the original varying graph. For any first part $P$, its [residual price](lean/confidence/OmitBudget.lean) after removing common vertices is at most $2z-w(L)\lt12$, where $z$ is the parent residual price and $L$ is the parent varying set. Each part has [fewer than 3,200 covers](lean/confidence/OmitFiber.lean), or at most 2,048 at the least failing integer level. The [proof](../manuscripts/probability/confidence.pdf#page=90) uses expansion of an independent set.
 
@@ -126,7 +129,25 @@ One such reference in each nonempty subfamily [suffices by induction](lean/confi
 
 [Section G2](../manuscripts/probability/confidence.pdf#page=92) counts how often the same labels stay together as the reference varies. For a fixed reference, [partial binary words](lean/confidence/JointPaid.lean) give the sum over all classes that can fix separating bits within their budget. One representative per class suffices. The [path condition](lean/confidence/JointCover.lean) guarantees this. A separate [binary decision tree](lean/confidence/JointBinary.lean) proves the sum when tests with intersecting neighborhoods have nested positive sets.
 
-At the least failing level, **every** reference would violate the sum. The classes with no paying representative would contain [at least the excess number of labels](lean/confidence/JointDeficit.lean), and every exchange with those classes would contain the specified path. Whether a suitable reference always exists is open. In the [six-symbol example](../manuscripts/probability/confidence.pdf#page=98), every reference fails both local criteria, yet the sum is $6$ against a budget of $8$. The [nine-cell graph](../manuscripts/probability/confidence.pdf#page=99) separates the path condition from Theorem J. With the price and the number of optimal covers held fixed, changing the weights can change which classes admit the binary encoding.
+**When the sum holds.** Suppose each varying vertex is omitted by at most $r$ covers in $J$, with $n=|J|$. [Theorem N](../manuscripts/probability/confidence.pdf#page=109) proves the count $n\le2^{\lfloor z(J)\rfloor}$ for $r\le5$. It proves the capacity sum at every reference for [multiplicity at most two](lean/confidence/TraceRareTwo.lean), or when [an integer](lean/confidence/TraceRare.lean) $q\ge3$ satisfies $qr\le n\le2^q+3$ with $r\gt0$. The multiplicity-two case covers all subfamilies in the [six-symbol](../manuscripts/probability/confidence.pdf#page=98) and [nine-cell](../manuscripts/probability/confidence.pdf#page=99) examples.
+
+## Purchase overlap and spare capacity
+
+Write $c(P)=2^{\lfloor z(P)\rfloor}$ and let $X_P$ be the vertices bought by the class outside the reference cover. Let $\mathcal S_i(P)$ consist of nonreference classes $Q$ with $w(X_P\cap X_Q)\lt1$. The [product bound](lean/confidence/TraceProduct.lean) holds for any class with $|P|\ge2$ and $z(J)-z(P)\lt4$.
+
+$$
+2c(P)\left(1+\sum_{Q\in\mathcal S_i(P)}c(Q)\right)\le c(J).
+$$
+
+Every such $Q$ covers [all vertices](lean/confidence/TraceOverlap.lean) varying in $P$. Together with the reference they form a subfamily whose residual price is below three. The classes in this subfamily use their entire capacity.
+
+When $z(J)\lt6$, the product applies to every class with spare capacity $c(P)-|P|\gt0$. Thus two such classes at a fixed reference must share at least one unit of purchase weight. The [sum weighted by spare capacity](lean/confidence/TraceSix.lean) runs over all references. The example of a [four-clique and a disjoint edge](../manuscripts/probability/confidence.pdf#page=105) attains equality in the product.
+
+**A possible counterexample.** Suppose the count fails. Focus at the least failing level $m$, so $n\gt2^m$ and $z(J)\lt m+1$. Every class has $|P|\le c(P)$ by minimality. At each reference [only the reference singleton can pay](lean/confidence/TraceUnpaid.lean) by the binary rule. It fixes no bits and admits every completion. There is no unused fraction of the binary cube.
+
+**Disjoint purchases.** For any nonreference class $P$, at most $2^{m-3}-1$ other nonreference labels have purchases disjoint from $X_P$. The proof finds [three incomparable traces](lean/confidence/TraceTriangle.lean) and [three disjoint differences](lean/confidence/TraceBoundary.lean) of weight at least one each in the neighborhood of $X_P$. [The ordered count](lean/confidence/TraceJoint.lean) over all references is at most $n(n-1)(2^{m-3}-1)$.
+
+The product leaves large pairwise overlaps uncontrolled. If every class is full then the weighted sum vanishes. The general capacity sum and the unrestricted graph spectrum are open.
 
 ## Prices that move with time
 
