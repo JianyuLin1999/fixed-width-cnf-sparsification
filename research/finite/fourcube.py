@@ -112,7 +112,7 @@ def loads():
 
 
 def two_holes(distance):
-    """A separate exhaustion of the constraints in L3-L6."""
+    """Independent check using local cube faces with two holes."""
     q = frozenset(range(16)) - {0, (1 << distance) - 1}
     sides = {(b, val): frozenset(p for p in q if bool(p & b) == val)
              for b in BITS for val in (0, 1)}
@@ -137,7 +137,7 @@ def two_holes(distance):
         near = {p ^ b for b in BITS} & q
         assert all(len(s & near) <= 1 for s in small if p not in s)
         assert all(len(s & near) <= 2 for s in small if p in s)
-        # Check the extra targets for each missing direction in L4.
+        # Check the extra targets for each missing direction.
         for b in BITS:
             if p ^ b in q:
                 continue
@@ -202,7 +202,7 @@ def check_loads(q, bits, charges, unit):
 
 
 def three_holes():
-    """Test M7 at every triple, transporting the cycle by distance."""
+    """Check an alternative fractional scheme using parity and induced cycles."""
     cycle = (4, 5, 7, 3, 11, 10, 8, 12)
     canonical = [(0, 1, 2), (0, 1, 6), (0, 1, 14), (0, 6, 13)]
 
@@ -238,7 +238,7 @@ def three_holes():
 
 
 def local_splits():
-    """The seven-point test of N2 and the unweighted step of N4-N5."""
+    """The seven-point test and a classification of the sparse pair graphs."""
     q, bits = frozenset(range(7)), BITS[:3]
     charges = {(p, b): 1 for p in q for b in bits
                if p.bit_count() == 1 + bool(p & b)}
@@ -265,6 +265,204 @@ def local_splits():
     print("Seven-point side loads verified. Sparse six-point graphs:", count)
 
 
+def closures():
+    """Translate a present point to zero and try every missing neighbor."""
+    counts = Counter()
+    for n in (1, 2):
+        for lost in combinations(range(1, 16), n):
+            q = set(range(16)) - set(lost)
+            for d in BITS:
+                seen = {0}
+                for _ in range(3):
+                    seen |= {p | b for p in seen for b in BITS if b != d} & q
+                assert len(seen) >= 5
+                counts[n, "growth"] += 1
+            for e in BITS:
+                if e not in q:
+                    continue
+                options = {}
+                for d in BITS:
+                    if d in q:
+                        options[d] = [d]
+                    else:
+                        options[d] = [d | b for b in BITS if b not in (d, e)
+                                      and b in q and d | b in q]
+                    assert options[d]
+                for values in product(*options.values()):
+                    t = dict(zip(BITS, values))
+                    assert all(t[d] & d and t[d] in q for d in BITS)
+                    assert all(not t[d] & e for d in BITS if d != e)
+                    for i, j in combinations(BITS, 2):
+                        # A donor missing zero cannot contain two neighbors.
+                        # In any missing direction, its witnessing side
+                        # contains all the other targets.
+                        if i not in q:
+                            assert not t[j] & i
+                        if j not in q:
+                            assert not t[i] & j
+                        if i in q and j in q:
+                            assert (t[i], t[j]) == (i, j)
+                    counts[n, "targets"] += 1
+    for n in (1, 2):
+        print(n, "missing, three directions tested", counts[n, "growth"],
+              "replacement choices", counts[n, "targets"])
+
+
+def marked_sides():
+    """Only necessary conditions, before the final test at a missing origin."""
+    cases = survivors = 0
+    for lost in [{0}] + [{0, i} for i in range(1, 16)]:
+        q = set(range(16)) - lost
+        signs = set(BITS) | {-b for b in BITS}
+        through = {p: {b if p & b else -b for b in BITS} for p in range(16)}
+        for labels in product((-1, 0, 1), repeat=4):
+            marked = {b * i for b, i in zip(BITS, labels) if i}
+            for fixed in [None, *sorted(signs - marked)]:
+                opens = signs - marked - {fixed}
+                possible = marked if fixed is None else marked & {-fixed}
+                for available in [None, *sorted(possible)]:
+                    cases += 1
+                    if any(len(opens & through[p]) >= 3 and available not in through[p]
+                           for p in q):
+                        continue
+                    assert fixed is not None and -fixed in marked
+                    assert any(fixed in through[p] and through[p] - {fixed} <= opens
+                               for p in lost)
+                    survivors += 1
+    assert 0 < survivors < cases
+    print("Marked-side configurations", cases, "requiring the last test", survivors)
+
+
+def final_tests():
+    """Test every choice of sites, allowing a superset of the small traces."""
+    patterns = forks = tests = 0
+    for lost in [{0}] + [{0, i} for i in range(1, 16)]:
+        points = set(range(16)) - lost
+        sides = {sign * b: {p for p in points if bool(p & b) == (sign > 0)}
+                 for b in BITS for sign in (-1, 1)}
+        assert all(len(sides[b]) >= 7 for b in BITS)
+
+        def possible(trace):
+            if not any(trace <= a for a in sides.values()):
+                return False
+            for b, a in sides.items():
+                if len(a) >= 7 and not any(
+                    trace & a <= side for c, side in sides.items() if abs(b) != abs(c)
+                ):
+                    return False
+            return True
+
+        small = [s for n in range(1, 5) for t in combinations(sorted(points), n)
+                 if possible(s := set(t))]
+        for d in BITS:
+            found = False
+            for e, f, g in permutations(b for b in BITS if b != d):
+                q = 15 ^ f
+                targets = {d: d | f, e: e | f, f: e, g: f | g}
+                if not {q, f, *targets.values()} <= points:
+                    continue
+                found = True
+                patterns += 1
+                extra = {e | g, e | f | g} & points
+                assert extra
+                required = {e, e | f} | extra
+                witnesses = [s for s in small if {e, e | f} <= s and s & sides[e] & sides[g]]
+                assert any(required <= s for s in witnesses)
+                w = {b: sides[b if b == f else -b] for b in BITS}
+                assert all(f in w[b] and targets[b] not in w[b] for b in BITS)
+                assert all(targets[i] in w[j] or targets[j] in w[i]
+                           for i, j in combinations(BITS, 2))
+                for s in witnesses:
+                    forks += 1
+                    assert q not in s
+                    assert {b for b, a in sides.items() if q in a and a.isdisjoint(s)} <= {d}
+                    for donor in small:
+                        if q in donor and donor.isdisjoint(s):
+                            assert f not in donor
+                            assert donor.isdisjoint(targets.values())
+                            tests += 1
+            assert found
+    assert patterns and forks and tests
+    print("Last tests, choices", patterns, "small witnesses", forks,
+          "small payments", tests)
+
+
+def schedules():
+    """Construct all tournaments from scratch, with no stored schedule table."""
+    labels = (0, 1, 2, 4, 6, 3, 7, 5)
+
+    def point(x):
+        return labels[min(x, 15 ^ x)]
+
+    planes = {frozenset((i, j, k, l)) for i, j, k, l in combinations(range(8), 4)
+              if i ^ j ^ k ^ l == 0}
+    assert len(planes) == 14
+    choices = {}
+    for directions in product((False, True), repeat=6):
+        w = dict(zip(BITS, BITS))
+        for (i, j), flip in zip(combinations(BITS, 2), directions):
+            if flip:
+                w[i] |= j
+            else:
+                w[j] |= i
+        targets = [(b, x) for b in BITS for x in (w[b], 15 ^ w[b])]
+        # Regardless of the shape of a donor, two payments are impossible.
+        assert all((x ^ y) & (b | c) for (b, x), (c, y) in combinations(targets, 2))
+        used = frozenset(point(w[b]) for b in BITS)
+        assert len(used) == 4
+        choices.setdefault(used, []).append(targets)
+    assert planes <= choices.keys()
+    checked = 0
+    for lost in combinations(range(16), 3):
+        forbidden = set(map(point, lost))
+        options = [p for p in planes if not p & forbidden]
+        assert options
+        for p in options:
+            for targets in choices[p]:
+                assert len({(b, bool(x & b)) for b, x in targets}) == 8
+                assert all(x not in lost for _, x in targets)
+        sides = [sum(bool(x & b) == sign for x in range(16) if x not in lost)
+                 for b in BITS for sign in (False, True)]
+        assert min(sides) >= 5 and sum(n - 4 for n in sides) == 20
+        checked += 1
+    assert checked == 560
+    print("Integral schedules, tournaments", sum(map(len, choices.values())),
+          "affine planes", len(planes), "triples", checked)
+
+
+def moments():
+    """Recompute the contradiction in the second moment with rational endpoints."""
+    floor = 8 + F(33 - 13, 13)
+    cap = F(6 * 33, 33 - 13)
+    limit = cap - floor
+    # 37 M <= 957 u, M > 21 (u + floor) - 198.
+    lhs = 13**2 - 33 * 4
+    rhs = 33 * (13 - 4 + 20)
+    assert (lhs, rhs) == (37, 957)
+    required = (21 * floor - 198) * lhs / (rhs - 21 * lhs)
+    assert required > limit > 0
+    for u in (0, limit):
+        assert lhs * (21 * (u + floor) - 198) > rhs * u
+    print("Thirteen-row class bound, u must exceed", required, "and be below", limit)
+
+
+def local_witnesses():
+    """Each of six chosen witnesses can hit at most one additional site."""
+    count = 0
+    for targets in product(range(6), repeat=6):
+        hits = Counter(i for j, i in enumerate(targets) if i != j)
+        assert sum(hits[i] <= 1 for i in range(6)) >= 3
+        count += 1
+    # Six different squares incident with a point would give six distinct
+    # pairs of neighbors on at most five other labels in the limiting case.
+    pairs = list(combinations(range(5), 2))
+    stars = 0
+    for star in combinations(pairs, 6):
+        assert any(set(a).isdisjoint(b) for a, b in combinations(star, 2))
+        stars += 1
+    print("Six-site witnesses", count, "six-pair families", stars)
+
+
 if __name__ == "__main__":
     markings(16)
     markings(15)
@@ -273,3 +471,9 @@ if __name__ == "__main__":
         two_holes(distance)
     three_holes()
     local_splits()
+    closures()
+    marked_sides()
+    final_tests()
+    schedules()
+    moments()
+    local_witnesses()

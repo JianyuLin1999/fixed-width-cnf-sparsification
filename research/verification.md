@@ -66,11 +66,29 @@ python3 research/lookup.py Split.Family.four_cube
 python3 research/lookup.py Split.Failure.exclude_sixteen
 python3 research/lookup.py Split.Failure.pool_lower
 python3 research/lookup.py Split.row_bounds
-python3 research/lookup.py Spectrum.at_most_forty_four
+python3 research/lookup.py Split.Six.no_near
+python3 research/lookup.py Split.Six.no_thirteen
+python3 research/lookup.py Split.Six.no_twelve
+python3 research/lookup.py Spectrum.direct_test_iff
+python3 research/lookup.py Spectrum.plain_six
+python3 research/lookup.py Split.cover_family_six
+python3 research/lookup.py Split.sharp_six
+python3 research/lookup.py Split.Matching.equality
+python3 research/lookup.py Spectrum.threshold_six
+python3 research/lookup.py Spectrum.graph_floor_six
+python3 research/lookup.py Split.Family.twenty_three_separated
+python3 research/lookup.py Split.Family.half_sample
+python3 research/lookup.py Split.Family.majority
+python3 research/lookup.py Split.Failure.exclude_sixty_five
+python3 research/lookup.py Split.sixty_five_residual
+python3 research/lookup.py Spectrum.graph_floor_twenty_thirds
+python3 research/lookup.py Split.first_excess_six
+python3 research/lookup.py Spectrum.graph_multiplicity_twenty_thirds
+python3 research/lookup.py Spectrum.graph_limit_twenty_thirds
 python3 research/lookup.py FaceRows.exterior_bound
 python3 research/lookup.py FaceRows.large_side
-python3 research/lookup.py Split.first_excess_five
-python3 research/lookup.py Split.rareRows.eleven
+python3 research/lookup.py Split.first_excess_five_eq
+python3 research/lookup.py Split.rareRows.twenty_one
 python3 research/lookup.py Split.rareRows.two
 python3 research/lookup.py Split.rareRows.tally
 python3 research/lookup.py Split.optimum_count
@@ -127,10 +145,10 @@ The base consists of the fixed-width library. The topics column counts the addit
 
 | Measure | Base | Topics | Total |
 | --- | ---: | ---: | ---: |
-| Modules | 242 | 3,196 | 3,438 |
-| Declarations | 5,891 | 27,737 | 33,628 |
-| Theorems | 3,942 | 22,206 | 26,148 |
-| Selected names | 27 | 8,281 | 8,308 |
+| Modules | 242 | 3,269 | 3,511 |
+| Declarations | 5,891 | 28,848 | 34,739 |
+| Theorems | 3,942 | 23,154 | 27,096 |
+| Selected names | 27 | 8,799 | 8,826 |
 
 The [record](checks/verification.json) includes compiler-generated declarations. The [selected names](endpoints.txt) receive separate type and axiom checks. The output directory contains `verification.json` and `statements.txt`.
 
@@ -141,7 +159,11 @@ The [record](checks/verification.json) includes compiler-generated declarations.
 
 An explicit hypothesis can remain in the type of a checked theorem. In particular, the [process theorem](lean/universality/OrdersGraph.lean) takes [FactorInput](lean/universality/OrdersFactor.lean) as an argument. See the [mathematical source of this input](universality.md#external-input-and-what-remains-to-prove). A reader must also check the correspondence between the mathematical definitions in a paper and their formal versions.
 
-For the graph spectrum, Lean proves the [exact formula](lean/confidence/ThirtyThreeSpectrum.lean) through $11/2$, the [reduction below six](lean/confidence/QuadReduction.lean) and the [cube size bound](lean/confidence/QuadGrowth.lean) in Section N7. The [price-six theorem](../manuscripts/probability/confidence.pdf#page=161) also uses arguments in Sections K–N that are outside Lean.
+For [Theorem T](../manuscripts/probability/confidence.pdf#page=143), [SixTests](lean/confidence/SixTests.lean) states the mixed test criterion and the residual bound using finite sets, sums and products. The [exclusion of all four row sizes](lean/confidence/SixExclusion.lean) includes a [finite certificate](lean/confidence/SixTournament.lean) checked in Lean. The [matching construction](lean/confidence/SixMatching.lean) proves sharpness independently of the upper bound.
+
+For [Theorem U](../manuscripts/probability/confidence.pdf#page=172), [SixtyFiveSpectrum](lean/confidence/SixtyFiveSpectrum.lean) gives the strict residual bound for sixty-five optima and the graph spectrum through $20/3$. [SixtyFiveTests](lean/confidence/SixtyFiveTests.lean) gives the attainable subfamily sizes in terms of finite sets and sums, and the ordinary sampling limit for both price conventions.
+
+The separate deduction of rational transition exponents and algebraicity in the [paper](../manuscripts/probability/confidence.pdf#page=176) uses classical projection outside Lean.
 
 ## Independent finite checks
 
